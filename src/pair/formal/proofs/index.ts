@@ -2,7 +2,7 @@
 // involution, zero-crossing emergence — merged flat to satisfy the src index census.
 
 import harmonic from '../../../ui/harmonic/index.ts'
-import { merkleFold, sha256Sync, toUuid } from '../../../0/index.ts'
+import { abs, cos, exp, floor, merkleFold, sha256Sync, sqrt, toUuid } from '../../../0/index.ts'
 
 // ───── module: growthRateImpossibilityUnified ─────
 // Wave 28: Unified Growth-Rate Impossibility Framework
@@ -1801,17 +1801,47 @@ function judgeCmsDimuons(text: string | null): TheoremSourceVerdict {
   if (need.some((i) => i < 0)) return { state: 'unchecked', detail: `columns pt/eta/phi not in the header: ${header}` }
   const events = rows.map((r) => r.split(',').map(Number)).filter((v) => need.every((i) => Number.isFinite(v[i])))
   if (!events.length) return { state: 'unchecked', detail: 'no event rows parsed' }
-  // massless muons: M² = 2·pT₁·pT₂·(cosh Δη − cos Δφ), the Minkowski interval of the summed four-momentum
-  const m2 = (e: number[], y: number) => 2 * e[need[0]!]! * e[need[3]!]! * (Math.cosh((e[need[1]!]! + y) - (e[need[4]!]! + y)) - Math.cos(e[need[2]!]! - e[need[5]!]!))
+  // massless muons: M² = 2·pT₁·pT₂·(cosh Δη − cos Δφ), the Minkowski interval of the summed four-momentum; cosh by its definition (eˣ + e⁻ˣ)/2 on the floor's exp
+  const cosh = (x: number) => (exp(x) + exp(-x)) / 2
+  const m2 = (e: number[], y: number) => 2 * e[need[0]!]! * e[need[3]!]! * (cosh((e[need[1]!]! + y) - (e[need[4]!]! + y)) - cos(e[need[2]!]! - e[need[5]!]!))
   // a boost along the beam shifts every pseudorapidity by one rapidity y; the data's own first value is used, no literal
   const y = events[0]![need[1]!]!
-  const tolerance = Math.sqrt(Number.EPSILON)
+  const tolerance = sqrt(Number.EPSILON)
   const spacelike = events.filter((e) => !(m2(e, 0) > 0)).length
-  const moved = events.filter((e) => Math.abs(m2(e, y) - m2(e, 0)) > tolerance * m2(e, 0)).length
-  const masses = events.map((e) => Math.sqrt(m2(e, 0))).sort((a, b) => a - b)
-  const median = masses[Math.floor(masses.length / 2)]!
+  const moved = events.filter((e) => abs(m2(e, y) - m2(e, 0)) > tolerance * m2(e, 0)).length
+  const masses = events.map((e) => sqrt(m2(e, 0))).sort((a, b) => a - b)
+  const median = masses[floor(masses.length / 2)]!
   const detail = `${events.length} CMS 2011 Z→μμ events: ${events.length - spacelike} timelike, ${events.length - moved} with the invariant mass unchanged by a boost of rapidity ${y.toFixed(4)} (relative change ≤ √ε); median pair mass ${median.toFixed(2)} GeV`
   return spacelike === 0 && moved === 0 ? { state: 'held', detail } : { state: 'refuted', detail }
+}
+
+/** The exact integer k-th root (its floor) by Newton's method from above, on BigInt — the root roots.lean computes and proves
+ *  is the floor and not one short. */
+const integerRoot = (n: bigint, k: bigint): bigint => {
+  if (n < 2n) return n
+  let x = 1n << (BigInt(n.toString(2).length) / k + 1n)
+  for (;;) { const y = ((k - 1n) * x + n / x ** (k - 1n)) / k; if (y >= x) return x; x = y }
+}
+/** The first n primes by trial division over the primes already found. */
+const firstPrimes = (n: number): bigint[] => {
+  const out: bigint[] = []
+  for (let c = 2n; out.length < n; c += 1n) if (out.every((p) => p * p > c || c % p !== 0n)) out.push(c)
+  return out
+}
+/** RFC 6234 against the FIPS 180-4 derivation: the 64 round constants and the 8 initial hash words SHA-256 publishes, each
+ *  recomputed as the first 32 bits of the fractional part of the cube root (K) or square root (H) of a prime, exactly. */
+function judgeSha256Constants(text: string | null): TheoremSourceVerdict {
+  if (text === null) return unreached('RFC 6234')
+  const section = (from: string, to: string) => { const a = text.indexOf(from), b = text.indexOf(to, a); return a < 0 || b < 0 ? '' : text.slice(a, b) }
+  const published = section('SHA-224 and SHA-256 use the same sequence', '5.2.  SHA-384 and SHA-512').match(/\b[0-9a-f]{8}\b/g) ?? []
+  const initial = [...section('For SHA-256, the initial hash value', '6.2.  SHA-224 and SHA-256').matchAll(/H\(0\)\d = ([0-9a-f]{8})/g)].map((m) => m[1]!)
+  const primes = firstPrimes(published.length)
+  if (published.length !== primes.length || primes.length === 0 || initial.length === 0) return { state: 'unchecked', detail: `RFC 6234 tables not found (${published.length} round constants, ${initial.length} initial words)` }
+  const width = 32n, mask = (1n << width) - 1n
+  const word = (p: bigint, k: bigint) => (integerRoot(p << (width * k), k) & mask).toString(16).padStart(Number(width / 4n), '0')
+  const off = [...published.flatMap((w, i) => (word(primes[i]!, 3n) === w ? [] : [`K${i}`])), ...initial.flatMap((w, i) => (word(primes[i]!, 2n) === w ? [] : [`H${i}`]))]
+  const detail = `RFC 6234 §5.1 and §6.1: ${published.length} round constants and ${initial.length} initial hash words, each equal to the cube- or square-root fraction of its prime recomputed exactly${off.length ? `; differ: ${off.join(', ')}` : ''}`
+  return off.length === 0 ? { state: 'held', detail } : { state: 'refuted', detail }
 }
 
 export const THEOREM_SOURCES: readonly TheoremSource[] = [
@@ -1867,6 +1897,20 @@ export const THEOREM_SOURCES: readonly TheoremSource[] = [
       const detail = `${curves.length} LMFDB curves (first ${curves[0]!.lmfdb_label}): algebraic and analytic rank agree in parity on ${curves.length - differ.length}${differ.length ? `; differ on ${differ.slice(0, 5).map((c) => c.lmfdb_label).join(', ')}` : ''}`
       return differ.length === 0 ? { state: 'held', detail } : { state: 'refuted', detail }
     },
+  },
+  {
+    id: 'rfc6234-sha256-constants',
+    source: 'IETF RFC 6234 (US Secure Hash Algorithms), §5.1 and §6.1, the FIPS 180 constants',
+    url: 'https://www.rfc-editor.org/rfc/rfc6234.txt',
+    theorems: [
+      { file: 'roots.lean', name: 'the_first_sixty_four_primes_are_generated' },
+      { file: 'roots.lean', name: 'the_square_root_is_the_floor_and_not_one_short' },
+      { file: 'roots.lean', name: 'the_cube_root_is_the_floor_and_not_one_short' },
+      { file: 'roots.lean', name: 'the_initial_hash_is_the_square_root_fractions' },
+      { file: 'roots.lean', name: 'the_round_constants_are_the_cube_root_fractions' },
+    ],
+    relation: 'the theorems prove the SHA-256 initial hash and round constants are the square- and cube-root fractions of the first 8 and 64 primes, by exact integer roots; RFC 6234 publishes those tables, so a published word that is not its prime\'s root fraction would refute them',
+    judge: judgeSha256Constants,
   },
 ]
 

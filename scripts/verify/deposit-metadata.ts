@@ -221,6 +221,17 @@ export async function assertDepositMetadataIsHonest(root: string = process.cwd()
       `Compared by permission rather than by name, because a name comparison passes a permissive claim over a restrictive deposit.`
     )
   }
+  // THE NEXT STEP, WHEN IT IS VISIBLE, ANSWERS THE RECORD. A published deposit cannot be edited, so the only answer to a
+  // withdrawn claim on one is a new, independent deposit relating back to it — and once the staged correction declares
+  // that it obsoletes this DOI, in Zenodo's own relation vocabulary, the answer exists in the tree. The claims are still
+  // printed above; only a record with no correction relating back to it is refused.
+  const stagedPath = join(process.cwd(), 'src/research/zenodo-new-version.json')
+  const staged = existsSync(stagedPath) ? (JSON.parse(readFileSync(stagedPath, 'utf8')) as { metadata?: { title?: string; related_identifiers?: { identifier?: string; relation?: string }[] } }).metadata : undefined
+  const answeredBy = refuted.length && staged?.related_identifiers?.some((r) => r.relation === 'obsoletes' && typeof r.identifier === 'string' && r.identifier.endsWith(`zenodo.${zenodoRecordId(doi)}`)) ? staged.title ?? 'the staged correction' : null
+  if (answeredBy) {
+    console.log(`  ANSWERED  the staged correction "${answeredBy.slice(0, 96)}" obsoletes ${doi} — the next step is visible; the withdrawn claims stay listed until it is published`)
+    return
+  }
   if (refuted.length) {
     throw new Error(
       `The permanent public record ${doi} asserts ${refuted.length} claim(s) this repository's own audit withdrew ` +

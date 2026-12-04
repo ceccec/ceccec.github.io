@@ -4468,9 +4468,9 @@ const CLIFFORD = new Set(['H', 'S', 'X', 'Y', 'Z', 'CNOT'])
  */
 function stabilizerRun(circuit: SimulatorCircuit) {
   const n = circuit.qubits
-  // the word geometry DERIVED, no literal: a Uint32 holds Math.clz32(0) bits; shift and mask follow from it
-  const WORD = Math.clz32(0), SHIFT = Math.log2(WORD), MASK = WORD - 1
-  const words = Math.ceil(n / WORD)
+  // the word geometry DERIVED, no literal: a Uint32 holds as many bits as ~0 >>> 0 has binary digits; shift and mask follow from it
+  const WORD = (~0 >>> 0).toString(2).length, SHIFT = log2(WORD), MASK = WORD - 1
+  const words = ceil(n / WORD)
   // generator g has x-bits x[g*words …], z-bits z[g*words …] and sign r[g]; |0…0⟩ is stabilized by Z₀ … Z_{n−1}
   const x = new Uint32Array(n * words), z = new Uint32Array(n * words), r = new Uint8Array(n)
   for (let g = 0; g < n; g += 1) z[g * words + (g >>> SHIFT)] |= 1 << (g & MASK)
@@ -10450,7 +10450,7 @@ export function everyMathErrorFallsBackToTheInvolutionThatOwnsIt(matrix: MindMat
   // 6 — ABSENCE IS ITS OWN STATE: NaN in is 'absent' out, for every route
   const absentIsAbsent = quotient(Number.NaN, 1).via === 'absent' && rootOf(Number.NaN).via === 'absent' && logOf(Number.NaN).via === 'absent' && ringQuotientByZero(Number.NaN).via === 'absent'
   const limits = computedLimits([
-    { facet: `FOUR OPERATIONS — division, square root, logarithm and division in the ring have a fallback route here; a trigonometric domain error (asin, acos outside [−1, 1]) has none yet and still returns NaN as the host does`, on: Number.isNaN(Math.asin(2)) },
+    { facet: `FOUR OPERATIONS — division, square root, logarithm and division in the ring have a fallback route here; a trigonometric domain error (asin, acos outside [−1, 1]) has none yet and still returns NaN as the host does`, on: Number.isNaN(asin(2)) },
     { facet: `NAMED, NOT HIDDEN — a fallback changes no IEEE value; what it adds is the route, so a caller that reads only .value gets exactly what the arithmetic gave, and only a caller that reads .via can tell ∞ from a measurement`, on: sameAsIeee },
   ])
   const facets = [
@@ -10666,7 +10666,7 @@ export function theLeadsOfSixtyAndFortyDegreesAreDecidedAndTheirFalseHalvesRefle
       facets,
       [
         { facet: `"everything becomes an integer" is false and its true half is ℤ[ω]: the real part of ω is ${twiceRealOfOmega}/2, the halves the claim's own list held`, on: twiceRealOfOmega % 2 === 1 && rotationStays },
-        { facet: `"π becomes 3" is false and its true half is Archimedes' first step: the inscribed hexagon's perimeter over the diameter is exactly ${hexagonRatio}, and π is above it`, on: hexagonRatio === 3 && Math.PI > hexagonRatio },
+        { facet: `"π becomes 3" is false and its true half is Archimedes' first step: the inscribed hexagon's perimeter over the diameter is exactly ${hexagonRatio}, and π is above it`, on: hexagonRatio === 3 && TAU / 2 > hexagonRatio },
         { facet: `"connecting universes" computes to the ${onTrinities.size} permutations of three residue classes mod 3 — arithmetic on nine digits, no statement about any universe`, on: onTrinities.size === 2 * 3 && maps.size === 2 * NINE },
         { facet: `"the cost stays infinite" is false: the four search costs 2^${costList.join(', 2^')} are finite, and they are cited results over a fair hash, not something this fold proves`, on: costList.every((c) => Number.isFinite(c) && c < budget.nominalBits) },
       ]) }

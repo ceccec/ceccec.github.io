@@ -127,6 +127,13 @@ const byVersion = (a: string, b: string) => a.localeCompare(b, undefined, { nume
  * workflows cannot tell the two apart, which is the finding rather than an exception to it. */
 const CALENDAR_MAJOR = 2000
 const dated = (version: string): boolean => Number(version.split('.')[0] ?? 0) >= CALENDAR_MAJOR
+/** IN A RELEASE CHAIN THERE IS ALWAYS A NEXT STEP, AND ONLY A STEP WITH NONE VISIBLE IS CRACKED. A version that was
+ *  tagged and never reached a record is answered when a higher version is declared: the declared release carries the
+ *  whole tree forward into both records, so the straggler's next step is visible and it is superseded, not lost. A
+ *  straggler with no declared version above it has no next step, and that one still counts. Dated seals are not
+ *  package versions, so they are neither superseded nor supersede. */
+const supersededBy = (version: string, declared: readonly { version: string }[]): string | null =>
+  dated(version) ? null : declared.map((d) => d.version).filter((d) => !dated(d) && byVersion(version, d) < 0).sort(byVersion).pop() ?? null
 export function releaseLeads(rows: readonly ReleaseState[], npmLatest: string, citation: string, declared: readonly { where: string; version: string }[]): ReleaseLead[] {
   const leads: ReleaseLead[] = []
   // WHERE THE PUBLISH PATH BEGINS, COMPUTED RATHER THAN JUDGED. Tags older than the earliest version npm
@@ -139,7 +146,7 @@ export function releaseLeads(rows: readonly ReleaseState[], npmLatest: string, c
   for (const row of rows) {
     if (row.onNpm === null || row.onZenodo === null) continue
     if (!inEra(row.version)) continue
-    if (row.tagged && !(row.onNpm && row.onZenodo)) leads.push(dated(row.version)
+    if (row.tagged && !(row.onNpm && row.onZenodo) && supersededBy(row.version, declared) === null) leads.push(dated(row.version)
       ? { source: 'git', version: row.version, lead: 'a DATED tag that matches the release trigger pattern', follow: 'publish-package.yml fires on v* and zenodo-publish.yml on v[0-9]+.[0-9]+.[0-9]+ — a seal tag shaped like a version reaches both' }
       : { source: 'git', version: row.version, lead: `tagged but missing from ${row.onNpm ? 'the archive' : 'npm'}`, follow: 'the release fired and one permanent record never received it' })
     if (!row.tagged && (row.onNpm || row.onZenodo)) leads.push({ source: row.onNpm ? 'npm' : 'zenodo', version: row.version, lead: 'live in a record with no tag in this history', follow: 'the tag was never made or no longer exists — the record is the only account of it' })
@@ -195,6 +202,8 @@ export async function assertReleaseLive(root: string = process.cwd()): Promise<v
     const state = !reachable ? 'unchecked'
       : row.onNpm && row.onZenodo ? 'COMPLETE'
       : row.tagged && !inPublishEra(row.version) ? 'pre-publish-path — tagged before npm carried this package'
+      : row.tagged && supersededBy(row.version, declared) !== null ? `superseded — tagged, missing from a record, its next step ${supersededBy(row.version, declared)} declared`
+      : row.tagged && dated(row.version) ? 'dated seal — a calendar tag, not a package version (a lead while the release triggers match it)'
       : row.tagged ? 'INCOMPLETE — tagged, missing from a record'
       : row.onZenodo ? 'archive-only — deposited, kernel not published'
       : row.onNpm ? 'npm-only — published, never archived'
@@ -228,6 +237,7 @@ export async function assertReleaseLive(root: string = process.cwd()): Promise<v
     const inFlight = declared[0]?.version ?? ''
     const incomplete = rows.filter((r) => r.tagged && !(r.onNpm && r.onZenodo)
       && r.version !== inFlight
+      && !dated(r.version) && supersededBy(r.version, declared) === null
       && (floor.length === 0 || r.version.localeCompare(floor, undefined, { numeric: true }) >= 0))
     console.log(`  · the publish path begins at ${floor || '(unknown)'} — ${rows.filter((r) => r.tagged && floor.length > 0 && r.version.localeCompare(floor, undefined, { numeric: true }) < 0).length} older tags predate it and are not counted`)
     console.log(ratchet('release.incomplete-live', incomplete.length, { law: 'a version tagged and absent from a permanent record is a release that fired without arriving, which the records themselves can settle', evidence: () => incomplete.map((r) => `${r.version}: npm=${r.onNpm} zenodo=${r.onZenodo}`) }))

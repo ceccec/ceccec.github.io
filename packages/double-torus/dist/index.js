@@ -12044,7 +12044,7 @@ var proofLadderCache = null;
 function proofRing(n, r2, cx, cy, offset = 0) {
   return Array.from({ length: n }, (_, i) => {
     const a = offset + i / n * TAU;
-    return [cx + r2 * Math.cos(a), cy + r2 * Math.sin(a)];
+    return [cx + r2 * cos(a), cy + r2 * sin(a)];
   });
 }
 function drawProofWitness(ctx, s, c, w, phase7, stroke, fill) {
@@ -12052,18 +12052,18 @@ function drawProofWitness(ctx, s, c, w, phase7, stroke, fill) {
   const pad = s / ANIMATION_DESIGN.drawProofWitness.pad;
   if (w.form === "bars") {
     const vals = w.values ?? [];
-    const n = Math.max(1, vals.length);
-    const top = Math.max(1, ...vals.map(Math.abs), ...(w.against ?? []).map(Math.abs));
+    const n = max(1, vals.length);
+    const top = max(1, ...vals.map(abs), ...(w.against ?? []).map(abs));
     const signed = vals.some((v) => v < 0);
     const base10 = signed ? c : s - pad;
     const scale2 = (signed ? c - pad : s - 2 * pad) / top;
     const bw = (s - 2 * pad) / n;
-    const shown = Math.floor(f2 * (n + 1));
+    const shown = floor(f2 * (n + 1));
     vals.forEach((v, i) => {
       const marked = w.marks?.includes(i) ?? false;
       fill(i < shown ? marked ? 1 : ANIMATION_DESIGN.drawProofWitness.fillArg0Part : ANIMATION_DESIGN.drawProofWitness.fillArg0Part2, marked ? MOVIE_ANGLES.half : v < 0 ? MOVIE_ANGLES.trinity : 0);
-      const h = Math.abs(v) * scale2;
-      ctx.fillRect(pad + i * bw + bw * ANIMATION_DESIGN.drawProofWitness.fillRectArg0Part, v >= 0 ? base10 - h : base10, bw * ANIMATION_DESIGN.drawProofWitness.fillRectArg2Part, Math.max(1, h));
+      const h = abs(v) * scale2;
+      ctx.fillRect(pad + i * bw + bw * ANIMATION_DESIGN.drawProofWitness.fillRectArg0Part, v >= 0 ? base10 - h : base10, bw * ANIMATION_DESIGN.drawProofWitness.fillRectArg2Part, max(1, h));
     });
     if (w.against) {
       stroke(1);
@@ -12091,7 +12091,7 @@ function drawProofWitness(ctx, s, c, w, phase7, stroke, fill) {
       ctx.arc(...pts[i], s / ANIMATION_DESIGN.drawProofWitness.arcArg1Part, 0, TAU);
       ctx.fill();
     }
-    const shown = Math.max(1, Math.floor(f2 * steps.length));
+    const shown = max(1, floor(f2 * steps.length));
     stroke(ANIMATION_DESIGN.drawProofWitness.strokeArg02);
     ctx.beginPath();
     steps.slice(0, shown).forEach((r2, i) => {
@@ -12106,11 +12106,11 @@ function drawProofWitness(ctx, s, c, w, phase7, stroke, fill) {
     ctx.fill();
   } else if (w.form === "grid") {
     const rows = w.cells ?? [];
-    const cols = Math.max(1, ...rows.map((r2) => r2.length));
-    const size = Math.min((s - 2 * pad) / cols, (s - 2 * pad) / Math.max(1, rows.length));
+    const cols = max(1, ...rows.map((r2) => r2.length));
+    const size = min((s - 2 * pad) / cols, (s - 2 * pad) / max(1, rows.length));
     const x0 = c - size * cols / 2, y0 = c - size * rows.length / 2;
-    const classes = Math.max(1, ...rows.flat()) + 1;
-    const shown = Math.floor(f2 * (classes + 1));
+    const classes = max(1, ...rows.flat()) + 1;
+    const shown = floor(f2 * (classes + 1));
     rows.forEach((row, i) => row.forEach((k, j) => {
       if (k < 0) return;
       fill(k < shown ? ANIMATION_DESIGN.drawProofWitness.fillArg0Part3 : ANIMATION_DESIGN.drawProofWitness.fillArg0Part4, k * MOVIE_ANGLES.turn / classes);
@@ -12119,7 +12119,7 @@ function drawProofWitness(ctx, s, c, w, phase7, stroke, fill) {
   } else {
     const frames = w.frames ?? [];
     if (!frames.length) return;
-    const current = Math.floor(f2 * frames.length) % frames.length;
+    const current = floor(f2 * frames.length) % frames.length;
     const at = (x, y) => [c + x * c * ANIMATION_DESIGN.drawProofWitness.at, c + y * c * ANIMATION_DESIGN.drawProofWitness.at];
     const strokeSegs = (segs) => {
       ctx.beginPath();
@@ -12148,7 +12148,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
   const tour = phase7 * PHI ** -2;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, s, s);
-  ctx.lineWidth = Math.max(1, s / ANIMATION_DESIGN.drawProofAnimation.maxArg1Part);
+  ctx.lineWidth = max(1, s / ANIMATION_DESIGN.drawProofAnimation.maxArg1Part);
   const stroke = (alpha, dh = 0) => {
     ctx.strokeStyle = movieCanvasRgba((hue2 + dh) % MOVIE_ANGLES.turn, alpha, { dark });
   };
@@ -12163,7 +12163,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       const t2 = (descending ? cycle : 1 - cycle) * 2 * LADDER2[LADDER2.length - 1] / ANIMATION_DESIGN.drawProofAnimation.t;
       const w = s / (LADDER2.length + 2);
       LADDER2.forEach((halftime, i) => {
-        const y = descending ? 1 - Math.exp(-Math.LN2 * t2 / halftime) : Math.exp(-Math.LN2 * t2 / halftime);
+        const y = descending ? 1 - exp(-log(2) * t2 / halftime) : exp(-log(2) * t2 / halftime);
         const x = w * (i + 1) + w / 2;
         const h = s * ANIMATION_DESIGN.drawProofAnimation.h * y;
         stroke(ANIMATION_DESIGN.drawProofAnimation.strokeArg0);
@@ -12177,7 +12177,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       stroke(1 / 2);
       ctx.beginPath();
       LADDER2.forEach((halftime, i) => {
-        const y = descending ? 1 - Math.exp(-Math.LN2 * t2 / halftime) : Math.exp(-Math.LN2 * t2 / halftime);
+        const y = descending ? 1 - exp(-log(2) * t2 / halftime) : exp(-log(2) * t2 / halftime);
         const x = w * (i + 1) + w / 2;
         ctx.lineTo(x, s * ANIMATION_DESIGN.drawProofAnimation.lineToArg1Part - s * ANIMATION_DESIGN.drawProofAnimation.lineToArg1Part2 * y);
       });
@@ -12185,18 +12185,18 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
     }
     if (k === "dome") {
       const progress = (phase7 / TAU % 1 + 1) % 1;
-      const built = Math.floor(progress * (DOME.rings + 1));
+      const built = floor(progress * (DOME.rings + 1));
       const turn = tour;
       const proj = (p) => {
-        const rx2 = p[0] * Math.cos(turn) - p[1] * Math.sin(turn);
-        const ry2 = p[0] * Math.sin(turn) + p[1] * Math.cos(turn);
+        const rx2 = p[0] * cos(turn) - p[1] * sin(turn);
+        const ry2 = p[0] * sin(turn) + p[1] * cos(turn);
         return [c + s / 2 * ANIMATION_DESIGN.drawProofAnimation.returned * rx2, c + s / ANIMATION_DESIGN.drawProofAnimation.returned2 + s / 2 * ANIMATION_DESIGN.drawProofAnimation.returned * (ry2 / ANIMATION_DESIGN.drawProofAnimation.returned3 - p[2] * ANIMATION_DESIGN.drawProofAnimation.returned4)];
       };
       for (const strut of DOME.struts) {
         const [ax, ay] = proj(strut.a);
         const [bx, by] = proj(strut.b);
         const state = strut.ring < built ? 1 : strut.ring === built ? 2 : 0;
-        stroke(state === 2 ? 1 / 2 + 1 / 2 * Math.abs(Math.sin(phase7 * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part)) : state === 1 ? ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part : ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part2, state === 2 ? ANIMATION_DESIGN.drawProofAnimation.strokeArg1Part : 0);
+        stroke(state === 2 ? 1 / 2 + 1 / 2 * abs(sin(phase7 * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part)) : state === 1 ? ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part : ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part2, state === 2 ? ANIMATION_DESIGN.drawProofAnimation.strokeArg1Part : 0);
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);
@@ -12207,7 +12207,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       const n = k === "star" ? spec.points : ANIMATION_DESIGN.drawProofAnimation.n;
       const pts = proofRing(n, c * ANIMATION_DESIGN.drawProofAnimation.proofRingArg1Part, c, c, phase7);
       const lines = k === "star" && spec.lines.length ? spec.lines : Array.from({ length: n }, (_, i) => [i, (i + 1) % n, (i + ANIMATION_DESIGN.drawProofAnimation.fromArg1Part) % n]);
-      const lit = Math.floor(phase7 / TAU % 1 * lines.length + lines.length) % lines.length;
+      const lit = floor(phase7 / TAU % 1 * lines.length + lines.length) % lines.length;
       lines.forEach((line, li) => {
         stroke(li === lit ? 1 : ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part3);
         ctx.beginPath();
@@ -12218,10 +12218,10 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
     } else if (k === "coloring") {
       const n = spec.points;
       const pts = proofRing(n, c * ANIMATION_DESIGN.drawProofAnimation.proofRingArg1Part, c, c, 0);
-      const sweep = Math.floor(phase7 / TAU % 1 * n * (n - 1) / 2);
+      const sweep = floor(phase7 / TAU % 1 * n * (n - 1) / 2);
       let e = 0;
       for (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) {
-        const d = Math.min(j - i, n - (j - i));
+        const d = min(j - i, n - (j - i));
         const red = d === 1 || d === ANIMATION_DESIGN.drawProofAnimation.red;
         stroke(e === sweep % (n * (n - 1) / 2) ? 1 : ANIMATION_DESIGN.drawProofAnimation.strokeArg0Part4, red ? 0 : MOVIE_ANGLES.half);
         ctx.beginPath();
@@ -12246,7 +12246,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
           ctx.stroke();
         }
       }
-      const lit = Math.floor(phase7 / TAU % 1 * ANIMATION_DESIGN.drawProofAnimation.floorArg0Part + ANIMATION_DESIGN.drawProofAnimation.floorArg0Part) % ANIMATION_DESIGN.drawProofAnimation.lit;
+      const lit = floor(phase7 / TAU % 1 * ANIMATION_DESIGN.drawProofAnimation.floorArg0Part + ANIMATION_DESIGN.drawProofAnimation.floorArg0Part) % ANIMATION_DESIGN.drawProofAnimation.lit;
       fill(1);
       ctx.beginPath();
       ctx.arc(...corners[lit ^ lit >> 1], s / ANIMATION_DESIGN.drawProofAnimation.arcArg1Part, 0, TAU);
@@ -12254,7 +12254,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
     } else if (k === "classes") {
       const n = spec.points;
       for (let i = 0; i < n; i += 1) {
-        stroke(1 / 2 + 1 / 2 * Math.sin(phase7 + i), i * MOVIE_ANGLES.turn / ANIMATION_DESIGN.drawProofAnimation.strokeArg1Part2);
+        stroke(1 / 2 + 1 / 2 * sin(phase7 + i), i * MOVIE_ANGLES.turn / ANIMATION_DESIGN.drawProofAnimation.strokeArg1Part2);
         ctx.beginPath();
         ctx.arc(c, c, c * (i + 2) / (n + 2), phase7 * (i % 2 ? 1 : -1), phase7 * (i % 2 ? 1 : -1) + TAU * ANIMATION_DESIGN.drawProofAnimation.arcArg4Part);
         ctx.stroke();
@@ -12263,15 +12263,15 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       fill(1);
       for (let i = 0; i < spec.points; i += 1) {
         const a = i * (TAU / (PHI * PHI)) + phase7;
-        const r2 = c * ANIMATION_DESIGN.drawProofAnimation.r * Math.sqrt(i + 1) / Math.sqrt(spec.points);
+        const r2 = c * ANIMATION_DESIGN.drawProofAnimation.r * sqrt(i + 1) / sqrt(spec.points);
         ctx.beginPath();
-        ctx.arc(c + r2 * Math.cos(a), c + r2 * Math.sin(a), Math.max(1, s / ANIMATION_DESIGN.drawProofAnimation.maxArg1Part2), 0, TAU);
+        ctx.arc(c + r2 * cos(a), c + r2 * sin(a), max(1, s / ANIMATION_DESIGN.drawProofAnimation.maxArg1Part2), 0, TAU);
         ctx.fill();
       }
     } else if (k === "circle") {
       const n = spec.points;
       const pts = proofRing(n, c * ANIMATION_DESIGN.drawProofAnimation.proofRingArg1Part, c, c, 0);
-      const lit = Math.floor(phase7 / TAU % 1 * n) % n;
+      const lit = floor(phase7 / TAU % 1 * n) % n;
       stroke(ANIMATION_DESIGN.drawProofAnimation.strokeArg03);
       ctx.beginPath();
       ctx.arc(c, c, c * ANIMATION_DESIGN.drawProofAnimation.arcArg2Part, 0, TAU);
@@ -12298,7 +12298,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       ctx.stroke();
       fill(1 / 2);
       ctx.beginPath();
-      ctx.arc(c, c, s / ANIMATION_DESIGN.drawProofAnimation.arcArg2Part2 * (1 + Math.sin(phase7) / ANIMATION_DESIGN.drawProofAnimation.arcArg2Part3), 0, TAU);
+      ctx.arc(c, c, s / ANIMATION_DESIGN.drawProofAnimation.arcArg2Part2 * (1 + sin(phase7) / ANIMATION_DESIGN.drawProofAnimation.arcArg2Part3), 0, TAU);
       ctx.fill();
     } else if (k === "series") {
       const n = spec.points, limit = c * ANIMATION_DESIGN.drawProofAnimation.limit;
@@ -12310,8 +12310,8 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       let acc = 0;
       for (let i = 0; i < n; i += 1) {
         acc += limit * 2 * ANIMATION_DESIGN.drawProofAnimation.acc / 2 ** (i + 1);
-        const x = s * (i + 1) / (n + 1), grow = Math.min(1, phase7 / TAU / (i / 2 + 1));
-        stroke(i === Math.floor(phase7 / TAU % n) ? 1 : 1 / 2);
+        const x = s * (i + 1) / (n + 1), grow = min(1, phase7 / TAU / (i / 2 + 1));
+        stroke(i === floor(phase7 / TAU % n) ? 1 : 1 / 2);
         ctx.beginPath();
         ctx.moveTo(x, c + limit);
         ctx.lineTo(x, c + limit - acc * grow * 2);
@@ -12320,9 +12320,9 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
     } else if (k === "polytope") {
       const verts = Array.from({ length: ANIMATION_DESIGN.drawProofAnimation.fromLength }, (_, v) => {
         let x = (v & 1) - 1 / 2, y = (v >> 1 & 1) - 1 / 2, z = (v >> 2 & 1) - 1 / 2;
-        const cx = Math.cos(phase7), sx = Math.sin(phase7);
+        const cx = cos(phase7), sx = sin(phase7);
         [x, z] = [x * cx - z * sx, x * sx + z * cx];
-        const cy = Math.cos(phase7 * ANIMATION_DESIGN.drawProofAnimation.cosArg0Part), sy = Math.sin(phase7 * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part2);
+        const cy = cos(phase7 * ANIMATION_DESIGN.drawProofAnimation.cosArg0Part), sy = sin(phase7 * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part2);
         [y, z] = [y * cy - z * sy, y * sy + z * cy];
         const sc = c * ANIMATION_DESIGN.drawProofAnimation.sc / (1 + z / ANIMATION_DESIGN.drawProofAnimation.sc2);
         return [c + x * sc, c + y * sc];
@@ -12344,7 +12344,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
         ctx.beginPath();
         for (let px = 0; px <= s; px += 2) {
           const u = px / s * TAU;
-          const y = freq === 0 ? (Math.sin(u * 2 + phase7) + Math.sin(u * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part3 + phase7 + TAU / ANIMATION_DESIGN.drawProofAnimation.sinArg0Part3)) / 2 : Math.sin(u * freq + phase7 + sh);
+          const y = freq === 0 ? (sin(u * 2 + phase7) + sin(u * ANIMATION_DESIGN.drawProofAnimation.sinArg0Part3 + phase7 + TAU / ANIMATION_DESIGN.drawProofAnimation.sinArg0Part3)) / 2 : sin(u * freq + phase7 + sh);
           if (px === 0) ctx.moveTo(px, c + y * (c / 2));
           else ctx.lineTo(px, c + y * (c / 2));
         }
@@ -12374,10 +12374,10 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       ctx.fill();
       treeBranch(c, s / ANIMATION_DESIGN.drawProofAnimation.treeBranchArg1Part, s / ANIMATION_DESIGN.drawProofAnimation.treeBranchArg2Part, ANIMATION_DESIGN.drawProofAnimation.treeBranchArg3);
     } else if (k === "balance") {
-      const tilt = Math.sin(phase7) / ANIMATION_DESIGN.drawProofAnimation.tilt;
+      const tilt = sin(phase7) / ANIMATION_DESIGN.drawProofAnimation.tilt;
       const pivot = [c, c], arm = c * ANIMATION_DESIGN.drawProofAnimation.arm;
-      const l = [c - arm * Math.cos(tilt), c + arm * Math.sin(tilt)];
-      const r2 = [c + arm * Math.cos(tilt), c - arm * Math.sin(tilt)];
+      const l = [c - arm * cos(tilt), c + arm * sin(tilt)];
+      const r2 = [c + arm * cos(tilt), c - arm * sin(tilt)];
       stroke(1);
       ctx.beginPath();
       ctx.moveTo(...pivot);
@@ -12395,8 +12395,8 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
         ctx.fill();
       }
     } else if (k === "dice") {
-      const n = Math.max(ANIMATION_DESIGN.drawProofAnimation.maxArg0, spec.points);
-      const lit = Math.floor(phase7 / TAU % 1 * n) % n;
+      const n = max(ANIMATION_DESIGN.drawProofAnimation.maxArg0, spec.points);
+      const lit = floor(phase7 / TAU % 1 * n) % n;
       for (let i = 0; i < n; i += 1) {
         fill(i === lit ? ANIMATION_DESIGN.drawProofAnimation.fillArg0Part : ANIMATION_DESIGN.drawProofAnimation.fillArg0Part2, i * MOVIE_ANGLES.turn / n);
         ctx.beginPath();
@@ -12412,7 +12412,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       ctx.beginPath();
       for (let i = 0; i <= n; i += 1) ctx.lineTo(...pts[i % n]);
       ctx.stroke();
-      const at = Math.floor(phase7 / TAU % 1 * n) % n;
+      const at = floor(phase7 / TAU % 1 * n) % n;
       for (let i = 0; i < n; i += 1) {
         fill(i === at ? 1 : ANIMATION_DESIGN.drawProofAnimation.fillArg0Part3);
         ctx.beginPath();
@@ -12428,7 +12428,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       };
       for (let iy = 0; iy < g; iy += 1) for (let ix = 0; ix < g; ix += 1) {
         const num = iy * g + ix + 1, on = isP(num);
-        const near = Math.abs(ix + iy - sweep) < 1;
+        const near = abs(ix + iy - sweep) < 1;
         if (on) fill(near ? 1 : 1 / 2);
         else fill(near ? ANIMATION_DESIGN.drawProofAnimation.fillArg0Part3 : ANIMATION_DESIGN.drawProofAnimation.fillArg0Part4);
         ctx.beginPath();
@@ -12442,7 +12442,7 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
       ctx.beginPath();
       for (const d of [...seq, seq[0]]) ctx.lineTo(...pts[d - 1]);
       ctx.stroke();
-      const lit = Math.floor(phase7 / TAU % 1 * seq.length + seq.length) % seq.length;
+      const lit = floor(phase7 / TAU % 1 * seq.length + seq.length) % seq.length;
       fill(1);
       ctx.beginPath();
       ctx.arc(...pts[seq[lit] - 1], s / ANIMATION_DESIGN.drawProofAnimation.arcArg1Part, 0, TAU);
@@ -12452,12 +12452,12 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
   if (spec.witness) drawProofWitness(ctx, s, c, spec.witness, phase7, stroke, fill);
   else {
     paint();
-    const children = Math.min(spec.points, ANIMATION_DESIGN.drawProofAnimation.minArg1);
+    const children = min(spec.points, ANIMATION_DESIGN.drawProofAnimation.minArg1);
     const ringR = c * ANIMATION_DESIGN.drawProofAnimation.ringR;
     for (let v = 0; v < children; v += 1) {
       const a = v / children * TAU + tour * PHI ** -1;
       ctx.save();
-      ctx.translate(c + ringR * Math.cos(a), c + ringR * Math.sin(a));
+      ctx.translate(c + ringR * cos(a), c + ringR * sin(a));
       ctx.scale(1 / PHI ** 2, 1 / PHI ** 2);
       ctx.translate(-c, -c);
       ctx.globalAlpha = 1 / 2;
@@ -12476,15 +12476,15 @@ function drawProofAnimation(ctx, s, spec, t, dark) {
     const inv = -angleOf(co.tensComplement) - phase7;
     fill(ANIMATION_DESIGN.drawProofAnimation.fillArg0);
     ctx.beginPath();
-    ctx.arc(c + rOut * Math.cos(fwd), c + rOut * Math.sin(fwd), dot, 0, TAU);
+    ctx.arc(c + rOut * cos(fwd), c + rOut * sin(fwd), dot, 0, TAU);
     ctx.fill();
     fill(ANIMATION_DESIGN.drawProofAnimation.fillArg02, (co.additiveInverse - co.digit) * MOVIE_ANGLES.station);
     ctx.beginPath();
-    ctx.arc(c + rOut * Math.cos(rev), c + rOut * Math.sin(rev), dot, 0, TAU);
+    ctx.arc(c + rOut * cos(rev), c + rOut * sin(rev), dot, 0, TAU);
     ctx.fill();
     fill(1 / 2, (co.tensComplement - co.digit) * MOVIE_ANGLES.station);
     ctx.beginPath();
-    ctx.arc(c + rOut * Math.cos(inv), c + rOut * Math.sin(inv), dot * ANIMATION_DESIGN.drawProofAnimation.arcArg2Part7, 0, TAU);
+    ctx.arc(c + rOut * cos(inv), c + rOut * sin(inv), dot * ANIMATION_DESIGN.drawProofAnimation.arcArg2Part7, 0, TAU);
     ctx.fill();
   }
 }
@@ -15967,7 +15967,7 @@ function theLeadsOfSixtyAndFortyDegreesAreDecidedAndTheirFalseHalvesReflected(ma
       facets,
       [
         { facet: `"everything becomes an integer" is false and its true half is \u2124[\u03C9]: the real part of \u03C9 is ${twiceRealOfOmega}/2, the halves the claim's own list held`, on: twiceRealOfOmega % 2 === 1 && rotationStays },
-        { facet: `"\u03C0 becomes 3" is false and its true half is Archimedes' first step: the inscribed hexagon's perimeter over the diameter is exactly ${hexagonRatio}, and \u03C0 is above it`, on: hexagonRatio === 3 && Math.PI > hexagonRatio },
+        { facet: `"\u03C0 becomes 3" is false and its true half is Archimedes' first step: the inscribed hexagon's perimeter over the diameter is exactly ${hexagonRatio}, and \u03C0 is above it`, on: hexagonRatio === 3 && TAU / 2 > hexagonRatio },
         { facet: `"connecting universes" computes to the ${onTrinities.size} permutations of three residue classes mod 3 \u2014 arithmetic on nine digits, no statement about any universe`, on: onTrinities.size === 2 * 3 && maps.size === 2 * NINE },
         { facet: `"the cost stays infinite" is false: the four search costs 2^${costList.join(", 2^")} are finite, and they are cited results over a fair hash, not something this fold proves`, on: costList.every((c) => Number.isFinite(c) && c < budget.nominalBits) }
       ]
