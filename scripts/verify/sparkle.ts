@@ -109,14 +109,59 @@ export function aluAxioms(pkg: string): { theorems: string[]; beyondPropext: str
   return { theorems, beyondPropext }
 }
 
+/** The top-level cell count and per-kind breakdown from a yosys `stat` block. Pure, so the parser the
+ *  release roster depends on is testable without yosys on PATH — a version whose `stat` format this did not
+ *  read refused the v1.5.1 publish though the count makes no sealed claim (see assertAluIsMeasured step 5). */
+export function parseYosysCells(out: string): { cells: number; byKind: string[] } {
+  // yosys changed the `stat` summary between versions: current builds (0.40+) print "   33 cells", older
+  // ones (ubuntu's 0.52 among them) print "   Number of cells:   33". Read either — the count is a
+  // measurement, not a sealed claim, so the gate must not refuse over a formatting difference.
+  const cells = Number((out.match(/^\s+(\d+) cells$/m) ?? out.match(/Number of cells:\s*(\d+)/) ?? [])[1] ?? NaN)
+  if (!Number.isFinite(cells)) throw new Error(`yosys ran but printed no cell count:\n${out.slice(-600)}`)
+  // Per-kind breakdown, in either column order: current builds print "   2   $add", 0.52 prints "   $add   2".
+  const byKind = [...out.matchAll(/^\s+(?:(\d+)\s+(\$\w+)|(\$\w+)\s+(\d+))\s*$/gm)].map((m) => (m[2] ? `${m[2]} ${m[1]}` : `${m[3]} ${m[4]}`))
+  return { cells, byKind }
+}
+
 /** yosys cell count for the sealed module, or null when yosys is not on PATH. */
 export function yosysCells(pkg: string): { cells: number; byKind: string[] } | null {
   if (!onPath('yosys')) return null
   const out = run(['yosys', '-p', `read_verilog -sv ${ALU_VERILOG}; hierarchy -check -top ${ALU_MODULE}; proc; opt; stat`], pkg)
-  const cells = Number((out.match(/^\s+(\d+) cells$/m) ?? [])[1] ?? NaN)
-  if (!Number.isFinite(cells)) throw new Error(`yosys ran but printed no cell count:\n${out.slice(-600)}`)
-  const byKind = [...out.matchAll(/^\s+(\d+)\s+(\$\w+)$/gm)].map((m) => `${m[2]} ${m[1]}`)
-  return { cells, byKind }
+  return parseYosysCells(out)
+}
+
+/** The cell-count parser reads BOTH yosys `stat` formats across the version change: the current
+ *  "   33 cells" and the older "   Number of cells:   33" that ubuntu's yosys 0.52 prints — the format that
+ *  refused the v1.5.1 publish roster. The count makes no sealed claim; it only has to be read. */
+export function runYosysCellsSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const current = [
+    '=== Alu_alu ===', '',
+    '        +----------Local Count, excluding submodules.',
+    '        | ',
+    '       47 wires',
+    '       33 cells',
+    '        2   $add',
+    '       13   $mux',
+  ].join('\n')
+  const older = [
+    '=== Alu_alu ===', '',
+    '   Number of wires:                 47',
+    '   Number of cells:                 33',
+    '     $add                            2',
+    '     $mux                           13',
+  ].join('\n')
+  const safe = (fn: () => boolean): boolean => { try { return fn() } catch { return false } }
+  const threw = (s: string): boolean => { try { parseYosysCells(s); return false } catch { return true } }
+  const checks: [string, boolean][] = [
+    ['current format counts 33', safe(() => parseYosysCells(current).cells === 33)],
+    ['older format counts 33',   safe(() => parseYosysCells(older).cells === 33)],
+    ['current byKind read',      safe(() => parseYosysCells(current).byKind.join(', ') === '$add 2, $mux 13')],
+    ['older byKind read',        safe(() => parseYosysCells(older).byKind.join(', ') === '$add 2, $mux 13')],
+    ['no stat block throws',     threw('=== m ===\n   nothing measured here\n')],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
+  console.log(`yosys-cells: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }
 
 export function assertAluIsMeasured(root: string = process.cwd()): void {

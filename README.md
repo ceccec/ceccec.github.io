@@ -298,7 +298,7 @@ The seal recomputes from src: forging one reported value means re-deriving the w
 
 ## Receipt
 
-**Quantum receipt `5f3b462b6cba9f0a` over tree `328e7e3555c3ac46`** — 74 gates asked through one door (verify:stream ≡ MCP run_wave verify): 73 clean, 1 tree gate refused (manifest:check), 0 of 10 live surfaces refused, 0 without a verdict. Reproduce: `npm run verify:stream` on the same tree writes the same address.
+**Quantum receipt `7776c2de9c89b182` over tree `f2ebf2e432fba1d5`** — 74 gates asked through one door (verify:stream ≡ MCP run_wave verify): 74 clean, 0 tree gates refused, 0 of 10 live surfaces refused, 0 without a verdict. Reproduce: `npm run verify:stream` on the same tree writes the same address.
 
 The root monograph is content-addressed — the section schema, the corpus roots and every reported count fold to one receipt that reproduces from `src` and changes if any reported value does. Below is what produced it: **74 gates** chained by `npm run verify:all`, and **36 ratchets** recording what each one measured. A ratchet may fall and never rise, so the ledger is the build's cost of doing business — and its own list of open work.
 
