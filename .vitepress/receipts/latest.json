@@ -1,11 +1,9 @@
 {
-  "tree": "328e7e3555c3ac46",
-  "address": "5f3b462b6cba9f0a",
+  "tree": "f2ebf2e432fba1d5",
+  "address": "7776c2de9c89b182",
   "gates": 74,
-  "clean": 73,
-  "violated": [
-    "manifest:check"
-  ],
+  "clean": 74,
+  "violated": [],
   "violatedLive": [],
   "notRun": [],
   "live": 10

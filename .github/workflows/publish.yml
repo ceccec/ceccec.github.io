@@ -123,13 +123,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # LEAN IN CI, SO EVERY LEAN GATE MEASURES HERE AS IT DOES LOCALLY (owner, 2026-11-15: "gaps in measuring are not
-      # accepted"). deploy.yml carried this and the tag paths did not: v1.6.2's verify:all refused verify:lean,
-      # verify:axioms and verify:sparkle as NOT MEASURED, so the tag that mints the DOI measured less than a deploy.
-      - name: Install Lean (pinned toolchain)
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # EVERY MEASUREMENT TOOL THE ROSTER NEEDS, FROM ONE PLACE (owner, 2026-11-15: "gaps in measuring are not
+      # accepted"). The tag path treats a NOT MEASURED gate as a refusal because the tag mints an immutable
+      # record. deploy.yml carried Lean and the tag path did not (v1.6.2's verify:lean/axioms/sparkle), then the
+      # tag path carried Lean and not tectonic/yosys (v1.5.1's verify:lean-latex/sparkle). One composite action
+      # pins all three so the roster measures the same here as it does on a deploy and as it does locally.
+      - name: Install the verification toolchain (Lean · tectonic · yosys)
+        uses: ./.github/actions/verification-toolchain
 
       # Each step gates the release on its own exit code. `set -e` is the default
       # for `run:` blocks, so a non-zero exit fails the job — no manual $? check.

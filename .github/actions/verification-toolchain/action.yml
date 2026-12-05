@@ -1,0 +1,37 @@
+name: Verification toolchain
+description: >
+  Install EVERY measurement tool the full verify:all roster needs, in one place, so no release-path gate is
+  ever NOT MEASURED on one workflow and measured on another. The release path treats a NOT MEASURED gate as a
+  refusal ("gaps in measuring are not accepted"), because a tag mints an immutable record. Three tools have each
+  cost a red tag run by being installed on the deploy path and forgotten on the tag path — Lean (v1.6.2's
+  verify:lean/axioms/sparkle), then tectonic (verify:lean-latex) and yosys (verify:sparkle) on v1.5.1. They are
+  pinned here together so adding the next one is a one-line change every roster job inherits at once.
+
+runs:
+  using: composite
+  steps:
+    # Lean — verify:lean, verify:axioms, verify:lean-latex's theorem source, and the sealed-registry gates.
+    - name: Install Lean (pinned toolchain)
+      shell: bash
+      run: |
+        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+    # tectonic — verify:lean-latex typesets paper.tex / clay_millennium_sealed.tex and reads the exit code; no
+    # tectonic on PATH is NOT MEASURED, which the release roster refuses. The official self-contained installer
+    # drops a `tectonic` binary in the working directory; move it onto PATH.
+    - name: Install tectonic (LaTeX engine — verify:lean-latex)
+      shell: bash
+      run: |
+        curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+        sudo mv tectonic /usr/local/bin/tectonic
+        tectonic --version
+
+    # yosys — verify:sparkle synthesises the sealed RTL and counts cells; no yosys on PATH is NOT MEASURED,
+    # which the release roster refuses. In the ubuntu-latest apt universe.
+    - name: Install yosys (RTL synthesis — verify:sparkle)
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y yosys
+        yosys --version

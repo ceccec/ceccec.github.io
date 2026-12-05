@@ -299,13 +299,16 @@ export type TagOps = {
 
 export type CutDeps = {
   detect: () => Promise<{ release: boolean; version: string; reason: string }>
+  tagExists: (tag: string) => boolean
   reconcile: (apply: boolean) => Promise<unknown>
   verify: () => Promise<boolean>
   tag: TagOps
 }
 
 /** THE TRANSACTIONAL CUT — VERIFY BEFORE THE TAG. detect decides; a non-release is a clean no-op. On a
- *  release: reconcile the superseded-and-absent stragglers, then VERIFY with no tag yet created. The roster
+ *  release whose tag does NOT already exist (an existing tag is a release already cut — pending publish is
+ *  publish.yml's recovery, not a reason to re-cut or to crash on `git tag` refusing a duplicate): reconcile
+ *  the superseded-and-absent stragglers, then VERIFY with no tag yet created. The roster
  *  is judged exactly as the terminal `runReleaseCutExit` judges it — tag absent, so `unpublished/git` holds,
  *  the citation cell is SIMULATED against the tagged form, and `verify:all` REPRODUCES from a clean receipt
  *  (verify owns any receipt seeding it needs — see runAutonomousReleaseExit). Red ⇒ no tag is ever created,
@@ -316,6 +319,11 @@ export async function runAutonomousCut(root: string = process.cwd(), deps: CutDe
   const decided = await deps.detect()
   if (!decided.release) return { released: false, version: decided.version, pushed: false, releaseIntended: false }
   const tag = `v${decided.version}`
+  // ALREADY CUT ⇒ CLEAN NO-OP. The version reads as a release (above every record) but its tag already
+  // exists — the cut happened and the publish did not arrive (a stuck tag). Re-cutting would reconcile,
+  // verify, and then `git tag -a` would refuse the duplicate and crash the job; completing a stuck tag is
+  // publish.yml's recovery path (re-run with that version), not the autonomous cut's. Step aside quietly.
+  if (deps.tagExists(tag)) return { released: false, version: decided.version, pushed: false, releaseIntended: false }
   await deps.reconcile(true)
   const green = await deps.verify()
   if (!green) return { released: false, version: decided.version, pushed: false, releaseIntended: true }
@@ -356,6 +364,7 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
   }
   const result = await runAutonomousCut(root, {
     detect: () => isReleasePush(root),
+    tagExists: (t) => gitTag(['rev-parse', '-q', '--verify', `refs/tags/${t}`]),
     reconcile: (apply) => reconcileStragglers(root, { apply }),
     verify,
     tag,
@@ -424,6 +433,7 @@ export async function runAutonomousCutRollbackSpecExit(_root: string = process.c
   const callsA: string[] = []
   const red = await runAutonomousCut(_root, {
     detect: async () => ({ release: true, version: '9.9.9', reason: 'test' }),
+    tagExists: () => false,
     reconcile: async () => ({ removed: [], planned: [] }),
     verify: async () => false,
     tag: recorder(callsA),
@@ -433,6 +443,7 @@ export async function runAutonomousCutRollbackSpecExit(_root: string = process.c
   const callsB: string[] = []
   const green = await runAutonomousCut(_root, {
     detect: async () => ({ release: true, version: '9.9.9', reason: 'test' }),
+    tagExists: () => false,
     reconcile: async () => ({ removed: [], planned: [] }),
     verify: async () => true,
     tag: recorder(callsB),
@@ -442,13 +453,28 @@ export async function runAutonomousCutRollbackSpecExit(_root: string = process.c
   const callsC: string[] = []
   const noRelease = await runAutonomousCut(_root, {
     detect: async () => ({ release: false, version: '1.5.1', reason: 'already published' }),
+    tagExists: () => false,
     reconcile: async () => ({ removed: [], planned: [] }),
     verify: async () => true,
     tag: recorder(callsC),
   })
   const noReleaseOk = callsC.length === 0 && noRelease.released === false && noRelease.pushed === false && noRelease.releaseIntended === false
-  const ok = redOk && greenOk && noReleaseOk
-  console.log(`autonomous-cut: red=${redOk}(${callsA.join('|')}) green=${greenOk}(${callsB.join('|')}) no-release=${noReleaseOk} → ${ok ? 'PASS' : 'FAIL'}`)
+  // Case D: a release-shaped version whose tag ALREADY exists → clean no-op. The cut was already made and the
+  // publish did not land; re-cutting must not reconcile, verify, or create (git tag would refuse the duplicate
+  // and crash the job). Nothing is touched, and releaseIntended is false — this is not a withheld release, it
+  // is an already-cut one whose completion is publish.yml's job, not a reason to show red.
+  const callsD: string[] = []
+  let verifiedD = false
+  const already = await runAutonomousCut(_root, {
+    detect: async () => ({ release: true, version: '1.5.1', reason: 'above all records' }),
+    tagExists: (t) => t === 'v1.5.1',
+    reconcile: async () => ({ removed: [], planned: [] }),
+    verify: async () => { verifiedD = true; return true },
+    tag: recorder(callsD),
+  })
+  const alreadyOk = callsD.length === 0 && verifiedD === false && already.released === false && already.pushed === false && already.releaseIntended === false
+  const ok = redOk && greenOk && noReleaseOk && alreadyOk
+  console.log(`autonomous-cut: red=${redOk}(${callsA.join('|')}) green=${greenOk}(${callsB.join('|')}) no-release=${noReleaseOk} tag-exists=${alreadyOk} → ${ok ? 'PASS' : 'FAIL'}`)
   return ok ? 0 : 1
 }
 
@@ -458,6 +484,8 @@ export function runReleaseWorkflowSpecExit(root: string = process.cwd(), _argv: 
   const read = (p: string): string => { try { return readFileSync(join(root, p), 'utf8') } catch { return '' } }
   const rom = read('.github/workflows/release-on-main.yml')
   const pub = read('.github/workflows/publish.yml')
+  const toolchain = read('.github/actions/verification-toolchain/action.yml')
+  const usesToolchain = /uses:\s*\.\/\.github\/actions\/verification-toolchain/
   const checks: [string, boolean][] = [
     ['release-on-main exists',      rom.length > 0],
     ['on push branches main',       /on:/.test(rom) && /push:/.test(rom) && /branches:/.test(rom) && /\bmain\b/.test(rom)],
@@ -466,6 +494,12 @@ export function runReleaseWorkflowSpecExit(root: string = process.cwd(), _argv: 
     ['publish gated on released',   /released\s*==\s*'true'/.test(rom)],
     ['publish.yml workflow_call',   /workflow_call:/.test(pub)],
     ['publish.yml keeps tag push',  /push:/.test(pub) && /tags:/.test(pub)],
+    // CATCH IMMEDIATELY: every job that runs the full roster installs the SAME measurement toolchain from the
+    // SAME source — a gate NOT MEASURED on one path but measured on another is exactly how v1.5.1/v1.6.2 cut red
+    // tags. The composite is the single source; both roster jobs must reference it, or the gap silently reopens.
+    ['toolchain composite exists',  /using:\s*composite/.test(toolchain) && /tectonic/.test(toolchain) && /yosys/.test(toolchain) && /elan|lean/i.test(toolchain)],
+    ['cut job uses toolchain',      usesToolchain.test(rom)],
+    ['publish prepare uses it',     usesToolchain.test(pub)],
   ]
   const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
   console.log(`release-workflow: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)

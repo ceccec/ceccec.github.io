@@ -53,14 +53,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The roster the cut verifies is the SAME one publish.yml's prepare runs — it needs Lean in CI (every
-      # Lean gate measures here as locally) and the built dist (verify:build-time / verify:credits read
-      # .vitepress/dist). These run on every main push; release:auto short-circuits before the heavy verify
-      # when the push is not a release, so the only cost on an ordinary push is this setup.
-      - name: Install Lean (pinned toolchain)
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # The roster the cut verifies is the SAME one publish.yml's prepare runs, so it provisions the SAME
+      # measurement toolchain from the SAME place (Lean · tectonic · yosys) — a gate NOT MEASURED here but
+      # measured on the publish path would let the cut pass a tree the publish then refuses. It also needs the
+      # built dist (verify:build-time / verify:credits read .vitepress/dist). These run on every main push;
+      # release:auto short-circuits before the heavy verify when the push is not a release, so the only cost on
+      # an ordinary push is this setup.
+      - name: Install the verification toolchain (Lean · tectonic · yosys)
+        uses: ./.github/actions/verification-toolchain
 
       - name: Build distribution (the roster reads .vitepress/dist)
         run: npm run docs:build
