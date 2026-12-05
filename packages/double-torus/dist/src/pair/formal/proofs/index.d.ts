@@ -854,6 +854,33 @@ export declare function leanVerificationIndex(root?: string): {
     readonly files: readonly LeanVerificationFile[];
     readonly theorems: readonly LeanVerificationTheorem[];
 };
+export type ClayInvolutionWitness = {
+    readonly case: ClayCase;
+    readonly title: string;
+    readonly theorems: readonly {
+        readonly name: string;
+        readonly qualified: string;
+        readonly slug: string;
+        readonly axioms: readonly string[] | null;
+    }[];
+    /** the union of every axiom the case's bonded theorems rest on, Lean's own; empty when all are decided by computation */
+    readonly axiomCredit: readonly string[];
+    /** every bonded theorem whose axioms the index did not record: unmeasured, so never folded into `proved` */
+    readonly unmeasured: readonly string[];
+    /** a bonded theorem the kernel reports reaching Classical.choice or sorryAx; the gate forbids it, so this stays empty */
+    readonly forbidden: readonly string[];
+    /** the INVOLUTION of the case is machine-checked: at least one bonded theorem, every one measured and on no axiom beyond
+     *  Lean's three, none forbidden. NOT the Clay solution — every Clay problem here stays open; this is its proof of concept */
+    readonly proved: boolean;
+};
+/**
+ * DISCOVER, per Clay case, the machine-checked involution witnesses — read from the verified corpus (leanVerificationIndex)
+ * and the kernel's own `#print axioms` report, never a hand-set tag. A theorem bonds to a case by `clayCasesOf` (shared
+ * definitions, measured not assigned), so the roll-up is the same logic the pages use, summed per case. `proved` is the
+ * self-inverse symmetry of the case, not its Clay solution: Poincaré's involution is among the seven; the conjecture itself
+ * is Perelman's. Every value is computed here, so a proof added or an axiom reaching Classical.choice changes the verdict.
+ */
+export declare function clayInvolutionWitnesses(root?: string): readonly ClayInvolutionWitness[];
 /** THE HOME IS THE LEAN FEED (owner, 2026-11-15: 'consolidate all around lean feed so vitepress becomes lean blog'). Every
  *  locale home loads this body: a heading and the feed component, which reads the posts' own rows and tags. The heading is
  *  passed in already translated by the caller's locale transform, so this stays one generator for all three homes. */
