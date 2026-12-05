@@ -54,6 +54,7 @@ identifiers:
 version: 1.5.1
 repository-code: "https://github.com/ceccec/ceccec.github.io"
 url: "https://ceccec.psg.bg"
+repository-artifact: "https://github.com/ceccec/ceccec.github.io/releases/tag/v1.5.1"
 
 license: "CC-BY-NC-ND-4.0"
 license-url: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
