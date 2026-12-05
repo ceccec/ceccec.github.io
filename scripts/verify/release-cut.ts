@@ -243,6 +243,48 @@ export async function isReleasePush(root: string = process.cwd()): Promise<{ rel
   return { release, version, reason }
 }
 
+/** A STRAGGLER IS A TAG THAT FIRED AND NEVER ARRIVED. The pure selector: a version-shaped tag that is NOT a
+ *  dated seal, is absent from BOTH records (present in either — even one — is live and never a candidate),
+ *  and is strictly below the root version (a higher declared version carries it forward; at/above root is
+ *  not superseded). This is the whole guardrail, kept pure so it is unit-testable away from gh/git. */
+export function stragglersToReconcile(input: {
+  tags: readonly string[]
+  npmVersions: readonly string[]
+  zenodoVersions: readonly string[]
+  rootVersion: string
+}): string[] {
+  const inNpm = new Set(input.npmVersions)
+  const inZenodo = new Set(input.zenodoVersions)
+  return input.tags.filter((t) => !dated(t) && !inNpm.has(t) && !inZenodo.has(t) && byVersion(t, input.rootVersion) < 0)
+}
+
+/** REMOVE THE SUPERSEDED-AND-ABSENT STRAGGLERS. Dry-run by default (returns the plan, touches nothing). In
+ *  apply mode, for each straggler: delete its GitHub Release and bound tag (gh --cleanup-tag), then the origin
+ *  tag ref and the local tag — each tolerant of "already gone". Only refs the pure selector passes are ever
+ *  touched, so a ref live in any record cannot be deleted here. */
+export async function reconcileStragglers(root: string = process.cwd(), opts: { apply: boolean } = { apply: false }): Promise<{ removed: string[]; planned: string[] }> {
+  const concept = conceptRecordFromCitation(root)
+  const pkg = String((JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { name?: string }).name ?? '')
+  const npm = await npmLive(pkg)
+  const zenodo = concept === null ? null : await zenodoLive(concept)
+  const planned = stragglersToReconcile({
+    tags: taggedVersions(root),
+    npmVersions: npm?.versions ?? [],
+    zenodoVersions: zenodo ?? [],
+    rootVersion: declaredVersions(root)[0]?.version ?? '',
+  })
+  if (!opts.apply) return { removed: [], planned }
+  const removed: string[] = []
+  for (const v of planned) {
+    const tag = `v${v}`
+    spawnSync('gh', ['release', 'delete', tag, '--cleanup-tag', '--yes'], { cwd: root, encoding: 'utf8' })
+    spawnSync('git', ['push', 'origin', `:refs/tags/${tag}`], { cwd: root, encoding: 'utf8' })
+    spawnSync('git', ['tag', '-d', tag], { cwd: root, encoding: 'utf8' })
+    removed.push(v)
+  }
+  return { removed, planned }
+}
+
 /** TASK 2 SPEC — release detection: a bump above every non-dated published version, never on unreachable records. */
 export function runReleaseDetectSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
   const checks: [string, boolean][] = [
@@ -256,4 +298,19 @@ export function runReleaseDetectSpecExit(_root: string = process.cwd(), _argv: r
   const bad = checks.filter(([, ok]) => !ok).map(([name]) => name)
   console.log(`release-detect: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
   return bad.length === 0 ? 0 : 1
+}
+
+/** TASK 3 SPEC — the pure straggler selector: not dated, absent from BOTH records, strictly below root.
+ *  1.5.3 (zenodo-only) proves a ref live in exactly one record is never a candidate. */
+export function runReconcileSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const got = stragglersToReconcile({
+    tags: ['1.5.0', '1.5.3', '1.6.0', '1.6.1', '1.7.0', '2026.8.4'],
+    npmVersions: ['1.4.0', '1.5.0'],
+    zenodoVersions: ['1.5.0', '1.5.3'],
+    rootVersion: '1.6.2',
+  })
+  const want = ['1.6.0', '1.6.1']
+  const ok = got.length === want.length && got.every((v, i) => v === want[i])
+  console.log(`reconcile-select: [${got.join(', ')}] want [${want.join(', ')}] → ${ok ? 'PASS' : 'FAIL'}`)
+  return ok ? 0 : 1
 }
