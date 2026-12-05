@@ -109,10 +109,17 @@ const axiomWord = (axioms: readonly string[] | null): string =>
 const axiomClause = (axioms: readonly string[] | null): string =>
   axioms === null ? 'checked by the kernel' : `debit: this theorem; credit: ${leanLedgerEntry(axioms).credit.map((a) => (a === LEAN_KERNEL_ACCOUNT ? 'the kernel alone (no axiom)' : a.name)).join(' and ')}`
 
+// THE VERDICT IS COMPUTED, NOT DECLARED (user, 2026-12-05): "NOVELTY CLAIM" is the base every dated deposit carries —
+// a Zenodo DOI may carry a dated priority claim (ISO 26324) — and "NOT A " is the one computed prefix, added ONLY when
+// the prior art is a third party's. The author's own rows are CLAIMED, not `attributed` (2026-09-20), so `attributed`
+// is external prior art and is the only kind that negates the claim. Declaring NON-novelty where nothing was searched is
+// as much a say as declaring novelty (novelToHumanityIsCheckableNotDeclaredByPublicApis), so no-search carries the base
+// claim, never its negation. The NOT is what changes the meaning, and only the check moves it.
+const noveltyLabel = (externalPriorArt: boolean): string => `${externalPriorArt ? 'NOT A ' : ''}NOVELTY CLAIM`
 const ASSERTS = {
-  'attributed': 'NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, axiom-free, dated and citable. The prior art is cited in the references. No discovery is claimed.',
-  'searched-none-found': 'CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.',
-  'no-search-on-record': 'NOT A NOVELTY CLAIM. NO prior-art search has been performed for this statement. It is deposited as a machine-checked formalisation, dated and citable. Nothing about originality should be inferred from the existence of this DOI.',
+  'attributed': `${noveltyLabel(true)}. This is a FORMALISATION of a known result: machine-checked in Lean 4, axiom-free, dated and citable. The prior art is cited in the references. No discovery is claimed.`,
+  'searched-none-found': `${noveltyLabel(false)} — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.`,
+  'no-search-on-record': `${noveltyLabel(false)}. NO prior-art search is on record for this statement; by default the dated expression is claimed, which ISO 26324 permits. It is deposited as a machine-checked formalisation, dated and citable. It is NOT a proof that no prior art exists.`,
 } as const
 
 export function depositRecords(root: string = process.cwd()): DepositRecord[] {

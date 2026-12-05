@@ -2573,6 +2573,94 @@ export const CLAY_SOLVED_COUNT = CLAY_ORDER.filter((k) => CLAY_PROBLEMS[k].rigor
 export const CLAY_OPEN_COUNT = CLAY_ORDER.length - CLAY_SOLVED_COUNT
 
 /**
+ * THE STANDING PRIZE ON EACH SUBJECT — RESOLVED FROM A FUNDER REGISTRY, NOT A GRANT RECEIVED.
+ *
+ * The seven subjects this corpus formalises involutions across are the Clay Mathematics Institute Millennium
+ * Prize Problems, and each carries a US$1,000,000 prize. That funder is REAL and machine-resolvable: the CrossRef
+ * Funder Registry returns exactly one match for "clay mathematics" — funder 100005603, funder DOI 10.13039/100005603
+ * — fetched autonomously on 2026-12-05 from https://api.crossref.org/funders?query=clay+mathematics. The API answer
+ * is sealed here with its provenance so every downstream reader is deterministic; the live call is not repeated.
+ *
+ * THIS WORK HAS RECEIVED NONE OF IT AND CLAIMS NONE OF IT. CLAY_SOLVED_COUNT credits exactly one solution — Poincaré,
+ * to Grigori Perelman, who DECLINED the prize in 2010 — and CLAY_OPEN_COUNT stay open (claySolvedByThisFold = 0). So
+ * the honest funding record per case is the prize that STANDS on the subject, unclaimed: the disclosure a funder
+ * registry and a funded-research convention ask for, stated as what is true and nothing more. There is no grant,
+ * contract, or sponsorship behind this work, and the record says exactly that rather than inventing one.
+ */
+export const CLAY_MILLENNIUM_FUNDER = {
+  name: 'Clay Mathematics Institute',
+  // ASSERTED EXACTLY, AND REFUTABLE: the id and funder DOI are the one exact-name match the crossref-funders
+  // live connector returns (src/stats · LIVE_CONNECTORS); a different id for "Clay Mathematics Institute"
+  // refutes these, so they are backed by the probe, not by this comment.
+  funderId: '100005603',
+  funderDoi: '10.13039/100005603',
+  funderDoiUrl: 'https://doi.org/10.13039/100005603',
+  registry: 'CrossRef Funder Registry',
+  connectorKey: 'crossref-funders',
+  retrieved: '2026-12-05',
+  award: 'Millennium Prize',
+  // NOT API-RETURNED AND NOT LEAN-PROVABLE — the funder registry carries no amount. The figure is ATTRIBUTED,
+  // never asserted as proven: it is the sum the Institute's own published Millennium Prize rules set, the same
+  // documented fact the sealed Perelman credit already records ("declined the $1M Millennium Prize (2010)").
+  prizePerProblem: 'US$1,000,000',
+  prizeBasis: "the Clay Mathematics Institute's published Millennium Prize rules",
+} as const
+
+export type CaseFunding = {
+  readonly case: string
+  readonly subject: string
+  readonly funder: string
+  readonly funderDoi: string
+  readonly standingPrize: string
+  readonly award: string
+  readonly solvedExternally: boolean
+  readonly claimedHere: false
+  readonly status: string
+}
+
+/**
+ * releaseFunding — the funding of each case, PROJECTED over the one CLAY_PROBLEMS registry, never a hand-list. A case
+ * is solved-externally iff its rigor is 'proven-and-used' (only Poincaré); every case carries the same registry-resolved
+ * funder and standing prize, and `claimedHere` is false by construction. The roll-up statement discloses that no grant
+ * funds the work and that it claims none of the prize — the two facts a funding disclosure must state when both are true.
+ */
+export function releaseFunding(): {
+  readonly resolver: typeof CLAY_MILLENNIUM_FUNDER
+  readonly cases: readonly CaseFunding[]
+  readonly grantsReceived: readonly string[]
+  readonly claimedByThisWork: number
+  readonly statement: string
+} {
+  const f = CLAY_MILLENNIUM_FUNDER
+  const cases = CLAY_ORDER.map((k): CaseFunding => {
+    const p = CLAY_PROBLEMS[k]
+    const solvedExternally = p.rigor === 'proven-and-used'
+    return {
+      case: p.id,
+      subject: p.name,
+      funder: f.name,
+      funderDoi: f.funderDoi,
+      standingPrize: f.prizePerProblem,
+      award: f.award,
+      solvedExternally,
+      claimedHere: false,
+      status: solvedExternally
+        ? 'solved externally (Grigori Perelman, 2002–2003; prize declined 2010) — not claimed here'
+        : 'open — no verified solution; not claimed here',
+    }
+  })
+  const credited = CLAY_SOLVED_COUNT === 1 ? 'one solution is' : `${CLAY_SOLVED_COUNT} solutions are`
+  const statement =
+    `No grant, contract, or sponsorship funds this work. The ${cases.length} subjects it formalises involutions across ` +
+    `are the ${f.name} Millennium Prize Problems; each carries the ${f.award} — ${f.prizePerProblem} per problem under ` +
+    `${f.prizeBasis} — and the funder (${f.funderDoi}) is the one exact-name match resolved ${f.retrieved} from the ` +
+    `${f.registry} via the ${f.connectorKey} connector. This work claims none of it: ${credited} credited to its external ` +
+    `solver (Poincaré, Grigori Perelman, who declined the prize in 2010), ${CLAY_OPEN_COUNT} stay open, and this project ` +
+    `proves no Clay Millennium Prize Problem (claySolvedByThisFold = 0).`
+  return { resolver: f, cases, grantsReceived: [], claimedByThisWork: 0, statement }
+}
+
+/**
  * millenniumOpenBarriersInvertToRequirements — save the barriers, invert using the saved (user, 2026-07-24: "why are
  * they open?" → "save and invert using the saved"). Each open problem's WHY-OPEN (a proven or documented barrier, an
  * ABSENCE) inverts to the REQUIREMENT any proof must satisfy (the shape of the missing bridge). The inversion is

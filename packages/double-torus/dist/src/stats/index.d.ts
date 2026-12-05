@@ -376,6 +376,13 @@ export declare const LIVE_CONNECTORS: readonly [{
     readonly licence: "metadata largely uncopyrightable; some abstracts are not";
     readonly reproducible: "versioned — bibliographic core stable, citation counts are NOT and must never be cross-checked";
 }, {
+    readonly key: "crossref-funders";
+    readonly url: "https://api.crossref.org/funders?query=clay+mathematics";
+    readonly crossChecks: "a funder NAME to its Funder Registry id and funder DOI — the one exact-name match for \"clay mathematics\" refutes the sealed Clay Mathematics Institute id 100005603 / funder DOI 10.13039/100005603 if it returns a different id; a funding disclosure that names a funder is checkable here, which is how the release funding is resolved via api rather than asserted by hand";
+    readonly limit: "50 requests/second shared with the works API, reported live in x-rate-limit-limit; a mailto User-Agent earns the polite pool";
+    readonly licence: "Funder Registry is CC0 (public domain)";
+    readonly reproducible: "versioned — a funder id is stable; `replaces`/`replaced-by` move on a merge, so assert the id AND follow a replacement";
+}, {
     readonly key: "oeis";
     readonly url: "https://oeis.org/search?q=id:A000045&fmt=json";
     readonly crossChecks: "an integer sequence BOTH ways — id to terms, and terms to id, which refutes a claim that a computed sequence is novel";
@@ -508,11 +515,11 @@ export declare const KEYLESS_AI_NOT_CALLED: readonly [{
 }];
 export declare function liveConnectorsRegistered(matrix?: MindMatrix): {
     computes: boolean;
-    connectors: 20;
+    connectors: 21;
     commerciallyRestricted: number;
     registry: {
-        key: "metar" | "open-meteo-archive" | "nist-codata" | "usgs-earthquake" | "jpl-horizons" | "crossref" | "oeis" | "odlyzko-zeros" | "lmfdb-ec" | "oeis-bfile" | "noaa-tides" | "bgs-geomag" | "opentargets" | "gnomad" | "pollinations-text" | "pollinations-image" | "ovh-ai-endpoints" | "kilo-gateway" | "llm7" | "mymemory";
-        url: "https://aviationweather.gov/api/data/metar?ids=KJFK&format=json" | "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.41&start_date=2024-01-01&end_date=2024-01-01&daily=temperature_2m_max" | "https://physics.nist.gov/cuu/Constants/Table/allascii.txt" | "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson" | "https://ssd.jpl.nasa.gov/api/horizons.api" | "https://api.crossref.org/works/" | "https://oeis.org/search?q=id:A000045&fmt=json" | "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1" | "https://www.lmfdb.org/api/ec_curvedata?_format=json&_fields=lmfdb_label,rank,analytic_rank&_limit=5" | "https://oeis.org/A001223/b001223.txt" | "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=ceccec&begin_date=20240101&end_date=20240101&datum=MLLW&station=8518750&time_zone=GMT&units=metric&interval=hilo&format=json" | "https://geomag.bgs.ac.uk/web_service/GMModels/igrf/13/" | "https://api.platform.opentargets.org/api/v4/graphql" | "https://gnomad.broadinstitute.org/api" | "https://text.pollinations.ai/models" | "https://image.pollinations.ai/models" | "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models" | "https://api.kilo.ai/api/gateway/models" | "https://api.llm7.io/v1/models" | "https://api.mymemory.translated.net/get?q=hello&langpair=en|bg";
+        key: "metar" | "open-meteo-archive" | "nist-codata" | "usgs-earthquake" | "jpl-horizons" | "crossref" | "crossref-funders" | "oeis" | "odlyzko-zeros" | "lmfdb-ec" | "oeis-bfile" | "noaa-tides" | "bgs-geomag" | "opentargets" | "gnomad" | "pollinations-text" | "pollinations-image" | "ovh-ai-endpoints" | "kilo-gateway" | "llm7" | "mymemory";
+        url: "https://aviationweather.gov/api/data/metar?ids=KJFK&format=json" | "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.41&start_date=2024-01-01&end_date=2024-01-01&daily=temperature_2m_max" | "https://physics.nist.gov/cuu/Constants/Table/allascii.txt" | "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson" | "https://ssd.jpl.nasa.gov/api/horizons.api" | "https://api.crossref.org/works/" | "https://api.crossref.org/funders?query=clay+mathematics" | "https://oeis.org/search?q=id:A000045&fmt=json" | "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1" | "https://www.lmfdb.org/api/ec_curvedata?_format=json&_fields=lmfdb_label,rank,analytic_rank&_limit=5" | "https://oeis.org/A001223/b001223.txt" | "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=ceccec&begin_date=20240101&end_date=20240101&datum=MLLW&station=8518750&time_zone=GMT&units=metric&interval=hilo&format=json" | "https://geomag.bgs.ac.uk/web_service/GMModels/igrf/13/" | "https://api.platform.opentargets.org/api/v4/graphql" | "https://gnomad.broadinstitute.org/api" | "https://text.pollinations.ai/models" | "https://image.pollinations.ai/models" | "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models" | "https://api.kilo.ai/api/gateway/models" | "https://api.llm7.io/v1/models" | "https://api.mymemory.translated.net/get?q=hello&langpair=en|bg";
         method: string;
         body: string;
     }[];

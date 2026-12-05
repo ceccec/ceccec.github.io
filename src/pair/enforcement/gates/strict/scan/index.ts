@@ -969,7 +969,13 @@ export function mathAlgebra(root: string = enforcementScanRoot()) {
   const randomOutside = before.offenders.filter((o) => o.cls === 'random' && !floorSet.has(o.file))
   const hardFailOnMath = outside.outsideFloorCount === 0 && randomOutside.length === 0
   const facets = [
-    { facet: `allFilesScanned — ${outside.files} index.ts + .vue files walked`, on: outside.files > (64 * 2) },
+    // ANTI-VACUOUS FLOOR, DERIVED FROM THE CENSUS — not a hand-set literal. This was `> (64 * 2)`, a stale 128
+    // chosen when src carried more fold files; the fold dissolution in "census 132 → 123" (commit 7aeacaa4)
+    // dropped the walked count below it, so the facet refused a tree whose Math enforcement (hardFailOnMath) was
+    // clean. The floor now tracks FOLDED_CENSUS, so it moves with the corpus and cannot go stale again. The small
+    // slack (−|EULER_CHI| = −2) covers index.ts that live under vendored node_modules/dist subtrees the walker
+    // excludes; the facet still refuses a vacuous walk (near-zero), which is all it was ever for.
+    { facet: `allFilesScanned — ${outside.files} index.ts + .vue files walked (floor ${FOLDED_CENSUS - abs(EULER_CHI)}, derived from FOLDED_CENSUS)`, on: outside.files >= FOLDED_CENSUS - abs(EULER_CHI) },
     { facet: `mathReplaced — operations=${before.operations} assumed-const-outside-floor=${assumedOutside.length} (HARD 0)`, on: assumedOutside.length === 0 },
     { facet: `hardFailOnMath — Math.* outside host floor=${outside.outsideFloorCount} (HARD 0) · floor=${MATH_HOST_FLOOR.join(' · ')}`, on: hardFailOnMath },
     // not a check — a sentence, kept as one: `residualNamed — prose-only Math.* in strings/comments stripped before count; host-boundary ops in src/0`

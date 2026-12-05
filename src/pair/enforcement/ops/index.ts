@@ -119,14 +119,18 @@ export async function runMissionGateExit(root: string): Promise<number> {
  * THE CITATION'S TREE FACTS, ONE READER: package.json's version, that version's tag, and the day the version was CUT —
  * the tag's date, else the first commit that wrote this version into package.json. It was the last commit's date, which
  * no file can carry: committing the file moves the last commit, so CITATION.cff drifted whenever a commit crossed midnight
- * (2026-11-16, measured). A version that no commit has written yet is not released: it carries the last commit's date.
+ * (2026-11-16, measured). A version that no commit has written yet is being written by the commit about to be made, so it
+ * carries today's date: the last commit's date named the day BEFORE the bump whenever the bump landed on a later day, and
+ * the tag on that bump then disagreed with the file it tagged. v1.6.2 is the other half of the same lesson — written
+ * 2026-10-03, tagged 2026-12-04 — which release:cut now refuses (the cell `stable × citation`): the tag lands on the
+ * commit that wrote the version, so the day before the tag and the day of the tag are one day.
  */
 export function citationTreeFacts(root: string): { version: string; date: string; tag: string | null } {
   const version = (JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }).version
   const git = (...args: string[]) => spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' }).stdout.trim()
   const tag = git('tag', '--list', `v${version}`) ? `v${version}` : null
   const cut = tag ? git('log', '-1', '--format=%cs', tag) : git('log', `-S"version": "${version}"`, '--format=%cs', '--', 'package.json').split('\n').filter(Boolean).pop() ?? ''
-  return { version, date: cut || git('log', '-1', '--format=%cs'), tag }
+  return { version, date: cut || new Date().toLocaleDateString('sv-SE'), tag }
 }
 
 export function runVerifyLimitsExit(root: string): number {

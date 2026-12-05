@@ -55,7 +55,7 @@ const onKernelAlone = computed(() => ALL.value.filter((row) => row.axioms !== nu
     <p class="claim">
       <strong>{{ ALL.length }} {{ tr('theorems, every one checked by the Lean 4 kernel') }}</strong> —
       {{ onKernelAlone }} {{ tr('rest on no axiom at all, and none on more than propext and Quot.sound.') }}
-      {{ tr('Each is a formalisation of a stated result, dated and citable. None is a novelty claim.') }}
+      {{ tr('Each is dated and citable; whether it is a novelty claim is decided per theorem by the prior-art ledger, not declared here.') }}
     </p>
 
     <nav class="cloud" :aria-label="tr('Tags')">

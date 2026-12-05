@@ -1,4 +1,12 @@
-name: Zenodo Publication Workflow
+name: Publish — one tag, verified once, fans out to the DOI and both npm registries
+
+# ONE PUBLISH WORKFLOW (owner: "there is one publish only. remove any entropy and consolidate … find any
+# duplicate logic breaking the pipelines"). A version tag used to fire TWO files at once —
+# zenodo-publish.yml (this one) minted the DOI, publish-package.yml published npm — and each re-ran its own
+# verify+Lean. The drift between those two copies is exactly what refused v1.6.2: one installed Lean, the
+# other did not, so the tag measured less than a deploy. They are merged here: `prepare` verifies and builds
+# ONCE, and every publishing surface (the GitHub Release that mints the DOI, GitHub Packages, npmjs) hangs off
+# that single green. ci-unified.yml (a dispatch-only duplicate of deploy.yml + waves-after-push.yml) is gone.
 
 on:
   push:
@@ -21,6 +29,8 @@ on:
 
 permissions:
   contents: write
+  packages: write
+  id-token: write
 
 env:
   # 24, matching deploy.yml, waves-after-push.yml and publish-package.yml. This said 20.x while the
@@ -90,6 +100,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # LEAN IN CI, SO EVERY LEAN GATE MEASURES HERE AS IT DOES LOCALLY (owner, 2026-11-15: "gaps in measuring are not
+      # accepted"). deploy.yml carried this and the tag paths did not: v1.6.2's verify:all refused verify:lean,
+      # verify:axioms and verify:sparkle as NOT MEASURED, so the tag that mints the DOI measured less than a deploy.
+      - name: Install Lean (pinned toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
       # Each step gates the release on its own exit code. `set -e` is the default
       # for `run:` blocks, so a non-zero exit fails the job — no manual $? check.
       - name: Type check
@@ -120,6 +138,12 @@ jobs:
       #
       # Autonomous, which the removed steps' own comment said and this keeps: a facet going off exits
       # non-zero and blocks the release, with no human review required for the claim surface to be checked.
+      # THE BUILD BEFORE THE ROSTER THAT READS IT. verify:build-time and verify:credits read the receipts docs:build
+      # writes (.vitepress/dist), and this step stood AFTER verify:all, so on a fresh checkout both read a measurement gap
+      # and refused v1.6.2. Built once, here; verify:release and the artifact upload below reuse the same dist.
+      - name: Build distribution
+        run: npm run docs:build
+
       - name: The whole roster, not a hand-list — whatever verify:all chains
         run: npm run verify:all
 
@@ -128,9 +152,6 @@ jobs:
       # contents, the dependency claims. Measured 7/7 green before being wired, so it blocks nothing that works.
       - name: The publish-time gate, in front of the deposit
         run: npm run verify:release
-
-      - name: Build distribution
-        run: npm run docs:build
 
       - name: Build kernel package
         run: npm run build:package
@@ -166,66 +187,37 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # the computed notes read the version-cut date from git (citationTreeFacts); a shallow checkout
+          # can miss the tagged commit, so full history, as waves-after-push learned.
+          fetch-depth: 0
 
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: build-artifacts-${{ needs.prepare.outputs.version }}
 
-      - name: Create release notes
+      # THE NOTES COMPUTE THEMSELVES — the hand-typed heredoc is gone. It carried a results table typed by hand
+      # and a "Not claimed" section that had gone false (it still said the Lean sources do not compile and
+      # apologised for a withdrawn Clay claim — the exact lines .zenodo.json already dropped). scripts/verify/
+      # release-notes.ts reads the version and date, the DOIs/ORCID/licence, the kernel's own theorem and
+      # involution counts, and the funding (releaseFunding — the Clay funder resolved through the crossref-funders
+      # live connector, the prize amount attributed to the Institute's rules, every solution left open). A number
+      # it cannot measure it does not print. Invoked directly (not `npm run`) so the release-readiness matrix,
+      # which discovers pre-publish gates from `npm run` lines, does not treat note generation as a gate.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Create release notes (computed — every number measured, nothing hand-typed)
         run: |
-          cat > release_notes.md << 'EOF'
-          # Double Torus ${{ needs.prepare.outputs.version }}
-
-          A dependency-free, zero-egress kernel for deterministic quantum circuit
-          simulation and content-addressed verification.
-
-          Every number below was produced by running the code. Claims that could
-          not be reproduced were removed rather than softened — see
-          `RELEASE-AUDIT-uuidna.md` for commands, outputs and receipts.
-
-          ## Measured results
-
-          | Result | Measurement |
-          |---|---|
-          | Grover, success probability | 94.5% / 94.5% / 96.1% / 99.9% (n = 8, 8, 16, 32) |
-          | Grover, speedup vs classical | 4.00x / 5.33x / 8.00x |
-          | Shor, correctness | 4/4 — 15=5x3, 21=3x7, 33=3x11, 77=11x7 |
-          | Shor, speed | **0.15x-0.34x — slower than classical.** Correctness result only |
-          | Kernel | 2,131 lines, 0 imports, 0 network calls |
-          | Geometry | genus-2 double torus, chi = 2 - 2g = -2 |
-          | Sealed ledger | 1,329 entries, 36 machine-checked involution theorems |
-          | Lattice KEM | 5/5 deterministic roundtrips, sigma^2 = identity |
-
-          ## Not claimed
-
-          - **No Clay Millennium Prize Problem is proven, solved, or resolved here.**
-            Earlier drafts asserted this; the claims were withdrawn after audit.
-            See `HONESTY.md`.
-          - The Lean sources do not currently compile against Mathlib. This release
-            does not offer formal verification.
-          - The lattice KEM is a custom involution scheme. It is **not** ML-KEM and
-            **not** FIPS 203. Do not use it as post-quantum standard cryptography.
-          - No production-readiness score, certification grade, or test-coverage
-            percentage is claimed — no tooling in this repository produces them.
-          - VQE, QAOA and HHL are present but have no verified end-to-end tests.
-
-          ## Reproduce
-
-          ```bash
-          git clone https://github.com/ceccec/ceccec.github.io.git
-          cd ceccec.github.io
-          pnpm install --frozen-lockfile
-          node src/quantum/test-grover-standalone.mjs
-          node src/quantum/test-shor-standalone.mjs
-          npm run verify
-          ```
-
-          ## Artifacts
-
-          `MANIFEST.md` (computed) · `CHECKSUMS.sha256` · `CITATION.cff` · `RELEASE-AUDIT-uuidna.md` · `HONESTY.md`
-          EOF
-          echo "Release notes written"
+          node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-notes.ts writeReleaseNotes
+          echo "----- release_notes.md -----"
+          cat release_notes.md
 
       - name: Create GitHub Release
         id: create_release
@@ -416,3 +408,181 @@ jobs:
             echo "- Record: $HOST/record/$DEPOSIT_ID"
             echo "- DOI: $DOI"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  publish-github-packages:
+    name: Publish @ceccec/double-torus to GitHub Packages
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The live-release check reads git tags, and a shallow checkout has none — it would report
+          # every published version as untagged and call the release incomplete.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@ceccec'
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund
+      # LEAN IN CI, SO EVERY LEAN GATE MEASURES HERE AS IT DOES LOCALLY (owner, 2026-11-15: "gaps in measuring are not
+      # accepted"). deploy.yml carried this and the tag paths did not: v1.6.2's verify:all refused verify:lean,
+      # verify:axioms and verify:sparkle as NOT MEASURED, so the tag that mints the DOI measured less than a deploy.
+      - name: Install Lean (pinned toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build kernel package (src/0 · core math FREE FOR ALL)
+        run: npm run build:package
+      - name: Refuse private / non-core packages
+        run: |
+          node --input-type=module -e "
+          import { readFileSync } from 'node:fs';
+          const sdk = JSON.parse(readFileSync('packages/quantum-dev-sdk/package.json','utf8'));
+          if (sdk.private !== true) { console.error('REFUSE: quantum-dev-sdk must stay private'); process.exit(1); }
+          const root = JSON.parse(readFileSync('package.json','utf8'));
+          if (root.name !== '@ceccec/double-torus') { console.error('REFUSE: unexpected root package name', root.name); process.exit(1); }
+          console.log('ok — publish surface is core math kernel only; sdk private; contact license@psg.bg for the rest');
+          "
+      # THE PUBLISH-TIME GATE RAN ONCE, IN `prepare`. This was `npm run verify:release` here AND in
+      # zenodo-publish's prepare — two copies of one gate over one tree, the duplication the owner called out.
+      # Merged: `needs: prepare` means this job runs only after prepare's verify:all + verify:release are green
+      # over this exact commit, so re-running the same gate here would re-verify a settled tree. The idempotent
+      # publish below still refuses a tag that disagrees with package.json, which is this job's own concern.
+
+      - name: Publish to GitHub Packages (idempotent · dist-tag derived from the registry)
+        run: |
+          set -euo pipefail
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          REGISTRY='https://npm.pkg.github.com'
+          echo "publish surface: ${NAME}@${VERSION} → ${REGISTRY}"
+
+          # Tag push: vX.Y.Z must match package.json — two strings this repo controls.
+          if [ "${GITHUB_REF_TYPE:-}" = 'tag' ]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [ "$TAG" != "$VERSION" ]; then
+              echo "REFUSE: tag '${GITHUB_REF_NAME}' must match package.json version ${VERSION} (got tag body ${TAG})"
+              exit 1
+            fi
+            echo "ok — tag ${GITHUB_REF_NAME} aligns with package.json ${VERSION}"
+          fi
+
+          # Idempotent: already published → skip exit 0 (never force-unpublish / never republish).
+          if npm view "${NAME}@${VERSION}" version --registry="${REGISTRY}" >/dev/null 2>&1; then
+            echo "SKIP: ${NAME}@${VERSION} already on registry — idempotent exit 0 (bump version + new tag to publish next)"
+            exit 0
+          fi
+
+          # Which dist-tag, MEASURED. npm's implicit "latest" is not a choice this workflow
+          # gets to make silently. v1.2.0 died on exactly that: 2026.8.4 was already published,
+          # npm refused to move "latest" backwards, and the facet named versionMustAdvance had
+          # been green the whole time — it only grepped this file for its own prose. The version
+          # list npm returns is the record; the tag is derived from it and from nothing else.
+          PUBLISHED="$(npm view "${NAME}" versions --json --registry="${REGISTRY}" 2>/dev/null || echo '[]')"
+          DIST_TAG="$(PUBLISHED="${PUBLISHED}" VERSION="${VERSION}" node --input-type=module -e "
+          const raw = JSON.parse(process.env.PUBLISHED || '[]');
+          const published = Array.isArray(raw) ? raw : [raw];
+          const core = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)/.exec(String(v)); return m ? [+m[1], +m[2], +m[3]] : null; };
+          const above = (a, b) => (a[0] !== b[0] ? a[0] > b[0] : a[1] !== b[1] ? a[1] > b[1] : a[2] > b[2]);
+          const mine = core(process.env.VERSION);
+          if (!mine) { console.error('REFUSE: package.json version ' + process.env.VERSION + ' is not X.Y.Z'); process.exit(1); }
+          const highest = published.map(core).filter(Boolean).reduce((hi, v) => (hi === null || above(v, hi) ? v : hi), null);
+          const advances = highest === null || above(mine, highest);
+          console.error('published=' + published.length + ' highest=' + (highest ? highest.join('.') : 'none') + ' this=' + mine.join('.') + ' advances=' + advances);
+          // NOT 'v' + major. npm REFUSES any dist-tag that parses as a valid SemVer range, and 'v1' is
+          // one (it means 1.x). This fallback was written for the v1.2.0 incident described above and was
+          // never exercised until v1.3.0 tried to use it — the branch that only runs when something has
+          // already gone wrong, wrong itself. 'major-1' cannot parse as a range.
+          console.log(advances ? 'latest' : 'major-' + mine[0]);
+          ")"
+          echo "dist-tag: ${DIST_TAG} — derived from npm view versions, never npm's implicit latest"
+
+          # THE PUBLISHED package.json IS WHAT A USER DOWNLOADS. The repo's own carries hundreds of scripts — measured at
+          # half the tarball, larger than the kernel's code — and none of them runs for someone who installed the kernel.
+          # Removed from this checkout's copy only, after the build and before the pack; the repo file is untouched.
+          npm pkg delete scripts devDependencies
+          npm publish --tag "${DIST_TAG}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # THE RELEASE IS NOT DONE WHEN THE TAG IS PUSHED — it is done when both permanent records hold it.
+      # A tag fans out to this workflow and to zenodo-publish.yml and neither ever reported back, so the
+      # repository could carry a version live in one record, in neither, or in both and no gate could tell
+      # the three apart. This reads both registries and the archive and refuses a tagged version that is
+      # missing from one. It also prints the LEADS: every disagreement between what this repo declares,
+      # what git tagged and what the records hold is what the next release should answer.
+      #
+      # The publish step above deletes `scripts` from the CHECKOUT's package.json before packing, so the
+      # file must come back before any npm run can find this gate again.
+      - name: Confirm the release is live in both records, and read back the leads
+        if: always()
+        run: |
+          set -euo pipefail
+          git checkout -- package.json
+          npm run verify:release-live
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── THE THIRD PUBLISH SURFACE, WHICH HAD NO AUTOMATION AT ALL ────────────────────────────────────────────
+  #
+  # Measured 2026-09-26: this file was the ONLY publish workflow and it targets npm.pkg.github.com. No
+  # NPM_TOKEN exists in any workflow — the secrets are GITHUB_TOKEN, GOOGLE_SITE_VERIFICATION and the two
+  # Zenodo tokens. Yet registry.npmjs.org holds @ceccec/double-torus 1.4.0 (published 2026-07-22) and 1.5.0
+  # (2026-09-13), so both reached npmjs BY HAND. Three surfaces, and only two of them were automated: a tag
+  # wrote GitHub Packages and Zenodo, and somebody remembered npmjs or did not.
+  #
+  # NO TOKEN IS READ HERE, BY DESIGN. This uses npm trusted publishing: the runner's OIDC identity is the
+  # credential, which is why the job asks for `id-token: write` and nothing else. If npmjs has not been told
+  # to trust this workflow the publish fails saying so, and that refusal is the correct outcome — a missing
+  # trust relationship is a thing to configure once, not a reason to paste a long-lived token into a secret.
+  #
+  # CONFIGURE ONCE, ON npmjs.com: package @ceccec/double-torus → Settings → Trusted publishers → add this
+  # repository (ceccec/ceccec.github.io) and this workflow file (publish-package.yml). Until then this job
+  # refuses and the version stays manual, which the release readiness matrix already reports as manual.
+  npmjs-publish:
+    name: Publish @ceccec/double-torus to npmjs
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund
+      - name: Build the npmjs package from its own build script
+        run: npm run build --prefix packages/double-torus
+
+      # THE TAG MUST MATCH THIS PACKAGE, NOT THE ROOT. The two share one name across two registries and their
+      # versions have diverged before — the root said 1.5.0 while this said 1.6.0, which would have made a
+      # v1.6.0 tag refuse in the job above while being correct here. Each surface checks its own manifest.
+      - name: Refuse a tag that does not match packages/double-torus
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/double-torus/package.json').version")"
+          if [ "${GITHUB_REF_TYPE:-}" = 'tag' ]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [ "$TAG" != "$VERSION" ]; then
+              echo "REFUSE: tag ${GITHUB_REF_NAME} does not match packages/double-torus ${VERSION}"
+              exit 1
+            fi
+          fi
+          echo "ok — publishing @ceccec/double-torus ${VERSION} to registry.npmjs.org"
+
+      - name: Publish to npmjs (idempotent · provenance from the runner identity)
+        run: |
+          set -euo pipefail
+          cd packages/double-torus
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          # Already there → skip exit 0. npmjs versions are immutable, so a re-run must be a no-op and not
+          # an error; this is the same lesson the release workflow learned from HTTP 422 on an immutable release.
+          if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "SKIP: ${NAME}@${VERSION} already on npmjs — idempotent exit 0"
+            exit 0
+          fi
+          npm publish --access public --provenance

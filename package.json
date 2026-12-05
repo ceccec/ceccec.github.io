@@ -1,6 +1,6 @@
 {
   "name": "@ceccec/double-torus",
-  "version": "1.6.2",
+  "version": "1.5.1",
   "description": "The Double Torus quantum corpus — dependency-free content-address kernel (src/0): toUuid (FNV), toUuidSha256, sha256Sync (NIST-verified), merkleFold, foldPair, the vortex sequence. Deterministic, zero-egress, zero runtime dependency.",
   "license": "CC-BY-NC-ND-4.0",
   "author": {
@@ -975,6 +975,7 @@
     "verify:claims": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/claims.ts assertClaimsMatchEvidence",
     "verify:cross": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cross.ts assertTheoremsAreCrossed",
     "zenodo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/zenodo.ts writeZenodoJson",
+    "release:notes": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-notes.ts writeReleaseNotes",
     "verify:zenodo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/zenodo.ts assertZenodoFresh",
     "guard": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/guard.ts assertGuard",
     "verify:connectors": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/connectors.ts assertConnectorsReachable",

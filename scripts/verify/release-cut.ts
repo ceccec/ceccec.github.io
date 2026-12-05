@@ -25,6 +25,7 @@ import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { conceptRecordFromCitation, citationVersion, declaredVersions, npmLive, zenodoLive, taggedVersions } from './release-live.ts'
 import { latestReceipt } from './status.ts'
+import { citationCff } from '../../src/quantum/dist/readme/index.ts'
 
 type Cell = { readonly condition: string; readonly surface: string; readonly holds: boolean | null; readonly says: string }
 
@@ -143,6 +144,13 @@ export async function releaseReadiness(root: string = process.cwd()): Promise<{ 
   const head = git('rev-parse', 'HEAD')
   const upstream = git('rev-parse', '@{upstream}')
 
+  // THE CITATION AS THE TAG WILL READ IT. verify:citation dates an untagged version by the commit that wrote it and a tagged
+  // one by its tag, so a tree can be current before the tag and drifted after it: v1.6.2 was written 2026-10-03, carried
+  // that date, was tagged 2026-12-04, and CI at the tag refused the very file the cut had passed. The tag lands on HEAD,
+  // so its date is HEAD's — the file must already say what the gate will compute once the tag exists.
+  const tagDay = git('log', '-1', '--format=%cs')
+  const committedCitation = existsSync(join(root, 'CITATION.cff')) ? readFileSync(join(root, 'CITATION.cff'), 'utf8') : ''
+  const citedOnceTagged = version.length > 0 && committedCitation === citationCff({ version, date: tagDay, tag: `v${version}` })
   const discovered = publishTimeGates(root)
   const cells: Cell[] = [
     // TESTED — every command the publish runs before it publishes, discovered from the workflows.
@@ -162,6 +170,7 @@ export async function releaseReadiness(root: string = process.cwd()): Promise<{ 
     // STABLE — the tree is exactly what was measured, and it is the tree the world has
     { condition: 'stable', surface: 'git', holds: branch === 'main' && !dirty && head === upstream && head.length > 0, says: `on main=${branch === 'main'} clean=${!dirty} pushed=${head === upstream}` },
     { condition: 'stable', surface: 'repo', holds: new Set(declared.map((d) => d.version)).size === 1 && citation === version, says: `every package.json and CITATION.cff agree on ${version || '(none)'}` },
+    { condition: 'stable', surface: 'citation', holds: citedOnceTagged, says: citedOnceTagged ? `CITATION.cff is what verify:citation computes once v${version} tags HEAD (${tagDay})` : `CITATION.cff is NOT what verify:citation will compute once v${version} tags HEAD (dated ${tagDay}) — bump the version in the commit you tag` },
     // FORMULATED — the identity laws, which are ratchets in verify:all and so already computed
     { condition: 'formulated', surface: 'repo', holds: gate('verify:titles'), says: 'every curated identity asserts a relation, none rests on a quotation' },
     // SEALED — the merkle seal over src, .vitepress and package.json

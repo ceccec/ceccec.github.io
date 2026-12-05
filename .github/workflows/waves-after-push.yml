@@ -10,6 +10,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # THE WAVES READ HISTORY. waves-feed counts the chat-wave commits from CHAT_WAVE_AUDIT_ANCHOR (1c2559f4) to HEAD,
+          # and a one-commit checkout has no anchor: `git log 1c2559f4^..HEAD` failed, discoveries read 0, and waves-feed and
+          # chat-challenge refused on 7aeacaa4 — a tree whose waves all hold on a full clone. Reproduced on a --depth 1 clone.
+          fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
       - name: Setup Node

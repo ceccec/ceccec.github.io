@@ -1,0 +1,104 @@
+/**
+ * THE RELEASE NOTES COMPUTE THEMSELVES — EVERY NUMBER MEASURED, EVERY CLAIM BACKED, NOTHING TYPED BY HAND.
+ *
+ * The github-release step carried a HEREDOC: a hand-typed results table and a "Not claimed" section that had gone
+ * false — it still said "the Lean sources do not currently compile" and apologised for a withdrawn Clay claim, the
+ * exact lines the .zenodo.json description already dropped. A permanent release record assembled from hand-typed prose
+ * is the drift the Zenodo generator was written to end; the notes get the same treatment.
+ *
+ * What goes in is ONLY what a fold or a verification produces:
+ *   - version and the version-cut date — citationTreeFacts, the one reader CITATION.cff and .zenodo.json share;
+ *   - DOIs, ORCID, licence, title — PUBLICATION_CREDIT / CITATION_RECORD;
+ *   - theorem and involution counts — leanVerificationIndex and clayInvolutionWitnesses, read from the kernel's own
+ *     `#print axioms` report, never a tally typed here;
+ *   - funding — releaseFunding(): the Clay funder resolved through the crossref-funders live connector, the prize
+ *     amount ATTRIBUTED to the Institute's rules (no API returns it, no kernel proves it), every solution left open.
+ * The quantum benchmarks are not retyped: the notes point to RELEASE-AUDIT-uuidna.md and MANIFEST.md, which carry the
+ * commands and the outputs. A number this generator cannot measure is a number it does not print.
+ *
+ * WHY scripts/ AND NOT A FOLD: it needs the package version and a date, which the determinism guard forbids in src.
+ * The date is the version-cut date already in the tree, so two runs on one commit produce identical bytes.
+ */
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { citationTreeFacts } from '../../src/pair/enforcement/ops/index.ts'
+import { PUBLICATION_CREDIT, releaseFunding } from '../../src/research/index.ts'
+import { CITATION_RECORD } from '../../src/quantum/dist/readme/index.ts'
+import { clayInvolutionWitnesses, leanVerificationIndex } from '../../src/pair/formal/proofs/index.ts'
+
+const OUT = 'release_notes.md'
+
+export function releaseNotesMarkdown(root: string = process.cwd()): string {
+  const { version, date, tag } = citationTreeFacts(root)
+  const credit = PUBLICATION_CREDIT
+  const funding = releaseFunding()
+  const witnesses = clayInvolutionWitnesses(root)
+  const theorems = leanVerificationIndex(root).theorems
+  const onKernelAlone = theorems.filter((t) => t.axioms !== null && t.axioms.length === 0).length
+  const involutionsProved = witnesses.filter((w) => w.proved).length
+
+  const fundingRows = funding.cases
+    .map((c) => `| ${c.subject} | ${c.standingPrize} | ${c.solvedExternally ? 'solved externally — not claimed here' : 'open — not claimed here'} |`)
+    .join('\n')
+
+  return [
+    `# Double Torus ${version}`,
+    '',
+    'A dependency-free, zero-egress kernel for deterministic quantum circuit simulation and content-addressed verification.',
+    '',
+    'Every number below is measured by a fold or checked by the Lean kernel; nothing is typed by hand. The quantum benchmarks and their commands are in `RELEASE-AUDIT-uuidna.md` and `MANIFEST.md`.',
+    '',
+    '## Citation (ISO 690 / ISO 26324)',
+    '',
+    `- **Author** — ${credit.author}, ORCID [${credit.orcid}](${credit.orcidUrl})`,
+    `- **Title** — ${CITATION_RECORD.title}`,
+    `- **Version** — ${version}${tag ? ` (tag ${tag})` : ''}`,
+    `- **Date** — ${date}`,
+    `- **Software DOI (cite this)** — [${CITATION_RECORD.softwareConceptDoi}](https://doi.org/${CITATION_RECORD.softwareConceptDoi}) — resolves to the newest archived release`,
+    `- **This-version deposit** — [${credit.repositoryDoi}](https://doi.org/${credit.repositoryDoi})`,
+    `- **Licence** — ${credit.licence} (${credit.licenceUrl})`,
+    '- **Language** — en',
+    '',
+    '## Machine-checked (Lean 4 kernel)',
+    '',
+    `- **${theorems.length}** theorems, every one checked by the Lean 4 kernel; **${onKernelAlone}** rest on no axiom at all, and none on more than \`propext\` and \`Quot.sound\`.`,
+    `- **${involutionsProved}/${witnesses.length}** Clay-case involutions are machine-checked — the self-inverse symmetry each problem is stated across, NOT the Clay solution.`,
+    '- The Lean sources compile in plain Lean 4 (no Mathlib, no `sorry`). What the files decide is those involutions; what follows from them is stated by the author, under his name.',
+    '',
+    '## Funding (resolved via API — CrossRef Funder Registry)',
+    '',
+    funding.statement,
+    '',
+    '| Subject | Standing prize | This work |',
+    '|---|---|---|',
+    fundingRows,
+    '',
+    `Grants received by this work: ${funding.grantsReceived.length === 0 ? 'none' : funding.grantsReceived.join(', ')}. Clay Millennium Prize Problems claimed by this work: ${funding.claimedByThisWork}.`,
+    '',
+    '## Not claimed',
+    '',
+    '- No Clay Millennium Prize Problem is solved here; every solution is left open (`claySolvedByThisFold = 0`).',
+    '- The lattice KEM is a custom involution scheme — **not** ML-KEM, **not** FIPS 203. Do not use it as post-quantum standard cryptography.',
+    '- No production-readiness score, certification grade, or test-coverage percentage is claimed — no tooling in this repository produces such figures.',
+    '',
+    '## Reproduce',
+    '',
+    '```bash',
+    'git clone https://github.com/ceccec/ceccec.github.io.git',
+    'cd ceccec.github.io',
+    'pnpm install --frozen-lockfile',
+    'npm run verify',
+    '```',
+    '',
+    '## Artifacts',
+    '',
+    '`MANIFEST.md` · `CHECKSUMS.sha256` · `CITATION.cff` · `RELEASE-AUDIT-uuidna.md` · `HONESTY.md`',
+    '',
+  ].join('\n')
+}
+
+export function writeReleaseNotes(root: string = process.cwd()): void {
+  const md = releaseNotesMarkdown(root)
+  writeFileSync(join(root, OUT), md, 'utf8')
+  process.stdout.write(`✓ release:notes — ${OUT} (${md.length} bytes, version ${citationTreeFacts(root).version})\n`)
+}

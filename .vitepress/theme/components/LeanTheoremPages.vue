@@ -32,9 +32,8 @@ const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug
     <!-- THE CLAIM FIRST. A reader must know what this does and does not assert before the mathematics,
          not after it — the same order the Zenodo abstract uses. -->
     <p class="claim">
-      <strong>NOT A NOVELTY CLAIM.</strong> This is a <strong>machine-checked formalisation</strong>,
-      checked by the Lean&nbsp;4 kernel<template v-if="row.axioms && row.axioms.length === 0"> and depending on <strong>no axiom</strong></template><template v-else> and resting on <strong>no axiom beyond <code>propext</code> and <code>Quot.sound</code></strong></template>. It is dated and
-      citable. Prior art, where it exists, is cited below. No discovery is claimed.
+      <strong>MACHINE-CHECKED FORMALISATION.</strong> Checked by the Lean&nbsp;4 kernel<template v-if="row.axioms && row.axioms.length === 0"> and depending on <strong>no axiom</strong></template><template v-else> and resting on <strong>no axiom beyond <code>propext</code> and <code>Quot.sound</code></strong></template>. It is dated and
+      citable. Whether its deposit is a <strong>novelty claim</strong> is decided by the prior-art ledger, not declared here: where earlier work is on record it is cited below and the deposit is <strong>not</strong> a novelty claim; otherwise the dated expression is claimed, which ISO&nbsp;26324 permits.
     </p>
 
     <p v-if="row.doc" class="doc">{{ tr(row.doc) }}</p>
