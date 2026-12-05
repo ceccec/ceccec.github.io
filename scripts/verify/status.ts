@@ -282,6 +282,22 @@ export function universeGates(root: string = process.cwd()): readonly { gate: st
 
 export type StreamReceipt = { address: string; tree: string; gates: number; clean: number; violated: string[]; violatedLive: string[]; notRun: string[]; surfaces: Record<string, GateSurface> }
 const digestCache = new Map<string, string | null>()
+/** The base36-millisecond token a stream-receipt filename ends with (`<tree>-<address>-<pid>-<base36ms>.json`).
+ *  Malformed → -1, so a well-formed newer receipt always beats it. */
+export function receiptMillis(filename: string): number {
+  const token = filename.replace(/\.json$/, '').split('-').pop() ?? ''
+  const ms = parseInt(token, 36)
+  return Number.isNaN(ms) ? -1 : ms
+}
+
+/** Of same-tree receipt filenames, the NEWEST by receiptMillis — NOT the lexically-highest name, which orders
+ *  by address (a content hash) and lets a stale refused receipt out-sort a fresh clean one. Tie (or all
+ *  malformed) → the lexically-greatest name, the prior behaviour. */
+export function pickLatestReceiptFile(files: readonly string[]): string | null {
+  if (files.length === 0) return null
+  return [...files].sort((a, b) => receiptMillis(b) - receiptMillis(a) || b.localeCompare(a))[0] ?? null
+}
+
 /** THE LATEST STREAM RECEIPT OVER THIS TREE — the live axis both publish guards read. The digest is computed
  *  through the bootstrap, not by importing every-fold.ts (a direct import throws on the src/0 directory import
  *  and a catch would turn that into a silent null). No receipt is returned as null, never as "clean". */
@@ -295,9 +311,24 @@ export function latestReceipt(root: string = process.cwd()): StreamReceipt | nul
     const tree = digestCache.get(root)
     if (!tree) return null
     const dir = nodePath.join(root, 'scripts', 'verify', 'receipts') // segments, not a path literal: the directory is git-ignored and need not exist on a fresh clone
-    const files = nodeFs.readdirSync(dir).filter((f) => f.startsWith(`${tree}-`) && f.endsWith('.json')).sort().reverse()
-    if (files.length === 0) return null
-    const r = JSON.parse(nodeFs.readFileSync(nodePath.join(dir, files[0]!), 'utf8')) as Partial<StreamReceipt>
-    return { address: String(r.address ?? files[0]!.slice(0, 16)), tree, gates: r.gates ?? -1, clean: r.clean ?? 0, violated: r.violated ?? [], violatedLive: r.violatedLive ?? [], notRun: r.notRun ?? [], surfaces: r.surfaces ?? {} }
+    const files = nodeFs.readdirSync(dir).filter((f) => f.startsWith(`${tree}-`) && f.endsWith('.json'))
+    const pick = pickLatestReceiptFile(files)
+    if (pick === null) return null
+    const r = JSON.parse(nodeFs.readFileSync(nodePath.join(dir, pick), 'utf8')) as Partial<StreamReceipt>
+    return { address: String(r.address ?? pick.slice(0, 16)), tree, gates: r.gates ?? -1, clean: r.clean ?? 0, violated: r.violated ?? [], violatedLive: r.violatedLive ?? [], notRun: r.notRun ?? [], surfaces: r.surfaces ?? {} }
   } catch { return null }
+}
+
+/** TEST (TDD) — pickLatestReceiptFile selects the NEWEST receipt by its base36-ms token, not the
+ *  lexically-highest address. Run: node … run scripts/verify/status.ts runReceiptSelectionSpecExit */
+export function runReceiptSelectionSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
+  // newest timestamp (mxaz9999) wins even though its address (0a76a…) sorts BELOW 6a319…
+  const newest = pickLatestReceiptFile([
+    'T-6a31976aff2aba5f-5-mxaf0000.json',
+    'T-0a76a7f83a2ab125-9-mxaz9999.json',
+  ])
+  const empty = pickLatestReceiptFile([])
+  const ok = newest === 'T-0a76a7f83a2ab125-9-mxaz9999.json' && empty === null
+  process.stdout.write(`receipt-selection: newest=${String(newest)} empty=${String(empty)} → ${ok ? 'PASS' : 'FAIL'}\n`)
+  return ok ? 0 : 1
 }
