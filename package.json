@@ -930,6 +930,7 @@
     "next:lead": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/next.ts runNextLeadExit",
     "usage": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/usage.ts runSessionUsageExit",
     "release:cut": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-cut.ts runReleaseCutExit",
+    "release:auto": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-cut.ts runAutonomousReleaseExit",
     "verify:deposit-counts": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDepositCountsMatchTheProofs",
     "verify:precedence": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDoiPrecedence",
     "verify:release-live": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-live.ts assertReleaseLive",

@@ -20,7 +20,7 @@
  * not a different one.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { conceptRecordFromCitation, citationVersion, declaredVersions, npmLive, zenodoLive, taggedVersions, dated, byVersion } from './release-live.ts'
@@ -285,6 +285,63 @@ export async function reconcileStragglers(root: string = process.cwd(), opts: { 
   return { removed, planned }
 }
 
+/** The three tag effects the cut needs, named so they can be injected (a recorder in tests, real git in prod). */
+export type TagOps = {
+  create: (tag: string) => void
+  delete: (tag: string) => void
+  push: (tag: string) => void
+}
+
+export type CutDeps = {
+  detect: () => Promise<{ release: boolean; version: string; reason: string }>
+  reconcile: (apply: boolean) => Promise<unknown>
+  verify: () => Promise<boolean>
+  tag: TagOps
+}
+
+/** THE TRANSACTIONAL CUT. detect decides; a non-release is a clean no-op (no tag is ever created). On a
+ *  release: reconcile the superseded-and-absent stragglers, create the tag LOCALLY so the roster runs with
+ *  the tag real (verify:citation's artifact line, verify:release-live's in-flight exclusion), then verify.
+ *  Red ⇒ delete the local tag and return unpushed — a red tree never reaches origin. Green ⇒ push. */
+export async function runAutonomousCut(root: string = process.cwd(), deps: CutDeps): Promise<{ released: boolean; version: string; pushed: boolean }> {
+  const decided = await deps.detect()
+  if (!decided.release) return { released: false, version: decided.version, pushed: false }
+  const tag = `v${decided.version}`
+  await deps.reconcile(true)
+  deps.tag.create(tag)
+  const green = await deps.verify()
+  if (!green) {
+    deps.tag.delete(tag)
+    return { released: false, version: decided.version, pushed: false }
+  }
+  deps.tag.push(tag)
+  return { released: true, version: decided.version, pushed: true }
+}
+
+/** THE CUT WIRED TO REAL EFFECTS, and the workflow's entry point. Binds isReleasePush, reconcileStragglers and
+ *  the live readiness roster into runAutonomousCut, with a git TagOps. On a release it emits `released` and
+ *  `version` to $GITHUB_OUTPUT so the workflow's publish job can gate on them. Returns 0 unless a green cut
+ *  failed to push (1). */
+export async function runAutonomousReleaseExit(root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
+  const gitTag = (args: string[]): boolean => (spawnSync('git', args, { cwd: root, encoding: 'utf8' }).status ?? 1) === 0
+  const tag: TagOps = {
+    create: (t) => { if (!gitTag(['tag', '-a', t, '-m', `release ${t}`])) throw new Error(`git tag ${t} refused`) },
+    delete: (t) => { gitTag(['tag', '-d', t]) },
+    push: (t) => { if (!gitTag(['push', 'origin', t])) throw new Error(`git push ${t} refused`) },
+  }
+  const result = await runAutonomousCut(root, {
+    detect: () => isReleasePush(root),
+    reconcile: (apply) => reconcileStragglers(root, { apply }),
+    verify: async () => (await releaseReadiness(root)).green,
+    tag,
+  })
+  const out = process.env.GITHUB_OUTPUT
+  if (out) appendFileSync(out, `released=${result.released}\nversion=v${result.version}\n`)
+  console.log(`  autonomous cut: released=${result.released} version=v${result.version} pushed=${result.pushed}`)
+  if (result.released && !result.pushed) return 1
+  return 0
+}
+
 /** TASK 2 SPEC — release detection: a bump above every non-dated published version, never on unreachable records. */
 export function runReleaseDetectSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
   const checks: [string, boolean][] = [
@@ -312,5 +369,36 @@ export function runReconcileSpecExit(_root: string = process.cwd(), _argv: reado
   const want = ['1.6.0', '1.6.1']
   const ok = got.length === want.length && got.every((v, i) => v === want[i])
   console.log(`reconcile-select: [${got.join(', ')}] want [${want.join(', ')}] → ${ok ? 'PASS' : 'FAIL'}`)
+  return ok ? 0 : 1
+}
+
+/** TASK 4 SPEC — the cut is transactional: verify runs AFTER the tag is created, and a refusal rolls the tag
+ *  back locally so nothing reaches origin. Injected deps + a TagOps recorder, no real git/gh/network. */
+export async function runAutonomousCutRollbackSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
+  const calls: string[] = []
+  const recorder = (): TagOps => ({
+    create: (t) => { calls.push(`create ${t}`) },
+    delete: (t) => { calls.push(`delete ${t}`) },
+    push: (t) => { calls.push(`push ${t}`) },
+  })
+  // Case A: verify refuses after the tag is created → roll back locally, never push.
+  const refused = await runAutonomousCut(_root, {
+    detect: async () => ({ release: true, version: '9.9.9', reason: 'test' }),
+    reconcile: async () => ({ removed: [], planned: [] }),
+    verify: async () => false,
+    tag: recorder(),
+  })
+  const rollbackOk = calls.join(',') === 'create v9.9.9,delete v9.9.9' && refused.pushed === false && refused.released === false
+  // Case B: detect says not a release → no tag is ever created (idempotency / re-run safety).
+  const calls2: string[] = []
+  const noRelease = await runAutonomousCut(_root, {
+    detect: async () => ({ release: false, version: '1.5.1', reason: 'already published' }),
+    reconcile: async () => ({ removed: [], planned: [] }),
+    verify: async () => true,
+    tag: { create: (t) => calls2.push(`create ${t}`), delete: (t) => calls2.push(`delete ${t}`), push: (t) => calls2.push(`push ${t}`) },
+  })
+  const noReleaseOk = calls2.length === 0 && noRelease.released === false && noRelease.pushed === false
+  const ok = rollbackOk && noReleaseOk
+  console.log(`autonomous-cut: rollback=[${calls.join(', ')}] pushed=${refused.pushed} no-release-calls=${calls2.length} → ${ok ? 'PASS' : 'FAIL'}`)
   return ok ? 0 : 1
 }
