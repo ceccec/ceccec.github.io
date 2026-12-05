@@ -249,10 +249,15 @@ export async function isReleasePush(root: string = process.cwd()): Promise<{ rel
  *  not superseded). This is the whole guardrail, kept pure so it is unit-testable away from gh/git. */
 export function stragglersToReconcile(input: {
   tags: readonly string[]
-  npmVersions: readonly string[]
-  zenodoVersions: readonly string[]
+  npmVersions: readonly string[] | null
+  zenodoVersions: readonly string[] | null
   rootVersion: string
 }): string[] {
+  // UNREACHABLE IS NOT ABSENT. npmLive/zenodoLive return null on any outage (timeout, 4xx/5xx — Zenodo's
+  // user-agent refusal is a documented, expected mode). A null record read as "holds no versions" would make
+  // a transient hiccup delete live refs, so either record null ⇒ decline to select ANY candidate. Matches the
+  // detection guard (decideRelease(null) → no release) and the whole codebase's "offline is a skip, not a pass".
+  if (input.npmVersions === null || input.zenodoVersions === null) return []
   const inNpm = new Set(input.npmVersions)
   const inZenodo = new Set(input.zenodoVersions)
   return input.tags.filter((t) => !dated(t) && !inNpm.has(t) && !inZenodo.has(t) && byVersion(t, input.rootVersion) < 0)
@@ -269,8 +274,8 @@ export async function reconcileStragglers(root: string = process.cwd(), opts: { 
   const zenodo = concept === null ? null : await zenodoLive(concept)
   const planned = stragglersToReconcile({
     tags: taggedVersions(root),
-    npmVersions: npm?.versions ?? [],
-    zenodoVersions: zenodo ?? [],
+    npmVersions: npm?.versions ?? null,
+    zenodoVersions: zenodo,
     rootVersion: declaredVersions(root)[0]?.version ?? '',
   })
   if (!opts.apply) return { removed: [], planned }
@@ -307,21 +312,21 @@ export type CutDeps = {
  *  nothing reaches origin. Green ⇒ create the tag and push it; a failed push deletes the just-created local
  *  tag so origin is never left with a tag the cut could not complete. The live verify:citation /
  *  verify:release-live run post-push in publish.yml, where the tag is real. */
-export async function runAutonomousCut(root: string = process.cwd(), deps: CutDeps): Promise<{ released: boolean; version: string; pushed: boolean }> {
+export async function runAutonomousCut(root: string = process.cwd(), deps: CutDeps): Promise<{ released: boolean; version: string; pushed: boolean; releaseIntended: boolean }> {
   const decided = await deps.detect()
-  if (!decided.release) return { released: false, version: decided.version, pushed: false }
+  if (!decided.release) return { released: false, version: decided.version, pushed: false, releaseIntended: false }
   const tag = `v${decided.version}`
   await deps.reconcile(true)
   const green = await deps.verify()
-  if (!green) return { released: false, version: decided.version, pushed: false }
+  if (!green) return { released: false, version: decided.version, pushed: false, releaseIntended: true }
   deps.tag.create(tag)
   try {
     deps.tag.push(tag)
   } catch {
     deps.tag.delete(tag)
-    return { released: true, version: decided.version, pushed: false }
+    return { released: true, version: decided.version, pushed: false, releaseIntended: true }
   }
-  return { released: true, version: decided.version, pushed: true }
+  return { released: true, version: decided.version, pushed: true, releaseIntended: true }
 }
 
 /** THE CUT WIRED TO REAL EFFECTS, and the workflow's entry point. Binds isReleasePush, reconcileStragglers and
@@ -357,8 +362,17 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
   })
   const out = process.env.GITHUB_OUTPUT
   if (out) appendFileSync(out, `released=${result.pushed}\nversion=v${result.version}\n`)
-  console.log(`  autonomous cut: released=${result.released} version=v${result.version} pushed=${result.pushed}`)
-  return result.released && !result.pushed ? 1 : 0
+  console.log(`  autonomous cut: intended=${result.releaseIntended} released=${result.released} version=v${result.version} pushed=${result.pushed}`)
+  // A WITHHELD RELEASE MUST NOT READ AS A QUIET PASS. An ordinary push (releaseIntended=false) exits 0 in
+  // silence. But a push that DID raise the version above every record and still did not land a tag — because
+  // the roster was not green, or the push failed — is a release that was intended and did not happen; it exits
+  // non-zero with an annotation, so it shows red beside the green deploy rather than hiding behind it. (The
+  // same honesty as publish.yml's "a skipped deposit must not read as a completed one".)
+  if (result.releaseIntended && !result.pushed) {
+    console.log(`::error::release v${result.version} was intended (version is above every published record) but no tag reached origin — the roster was not green or the push failed. See the cut log above. No release was made.`)
+    return 1
+  }
+  return 0
 }
 
 /** TASK 2 SPEC — release detection: a bump above every non-dated published version, never on unreachable records. */
@@ -386,8 +400,14 @@ export function runReconcileSpecExit(_root: string = process.cwd(), _argv: reado
     rootVersion: '1.6.2',
   })
   const want = ['1.6.0', '1.6.1']
-  const ok = got.length === want.length && got.every((v, i) => v === want[i])
-  console.log(`reconcile-select: [${got.join(', ')}] want [${want.join(', ')}] → ${ok ? 'PASS' : 'FAIL'}`)
+  const fixtureOk = got.length === want.length && got.every((v, i) => v === want[i])
+  // CRITICAL: a null record means UNREACHABLE, never "holds no versions" — selecting against it would read a
+  // transient outage as absence and delete live refs. Either record null ⇒ no candidates at all.
+  const npmDown = stragglersToReconcile({ tags: ['1.6.0', '1.6.1'], npmVersions: null, zenodoVersions: ['1.5.0'], rootVersion: '1.6.2' })
+  const zenodoDown = stragglersToReconcile({ tags: ['1.6.0', '1.6.1'], npmVersions: ['1.5.0'], zenodoVersions: null, rootVersion: '1.6.2' })
+  const nullOk = npmDown.length === 0 && zenodoDown.length === 0
+  const ok = fixtureOk && nullOk
+  console.log(`reconcile-select: [${got.join(', ')}] want [${want.join(', ')}] fixture=${fixtureOk} null-safe=${nullOk} → ${ok ? 'PASS' : 'FAIL'}`)
   return ok ? 0 : 1
 }
 
@@ -408,7 +428,7 @@ export async function runAutonomousCutRollbackSpecExit(_root: string = process.c
     verify: async () => false,
     tag: recorder(callsA),
   })
-  const redOk = callsA.length === 0 && red.released === false && red.pushed === false
+  const redOk = callsA.length === 0 && red.released === false && red.pushed === false && red.releaseIntended === true
   // Case B: verify is GREEN → create then push, in that order.
   const callsB: string[] = []
   const green = await runAutonomousCut(_root, {
@@ -426,7 +446,7 @@ export async function runAutonomousCutRollbackSpecExit(_root: string = process.c
     verify: async () => true,
     tag: recorder(callsC),
   })
-  const noReleaseOk = callsC.length === 0 && noRelease.released === false && noRelease.pushed === false
+  const noReleaseOk = callsC.length === 0 && noRelease.released === false && noRelease.pushed === false && noRelease.releaseIntended === false
   const ok = redOk && greenOk && noReleaseOk
   console.log(`autonomous-cut: red=${redOk}(${callsA.join('|')}) green=${greenOk}(${callsB.join('|')}) no-release=${noReleaseOk} → ${ok ? 'PASS' : 'FAIL'}`)
   return ok ? 0 : 1
