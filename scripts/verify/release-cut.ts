@@ -23,7 +23,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { conceptRecordFromCitation, citationVersion, declaredVersions, npmLive, zenodoLive, taggedVersions } from './release-live.ts'
+import { conceptRecordFromCitation, citationVersion, declaredVersions, npmLive, zenodoLive, taggedVersions, dated, byVersion } from './release-live.ts'
 import { latestReceipt } from './status.ts'
 import { citationCff } from '../../src/quantum/dist/readme/index.ts'
 
@@ -213,4 +213,47 @@ export async function runReleaseCutExit(root: string = process.cwd(), argv: read
   if ((pushed.status ?? 1) !== 0) { console.log(`  git push refused: ${String(pushed.stderr ?? '').trim()}`); return 1 }
   console.log(`  cut and pushed ${tag} — publish-package.yml and zenodo-publish.yml now run against a green tree`)
   return 0
+}
+
+/** A RELEASE IS A BUMP ABOVE EVERY RECORD. True iff `version` is strictly greater (numeric) than every
+ *  non-dated entry of `published` — dated seals (calendar-major tags) are not package versions and never
+ *  gate a release. An empty published set is the first release, which is always a release. */
+export function isReleaseVersion(version: string, published: readonly string[]): boolean {
+  return published.filter((p) => !dated(p)).every((p) => byVersion(version, p) > 0)
+}
+
+/** UNREACHABLE RECORDS ARE NOT "THE VERSION IS HIGHER". `published === null` means a record could not be read,
+ *  and a release decided against an unknown record could re-mint or mint on a false absence — so never release. */
+export function decideRelease(version: string, published: readonly string[] | null): { release: boolean; reason: string } {
+  if (published === null) return { release: false, reason: 'records unchecked' }
+  const release = isReleaseVersion(version, published)
+  return { release, reason: release ? `${version} is above every published version` : `${version} is not above every published version` }
+}
+
+/** IS THIS PUSH A RELEASE? Reads the root declared version, gathers the live npm and Zenodo records, and
+ *  decides. Either record unreachable → `null` to decideRelease → no release (never mint on an unknown record). */
+export async function isReleasePush(root: string = process.cwd()): Promise<{ release: boolean; version: string; reason: string }> {
+  const version = declaredVersions(root)[0]?.version ?? ''
+  const pkg = String((JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { name?: string }).name ?? '')
+  const concept = conceptRecordFromCitation(root)
+  const npm = await npmLive(pkg)
+  const zenodo = concept === null ? null : await zenodoLive(concept)
+  const published = npm && zenodo ? [...npm.versions, ...zenodo] : null
+  const { release, reason } = decideRelease(version, published)
+  return { release, version, reason }
+}
+
+/** TASK 2 SPEC — release detection: a bump above every non-dated published version, never on unreachable records. */
+export function runReleaseDetectSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const checks: [string, boolean][] = [
+    ['dated excluded',        isReleaseVersion('1.5.2', ['1.4.0', '1.5.0', '1.5.1', '2026.8.4']) === true],
+    ['already published',     isReleaseVersion('1.5.1', ['1.5.0', '1.5.1']) === false],
+    ['not the highest',       isReleaseVersion('1.5.1', ['1.5.0', '1.5.2']) === false],
+    ['first ever release',    isReleaseVersion('1.6.0', []) === true],
+    ['records unreachable',   decideRelease('1.6.0', null).release === false],
+    ['above all published',   decideRelease('1.6.0', ['1.5.0']).release === true],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([name]) => name)
+  console.log(`release-detect: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }

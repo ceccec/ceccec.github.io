@@ -122,11 +122,11 @@ export async function zenodoLive(concept: number): Promise<string[] | null> {
 }
 
 /** THE LEADS — every disagreement between declared, tagged and live, each with what follows from it. */
-const byVersion = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true })
+export const byVersion = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true })
 /** A tag whose major reads as a calendar year is a DATED seal, not a package version — and the release
  * workflows cannot tell the two apart, which is the finding rather than an exception to it. */
 const CALENDAR_MAJOR = 2000
-const dated = (version: string): boolean => Number(version.split('.')[0] ?? 0) >= CALENDAR_MAJOR
+export const dated = (version: string): boolean => Number(version.split('.')[0] ?? 0) >= CALENDAR_MAJOR
 /** IN A RELEASE CHAIN THERE IS ALWAYS A NEXT STEP, AND ONLY A STEP WITH NONE VISIBLE IS CRACKED. A version that was
  *  tagged and never reached a record is answered when a higher version is declared: the declared release carries the
  *  whole tree forward into both records, so the straggler's next step is visible and it is superseded, not lost. A
