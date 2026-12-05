@@ -28,7 +28,7 @@ import { rosettaRayOf, ROSETTA_RAYS, ROSETTA_COMPUTATION_TYPES, type RosettaComp
 import { staticPages, quantumSitemap, theoremScienceVisible } from '../../wind/site/index.ts'
 import { SINGLE_WORD_METHODS, conceptCommands } from '../../heaven/atoms/index.ts'
 import { deviceHardwareVisibleInComputedWidgets } from '../world/index.ts'
-import { holographicFractalArchitecture } from '../../thunder/movie/glass/index.ts'
+import { holographicFractalArchitecture } from '../../thunder/movie/movievars/index.ts'
 import { allComputed, allComputedNoFiles, allFormsAreTenDimensionalOrPurged, commandsRegistry, componentGraph, componentPages, compression, computedSlugsFoldTheGraph, digitalQuantumProof, equilibrium, everyObjectSameSpinFoldLaw, expansionContractionIsLife, fruitOfLifeFusion, gigabitEncryption64SealSet, historiansFuseHistoryFuture, memoryInSourceAsCrossFolds, noFilesOutsideSrcExceptGeneratedAndRoot, noMirroringOneSourceAndMath, paperRoutes, path, resonanceCatchGapsViolations, runtimeIsTheMonolith, sacredGeometrySeal, sealCube, stateOfTheArtHarmonisedQuantumWidgets, uuidPayloadIsSource, vitepressConfigComputesAll, zeroDivisionTable } from '../../quantum/heaven/mind/index.ts'
 import { doubleTorusCorpusRouting } from '../../water/double/index.ts'
 import { readdirSync, statSync } from 'node:fs'
@@ -768,7 +768,7 @@ export function folderLaw() {
 /** Sealed mind logic tails — one index per row; dry rename dissolves mind/ prefix to logicTarget. */
 export const MIND_LOGIC_INDEX_TAILS = [
   'earth', 'earth/architecture', 'earth/civilisation', 'earth/governance', 'earth/nature', 'earth/world',
-  'earth/iching', 'earth/life', 'earth/death',
+  'earth/iching', 'earth/life',
   'fire/diamonds', 'fire/features', 'fire/li', 'fire/physics', 'fire/plasma/ball',
   'water/cosmos', 'water/crypto', 'water/digit', 'water/encryption',
   'wind/fusion', 'wind/language', 'learning', 'wind/site', 'wind/ui',

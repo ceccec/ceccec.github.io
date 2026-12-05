@@ -852,7 +852,7 @@ export declare function splitSearch(prompt: string): {
 export declare function wavesOfLocalResearchersChatAboutAlgebra(matrix?: MindMatrix, waves?: number): {
     computes: boolean;
     waves: number;
-    researchers: ("seed" | "ranked" | "superposed")[];
+    researchers: ("seed" | "superposed" | "ranked")[];
     transcript: {
         wave: number;
         researcher: string;

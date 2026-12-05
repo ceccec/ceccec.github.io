@@ -3809,7 +3809,7 @@ export function quantumCliToolsCatalog(matrix: MindMatrix = buildMatrix(), at = 
 const ANIMATION_APP_ROWS: readonly QuantumAppRow[] = [
   { id: 'taiji', title: 'Yin · yang taiji', route: '/#yinyang', barrel: 'src/quantum/spirit', icon: '☯', computesGate: 'yin.yang.complete', homeComponent: 'YinYang', projection: 'taiji' },
   { id: 'sacred-morph', title: 'Sacred geometry morph', route: '/#sacredgeometry', barrel: 'src/mountain/geometry', icon: '✺', computesGate: 'sacred.geometry.decoded', homeComponent: 'SacredGeometry', projection: 'sacred-morph' },
-  { id: 'hologram', title: 'Hologram point cloud', route: '/#hologram', barrel: 'src/thunder/movie/glass', icon: '◉', computesGate: 'hologram.to.the.bit', homeComponent: 'Hologram', projection: 'hologram' },
+  { id: 'hologram', title: 'Hologram point cloud', route: '/#hologram', barrel: 'src/thunder/movie/movievars', icon: '◉', computesGate: 'hologram.to.the.bit', homeComponent: 'Hologram', projection: 'hologram' },
   { id: 'glyph-labyrinth', title: 'Glyph labyrinth', route: '/#glyphlabyrinth', barrel: 'src/mountain/topology', icon: '𐌎', computesGate: 'donut.labyrinth.winds', homeComponent: 'GlyphLabyrinth', projection: 'labyrinth' },
   { id: 'hologram-movie', title: 'The 10D movie', route: '/#hologrammovie', barrel: 'src/fire/li', icon: '🜨', computesGate: 'movies.native.format', homeComponent: 'HologramMovie', projection: 'movie-10d' },
   { id: 'living-torus', title: 'Living torus', route: '/#livingtorus', barrel: 'src/fire/diamonds', icon: '⧖', computesGate: 'living.torus.alive', homeComponent: 'LivingTorus', projection: 'living-torus' },

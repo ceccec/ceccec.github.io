@@ -1,5 +1,5 @@
 import { A432_FOLDED, UNFOLDED_CENSUS, demarcate, earned } from '../3/7/index.ts'
-import { theSevenSciencesAsQuantumWaves, SCIENCE_WAVE_SEED } from '../quantum/chat/index.ts'
+import { theSevenSciencesAsQuantumWaves, SCIENCE_WAVE_SEED } from '../quantum/index.ts'
 // ☴ Xùn · Wind — the render layer: the hero, the animation engine & dimensions, the 3D depth dial, holographic scenes, the flat-to-3D quantum lift, navigation around the hero. Barrel-routed; folds.ts back-imports the gate folds.
 // @mvc model+view bridge — render-layer folds: holographic, animatedHeroes, etc. compose model data for view consumption.
 import * as __ns_up_quantum_widgets from '../widgets/index.ts'
@@ -24,7 +24,7 @@ import { babelFold, textToMovie } from '../earth/world/index.ts'
 import { areaPairs, bothEarthsRotateWithinEachOther, cardinalPyramidTipsProvenByMath, doubleTorus3D, earthRealisedByComputingPolesAsPyramid, hexagramIsHexColorDuality, merkaba, uiConvertsFlatToThreeDQuantum } from '../mountain/geometry/index.ts'
 import { DIMENSIONS, DIMENSION_NAMES, dims, dimWalk, type Dims, tenDimensionalAnimation as tenDimensionalAnimationCore } from '../quantum/mountain/dimensions/index.ts'
 import { depthIsThePerspectiveDivide, flowerOfLifeCenters, flowerUnlocksFruitBySpin, fruitOfLifeCenters, perspective, rot2, rotate3 } from '../quantum/wind/geometry/index.ts' // FoL/Fruit lattice + FOCAL perspective + rotate3
-import { holographicFractalArchitecture as holographicFractalArchitectureCore } from '../thunder/movie/glass/index.ts'
+import { holographicFractalArchitecture as holographicFractalArchitectureCore } from '../thunder/movie/movievars/index.ts'
 import { yinYang } from '../quantum/spirit/index.ts'
 import { scaleColor, A432_HUE, movieCanvasHex } from '../quantum/science/index.ts'
 import { computedMovieThemeColors, FRACTAL_CLOCK_DIVISORS, fractalClockDur, fractalClockS } from '../fire/plasma/ball/index.ts' // the ONE quantum clock — every declarative duration below is a divisor step of the 108 s hero cycle (animationsFractalOfOneClockDiscovered)

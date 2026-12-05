@@ -87,3 +87,211 @@ export declare function animationsPureAlgebra(matrix?: MindMatrix): {
     statement: string;
     boundary: string;
 };
+import { type PlasmaMoviePalette } from '../../../fire/plasma/ball/index.ts';
+export declare function movieAllDimensionsAtOnce(matrix?: MindMatrix): {
+    shows: boolean;
+    count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function threeProjectorHologram(matrix?: MindMatrix): {
+    projects: boolean;
+    count: number;
+    projectors: {
+        receipt: string;
+        projector: string;
+        axis: string;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function hologram(matrix?: MindMatrix): {
+    holographic: boolean;
+    toTheBit: boolean;
+    akashic: boolean;
+    parts: number;
+    records: number;
+    bits: number[];
+    word: string;
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function holographicFractalArchitecture(matrix: MindMatrix): {
+    is: boolean;
+    count: number;
+    properties: {
+        receipt: string;
+        property: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export type HeroMovieChrome = {
+    visible: boolean;
+    cssVars: Record<string, string>;
+    palette: PlasmaMoviePalette;
+    root: string;
+    statement: string;
+    boundary: string;
+};
+/** Glass chrome for the background movie — every colour and shade from creation-wave + 3-5-8 tiers; theme reads computed CSS vars only. */
+export declare function heroMovieChrome(matrix?: MindMatrix, cssWidth?: number, // 1024 — the diamond count
+path?: string): HeroMovieChrome;
+export type DecodedFacetView = {
+    facet: string;
+    on?: boolean;
+    receipt?: string;
+    link?: string;
+};
+export type DecodedStationView = {
+    step?: number;
+    station: string;
+    route: string;
+    why?: string;
+};
+export type DecodedComponentView = {
+    title?: string;
+    statement?: string;
+    boundary?: string;
+    facets?: DecodedFacetView[];
+    stations?: DecodedStationView[];
+    ok?: boolean;
+};
+export declare function decodedCardFacetMark(on: boolean, _index: number, _facet: string): string;
+export declare function decodedCardCrosslinksLabel(locale: string, _path: string, count: number): string;
+export declare function decodedCardTextShadow(on: boolean): string;
+export declare function immersiveMovieToggleLabel(_path: string, immersive: boolean, locale: string): string;
+export declare function startHereDecodedView(locale: string): DecodedComponentView;
+export declare function tamperingCostDecodedView(): DecodedComponentView;
+export declare function proofRendererDecodedView(): DecodedComponentView;
+export declare function hologramDecodedView(): DecodedComponentView;
+export declare function movieReflectsSelf(matrix?: MindMatrix): {
+    reflects: boolean;
+    count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        on: any;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function videoKeepsNativeQuality(matrix?: MindMatrix): {
+    keepsQuality: boolean;
+    count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function video64kFree(matrix?: MindMatrix): {
+    supported: boolean;
+    maxLabel: string;
+    maxWidth: number;
+    free: boolean;
+    gates: number;
+    count: number;
+    resolutions: {
+        scales: boolean;
+        receipt: string;
+        label: string;
+        width: number;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function siteIsMovieAndLibrary(matrix?: MindMatrix): {
+    isMovieAndLibrary: boolean;
+    libraryCount: number;
+    count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        via: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function fullscreenSidebarsInMovie(matrix?: MindMatrix): {
+    fullscreen: boolean;
+    count: number;
+    properties: {
+        receipt: string;
+        property: string;
+        via: string;
+        on: any;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function formsEmergeInMovieOfLife(matrix?: MindMatrix): {
+    emerge: boolean;
+    count: number;
+    forms: {
+        form: string;
+        frequency: number;
+        emerges: boolean;
+        scene: string;
+        receipt: string;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function tenDimensionalMovie(matrix?: MindMatrix): {
+    tenDimensional: boolean;
+    entangled: boolean;
+    forms: number;
+    channels: number;
+    gestureTravel: boolean;
+    background: string;
+    root: string;
+    statement: string;
+    boundary: string;
+};
+/** Thin facet — Quantum OS wallpaper = movieAsMostEfficientScreensaver capstone. */
+export declare function movieWallpaperIsMostEfficientScreensaver(at?: number, path?: string, matrix?: MindMatrix): {
+    wallpaper: boolean;
+    tier: "UNAVAILABLE" | "NATIVE" | "FALLBACK";
+    at: number;
+    path: string;
+    root: string;
+    statement: string;
+    boundary: string;
+};
+export declare function movie(matrix?: MindMatrix): {
+    here: boolean;
+    frames: number;
+    perspectives: {
+        view: string;
+        point: [number, number, number];
+    }[];
+    count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};

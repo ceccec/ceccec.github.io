@@ -2931,7 +2931,6 @@ export const CRACK_CHOKEPOINTS = [
   'src/quantum/science/index.ts',
   'src/fire/plasma/ball/index.ts',
   'src/thunder/movie/movievars/index.ts',
-  'src/thunder/movie/glass/index.ts',
 ] as const
 
 export type CrackOffender = { file: string; literal: string; count: number }

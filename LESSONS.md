@@ -1,6 +1,6 @@
 # Lessons — what the tree has learned
 
-Counted on every run from 243 sources: **164 corrections** this repository recorded about itself, in the comments
+Counted on every run from 234 sources: **164 corrections** this repository recorded about itself, in the comments
 of the files where each one happened. A comment block counts once if it records a correction ("this read …", "it returned …",
 "was …") and is classed by what went wrong. Nobody wrote this list; it is counted, by scripts/verify/lessons.ts.
 

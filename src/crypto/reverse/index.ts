@@ -34,7 +34,7 @@ import { multiplicativeOrder } from '../../0/index.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { trinityKey, derivePublicKey, foldPair, toUuid, merkleFold, gcd, gcdBigInt, floor, ceil, sqrt, min, prng, log } from '../../0/index.ts'
-import { runProofExit } from '../../quantum/millennium/index.ts'
+import { runProofExit } from '../../quantum/index.ts'
 
 // findOrder WAS DEFINED HERE, AND TWICE MORE. Byte-identical in crypto/reverse, quantum and
 // quantum/solver (dryDupe measured all three), each an r-loop recomputing a^r from 1 every

@@ -2,9 +2,9 @@ import type { MindMatrix } from '../../types/index.ts';
 import { completeDoubleTorus, doubleTorusFold, quantumDoubleTorus, startIChingDoubleTorus, torusBreathe } from '../../mountain/topology/index.ts';
 import { developmentIsFusionReactor, endlessFusion, fuseDedupeSplitReconstruction, fuseScreenToMovieOfMovies, fusionMovieComputes, fusionResearchedInWaves, publicApiFusion, socialFusion, travelFusion, vitepressFusion } from '../../wind/fusion/index.ts';
 import { autoMovies8k, backgroundMovie, endlessBackgroundMovie, learnFromTheMovieAllEventuallyFused } from '../../thunder/movie/canvas/index.ts';
-import { hologram, movieAllDimensionsAtOnce, threeProjectorHologram } from '../../thunder/movie/glass/index.ts';
+import { hologram, movieAllDimensionsAtOnce, threeProjectorHologram } from '../../thunder/movie/movievars/index.ts';
 import { movieFoldsLinearities, sevenSeedMovieIsRosettaDecodingSunMoonSymbols } from '../../thunder/movie/narrative/index.ts';
-import { formsEmergeInMovieOfLife, fullscreenSidebarsInMovie, movieReflectsSelf, siteIsMovieAndLibrary, tenDimensionalMovie, video64kFree, videoKeepsNativeQuality } from '../../thunder/movie/movielib/index.ts';
+import { formsEmergeInMovieOfLife, fullscreenSidebarsInMovie, movieReflectsSelf, siteIsMovieAndLibrary, tenDimensionalMovie, video64kFree, videoKeepsNativeQuality } from '../../thunder/movie/movievars/index.ts';
 import { diamondLattice, pureDiamonds } from '../../fire/diamonds/index.ts';
 import { completeCorpus, corpusCatchAllPaths, corpusRestPathRouting, diamondsStaticPagesPurged, doubleTorusCorpusRouting, computeUniversalPage, paperRoutes, paperReferenceRoutes } from '../../wind/routes/corpus/index.ts';
 export { vortexComputes, allVortexMathSaved, vortexMath, vortexPaintTiers } from '../../mountain/vortex/index.ts';
@@ -1542,7 +1542,7 @@ export declare function allDoubleTorusWavesUseTheFreeChat(matrix?: MindMatrix): 
     allWavesUseFreeChat: boolean;
     waves: {
         n: number;
-        id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+        id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
         algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
         prove: boolean;
         freeOk: boolean;
@@ -1570,7 +1570,7 @@ export declare function runAllDoubleTorusWavesUseTheFreeChatExit(root?: string, 
 /** double torus geometry — via free chat · QC upgrade wave. Pair torus/geometry. */
 export declare function doubleTorusGeometry(matrix?: MindMatrix): {
     computes: boolean;
-    id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+    id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
     algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
     freeOk: boolean;
     prove: boolean;
@@ -1583,8 +1583,8 @@ export declare function doubleTorusGeometry(matrix?: MindMatrix): {
         on: boolean;
     }[];
     root: string;
-    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/biology" | "torus/chemistry";
-    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "biology/torus" | "chemistry/torus";
+    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/chemistry" | "torus/biology";
+    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "chemistry/torus" | "biology/torus";
     cli: string;
     route: string;
     heading: string;
@@ -1594,7 +1594,7 @@ export declare function doubleTorusGeometry(matrix?: MindMatrix): {
 /** double torus algebra — via free chat · QC upgrade wave. Pair torus/algebra. */
 export declare function doubleTorusAlgebra(matrix?: MindMatrix): {
     computes: boolean;
-    id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+    id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
     algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
     freeOk: boolean;
     prove: boolean;
@@ -1607,8 +1607,8 @@ export declare function doubleTorusAlgebra(matrix?: MindMatrix): {
         on: boolean;
     }[];
     root: string;
-    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/biology" | "torus/chemistry";
-    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "biology/torus" | "chemistry/torus";
+    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/chemistry" | "torus/biology";
+    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "chemistry/torus" | "biology/torus";
     cli: string;
     route: string;
     heading: string;
@@ -1618,7 +1618,7 @@ export declare function doubleTorusAlgebra(matrix?: MindMatrix): {
 /** double torus physics — via free chat · QC upgrade wave. Pair torus/physics. */
 export declare function doubleTorusPhysics(matrix?: MindMatrix): {
     computes: boolean;
-    id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+    id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
     algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
     freeOk: boolean;
     prove: boolean;
@@ -1631,8 +1631,8 @@ export declare function doubleTorusPhysics(matrix?: MindMatrix): {
         on: boolean;
     }[];
     root: string;
-    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/biology" | "torus/chemistry";
-    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "biology/torus" | "chemistry/torus";
+    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/chemistry" | "torus/biology";
+    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "chemistry/torus" | "biology/torus";
     cli: string;
     route: string;
     heading: string;
@@ -1642,7 +1642,7 @@ export declare function doubleTorusPhysics(matrix?: MindMatrix): {
 /** double torus biology — via free chat · QC upgrade wave. Pair torus/biology. */
 export declare function doubleTorusBiology(matrix?: MindMatrix): {
     computes: boolean;
-    id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+    id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
     algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
     freeOk: boolean;
     prove: boolean;
@@ -1655,8 +1655,8 @@ export declare function doubleTorusBiology(matrix?: MindMatrix): {
         on: boolean;
     }[];
     root: string;
-    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/biology" | "torus/chemistry";
-    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "biology/torus" | "chemistry/torus";
+    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/chemistry" | "torus/biology";
+    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "chemistry/torus" | "biology/torus";
     cli: string;
     route: string;
     heading: string;
@@ -1666,7 +1666,7 @@ export declare function doubleTorusBiology(matrix?: MindMatrix): {
 /** double torus chemistry — via free chat · QC upgrade wave. Pair torus/chemistry. */
 export declare function doubleTorusChemistry(matrix?: MindMatrix): {
     computes: boolean;
-    id: "geometry" | "star" | "physics" | "algebra" | "biology" | "chemistry";
+    id: "geometry" | "star" | "physics" | "algebra" | "chemistry" | "biology";
     algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**";
     freeOk: boolean;
     prove: boolean;
@@ -1679,8 +1679,8 @@ export declare function doubleTorusChemistry(matrix?: MindMatrix): {
         on: boolean;
     }[];
     root: string;
-    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/biology" | "torus/chemistry";
-    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "biology/torus" | "chemistry/torus";
+    pair: "torus/geometry" | "torus/physics" | "torus/star" | "torus/algebra" | "torus/chemistry" | "torus/biology";
+    dualPair: "geometry/torus" | "physics/torus" | "star/torus" | "algebra/torus" | "chemistry/torus" | "biology/torus";
     cli: string;
     route: string;
     heading: string;
@@ -1793,7 +1793,7 @@ export declare function constantlyImproveShiftingNewPerspectivesNowFreeInfiniteS
     freeBits: number;
     waves: {
         n: number;
-        id: "geometry" | "ui" | "math" | "dynamics" | "data" | "earth" | "quantum" | "merkaba" | "diamonds" | "plasma" | "life" | "star" | "faces" | "physics" | "fusion" | "corpus" | "vortex" | "computer" | "movie" | "algebra" | "voice" | "lens" | "sixty-ninety" | "vite-mirror" | "biology" | "chemistry" | "topology" | "poles-v4" | "geodesy" | "10d-poles";
+        id: "geometry" | "ui" | "math" | "dynamics" | "data" | "earth" | "quantum" | "merkaba" | "diamonds" | "plasma" | "life" | "star" | "faces" | "physics" | "fusion" | "movie" | "corpus" | "vortex" | "computer" | "algebra" | "voice" | "chemistry" | "biology" | "topology" | "sixty-ninety" | "vite-mirror" | "lens" | "poles-v4" | "geodesy" | "10d-poles";
         freeOk: boolean;
         isNew: boolean;
     }[];
@@ -1954,7 +1954,7 @@ export declare function deepResearchDoubleTorusFromAnyPerspectiveInSelfReflectin
     perspectives: number;
     waves: {
         n: number;
-        id: "geometry" | "ui" | "math" | "dynamics" | "data" | "earth" | "quantum" | "merkaba" | "diamonds" | "plasma" | "life" | "star" | "faces" | "physics" | "fusion" | "corpus" | "vortex" | "computer" | "movie" | "algebra" | "voice" | "lens" | "sixty-ninety" | "vite-mirror" | "biology" | "chemistry" | "topology" | "poles-v4" | "geodesy" | "10d-poles";
+        id: "geometry" | "ui" | "math" | "dynamics" | "data" | "earth" | "quantum" | "merkaba" | "diamonds" | "plasma" | "life" | "star" | "faces" | "physics" | "fusion" | "movie" | "corpus" | "vortex" | "computer" | "algebra" | "voice" | "chemistry" | "biology" | "topology" | "sixty-ninety" | "vite-mirror" | "lens" | "poles-v4" | "geodesy" | "10d-poles";
         algebraic: "foldPair bidirectional ∧ algebraic-QC top priority" | "χ(Σ₂)=−2 ∧ asTorus(fold) ↦ genus-2 ∧ R/r sealed" | "dynamicsComputes ∧ " | "life ≡ torus-equations (χ·clock·Born·H₁)" | "chemistryToyComputes ∧ variational" | "'*' ≡ star ≡ all-researched(Σ₂) ∧ born ∈ src/quantum/**" | "χ(Σ₂)=−2 ∧ H₁(Σ₂)=ℤ⁴" | "(hemisphere,flow)∈{0,1}² ≅ V₄" | "biology ≡ life-torus (χ·clock·Born·H₁)" | "geodesy ≡ double-torus inverted" | "nav·site·mcp·multimedia ≡ faces(Σ₂)" | "UI ≡ Σ₂ (near=docs ∧ far=src ∧ χ=−2)" | "docs ≡ invert(src) ∧ UI ≡ mirror(Σ₂)" | "vortex ≡ ⟨2⟩ ⊆ (ℤ/9ℤ)*" | "math-at-all-scales ≡ math(Σ₂)" | "site ≡ movie(Σ₂)" | "plasma ≡ face(Σ₂)" | "bothEarths ∈ double-torus" | "dynamics∥geometry∥universe" | "completelyQuantum ∧ " | "Σ₂ ≡ QC ∧  ∧ classical-64bit" | "merkabas ∈ double-torus" | "torusData ≡ adapter-algebra" | "90° ∉ C₆ ∧ access=inversion" | "diamonds ∈ torus-lattice" | "corpusParams ≡ from(torus)" | "word ↦ (hue,note)" | "fusion ≡ on(torus-carrier)" | "fold ≡ near∨far-torus ∧ cracked≠close" | "4 poles × 2 dirs × 10D";
         source: string;
         neighborhood: number;

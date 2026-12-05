@@ -603,7 +603,7 @@ export declare function srcAllComputes(matrix?: MindMatrix): {
     statement: string;
     boundary: string;
 };
-export { BIRTH_LIFE_DEATH_TRIAD, birthComputes, birthLifeDeathTriadComputes } from '../../earth/life/birth/index.ts';
+export { BIRTH_LIFE_DEATH_TRIAD, birthComputes, birthLifeDeathTriadComputes } from '../../earth/life/index.ts';
 /** One gate — human as quantum computer + fusion reactor + beyond — composition capstone at call time. */
 export declare function humanAsQuantumComputerAndFusionReactorComputes(matrix?: MindMatrix): {
     computes: boolean;
@@ -1315,7 +1315,7 @@ export declare function humanAsQuantumComputerAndFusionReactorComputes(matrix?: 
             receipt: string;
             phase: "birth";
             fuse: "genesis origin creation emergence — seed unfolds to forms";
-            mount: "src/earth/life/birth";
+            mount: "src/earth/life";
         } | {
             receipt: string;
             phase: "life";

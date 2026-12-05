@@ -7,7 +7,7 @@ import * as __ns_up_up_thunder_waves from '../../../thunder/waves/index.ts'
 import * as __ns_up_up_mountain_seals from '../../../mountain/seals/index.ts'
 import * as __ns_up_up_stack_overflow from '../../../water/stack/index.ts'
 import * as __ns_up_up_life from '../../../earth/life/index.ts'
-import * as __ns_up_up_thunder_movie_movielib from '../../../thunder/movie/movielib/index.ts'
+import * as __ns_up_up_thunder_movie_movielib from '../../../thunder/movie/movievars/index.ts'
 import * as __ns_up_up_earth_world from '../../../earth/world/index.ts'
 import * as __ns_up_up_learning from '../../../learning/index.ts'
 import * as __ns_registry from '../../../4/6/index.ts' // call-time (cycle-safe): the quantum-navigation superposition

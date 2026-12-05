@@ -10,7 +10,7 @@ import * as __ns_up_up_pair_enforcement from '../../pair/enforcement/index.ts'
 import * as __ns_up_up_astronomy from '../../heaven/sky/astronomy/index.ts'
 import * as __ns_up_up_lake_music from '../../music/index.ts'
 import * as __ns_up_science from '../science/index.ts'
-import * as __ns_up_up_thunder_movie_movielib from '../../thunder/movie/movielib/index.ts'
+import * as __ns_up_up_thunder_movie_movielib from '../../thunder/movie/movievars/index.ts'
 import { amplitudeAmplificationAndQuantumCounting } from '../../2/8/index.ts'
 import type { MindMatrix } from '../../types/index.ts'
 import { buildMatrix } from '../../heaven/compute/index.ts'
@@ -187,7 +187,7 @@ export function quantumDynamicsResearch(matrix: MindMatrix = buildMatrix()) {
           { key: 'classical-distribution', value: '12 probabilistic · 3 dynamical · 2 network · 1 quantum', source: 'fire/physics · decodedAreasAreMostlyClassical' },
           { key: 'domain-families', value: domains.homed ? `${domains.families.length} families · ${domains.covered} domains` : 'partial', source: 'fire/physics · everyDecodedDomainHasASimulator' },
           { key: 'vortex-lattice', value: vortexGate.computes ? '1-2-4-8-7-5·3-6-9 sealed' : 'partial', source: 'vortex/math · vortexComputes' },
-          { key: 'ten-d-movie', value: '4 homology loops + 6 cross-fold axes — animation dynamics', source: 'thunder/movie/movielib · tenDimensionalMovie' },
+          { key: 'ten-d-movie', value: '4 homology loops + 6 cross-fold axes — animation dynamics', source: 'thunder/movie/movievars · tenDimensionalMovie' },
         ] },
       {
         id: 'honest-boundary',

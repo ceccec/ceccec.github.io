@@ -3013,7 +3013,7 @@ export declare function domainProofPanelComputes(matrix?: MindMatrix, at?: numbe
         id: string;
         slug: string;
         title: string;
-        kind: "society" | "rosetta" | "efficiency" | "honesty" | "collider" | "millennium" | "science-trinity" | "encryption" | "hd-structure" | "calendar";
+        kind: "society" | "efficiency" | "rosetta" | "honesty" | "millennium" | "collider" | "science-trinity" | "encryption" | "hd-structure" | "calendar";
         status: DomainProofStatusFacet;
         route: string;
         formula: string;
@@ -3184,7 +3184,7 @@ export declare function algebraicTheoremPaperMustContain(matrix?: MindMatrix, at
     optional: readonly ["corollaries"];
     template: AlgebraicPaperSections;
     scores: readonly AlgebraicPaperSectionScore[];
-    missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "definitions" | "abstract")[];
+    missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "abstract" | "definitions")[];
     incompleteIfMissingRequired: true;
     facets: ({
         receipt: string;
@@ -3212,7 +3212,7 @@ export declare function algebraicTheoremPaperComplete(paperId: string, matrix?: 
     kind: "unknown" | "corpus-paper" | "domain-proof";
     sections: AlgebraicPaperSections;
     scores: readonly AlgebraicPaperSectionScore[];
-    missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "definitions" | "abstract")[];
+    missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "abstract" | "definitions")[];
     facets: ({
         receipt: string;
         facet: string;
@@ -3349,7 +3349,7 @@ export declare function theoremGapsFilledInWaves(matrix?: MindMatrix, at?: numbe
     samples: {
         id: "p001" | "ancient-calendars" | "secp256k1-field-prime" | "plasma-thunder-phenomena";
         complete: boolean;
-        missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "definitions" | "abstract")[];
+        missing: readonly ("statement" | "title" | "references" | "theorems" | "proofs" | "status" | "formulas" | "abstract" | "definitions")[];
         root: string;
     }[];
     papersFill: {
@@ -43485,9 +43485,9 @@ export declare function getAnalystTrinityCurriculum(matrix?: MindMatrix): {
     computes: boolean;
     rows: {
         id: "collide" | "analyse" | "realise";
-        fold: "realiseSessionQuantumMeaning" | "trainQuantumTeamsCollideBecomeWavesObserveManifest" | "analyseFaceOfAnalystTrinity";
+        fold: "realiseSessionQuantumMeaning" | "analyseFaceOfAnalystTrinity" | "trainQuantumTeamsCollideBecomeWavesObserveManifest";
         home: "src/research" | "src/thunder/waves" | "src/quantum/apps";
-        pair: "team/collide" | "realise/meaning" | "analyse/realise";
+        pair: "team/collide" | "analyse/realise" | "realise/meaning";
         ray: number;
         cli: string;
         address: string;
@@ -43513,8 +43513,8 @@ export declare function validateQuantumAnalystTrain(matrix?: MindMatrix, at?: nu
     computes: boolean;
     runs: {
         module: "collide" | "analyse" | "realise";
-        fold: "realiseSessionQuantumMeaning" | "trainQuantumTeamsCollideBecomeWavesObserveManifest" | "analyseFaceOfAnalystTrinity";
-        pair: "team/collide" | "realise/meaning" | "analyse/realise";
+        fold: "realiseSessionQuantumMeaning" | "analyseFaceOfAnalystTrinity" | "trainQuantumTeamsCollideBecomeWavesObserveManifest";
+        pair: "team/collide" | "analyse/realise" | "realise/meaning";
         ray: number;
         ok: boolean;
         receipt: string;
@@ -43558,9 +43558,9 @@ export declare function trainTrinitiesOfAnalystsToAnalyseAndRealise(matrix?: Min
         computes: boolean;
         rows: {
             id: "collide" | "analyse" | "realise";
-            fold: "realiseSessionQuantumMeaning" | "trainQuantumTeamsCollideBecomeWavesObserveManifest" | "analyseFaceOfAnalystTrinity";
+            fold: "realiseSessionQuantumMeaning" | "analyseFaceOfAnalystTrinity" | "trainQuantumTeamsCollideBecomeWavesObserveManifest";
             home: "src/research" | "src/thunder/waves" | "src/quantum/apps";
-            pair: "team/collide" | "realise/meaning" | "analyse/realise";
+            pair: "team/collide" | "analyse/realise" | "realise/meaning";
             ray: number;
             cli: string;
             address: string;
@@ -43583,8 +43583,8 @@ export declare function trainTrinitiesOfAnalystsToAnalyseAndRealise(matrix?: Min
         computes: boolean;
         runs: {
             module: "collide" | "analyse" | "realise";
-            fold: "realiseSessionQuantumMeaning" | "trainQuantumTeamsCollideBecomeWavesObserveManifest" | "analyseFaceOfAnalystTrinity";
-            pair: "team/collide" | "realise/meaning" | "analyse/realise";
+            fold: "realiseSessionQuantumMeaning" | "analyseFaceOfAnalystTrinity" | "trainQuantumTeamsCollideBecomeWavesObserveManifest";
+            pair: "team/collide" | "analyse/realise" | "realise/meaning";
             ray: number;
             ok: boolean;
             receipt: string;
@@ -45982,7 +45982,7 @@ export declare function getGeodesyCurriculum(matrix?: MindMatrix): {
         id: "obliquity-epoch" | "great-circle" | "initial-bearing" | "mean-ellipsoid" | "torus-invert";
         fold: "EARTH_RADIUS_KM" | "greatCircleKm" | "initialBearing" | "obliquityAtEpoch" | "geodesyDecodedIsDoubleTorusInverted";
         home: "src/5/5" | "src/research" | "src/3/7" | "src/6/4";
-        pair: "geo/train" | "geo/torus";
+        pair: "geo/torus" | "geo/train";
         ray: number;
         cli: string;
         address: string;
@@ -46007,7 +46007,7 @@ export declare function validateQuantumGeodesyTrain(matrix?: MindMatrix, at?: nu
     runs: {
         module: "obliquity-epoch" | "great-circle" | "initial-bearing" | "mean-ellipsoid" | "torus-invert";
         fold: "EARTH_RADIUS_KM" | "greatCircleKm" | "initialBearing" | "obliquityAtEpoch" | "geodesyDecodedIsDoubleTorusInverted";
-        pair: "geo/train" | "geo/torus";
+        pair: "geo/torus" | "geo/train";
         ray: number;
         ok: boolean;
         receipt: string;
@@ -46069,7 +46069,7 @@ export declare function trainGeodesyAsQuantumWave(matrix?: MindMatrix, at?: numb
             id: "obliquity-epoch" | "great-circle" | "initial-bearing" | "mean-ellipsoid" | "torus-invert";
             fold: "EARTH_RADIUS_KM" | "greatCircleKm" | "initialBearing" | "obliquityAtEpoch" | "geodesyDecodedIsDoubleTorusInverted";
             home: "src/5/5" | "src/research" | "src/3/7" | "src/6/4";
-            pair: "geo/train" | "geo/torus";
+            pair: "geo/torus" | "geo/train";
             ray: number;
             cli: string;
             address: string;
@@ -46093,7 +46093,7 @@ export declare function trainGeodesyAsQuantumWave(matrix?: MindMatrix, at?: numb
         runs: {
             module: "obliquity-epoch" | "great-circle" | "initial-bearing" | "mean-ellipsoid" | "torus-invert";
             fold: "EARTH_RADIUS_KM" | "greatCircleKm" | "initialBearing" | "obliquityAtEpoch" | "geodesyDecodedIsDoubleTorusInverted";
-            pair: "geo/train" | "geo/torus";
+            pair: "geo/torus" | "geo/train";
             ray: number;
             ok: boolean;
             receipt: string;

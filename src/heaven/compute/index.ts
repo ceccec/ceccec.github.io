@@ -54,7 +54,7 @@ import { fThetaPhiXyzDigitNIsTheInversePair } from '../../mountain/vortex/index.
 import type { RosettaComputationType } from '../../water/digit/index.ts'
 import { complete, continueSameNext, diamondCompleteness, hexagramQubitVectorIsomorphismOnly, imagineTheRest, onlyIndexFilesAndGeneratedRemain, path, resonanceCatchGapsViolations } from '../../quantum/heaven/mind/index.ts'
 
-import { holographicFractalArchitecture } from '../../thunder/movie/glass/index.ts'
+import { holographicFractalArchitecture } from '../../thunder/movie/movievars/index.ts'
 
 function lazyHolographicFractalArchitecture(matrix: MindMatrix) {
   return holographicFractalArchitecture(matrix)

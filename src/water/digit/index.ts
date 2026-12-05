@@ -25,7 +25,7 @@ import { allPossibleDomains } from '../../thunder/decode/index.ts'
 import { crossAudit } from '../../clean/index.ts'
 import { SIX_BY_SEVEN } from '../../quantum/heaven/library/index.ts'
 import { PI_TRAIN_DIGITS, analogNoGapsNoLeak, computePiDigits, conceptCommands, doubleTorusFold, homology, path, piNotHarmonic, theWhole } from '../../quantum/heaven/mind/index.ts'
-import { movieAllDimensionsAtOnce } from '../../thunder/movie/glass/index.ts'
+import { movieAllDimensionsAtOnce } from '../../thunder/movie/movievars/index.ts'
 import { MISSION_COMMANDS, agentSubmissionProtocol, foldQuantumCommandPairs, QUANTUM_COMMAND_PAIR_IDS } from '../../pair/enforcement/index.ts'
 import { GOLDEN_ANGLE_RAD, PHI, TAU, earned } from '../../3/7/index.ts'
 

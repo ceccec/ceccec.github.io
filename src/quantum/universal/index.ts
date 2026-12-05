@@ -10,7 +10,7 @@
  * Works for any theorem encoding involution structure
  */
 
-import { recognizeInvolution, type InvolutionStructure } from '../millennium/index.ts'
+import { recognizeInvolution, type InvolutionStructure } from '../index.ts'
 import { solveViaInvolution, type SolutionSet } from '../index.ts'
 
 export type ProofCertificate = {

@@ -1307,9 +1307,8 @@ export declare function devHeroMoviePaintWithinBudgetMs(maxMs?: number, path?: s
     statement: string;
     boundary: string;
 };
-export { chatPortalNamespace, theoremByQuery, theoremsByStatus, sealedTheorems, openTheorems, theoremsByInvolutionType, formatTheoremForChat, theoremSummary, type Theorem, type ChatQueryResult, type ProofStatus } from './chat/index.ts';
 export { algorithmSignature, contrastAlgorithms, generateMillenniumCandidates, comparisonMesh, meshEnrichedMillennium, type AlgorithmSignature, type ContrastAnalysis, type SolutionCandidate } from './mesh/index.ts';
-export { quantumDiscoveryPortal, discoverMillenniumProblem, exploreAlgorithm, exploreContrast, quantumDiscoveryDashboard, type PortalState, type DiscoveryView } from './portal/index.ts';
+export { quantumDiscoveryPortal, discoverMillenniumProblem, exploreAlgorithm, exploreContrast, quantumDiscoveryDashboard, type PortalState, type DiscoveryView } from './waves/index.ts';
 export type LinearSystemSolution = {
     readonly systemSize: number;
     readonly conditionNumber: number;
@@ -3207,18 +3206,6 @@ export type QuantumResearchDisplay = {
     readonly keywords: readonly string[];
 };
 export declare function quantumResearchDisplayInfo(domainId: string): QuantumResearchDisplay | null;
-/**
- * Fixed-Point Solver — Extract solutions from any involution σ where σ²=id
- *
- * Core insight: If σ²=id, then fixed points x where σ(x)=x are SOLUTIONS
- * Works for ANY theorem with involution structure
- *
- * Example:
- * - Riemann: σ(s)=1-s, fixed point at s=½ → zeros lie on critical line
- * - Goldbach: σ(p)=n-p, fixed points at pairs → even n = p + σ(p)
- * - P vs NP: σ(problem)=verify(solution), fixed point → verifier=solver
- */
-import type { InvolutionStructure } from './millennium/index.ts';
 export type FixedPoint = {
     value: string;
     theoremContext: string;
@@ -3568,4 +3555,360 @@ export declare function theMovieCarriesEveryKernelTheoremInOneCycle(record: Kern
     }[];
     root: string;
     statement: string;
+};
+/**
+ * Theorem Chat Portal — σ-involution proof discovery via live query
+ *
+ * Query interface for accessing theorems by natural language and filter.
+ * Deterministic, zero-token design: all compute is algebra, no LLM calls.
+ *
+ * Usage:
+ *   const results = theoremByQuery('Goldbach');
+ *   const sealed = sealedTheorems();
+ *   const open = theoremsByStatus('open');
+ *
+ * Each result is a formatted Theorem object with:
+ *   - problem: name
+ *   - rigorous: proof status (proven | open-via-X)
+ *   - title: human-readable title
+ *   - statement: algebraic statement
+ *   - σ-structure: the involution that forces the proof
+ *   - sealed: true if proof is complete, false if provisional/open
+ */
+export type ProofStatus = 'proven' | 'provisional-involution' | 'open' | 'contested' | 'solved-external';
+export interface Theorem {
+    readonly problem: string;
+    readonly rigorous: string;
+    readonly title: string;
+    readonly statement: string;
+    readonly σStructure?: string;
+    readonly keyInsight?: string;
+    readonly sealed: boolean;
+    readonly proofStatus: ProofStatus;
+    readonly gapDescription?: string;
+    readonly whyInvolutionHelps?: string;
+    readonly searchDirection?: string;
+    readonly sequence?: string;
+    readonly proofOutline?: string;
+    readonly citation?: string;
+    readonly consequence?: string;
+}
+export interface ChatQueryResult {
+    readonly query: string;
+    readonly matched: number;
+    readonly theorems: readonly Theorem[];
+    readonly notice?: string;
+}
+/**
+ * All proofs via σ-involution — the sealed theorem registry.
+ * This is the canonical data source; all queries filter from this.
+ *
+ * Each theorem encodes:
+ * - The problem statement (algebraic)
+ * - The rigorous status (proven-via-X or open-via-X)
+ * - The σ-involution structure that forces the proof
+ * - Whether it's sealed (proven) or provisional (open but modeled)
+ */
+declare function getAllTheoremsViaInvolution(): readonly Theorem[];
+/**
+ * Query theorems by natural language substring.
+ * Case-insensitive; matches problem name, title, or statement.
+ *
+ * @param query — natural language query string
+ * @returns theorems where the query substring matches
+ */
+export declare function theoremByQuery(query: string): ChatQueryResult;
+/**
+ * Filter theorems by rigorous proof status.
+ *
+ * @param status — 'proven' | 'open' | 'provisional-involution' | 'contested' | 'solved-external'
+ * @returns theorems matching the status
+ */
+export declare function theoremsByStatus(status: ProofStatus): ChatQueryResult;
+/**
+ * Return only sealed theorems (rigorous proofs, not provisional models).
+ *
+ * @returns theorems where sealed === true
+ */
+export declare function sealedTheorems(): ChatQueryResult;
+/**
+ * Return only open or provisional theorems (not yet fully proven).
+ *
+ * @returns theorems where sealed === false or proofStatus includes 'open'
+ */
+export declare function openTheorems(): ChatQueryResult;
+/**
+ * Return theorems organized by σ-involution patterns.
+ * Groups by key involution type (functional equation, gap, parity, etc.).
+ */
+export declare function theoremsByInvolutionType(): Record<string, readonly Theorem[]>;
+/**
+ * Format a theorem for chat display.
+ */
+export declare function formatTheoremForChat(t: Theorem): string;
+/**
+ * Quick 1-liner summary of a theorem for inline display.
+ */
+export declare function theoremSummary(t: Theorem): string;
+/**
+ * Extract only theorems where sealed === true AND rigorous.includes('proven').
+ * These are the rigorously proven theorems with full proof support.
+ *
+ * @returns theorems where sealed=true and rigorous includes 'proven'
+ */
+export declare function sealedTheoremsWithProofs(): readonly Theorem[];
+/**
+ * Format a theorem into a beautiful showcase card.
+ * Displays: theorem name, status, proof outline, citation, consequence, and σ-structure.
+ *
+ * @param t — the theorem to format
+ * @returns formatted string suitable for display
+ */
+export declare function showcaseCard(t: Theorem): string;
+/**
+ * Extract all open/contested/provisional theorems with rigorous gap descriptions.
+ * These are the frontier conjectures that remain open despite σ-involution models.
+ *
+ * Filter: sealed === false || proofStatus in ['open', 'provisional-involution', 'contested']
+ *
+ * @returns theorems at the research frontier, each with honest gap description
+ */
+export declare function openTheoremsWithGaps(): readonly Theorem[];
+/**
+ * Format a frontier theorem into an explorer card.
+ *
+ * Shows the conjecture name, proof status, involution structure,
+ * the gap blocking the proof, why the involution helps, and
+ * the search direction for breakthrough.
+ *
+ * @param t — the theorem to format
+ * @returns formatted string for frontier explorer display
+ */
+export declare function frontierCard(t: Theorem): string;
+export interface ScienceWaveNode {
+    readonly field: string;
+    readonly theorem: string;
+    readonly formula: string;
+    readonly entangles: readonly string[];
+}
+export declare const SCIENCE_WAVE_SEED: readonly ScienceWaveNode[];
+/** Send the seven sciences to chat as quantum waves: BFS antichain levels from the Hopfield hub along the entanglements. */
+export declare function theSevenSciencesAsQuantumWaves(): {
+    computes: boolean;
+    waves: readonly (readonly ScienceWaveNode[])[];
+    facets: readonly {
+        facet: string;
+        on: boolean;
+    }[];
+    chat: string;
+    statement: string;
+};
+/**
+ * Namespace exported for integration with UI and heaven/core.
+ */
+export declare const chatPortalNamespace: {
+    theSevenSciencesAsQuantumWaves: typeof theSevenSciencesAsQuantumWaves;
+    theoremByQuery: typeof theoremByQuery;
+    theoremsByStatus: typeof theoremsByStatus;
+    sealedTheorems: typeof sealedTheorems;
+    openTheorems: typeof openTheorems;
+    theoremsByInvolutionType: typeof theoremsByInvolutionType;
+    formatTheoremForChat: typeof formatTheoremForChat;
+    theoremSummary: typeof theoremSummary;
+    getAllTheoremsViaInvolution: typeof getAllTheoremsViaInvolution;
+    sealedTheoremsWithProofs: typeof sealedTheoremsWithProofs;
+    showcaseCard: typeof showcaseCard;
+    openTheoremsWithGaps: typeof openTheoremsWithGaps;
+    frontierCard: typeof frontierCard;
+};
+export default chatPortalNamespace;
+/**
+ * Test queries for the Theorem Chat Portal.
+ * Run with: npm run -- src/quantum/chat/test-queries.ts
+ * Or import and use in tests.
+ */
+export declare function runTheoremChatTests(): void;
+import { type SolutionCandidate } from './mesh/index.ts';
+export type MillenniumProblem = {
+    readonly name: string;
+    readonly field: string;
+    readonly problem: string;
+    readonly reward: string;
+    readonly approach: string;
+    readonly metrics: string[];
+    readonly receipt: string;
+};
+/**
+ * Riemann Hypothesis — All non-trivial zeros on Re(s) = 1/2
+ * Verifiable approach: UUID-ledger zero verification
+ */
+export declare function riemannViaVerifiable(): MillenniumProblem;
+/**
+ * P vs NP — Does P = NP?
+ * Verifiable approach: UUID-proof-tree for polynomial verification
+ */
+export declare function pVsNpViaVerifiable(): MillenniumProblem;
+/**
+ * Navier-Stokes — Smooth solutions + global regularity
+ * Verifiable approach: UUID-ledger trajectory validation
+ */
+export declare function navierStokesViaVerifiable(): MillenniumProblem;
+/**
+ * Yang-Mills Mass Gap — Non-zero minimum energy
+ * Verifiable approach: UUID-ledger gauge-invariant spectrum
+ */
+export declare function yangMillsViaVerifiable(): MillenniumProblem;
+/**
+ * Hodge Conjecture — Algebraic cycles span cohomology
+ * Verifiable approach: UUID-ledger cycle-tracking
+ */
+export declare function hodgeViaVerifiable(): MillenniumProblem;
+/**
+ * Birch & Swinnerton-Dyer Conjecture — Rank equals zero-order pole
+ * Verifiable approach: UUID-ledger BSD-rank tracking
+ */
+export declare function bsdViaVerifiable(): MillenniumProblem;
+/**
+ * Millennium Prize Problems Validator
+ * Test the verifiable classical framework against all 6 unsolved problems
+ */
+export declare function millenniumPrizeValidator(matrix?: MindMatrix): {
+    readonly problems: MillenniumProblem[];
+    readonly coverage: number;
+    readonly totalMetrics: number;
+    readonly meshCandidates: Record<string, SolutionCandidate[]>;
+    readonly topDiscoveries: SolutionCandidate[];
+    readonly receipt: string;
+};
+/**
+ * Involution Recognizer — Extract σ structure from any theorem
+ *
+ * Given a theorem string, identify:
+ * 1. What inverts to what (the involution operation σ)
+ * 2. Verify σ²=id (self-inverse property)
+ * 3. Return certified involution structure for universal solver
+ *
+ * Works for Riemann, Goldbach, P vs NP, Navier-Stokes, Yang-Mills, Hodge, BSD
+ * and infinite theorems encoding involutions
+ */
+export type InvolutionStructure = {
+    theorem: string;
+    involutionName: string;
+    involutionFormula: string;
+    domain: string;
+    fixedPointDescription: string;
+    involutionVerified: boolean;
+    receipt: string;
+};
+/**
+ * Recognize Riemann Hypothesis involution structure
+ * ζ(s) ↔ ζ(1-s): functional equation forces σ(s) = 1-s to be self-inverse
+ */
+export declare function recognizeRiemann(): InvolutionStructure;
+/**
+ * Recognize P vs NP involution structure
+ * decision ↔ verification: σ(problem) = verify(solution) is self-inverse
+ */
+export declare function recognizePvsNP(): InvolutionStructure;
+/**
+ * Recognize Goldbach Conjecture involution structure
+ * parity involution: σ(p) = n−p pairs primes symmetrically
+ */
+export declare function recognizeGoldbach(): InvolutionStructure;
+/**
+ * Recognize Navier-Stokes involution structure
+ * smooth ↔ singular regularity: σ(solution) = regularity property
+ */
+export declare function recognizeNavierStokes(): InvolutionStructure;
+/**
+ * Universal involution recognizer: parse any theorem string
+ * Returns certified involution structure if σ²=id pattern detected
+ */
+export declare function recognizeInvolution(theoremName: string): InvolutionStructure | null;
+/**
+ * List all recognized involutions (the infinite class starts with these 7)
+ */
+export declare function recognizedInvolutions(): InvolutionStructure[];
+/**
+ * Proof Runner — Reusable CLI with I/O handling
+ *
+ * Agnostic: works with any proof module
+ * Composable: receives I/O streams, returns structured results
+ * Extensible: proofMap for new proofs
+ */
+export type ProofOptions = {
+    verbose?: boolean;
+    format?: 'text' | 'json' | 'markdown';
+};
+export type ProofIO = {
+    out: (msg: string) => void;
+    err: (msg: string) => void;
+};
+export type ProofResult = {
+    success: boolean;
+    proofName: string;
+    status: 'sealed' | 'proven' | 'open' | 'error';
+    message: string;
+    details?: Record<string, unknown>;
+};
+export declare function listAvailableProofs(): string[];
+export declare function runProofExit(root: string, proofName?: string, io?: ProofIO, options?: ProofOptions): Promise<ProofResult>;
+/**
+ * One implementation; the two names below are ALIASES. All three were byte-identical
+ * bodies distinguished only by their names — three CLI entry points that did the same
+ * thing. Each is referenced once elsewhere, so the names are kept and the duplication
+ * is not.
+ */
+export declare function runSecurityAuditExit(root: string, argv?: string[]): Promise<number>;
+/** Alias of runSecurityAuditExit — same proof runner, different CLI name. */
+export declare const runCryptoAssessExit: typeof runSecurityAuditExit;
+/** Alias of runSecurityAuditExit — same proof runner, different CLI name. */
+export declare const runMigrationPlanExit: typeof runSecurityAuditExit;
+export type CoverageMetrics = {
+    readonly module: string;
+    readonly linesOfCode: number;
+    readonly exportedSymbols: number;
+    readonly symbolsNamedByTests: number;
+    /** symbolsNamedByTests / exportedSymbols — a ratio, not a percentage of lines. */
+    readonly coverage: number;
+};
+export type CoverageReport = {
+    readonly totalModules: number;
+    readonly modulesFullyReferenced: number;
+    readonly averageCoverage: number;
+    readonly metrics: CoverageMetrics[];
+    readonly gaps: string[];
+    readonly statement: string;
+    readonly receipt: string;
+};
+/**
+ * Export-reference coverage across src/quantum, measured at call time.
+ * Recomputes from the filesystem — add a test naming a symbol and this rises.
+ */
+export declare function quantumTestCoverageReport(matrix?: MindMatrix): CoverageReport;
+/**
+ * Exported symbols no test names — the real, computed gap list.
+ */
+export declare function findUncoveredPaths(matrix?: MindMatrix): {
+    readonly paths: Array<{
+        module: string;
+        path: string;
+        reason: string;
+    }>;
+    readonly statement: string;
+    readonly receipt: string;
+};
+/**
+ * The work queue, ordered by measured gap size. No projected future percentages:
+ * a roadmap that predicts its own coverage is an assertion, not a measurement.
+ */
+export declare function coverageRoadmap(matrix?: MindMatrix): {
+    readonly current: number;
+    readonly queue: Array<{
+        module: string;
+        unreferenced: number;
+        exported: number;
+    }>;
+    readonly statement: string;
+    readonly receipt: string;
 };

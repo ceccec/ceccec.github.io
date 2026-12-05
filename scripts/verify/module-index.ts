@@ -25,11 +25,9 @@ import * as m20 from '../../src/crypto'
 import * as m21 from '../../src/crypto/reverse'
 import * as m22 from '../../src/earth/architecture'
 import * as m23 from '../../src/earth/civilisation'
-import * as m24 from '../../src/earth/death'
 import * as m25 from '../../src/earth/governance'
 import * as m26 from '../../src/earth/iching'
 import * as m27 from '../../src/earth'
-import * as m28 from '../../src/earth/life/birth'
 import * as m29 from '../../src/earth/life'
 import * as m30 from '../../src/earth/nature'
 import * as m31 from '../../src/earth/world'
@@ -69,12 +67,10 @@ import * as m70 from '../../src/pair/enforcement/ops'
 import * as m71 from '../../src/pair/enforcement/script/cli/bootstrap'
 import * as m72 from '../../src/pair/enforcement/script/shell'
 import * as m73 from '../../src/pair/enforcement/trinity/weave'
-import * as m74 from '../../src/pair/exact/proof'
 import * as m75 from '../../src/pair/formal/proofs'
 import * as m76 from '../../src/pair/intelligence/harmonisation'
 import * as m78 from '../../src/pair/quantum/hardware'
 import * as m81 from '../../src/quantum/apps'
-import * as m83 from '../../src/quantum/chat'
 import * as m84 from '../../src/quantum/computer'
 import * as m85 from '../../src/quantum/dynamics'
 import * as m89 from '../../src/quantum/fire/experiments'
@@ -84,15 +80,12 @@ import * as m94 from '../../src/quantum/heaven/mind'
 import * as m95 from '../../src/quantum/icons'
 import * as m96 from '../../src/quantum'
 import * as m99 from '../../src/quantum/mesh'
-import * as m100 from '../../src/quantum/millennium'
 import * as m102 from '../../src/quantum/mountain/dimensions'
 import * as m103 from '../../src/quantum/os'
-import * as m104 from '../../src/quantum/portal'
 import * as m106 from '../../src/quantum/science'
 import * as m107 from '../../src/quantum/solution/cli'
 import * as m109 from '../../src/quantum/solver'
 import * as m110 from '../../src/quantum/spirit'
-import * as m111 from '../../src/quantum/testing/coverage'
 import * as m112 from '../../src/quantum/testing'
 import * as m113 from '../../src/quantum/universal'
 import * as m114 from '../../src/quantum/voice'
@@ -103,8 +96,6 @@ import * as m118 from '../../src/stats'
 import * as m119 from '../../src/thunder/commands'
 import * as m120 from '../../src/thunder/decode'
 import * as m121 from '../../src/thunder/movie/canvas'
-import * as m122 from '../../src/thunder/movie/glass'
-import * as m123 from '../../src/thunder/movie/movielib'
 import * as m124 from '../../src/thunder/movie/movievars'
 import * as m125 from '../../src/thunder/movie/narrative'
 import * as m126 from '../../src/thunder/resonance'
@@ -153,11 +144,9 @@ export const MODULES: ReadonlyArray<readonly [string, Record<string, unknown>]> 
   ['src/crypto/reverse/index.ts', m21 as unknown as Record<string, unknown>],
   ['src/earth/architecture/index.ts', m22 as unknown as Record<string, unknown>],
   ['src/earth/civilisation/index.ts', m23 as unknown as Record<string, unknown>],
-  ['src/earth/death/index.ts', m24 as unknown as Record<string, unknown>],
   ['src/earth/governance/index.ts', m25 as unknown as Record<string, unknown>],
   ['src/earth/iching/index.ts', m26 as unknown as Record<string, unknown>],
   ['src/earth/index.ts', m27 as unknown as Record<string, unknown>],
-  ['src/earth/life/birth/index.ts', m28 as unknown as Record<string, unknown>],
   ['src/earth/life/index.ts', m29 as unknown as Record<string, unknown>],
   ['src/earth/nature/index.ts', m30 as unknown as Record<string, unknown>],
   ['src/earth/world/index.ts', m31 as unknown as Record<string, unknown>],
@@ -197,12 +186,10 @@ export const MODULES: ReadonlyArray<readonly [string, Record<string, unknown>]> 
   ['src/pair/enforcement/script/cli/bootstrap/index.ts', m71 as unknown as Record<string, unknown>],
   ['src/pair/enforcement/script/shell/index.ts', m72 as unknown as Record<string, unknown>],
   ['src/pair/enforcement/trinity/weave/index.ts', m73 as unknown as Record<string, unknown>],
-  ['src/pair/exact/proof/index.ts', m74 as unknown as Record<string, unknown>],
   ['src/pair/formal/proofs/index.ts', m75 as unknown as Record<string, unknown>],
   ['src/pair/intelligence/harmonisation/index.ts', m76 as unknown as Record<string, unknown>],
   ['src/pair/quantum/hardware/index.ts', m78 as unknown as Record<string, unknown>],
   ['src/quantum/apps/index.ts', m81 as unknown as Record<string, unknown>],
-  ['src/quantum/chat/index.ts', m83 as unknown as Record<string, unknown>],
   ['src/quantum/computer/index.ts', m84 as unknown as Record<string, unknown>],
   ['src/quantum/dynamics/index.ts', m85 as unknown as Record<string, unknown>],
   ['src/quantum/fire/experiments/index.ts', m89 as unknown as Record<string, unknown>],
@@ -212,15 +199,12 @@ export const MODULES: ReadonlyArray<readonly [string, Record<string, unknown>]> 
   ['src/quantum/icons/index.ts', m95 as unknown as Record<string, unknown>],
   ['src/quantum/index.ts', m96 as unknown as Record<string, unknown>],
   ['src/quantum/mesh/index.ts', m99 as unknown as Record<string, unknown>],
-  ['src/quantum/millennium/index.ts', m100 as unknown as Record<string, unknown>],
   ['src/quantum/mountain/dimensions/index.ts', m102 as unknown as Record<string, unknown>],
   ['src/quantum/os/index.ts', m103 as unknown as Record<string, unknown>],
-  ['src/quantum/portal/index.ts', m104 as unknown as Record<string, unknown>],
   ['src/quantum/science/index.ts', m106 as unknown as Record<string, unknown>],
   ['src/quantum/solution/cli/index.ts', m107 as unknown as Record<string, unknown>],
   ['src/quantum/solver/index.ts', m109 as unknown as Record<string, unknown>],
   ['src/quantum/spirit/index.ts', m110 as unknown as Record<string, unknown>],
-  ['src/quantum/testing/coverage/index.ts', m111 as unknown as Record<string, unknown>],
   ['src/quantum/testing/index.ts', m112 as unknown as Record<string, unknown>],
   ['src/quantum/universal/index.ts', m113 as unknown as Record<string, unknown>],
   ['src/quantum/voice/index.ts', m114 as unknown as Record<string, unknown>],
@@ -231,8 +215,6 @@ export const MODULES: ReadonlyArray<readonly [string, Record<string, unknown>]> 
   ['src/thunder/commands/index.ts', m119 as unknown as Record<string, unknown>],
   ['src/thunder/decode/index.ts', m120 as unknown as Record<string, unknown>],
   ['src/thunder/movie/canvas/index.ts', m121 as unknown as Record<string, unknown>],
-  ['src/thunder/movie/glass/index.ts', m122 as unknown as Record<string, unknown>],
-  ['src/thunder/movie/movielib/index.ts', m123 as unknown as Record<string, unknown>],
   ['src/thunder/movie/movievars/index.ts', m124 as unknown as Record<string, unknown>],
   ['src/thunder/movie/narrative/index.ts', m125 as unknown as Record<string, unknown>],
   ['src/thunder/resonance/index.ts', m126 as unknown as Record<string, unknown>],

@@ -40,7 +40,7 @@ import { commandsRegistry, executeConceptCommand } from '../../thunder/commands/
 import { realtimePerspectiveZeroCost } from '../../thunder/trading/index.ts'
 import { legislationRequires, legislativeReform } from '../../earth/civilisation/index.ts'
 import { backgroundMovie } from '../../thunder/movie/canvas/index.ts'
-import { movieReflectsSelf } from '../../thunder/movie/movielib/index.ts'
+import { movieReflectsSelf } from '../../thunder/movie/movievars/index.ts'
 import { quantumAcademy, threeWordWaves } from '../../learning/index.ts'
 import { healingFrequencies } from '../../ledger/index.ts'
 import { cryptoFuture, redTeam } from '../../water/crypto/index.ts'

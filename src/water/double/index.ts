@@ -47,7 +47,7 @@ import {
   backgroundMovie,
   endlessBackgroundMovie,
   learnFromTheMovieAllEventuallyFused } from '../../thunder/movie/canvas/index.ts'
-import { hologram, movieAllDimensionsAtOnce, threeProjectorHologram } from '../../thunder/movie/glass/index.ts'
+import { hologram, movieAllDimensionsAtOnce, threeProjectorHologram } from '../../thunder/movie/movievars/index.ts'
 import { movieFoldsLinearities, sevenSeedMovieIsRosettaDecodingSunMoonSymbols } from '../../thunder/movie/narrative/index.ts'
 import {
   formsEmergeInMovieOfLife,
@@ -56,7 +56,7 @@ import {
   siteIsMovieAndLibrary,
   tenDimensionalMovie,
   video64kFree,
-  videoKeepsNativeQuality } from '../../thunder/movie/movielib/index.ts'
+  videoKeepsNativeQuality } from '../../thunder/movie/movievars/index.ts'
 import { diamondLattice, pureDiamonds } from '../../fire/diamonds/index.ts'
 import {
   completeCorpus,

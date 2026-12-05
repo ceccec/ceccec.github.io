@@ -1495,7 +1495,7 @@ export declare function strictGatePassed(strict: StrictGateSnapshot): boolean;
 export declare const HARDCODED_CRACK_LAW = "any hardcoded value is a potential crack \u2014 every numeric literal in src must reduce to canonical I Ching numbers or carry ledgered provenance (data \u00B7 unit \u00B7 tuned)";
 /** The first files driven to zero (the colour system) — kept as the sealed core the census grew from.
  * The scan itself covers EVERY src file: the law is codebase-wide. */
-export declare const CRACK_CHOKEPOINTS: readonly ["src/quantum/science/index.ts", "src/fire/plasma/ball/index.ts", "src/thunder/movie/movievars/index.ts", "src/thunder/movie/glass/index.ts"];
+export declare const CRACK_CHOKEPOINTS: readonly ["src/quantum/science/index.ts", "src/fire/plasma/ball/index.ts", "src/thunder/movie/movievars/index.ts"];
 export type CrackOffender = {
     file: string;
     literal: string;
@@ -3107,7 +3107,7 @@ export declare function geoGebraEncode(): {
     theoremAuditAligned: number;
     encodeNotTheorem: number;
     apps: ("geometry" | "probability" | "graphing" | "3d" | "cas" | "scientific")[];
-    objectFamilies: ("function" | "cube" | "sphere" | "ray" | "line" | "path" | "angle" | "axis" | "vector" | "segment" | "parallel" | "point" | "distance" | "region" | "list" | "plane" | "conic" | "ellipse" | "parabola" | "hyperbola" | "arc" | "polygon" | "numeric" | "cone" | "cylinder" | "prism" | "polyhedron" | "midpoint" | "intersect" | "perpendicular")[];
+    objectFamilies: ("function" | "cube" | "sphere" | "ray" | "line" | "path" | "angle" | "axis" | "vector" | "segment" | "parallel" | "region" | "distance" | "list" | "point" | "plane" | "conic" | "ellipse" | "parabola" | "hyperbola" | "arc" | "polygon" | "numeric" | "cone" | "cylinder" | "prism" | "polyhedron" | "midpoint" | "intersect" | "perpendicular")[];
     apiMethods: ("evalCommand" | "evalLaTeX" | "evalCommandCAS" | "getObjectType" | "getAllObjectNames" | "setCoords" | "getCoords" | "setValue" | "getValue" | "setUndoPoint" | "registerObjectUpdateListener" | "registerAddListener" | "registerRemoveListener" | "getXcoord" | "getYcoord" | "getZcoord" | "setVisible" | "deleteObject" | "renameObject" | "evalGeoGEBRA")[];
     catalog: {
         auditKind: TheoremAuditKind;

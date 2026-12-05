@@ -16412,7 +16412,7 @@ export declare function allComputedAndUsedInComputations(matrix?: MindMatrix): {
                 receipt: string;
                 phase: "birth";
                 fuse: "genesis origin creation emergence — seed unfolds to forms";
-                mount: "src/earth/life/birth";
+                mount: "src/earth/life";
             } | {
                 receipt: string;
                 phase: "life";
@@ -32294,7 +32294,7 @@ export declare function allIsFusedComputes(matrix?: MindMatrix): {
                 receipt: string;
                 phase: "birth";
                 fuse: "genesis origin creation emergence — seed unfolds to forms";
-                mount: "src/earth/life/birth";
+                mount: "src/earth/life";
             } | {
                 receipt: string;
                 phase: "life";

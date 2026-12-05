@@ -965,11 +965,11 @@ export async function runCliExit(root: string, argv: string[] = []) {
     case 'timeout-demo':
       return runThinMount('src/mountain/vortex/index.ts', 'runTimeoutDemoExit', root, rest)
     case 'security:audit':
-      return runThinMount('src/quantum/millennium/index.ts', 'runSecurityAuditExit', root, rest)
+      return runThinMount('src/quantum/index.ts', 'runSecurityAuditExit', root, rest)
     case 'crypto:assess':
-      return runThinMount('src/quantum/millennium/index.ts', 'runCryptoAssessExit', root, rest)
+      return runThinMount('src/quantum/index.ts', 'runCryptoAssessExit', root, rest)
     case 'migration:plan':
-      return runThinMount('src/quantum/millennium/index.ts', 'runMigrationPlanExit', root, rest)
+      return runThinMount('src/quantum/index.ts', 'runMigrationPlanExit', root, rest)
     // THE TABLE MOUNTED PATHS THAT DO NOT EXIST. crypto:encode/decode/inverse named src/crypto/<op>, reverse a folder, and the four
     // solution:* commands a solution-cli.ts — eight commands that threw "bundle entry missing" on every call, while verify:referrers
     // called the two folds they mean unreferred. Each names the index.ts that declares its export now.

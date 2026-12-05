@@ -2393,7 +2393,7 @@ export function mvcOrganisationReceipt(matrix: MindMatrix = buildMatrix()) {
     { module: 'src/water/digit', role: 'rosetta decoder, digital root, rosettaDecodesUrlPath' },
     { module: 'src/water/crypto', role: 'blockchain fusion, tampering cost, quantum PWA' },
     { module: 'src/water/encryption', role: 'encryption folds' },
-    { module: 'src/earth/life/birth', role: 'birth folds — genesis, creation, emergence, triad entry' },
+    { module: 'src/earth/life', role: 'birth folds — genesis, creation, emergence, triad entry' },
     { module: 'src/life', role: 'life folds — biology, neurology, harmony' },
     { module: 'src/death', role: 'death folds — compost, entropy recycle, regeneration' },
     { module: 'src/water/cosmos', role: 'cosmos folds' },

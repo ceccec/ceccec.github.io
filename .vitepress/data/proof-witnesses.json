@@ -786,6 +786,28 @@
   "holds": true,
   "caption": "the quantities routeIndependentWorkComputesOnce computes for this theorem (components, pages), drawn from its own run — no other proof returns them"
  },
+ "the monolith byte-target exceeds the census capacity — a ratchet with an unreachable zero": {
+  "form": "bars",
+  "values": [
+   123,
+   18885800,
+   1007620,
+   109
+  ],
+  "holds": true,
+  "caption": "the quantities monolithTargetVsCensusCapacity computes for this theorem (census, corpusBytes, capacityBytes, overTarget), drawn from its own run — no other proof returns them"
+ },
+ "the ratchet recomputes in optimisation waves — the byte target derives from the corpus": {
+  "form": "bars",
+  "values": [
+   262144,
+   153543,
+   123,
+   18885800
+  ],
+  "holds": true,
+  "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
+ },
  "the smallest curves witness Birch–Swinnerton-Dyer — finite kernel, open bridge": {
   "form": "bars",
   "values": [
@@ -2999,8 +3021,8 @@
   "form": "bars",
   "values": [
    0,
-   46,
-   54,
+   45,
+   50,
    2
   ],
   "holds": true,
@@ -3011,7 +3033,7 @@
   "values": [
    0,
    0,
-   46
+   45
   ],
   "holds": true,
   "caption": "numbers theGatesAreRefutableTheoremsThatFailClosedWithAWitness computes for this theorem (witnessed[].witnesses), drawn from its own run — no other proof returns them"
@@ -3182,10 +3204,10 @@
  "The rosetta theorem is first by computation — because it is used most": {
   "form": "bars",
   "values": [
-   129,
-   77,
    120,
-   0.93
+   77,
+   113,
+   0.942
   ],
   "holds": true,
   "caption": "the quantities theRosettaTheoremIsFirstByComputationBecauseItIsUsedMost computes for this theorem (files, rosettaNamed, contentAddress, usedInMostFiles), drawn from its own run — no other proof returns them"
@@ -3193,9 +3215,9 @@
  "VitePress automounts every index without reconfiguration": {
   "form": "bars",
   "values": [
-   22,
+   18,
    0,
-   132
+   123
   ],
   "holds": true,
   "caption": "the quantities vitepressIndexOfIndexesLaw computes for this theorem (automount, incomplete, count), drawn from its own run — no other proof returns them"

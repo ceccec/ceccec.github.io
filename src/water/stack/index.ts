@@ -7,8 +7,8 @@ import * as __ns_up_up_earth from '../../earth/index.ts'
 import * as __ns_up_up_sun from '../../heaven/sky/astronomy/index.ts'
 import * as __ns_up_up_moon from '../../heaven/sky/astronomy/index.ts'
 import * as __ns_up_up_life from '../../earth/life/index.ts'
-import * as __ns_up_up_death from '../../earth/death/index.ts'
-import * as __ns_up_up_birth from '../../earth/life/birth/index.ts'
+import * as __ns_up_up_death from '../../earth/index.ts'
+import * as __ns_up_up_birth from '../../earth/life/index.ts'
 import * as __ns_up_up_iching from '../../earth/iching/index.ts'
 import * as __ns_up_up_learning from '../../learning/index.ts'
 import * as __ns_up_up_computer from '../../quantum/computer/index.ts'
@@ -46,7 +46,7 @@ import { commandsSavedInQuantumPairs } from '../../thunder/commands/index.ts'
 import { realtimeWiring, HERO_CYCLE_MS, heroPhaseAt } from '../../fire/plasma/ball/index.ts'
 import { rgbDecodingMatrixMovieInTheMovie } from '../../thunder/movie/narrative/index.ts'
 import { computedSeo, oneJsonLdTemplateServesAll } from '../../mountain/og/index.ts'
-import { BIRTH_LIFE_DEATH_TRIAD, birthLifeDeathTriadComputes } from '../../earth/life/birth/index.ts'
+import { BIRTH_LIFE_DEATH_TRIAD, birthLifeDeathTriadComputes } from '../../earth/life/index.ts'
 import { allComputedNoFiles } from '../../wind/fusion/index.ts'
 import { BOLTZMANN, LN2, PHI, PLANCK, A432_FOLDED, EULER_CHI, earned, landauerLimit, rat, ratEq, ratInv, foldVerdict} from '../../3/7/index.ts'
 import * as __ns_enforcement_scan from '../../pair/enforcement/gates/strict/scan/index.ts'
@@ -497,7 +497,7 @@ export function modalityHomesComputes(matrix: MindMatrix = buildMatrix()) {
       { facet: 'src/thunder/resonance — Schumann ELF, human harmonic, sequence decode', on: resonance.computes },
       { facet: 'src/quantum/dynamics — state evolution, simulators, classical dynamics', on: dynamics.computes },
       { facet: 'src/plasma/ball — hero orb + videoComputes + audioComputes folded', on: plasma.computes && video.computes && audio.computes },
-      { facet: 'src/earth/life/birth — genesis creation emergence', on: birth.computes },
+      { facet: 'src/earth/life birth — genesis creation emergence', on: birth.computes },
       { facet: 'src/life — biology neurology harmony', on: life.computes },
       { facet: 'src/death — decay compost equilibrium regeneration', on: death.computes },
       { facet: 'src/iching — hexagram trigram bāguà scales', on: iching.computes },
@@ -550,7 +550,7 @@ export function srcAllComputes(matrix: MindMatrix = buildMatrix()) {
   })
 }
 
-export { BIRTH_LIFE_DEATH_TRIAD, birthComputes, birthLifeDeathTriadComputes } from '../../earth/life/birth/index.ts'
+export { BIRTH_LIFE_DEATH_TRIAD, birthComputes, birthLifeDeathTriadComputes } from '../../earth/life/index.ts'
 
 /** One gate — human as quantum computer + fusion reactor + beyond — composition capstone at call time. */
 export function humanAsQuantumComputerAndFusionReactorComputes(matrix: MindMatrix = buildMatrix()) {

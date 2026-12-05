@@ -17,7 +17,7 @@ import { computedWebManifest } from '../../src/wind/site/index.ts'
 import { readmeMarkdown } from '../../src/quantum/dist/index.ts'
 import { toUuid } from '../../src/0'
 import { quantumTestFramework, quantumAlgorithmBenchmarks } from '../../src/quantum/testing'
-import { quantumTestCoverageReport } from '../../src/quantum/testing/coverage'
+import { quantumTestCoverageReport } from '../../src/quantum'
 import { productionDeploymentAssessment } from '../../src/quantum'
 import {
   theVortexNeverTouchesTheAxisAndReflectionIsTheOnlyBridge,
