@@ -1,0 +1,91 @@
+name: Release on main — a version bump IS the release
+
+# NO HUMAN PULLS THE TRIGGER. A push to main that raises the declared version above every version live on
+# npm AND Zenodo is a release: this workflow reconciles the superseded-and-absent stragglers, verifies the
+# full roster green with the tag ABSENT (the cut fold seeds a tree-keyed receipt so verify:all reproduces,
+# then judges readiness tag-absent — see scripts/verify/release-cut.ts), cuts and pushes the tag on green
+# only, and calls publish.yml to fan out to the DOI and both npm registries. The gate suite — not a human at
+# a terminal — is the sole thing between a merge and a permanent record.
+#
+# A tag pushed by GITHUB_TOKEN does not re-trigger publish.yml's push:tags path (GitHub's recursion guard),
+# so the fan-out is reached by workflow_call, not by the tag push.
+#
+# All decision logic lives in the folds (release-cut.ts / release-live.ts); this file is glue.
+
+on:
+  push:
+    branches: [main]
+
+# One cut at a time: two rapid merges must never cut the same version twice.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: "24"
+  PNPM_VERSION: "11.8.0"
+
+jobs:
+  cut:
+    name: Autonomous cut — verify, then tag on green
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.cut.outputs.released }}
+      version: ${{ steps.cut.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Full history + tags: citation dating reads the commit/tag, and detection reads the tag list.
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The roster the cut verifies is the SAME one publish.yml's prepare runs — it needs Lean in CI (every
+      # Lean gate measures here as locally) and the built dist (verify:build-time / verify:credits read
+      # .vitepress/dist). These run on every main push; release:auto short-circuits before the heavy verify
+      # when the push is not a release, so the only cost on an ordinary push is this setup.
+      - name: Install Lean (pinned toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build distribution (the roster reads .vitepress/dist)
+        run: npm run docs:build
+
+      - name: Identify the committer for the annotated tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Autonomous cut — detect, reconcile, verify before tag, push on green
+        id: cut
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run release:auto
+
+  publish:
+    name: Fan out to the DOI and both npm registries
+    needs: cut
+    if: needs.cut.outputs.released == 'true'
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      version: ${{ needs.cut.outputs.version }}
+      deposit_type: production
+    secrets: inherit

@@ -26,6 +26,21 @@ on:
           - "production"
           - "peer-review"
         default: "peer-review"
+  # THE AUTONOMOUS ENTRY. release-on-main.yml cuts the tag on green and calls this workflow directly — a tag
+  # pushed by GITHUB_TOKEN does not re-trigger the push:tags path above (GitHub's recursion guard), so the
+  # fan-out is reached by workflow_call instead. workflow_call inputs cannot be `type: choice`, so deposit_type
+  # is a plain string here; the caller passes "production", matching the tag-push default.
+  workflow_call:
+    inputs:
+      version:
+        description: "Version to publish (e.g., v1.1.0)"
+        required: true
+        type: string
+      deposit_type:
+        description: "Deposit type (production | peer-review)"
+        required: false
+        type: string
+        default: "peer-review"
 
 permissions:
   contents: write
@@ -53,21 +68,29 @@ jobs:
         with:
           fetch-depth: 0
 
+      # READ THE INPUT FIRST, FALL BACK TO THE TAG REF. workflow_dispatch AND workflow_call both set
+      # inputs.version; a tag push sets none and carries the version in refs/tags/. Keying on
+      # github.event_name broke the workflow_call path: a reusable workflow sees the CALLER's event
+      # (push to main) and ref (refs/heads/main), so the old "push ⇒ GITHUB_REF" branch read the version
+      # as "refs/heads/main". The input is present exactly when the ref is not a tag, so prefer it.
       - name: Determine version
         id: version
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            VERSION="${GITHUB_REF#refs/tags/}"
-          else
+          if [ -n "${{ inputs.version }}" ]; then
             VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF#refs/tags/}"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Publishing version: $VERSION"
 
+      # inputs.deposit_type is set by workflow_dispatch (the chosen value) and by workflow_call (the caller
+      # passes "production" for an autonomous release); a tag push sets none and defaults to production,
+      # matching the tag-push behaviour this path replaces.
       - name: Determine deposit type
         id: deposit_type
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ -n "${{ inputs.deposit_type }}" ]; then
             TYPE="${{ inputs.deposit_type }}"
           else
             TYPE="production"
