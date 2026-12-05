@@ -299,47 +299,66 @@ export type CutDeps = {
   tag: TagOps
 }
 
-/** THE TRANSACTIONAL CUT. detect decides; a non-release is a clean no-op (no tag is ever created). On a
- *  release: reconcile the superseded-and-absent stragglers, create the tag LOCALLY so the roster runs with
- *  the tag real (verify:citation's artifact line, verify:release-live's in-flight exclusion), then verify.
- *  Red ⇒ delete the local tag and return unpushed — a red tree never reaches origin. Green ⇒ push. */
+/** THE TRANSACTIONAL CUT — VERIFY BEFORE THE TAG. detect decides; a non-release is a clean no-op. On a
+ *  release: reconcile the superseded-and-absent stragglers, then VERIFY with no tag yet created. The roster
+ *  is judged exactly as the terminal `runReleaseCutExit` judges it — tag absent, so `unpublished/git` holds,
+ *  the citation cell is SIMULATED against the tagged form, and `verify:all` REPRODUCES from a clean receipt
+ *  (verify owns any receipt seeding it needs — see runAutonomousReleaseExit). Red ⇒ no tag is ever created,
+ *  nothing reaches origin. Green ⇒ create the tag and push it; a failed push deletes the just-created local
+ *  tag so origin is never left with a tag the cut could not complete. The live verify:citation /
+ *  verify:release-live run post-push in publish.yml, where the tag is real. */
 export async function runAutonomousCut(root: string = process.cwd(), deps: CutDeps): Promise<{ released: boolean; version: string; pushed: boolean }> {
   const decided = await deps.detect()
   if (!decided.release) return { released: false, version: decided.version, pushed: false }
   const tag = `v${decided.version}`
   await deps.reconcile(true)
-  deps.tag.create(tag)
   const green = await deps.verify()
-  if (!green) {
+  if (!green) return { released: false, version: decided.version, pushed: false }
+  deps.tag.create(tag)
+  try {
+    deps.tag.push(tag)
+  } catch {
     deps.tag.delete(tag)
-    return { released: false, version: decided.version, pushed: false }
+    return { released: true, version: decided.version, pushed: false }
   }
-  deps.tag.push(tag)
   return { released: true, version: decided.version, pushed: true }
 }
 
 /** THE CUT WIRED TO REAL EFFECTS, and the workflow's entry point. Binds isReleasePush, reconcileStragglers and
- *  the live readiness roster into runAutonomousCut, with a git TagOps. On a release it emits `released` and
- *  `version` to $GITHUB_OUTPUT so the workflow's publish job can gate on them. Returns 0 unless a green cut
- *  failed to push (1). */
+ *  the live readiness roster into runAutonomousCut, with a git TagOps. Emits `released` (true only when a tag
+ *  actually reached origin — the publish job gates on it) and `version` to $GITHUB_OUTPUT. Returns 1 when a
+ *  green cut failed to push, else 0. */
 export async function runAutonomousReleaseExit(root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
+  const version = declaredVersions(root)[0]?.version ?? ''
   const gitTag = (args: string[]): boolean => (spawnSync('git', args, { cwd: root, encoding: 'utf8' }).status ?? 1) === 0
   const tag: TagOps = {
     create: (t) => { if (!gitTag(['tag', '-a', t, '-m', `release ${t}`])) throw new Error(`git tag ${t} refused`) },
     delete: (t) => { gitTag(['tag', '-d', t]) },
     push: (t) => { if (!gitTag(['push', 'origin', t])) throw new Error(`git push ${t} refused`) },
   }
+  // VERIFY OWNS THE RECEIPT SEED. releaseReadiness reproduces verify:all from a clean receipt over THIS tree
+  // rather than running it live; a fresh CI checkout has none, and a clean receipt over a tagged-form
+  // CITATION.cff tree can only be sealed with the tag present (else the live verify:citation is red). So seed
+  // one: create the tag, run the stream (writes a tree-keyed receipt — verify:citation computes the tagged
+  // artifact line and the roster goes clean), then delete the tag. The authoritative readiness below is then
+  // judged with the tag ABSENT, reproducing that receipt — verify before tag, as the terminal path does.
+  const verify = async (): Promise<boolean> => {
+    const t = `v${version}`
+    gitTag(['tag', '-a', t, '-m', `release ${t}`])
+    spawnSync('npm', ['run', 'verify:stream'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
+    gitTag(['tag', '-d', t])
+    return (await releaseReadiness(root)).green
+  }
   const result = await runAutonomousCut(root, {
     detect: () => isReleasePush(root),
     reconcile: (apply) => reconcileStragglers(root, { apply }),
-    verify: async () => (await releaseReadiness(root)).green,
+    verify,
     tag,
   })
   const out = process.env.GITHUB_OUTPUT
-  if (out) appendFileSync(out, `released=${result.released}\nversion=v${result.version}\n`)
+  if (out) appendFileSync(out, `released=${result.pushed}\nversion=v${result.version}\n`)
   console.log(`  autonomous cut: released=${result.released} version=v${result.version} pushed=${result.pushed}`)
-  if (result.released && !result.pushed) return 1
-  return 0
+  return result.released && !result.pushed ? 1 : 0
 }
 
 /** TASK 2 SPEC — release detection: a bump above every non-dated published version, never on unreachable records. */
@@ -372,33 +391,63 @@ export function runReconcileSpecExit(_root: string = process.cwd(), _argv: reado
   return ok ? 0 : 1
 }
 
-/** TASK 4 SPEC — the cut is transactional: verify runs AFTER the tag is created, and a refusal rolls the tag
- *  back locally so nothing reaches origin. Injected deps + a TagOps recorder, no real git/gh/network. */
+/** TASK 4 SPEC — the cut is transactional and VERIFY-BEFORE-TAG: a red roster creates no tag at all, a green
+ *  roster creates then pushes, and a non-release touches nothing. Injected deps + a TagOps recorder, no real
+ *  git/gh/network. */
 export async function runAutonomousCutRollbackSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
-  const calls: string[] = []
-  const recorder = (): TagOps => ({
-    create: (t) => { calls.push(`create ${t}`) },
-    delete: (t) => { calls.push(`delete ${t}`) },
-    push: (t) => { calls.push(`push ${t}`) },
+  const recorder = (into: string[]): TagOps => ({
+    create: (t) => { into.push(`create ${t}`) },
+    delete: (t) => { into.push(`delete ${t}`) },
+    push: (t) => { into.push(`push ${t}`) },
   })
-  // Case A: verify refuses after the tag is created → roll back locally, never push.
-  const refused = await runAutonomousCut(_root, {
+  // Case A: verify is RED → no tag is ever created, nothing is pushed (verify runs BEFORE the tag).
+  const callsA: string[] = []
+  const red = await runAutonomousCut(_root, {
     detect: async () => ({ release: true, version: '9.9.9', reason: 'test' }),
     reconcile: async () => ({ removed: [], planned: [] }),
     verify: async () => false,
-    tag: recorder(),
+    tag: recorder(callsA),
   })
-  const rollbackOk = calls.join(',') === 'create v9.9.9,delete v9.9.9' && refused.pushed === false && refused.released === false
-  // Case B: detect says not a release → no tag is ever created (idempotency / re-run safety).
-  const calls2: string[] = []
+  const redOk = callsA.length === 0 && red.released === false && red.pushed === false
+  // Case B: verify is GREEN → create then push, in that order.
+  const callsB: string[] = []
+  const green = await runAutonomousCut(_root, {
+    detect: async () => ({ release: true, version: '9.9.9', reason: 'test' }),
+    reconcile: async () => ({ removed: [], planned: [] }),
+    verify: async () => true,
+    tag: recorder(callsB),
+  })
+  const greenOk = callsB.join(',') === 'create v9.9.9,push v9.9.9' && green.released === true && green.pushed === true
+  // Case C: detect says not a release → no tag is ever created (re-run / idempotency safety).
+  const callsC: string[] = []
   const noRelease = await runAutonomousCut(_root, {
     detect: async () => ({ release: false, version: '1.5.1', reason: 'already published' }),
     reconcile: async () => ({ removed: [], planned: [] }),
     verify: async () => true,
-    tag: { create: (t) => calls2.push(`create ${t}`), delete: (t) => calls2.push(`delete ${t}`), push: (t) => calls2.push(`push ${t}`) },
+    tag: recorder(callsC),
   })
-  const noReleaseOk = calls2.length === 0 && noRelease.released === false && noRelease.pushed === false
-  const ok = rollbackOk && noReleaseOk
-  console.log(`autonomous-cut: rollback=[${calls.join(', ')}] pushed=${refused.pushed} no-release-calls=${calls2.length} → ${ok ? 'PASS' : 'FAIL'}`)
+  const noReleaseOk = callsC.length === 0 && noRelease.released === false && noRelease.pushed === false
+  const ok = redOk && greenOk && noReleaseOk
+  console.log(`autonomous-cut: red=${redOk}(${callsA.join('|')}) green=${greenOk}(${callsB.join('|')}) no-release=${noReleaseOk} → ${ok ? 'PASS' : 'FAIL'}`)
   return ok ? 0 : 1
+}
+
+/** TASK 5 SPEC — the trigger workflow and the publish workflow_call entry, asserted as text (logic stays in
+ *  the folds above; these two files are the thin glue). */
+export function runReleaseWorkflowSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const read = (p: string): string => { try { return readFileSync(join(root, p), 'utf8') } catch { return '' } }
+  const rom = read('.github/workflows/release-on-main.yml')
+  const pub = read('.github/workflows/publish.yml')
+  const checks: [string, boolean][] = [
+    ['release-on-main exists',      rom.length > 0],
+    ['on push branches main',       /on:/.test(rom) && /push:/.test(rom) && /branches:/.test(rom) && /\bmain\b/.test(rom)],
+    ['concurrency group release',   /concurrency:/.test(rom) && /group:\s*release/.test(rom)],
+    ['runs release:auto',           /release:auto/.test(rom)],
+    ['publish gated on released',   /released\s*==\s*'true'/.test(rom)],
+    ['publish.yml workflow_call',   /workflow_call:/.test(pub)],
+    ['publish.yml keeps tag push',  /push:/.test(pub) && /tags:/.test(pub)],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
+  console.log(`release-workflow: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }
