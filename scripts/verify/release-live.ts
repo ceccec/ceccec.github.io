@@ -241,6 +241,13 @@ export async function assertReleaseLive(root: string = process.cwd()): Promise<v
       && (floor.length === 0 || r.version.localeCompare(floor, undefined, { numeric: true }) >= 0))
     console.log(`  · the publish path begins at ${floor || '(unknown)'} — ${rows.filter((r) => r.tagged && floor.length > 0 && r.version.localeCompare(floor, undefined, { numeric: true }) < 0).length} older tags predate it and are not counted`)
     console.log(ratchet('release.incomplete-live', incomplete.length, { law: 'a version tagged and absent from a permanent record is a release that fired without arriving, which the records themselves can settle', evidence: () => incomplete.map((r) => `${r.version}: npm=${r.onNpm} zenodo=${r.onZenodo}`) }))
-    console.log(ratchet('release.open-leads', leads.length, { evidence: () => leads.map((l) => `[${l.source}] ${l.version} — ${l.lead}`) }))
+    // THE IN-FLIGHT VERSION'S OWN LEAD IS NOT AN OPEN LEAD — the SAME exclusion incomplete-live makes above.
+    // A release push declares a version that is deliberately not yet live, so it generates exactly its own
+    // lead ("declared and live nowhere → this is the next release", or "tagged but missing from a record"
+    // during the tag-present seed). Counting it would make the autonomous cut refuse on the very release it
+    // is cutting — the identical chicken-and-egg incomplete-live was patched for. Every OTHER version's lead
+    // still counts; the moment a newer version is declared this one becomes an ordinary lead again.
+    const openLeads = leads.filter((l) => l.version !== inFlight)
+    console.log(ratchet('release.open-leads', openLeads.length, { evidence: () => openLeads.map((l) => `[${l.source}] ${l.version} — ${l.lead}`) }))
   })
 }
