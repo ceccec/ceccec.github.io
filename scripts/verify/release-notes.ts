@@ -77,7 +77,7 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     '',
     '## Not claimed',
     '',
-    '- No Clay Millennium Prize Problem is solved here; every solution is left open (`claySolvedByThisFold = 0`).',
+    `- No Clay Millennium Prize Problem is solved by this work; every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`), the count read from the folds, not typed.`,
     '- The lattice KEM is a custom involution scheme — **not** ML-KEM, **not** FIPS 203. Do not use it as post-quantum standard cryptography.',
     '- No production-readiness score, certification grade, or test-coverage percentage is claimed — no tooling in this repository produces such figures.',
     '',
