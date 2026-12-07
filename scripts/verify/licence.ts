@@ -78,7 +78,7 @@ export function licenceDeclarations(root: string = process.cwd()): LicenceDeclar
     if (base === 'package.json') {
       const licence = (JSON.parse(read(file)) as { license?: unknown }).license
       out.push({ file, declared: typeof licence === 'string' && licence.trim() ? licence : null })
-    } else if (/^LICEN[SC]E(\.|$)/i.test(base)) {
+    } else if (isLicenceFile(base)) {
       out.push({ file, declared: licenceOfText(read(file)) })
     } else if (base === 'CITATION.cff') {
       out.push({ file, declared: /^license:\s*"?([^"\n]+?)"?\s*$/m.exec(read(file))?.[1] ?? null })
@@ -99,6 +99,11 @@ const LICENCE_TITLES: readonly (readonly [string, RegExp])[] = [
   ['CC-BY-NC-ND-4.0', /Attribution-NonCommercial-NoDerivatives\s+4\.0/],
   ['CC-BY-NC-ND-4.0', /CC[ -]BY-NC-ND[ -]4\.0/i],
 ]
+
+/** Whether a file name is a licence file: LICENSE or LICENCE, bare or as .md / .txt. Never a source file. */
+export function isLicenceFile(base: string): boolean {
+  return /^LICEN[SC]E(\.(md|txt))?$/i.test(base)
+}
 
 /** What a README's licence section declares; undefined when it has no such section (then it is not a declaration). */
 export function licenceOfReadme(text: string): string | undefined {
@@ -175,6 +180,9 @@ export function runLicenceSpecExit(root: string = process.cwd(), _argv: readonly
     ['K1 the real tree yields the root, the citation, the deposit and the licence file',
       ['package.json', 'CITATION.cff', '.zenodo.json', 'LICENSE'].every((f) => realFiles.has(f))],
     ['K2 the real licence file is read as the expected licence', real.find((d) => d.file === 'LICENSE')?.declared === PUBLICATION_CREDIT.licence],
+    ['F1 LICENSE, LICENSE.md and LICENCE.txt are licence files', ['LICENSE', 'LICENSE.md', 'LICENCE.txt'].every(isLicenceFile)],
+    ['F2 a source file named licence.ts, and an HTML page, are not licence files', !isLicenceFile('licence.ts') && !isLicenceFile('LICENSE.html')],
+    ['F3 the real tree reads no source file as a licence declaration', real.every((d) => !/\.(ts|js|mjs)$/.test(d.file))],
     ['R1 a README licence section that says MIT declares MIT', licenceOfReadme('# x\n\n## License\n\nMIT\n\n## Author\n') === 'MIT'],
     ['R2 a README section naming the licence in prose declares it, whatever an older note below says',
       licenceOfReadme('## License\n\n**CC BY-NC-ND 4.0** © x — see LICENSE.\n\n> 1.4.0 was MIT\n') === 'CC-BY-NC-ND-4.0'],
