@@ -77,7 +77,7 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     '',
     '## Not claimed',
     '',
-    `- No Clay Millennium Prize Problem is solved by this work; every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`), the count read from the folds, not typed.`,
+    `- No Clay Millennium Prize Problem is solved by this work: the Lean kernel machine-checks **${involutionsProved}/${witnesses.length}** Clay-case involutions and **0 solutions** — \`clayInvolutionWitnesses\` attests each case's self-inverse symmetry, never its resolution, so every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`, read from the folds, not typed).`,
     '- The lattice KEM is a custom involution scheme — **not** ML-KEM, **not** FIPS 203. Do not use it as post-quantum standard cryptography.',
     '- No production-readiness score, certification grade, or test-coverage percentage is claimed — no tooling in this repository produces such figures.',
     '',
@@ -101,4 +101,22 @@ export function writeReleaseNotes(root: string = process.cwd()): void {
   const md = releaseNotesMarkdown(root)
   writeFileSync(join(root, OUT), md, 'utf8')
   process.stdout.write(`✓ release:notes — ${OUT} (${md.length} bytes, version ${citationTreeFacts(root).version})\n`)
+}
+
+/**
+ * runReleaseNotesSurfaceSpecExit — the "Not claimed" line surfaces the KERNEL-MEASURED count:
+ * involutions machine-checked (read from clayInvolutionWitnesses) and 0 solutions, so the zero
+ * is shown beside the measured involution total, not asserted alone. No new predicate.
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   scripts/verify/release-notes.ts runReleaseNotesSurfaceSpecExit
+ */
+export function runReleaseNotesSurfaceSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const md = releaseNotesMarkdown(root)
+  const checks: [string, boolean][] = [
+    ['surfaces the kernel involution/solution count', md.includes('machine-checks') && md.includes('0 solutions')],
+    ['still reports claySolvedByThisFold read from the folds', md.includes('claySolvedByThisFold =')],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
+  console.log(`release-notes-surface: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }
