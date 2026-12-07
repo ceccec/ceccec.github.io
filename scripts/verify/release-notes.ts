@@ -22,7 +22,7 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { citationTreeFacts } from '../../src/pair/enforcement/ops/index.ts'
-import { PUBLICATION_CREDIT, releaseFunding } from '../../src/research/index.ts'
+import { PUBLICATION_CREDIT, clayModelComputesItselfWithCompletionAndStatistics, releaseFunding } from '../../src/research/index.ts'
 import { CITATION_RECORD } from '../../src/quantum/dist/readme/index.ts'
 import { clayInvolutionWitnesses, leanVerificationIndex } from '../../src/pair/formal/proofs/index.ts'
 
@@ -36,6 +36,8 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
   const theorems = leanVerificationIndex(root).theorems
   const onKernelAlone = theorems.filter((t) => t.axioms !== null && t.axioms.length === 0).length
   const involutionsProved = witnesses.filter((w) => w.proved).length
+  const clay = clayModelComputesItselfWithCompletionAndStatistics()
+  const byThisProjectPct = Math.round((funding.claimedByThisWork / clay.total) * 1000) / 10
 
   const fundingRows = funding.cases
     .map((c) => `| ${c.subject} | ${c.standingPrize} | ${c.solvedExternally ? 'solved externally — not claimed here' : 'open — not claimed here'} |`)
@@ -64,6 +66,23 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     `- **${theorems.length}** theorems, every one checked by the Lean 4 kernel; **${onKernelAlone}** rest on no axiom at all, and none on more than \`propext\` and \`Quot.sound\`.`,
     `- **${involutionsProved}/${witnesses.length}** Clay-case involutions are machine-checked — the self-inverse symmetry each problem is stated across, NOT the Clay solution.`,
     '- The Lean sources compile in plain Lean 4 (no Mathlib, no `sorry`). What the files decide is those involutions; what follows from them is stated by the author, under his name.',
+    '',
+    '## Completion',
+    '',
+    'Three honest axes, computed from the seven-problem apparatus — decode ≠ solve:',
+    '',
+    `- **Decode / model:** ${clay.decoded}/${clay.total} = ${clay.completion.decodePct}% — every problem formalized, mapped, modeled.`,
+    `- **Solved externally:** ${clay.solvedExternal}/${clay.total} = ${clay.completion.externalSolvePct}% — Poincaré, by Perelman.`,
+    `- **Solved by this work:** ${funding.claimedByThisWork}/${clay.total} = ${byThisProjectPct}% — every core stays open. A proof is binary: this axis reaches 100% for a problem only when its statement S is a kernel-checked theorem, which none here is.`,
+    '',
+    'Named barriers — why each core stays open, not a tooling gap but open mathematics:',
+    '',
+    '- **P vs NP** — relativization, natural proofs and algebrization bar every known technique.',
+    '- **Riemann** — no known structure forces every nontrivial zero onto Re(s)=½; >10¹³ verified is not all.',
+    '- **Yang–Mills** — no rigorous interacting 4D quantum field theory with a proven positive mass gap.',
+    '- **Navier–Stokes** — 3D scaling is supercritical; finite-time blow-up is not ruled out (2D is solved).',
+    '- **Birch–Swinnerton-Dyer** — open for rank ≥ 2 (ranks 0–1 proven: Gross–Zagier, Kolyvagin).',
+    '- **Hodge** — no construction of algebraic cycles from Hodge classes (known only for divisors).',
     '',
     '## Funding (resolved via API — CrossRef Funder Registry)',
     '',
@@ -115,6 +134,8 @@ export function runReleaseNotesSurfaceSpecExit(root: string = process.cwd(), _ar
   const checks: [string, boolean][] = [
     ['surfaces the kernel involution/solution count', md.includes('machine-checks') && md.includes('0 solutions')],
     ['still reports claySolvedByThisFold read from the folds', md.includes('claySolvedByThisFold =')],
+    ['surfaces the three completion axes', md.includes('Decode / model') && md.includes('Solved externally') && md.includes('Solved by this work')],
+    ['surfaces a named barrier', md.toLowerCase().includes('relativization')],
   ]
   const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
   console.log(`release-notes-surface: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
