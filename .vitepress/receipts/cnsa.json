@@ -1,0 +1,16 @@
+{
+  "gate": "verify:cnsa",
+  "standard": "CNSA 2.0",
+  "processedBy": "https://qpu.uuidna.com/api/mcp",
+  "holds": false,
+  "suites": 0,
+  "failing": [
+    {
+      "suite": null,
+      "rule": "no-suite"
+    }
+  ],
+  "next": null,
+  "rows": [],
+  "unanswered": []
+}
