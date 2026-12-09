@@ -65,6 +65,7 @@
     "verify:lessons": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lessons.ts assertLessons",
     "verify:lean": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean.ts assertLeanCompiles",
     "verify:licence": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/licence.ts assertLicenceIsEverywhere",
+    "verify:failover": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/failover.ts assertFailoverIsTheLeanModel",
     "verify:sparkle": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/sparkle.ts assertAluIsMeasured",
     "verify:paths": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/paths.ts assertPathsResolve",
     "verify:imports": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/imports.ts assertImportsResolve",
