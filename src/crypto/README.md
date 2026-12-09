@@ -225,7 +225,7 @@ Cross-UUID replacement roadmap:
 
 ## License
 
-MIT
+CC BY-NC-ND 4.0 — see the repository's [LICENSE](../../LICENSE).
 
 ## Author
 

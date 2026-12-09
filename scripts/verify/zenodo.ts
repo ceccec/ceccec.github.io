@@ -49,6 +49,24 @@ import { decided } from './status.ts'
 const OUT = '.zenodo.json'
 const WORK_TITLE = 'Double Torus — A Deterministic Quantum Simulation Kernel with Content-Addressed Verification'
 
+// A related identifier's `resource_type` reads Zenodo's CLOSED upload-type vocabulary (developers.zenodo.org,
+// "Deposit metadata"). A value outside it makes Zenodo refuse the WHOLE deposit with "Invalid value <x>." — the
+// integration mint of v1.5.1 was refused on `resource_type: "website"`, which is not in the list. The relation
+// graph is editorial and carried forward from the committed file, so a type that is not Zenodo's is dropped here
+// (resource_type is optional on a related identifier) rather than handed to Zenodo to refuse. This is the same
+// principle as ZENODO_FIELDS below: emit only what Zenodo's schema holds.
+type RelatedIdentifier = { identifier: string; relation: string; resource_type?: string }
+const ZENODO_RESOURCE_TYPES: ReadonlySet<string> = new Set([
+  'publication', 'poster', 'presentation', 'dataset', 'image', 'video', 'software', 'lesson', 'physicalobject', 'workflow', 'other',
+])
+export function zenodoRelatedIdentifier(r: RelatedIdentifier): RelatedIdentifier {
+  if (r.resource_type !== undefined && !ZENODO_RESOURCE_TYPES.has(r.resource_type)) {
+    const { resource_type: _dropped, ...rest } = r
+    return rest
+  }
+  return r
+}
+
 export function zenodoDepositMetadata(root: string = process.cwd()): Record<string, unknown> {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }
   // THE VERSION-CUT DATE, NOT THE LAST COMMIT'S: the last commit moves when this file is committed, so the deposit drifted
@@ -77,7 +95,9 @@ export function zenodoDepositMetadata(root: string = process.cwd()): Record<stri
       `${PUBLICATION_CREDIT.author.split(' ').reverse().join(', ')} (${CITATION_RECORD.claySubmission.date}). ${CITATION_RECORD.claySubmission.title}. Letter of application to the ${CITATION_RECORD.claySubmission.to}; encloses "${CITATION_RECORD.claySubmission.enclosure}", https://doi.org/${CITATION_RECORD.claySubmission.enclosureDoi}. Reply of ${CITATION_RECORD.claySubmission.reply.date} from the ${CITATION_RECORD.claySubmission.reply.from}: ${CITATION_RECORD.claySubmission.reply.statement} (${CITATION_RECORD.claySubmission.reply.rules}). ORCID ${PUBLICATION_CREDIT.orcid}.`,
     ],
     related_identifiers: [
-      ...((committed.related_identifiers as { identifier: string }[] | undefined) ?? []).filter((r) => !CITATION_RECORD.priorPublications.some((p) => r.identifier.endsWith(p.doi))),
+      ...((committed.related_identifiers as RelatedIdentifier[] | undefined) ?? [])
+        .filter((r) => !CITATION_RECORD.priorPublications.some((p) => r.identifier.endsWith(p.doi)))
+        .map(zenodoRelatedIdentifier),
       ...CITATION_RECORD.priorPublications.map((p) => ({ identifier: `https://doi.org/${p.doi}`, relation: 'references', resource_type: 'publication' })),
     ],
     creators: [{

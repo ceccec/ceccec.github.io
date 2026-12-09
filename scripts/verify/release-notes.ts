@@ -22,7 +22,7 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { citationTreeFacts } from '../../src/pair/enforcement/ops/index.ts'
-import { PUBLICATION_CREDIT, releaseFunding } from '../../src/research/index.ts'
+import { PUBLICATION_CREDIT, clayModelComputesItselfWithCompletionAndStatistics, releaseFunding } from '../../src/research/index.ts'
 import { CITATION_RECORD } from '../../src/quantum/dist/readme/index.ts'
 import { clayInvolutionWitnesses, leanVerificationIndex } from '../../src/pair/formal/proofs/index.ts'
 
@@ -36,6 +36,8 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
   const theorems = leanVerificationIndex(root).theorems
   const onKernelAlone = theorems.filter((t) => t.axioms !== null && t.axioms.length === 0).length
   const involutionsProved = witnesses.filter((w) => w.proved).length
+  const clay = clayModelComputesItselfWithCompletionAndStatistics()
+  const byThisProjectPct = Math.round((funding.claimedByThisWork / clay.total) * 1000) / 10
 
   const fundingRows = funding.cases
     .map((c) => `| ${c.subject} | ${c.standingPrize} | ${c.solvedExternally ? 'solved externally — not claimed here' : 'open — not claimed here'} |`)
@@ -65,6 +67,23 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     `- **${involutionsProved}/${witnesses.length}** Clay-case involutions are machine-checked — the self-inverse symmetry each problem is stated across, NOT the Clay solution.`,
     '- The Lean sources compile in plain Lean 4 (no Mathlib, no `sorry`). What the files decide is those involutions; what follows from them is stated by the author, under his name.',
     '',
+    '## Completion',
+    '',
+    'Three honest axes, computed from the seven-problem apparatus — decode ≠ solve:',
+    '',
+    `- **Decode / model:** ${clay.decoded}/${clay.total} = ${clay.completion.decodePct}% — every problem formalized, mapped, modeled.`,
+    `- **Solved externally:** ${clay.solvedExternal}/${clay.total} = ${clay.completion.externalSolvePct}% — Poincaré, by Perelman.`,
+    `- **Solved by this work:** ${funding.claimedByThisWork}/${clay.total} = ${byThisProjectPct}% — every core stays open. A proof is binary: this axis reaches 100% for a problem only when its statement S is a kernel-checked theorem, which none here is.`,
+    '',
+    'Named barriers — why each core stays open, not a tooling gap but open mathematics:',
+    '',
+    '- **P vs NP** — relativization, natural proofs and algebrization bar every known technique.',
+    '- **Riemann** — no known structure forces every nontrivial zero onto Re(s)=½; >10¹³ verified is not all.',
+    '- **Yang–Mills** — no rigorous interacting 4D quantum field theory with a proven positive mass gap.',
+    '- **Navier–Stokes** — 3D scaling is supercritical; finite-time blow-up is not ruled out (2D is solved).',
+    '- **Birch–Swinnerton-Dyer** — open for rank ≥ 2 (ranks 0–1 proven: Gross–Zagier, Kolyvagin).',
+    '- **Hodge** — no construction of algebraic cycles from Hodge classes (known only for divisors).',
+    '',
     '## Funding (resolved via API — CrossRef Funder Registry)',
     '',
     funding.statement,
@@ -77,7 +96,7 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     '',
     '## Not claimed',
     '',
-    '- No Clay Millennium Prize Problem is solved here; every solution is left open (`claySolvedByThisFold = 0`).',
+    `- No Clay Millennium Prize Problem is solved by this work: the Lean kernel machine-checks **${involutionsProved}/${witnesses.length}** Clay-case involutions and **0 solutions** — \`clayInvolutionWitnesses\` attests each case's self-inverse symmetry, never its resolution, so every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`, read from the folds, not typed).`,
     '- The lattice KEM is a custom involution scheme — **not** ML-KEM, **not** FIPS 203. Do not use it as post-quantum standard cryptography.',
     '- No production-readiness score, certification grade, or test-coverage percentage is claimed — no tooling in this repository produces such figures.',
     '',
@@ -101,4 +120,24 @@ export function writeReleaseNotes(root: string = process.cwd()): void {
   const md = releaseNotesMarkdown(root)
   writeFileSync(join(root, OUT), md, 'utf8')
   process.stdout.write(`✓ release:notes — ${OUT} (${md.length} bytes, version ${citationTreeFacts(root).version})\n`)
+}
+
+/**
+ * runReleaseNotesSurfaceSpecExit — the "Not claimed" line surfaces the KERNEL-MEASURED count:
+ * involutions machine-checked (read from clayInvolutionWitnesses) and 0 solutions, so the zero
+ * is shown beside the measured involution total, not asserted alone. No new predicate.
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   scripts/verify/release-notes.ts runReleaseNotesSurfaceSpecExit
+ */
+export function runReleaseNotesSurfaceSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const md = releaseNotesMarkdown(root)
+  const checks: [string, boolean][] = [
+    ['surfaces the kernel involution/solution count', md.includes('machine-checks') && md.includes('0 solutions')],
+    ['still reports claySolvedByThisFold read from the folds', md.includes('claySolvedByThisFold =')],
+    ['surfaces the three completion axes', md.includes('Decode / model') && md.includes('Solved externally') && md.includes('Solved by this work')],
+    ['surfaces a named barrier', md.toLowerCase().includes('relativization')],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
+  console.log(`release-notes-surface: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }

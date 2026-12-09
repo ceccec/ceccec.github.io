@@ -2657,7 +2657,10 @@ export function releaseFunding(): {
     `${f.registry} via the ${f.connectorKey} connector. This work claims none of it: ${credited} credited to its external ` +
     `solver (Poincaré, Grigori Perelman, who declined the prize in 2010), ${CLAY_OPEN_COUNT} stay open, and this project ` +
     `proves no Clay Millennium Prize Problem (claySolvedByThisFold = 0).`
-  return { resolver: f, cases, grantsReceived: [], claimedByThisWork: 0, statement }
+  // COMPUTED, NOT TYPED: the count of solutions this work claims is derived from the per-case positions above,
+  // where claimedHere is the author's declared stance on each problem (false on all — none claimed as proven here).
+  // A hand-typed 0 would be the very drift the rest of this corpus refuses; this re-counts whatever the cases say.
+  return { resolver: f, cases, grantsReceived: [], claimedByThisWork: cases.filter((c) => c.claimedHere).length, statement }
 }
 
 /**

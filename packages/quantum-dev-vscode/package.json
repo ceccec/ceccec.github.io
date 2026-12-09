@@ -4,7 +4,7 @@
   "description": "Run the ceccec quantum:* deterministic CLIs (fold gates, wave land, register) from VS Code — zero AI tokens, exit code is the proof.",
   "version": "1.0.0",
   "publisher": "ceccec",
-  "license": "Apache-2.0",
+  "license": "CC-BY-NC-ND-4.0",
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Other"],
   "main": "./extension.js",
