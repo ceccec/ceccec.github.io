@@ -3165,14 +3165,15 @@ export function crosslinkProvenTheoremsFormNewProvenTheorems() {
   //     by two independent filters whose sizes must sum to the total rather than by subtraction;
   //   · BOTH classes are populated — if every theorem cleared the threshold the threshold would classify
   //     nothing, and the claim "spurious is not proven" would be vacuous for want of a spurious link;
-  //   · no spurious row reaches the proven degree — checked over every spurious row, not the first found.
+  //   · no row is in both classes — the two filters are disjoint over the same rows.
+  // (A third conjunct, spurious.every(degree < threshold), re-tested the predicate spurious was filtered by — true for
+  // every input — so it is gone; the partition sum is what fails when a degree is NaN or the predicates overlap.)
   const spurious = ranked.filter((row) => (row.degree ?? 0) < PROVEN_CROSSLINK_DEGREE)
   const provenLinks = ranked.filter((row) => (row.degree ?? 0) >= PROVEN_CROSSLINK_DEGREE)
   const spuriousNotProven =
     spurious.length + provenLinks.length === ranked.length &&
     spurious.length < ranked.length &&
     provenLinks.length < ranked.length &&
-    spurious.every((row) => (row.degree ?? 0) < PROVEN_CROSSLINK_DEGREE) &&
     !spurious.some((row) => provenLinks.includes(row))
   const facets = [
     { facet: `A CROSSLINK JOINS TWO PROVEN THEOREMS — the discovery-graph edges (and [[name]] references) crosslink registered theorems, each with a runnable provedBy; "${source.theorem.slice(0, 4 * 8)}" crosslinks ${related.length} related`, on: bothProven },
@@ -3207,7 +3208,9 @@ export function journalPublishesOnlyArticlesApprovedByRelatedTheoremsAsEditors()
   const orphans = ranked.filter((row) => (row.degree ?? 0) === 0) // no editor — saved but not published
   const publishedFraction = approved.length / max(1, total)
   const topEditors = ranked[0]?.degree ?? 0 // the most-endorsed article's editor count
-  const onlyApprovedPublished = approved.every((row) => (row.degree ?? 0) >= 1) && orphans.every((row) => (row.degree ?? 0) === 0) // the split is exact
+  // the split is exact: approved and orphans PARTITION the graph. The two every() checks this replaced re-tested each
+  // filter's own predicate, so they held for every input; the sum fails when a degree lies in (0, 1), is negative, or NaN.
+  const onlyApprovedPublished = approved.length + orphans.length === total
   const orphanNotPublished = orphans.length === 0 || orphans.every((row) => (row.degree ?? 0) < 1) // an orphan fails review
   const facets = [
     { facet: `THE EDITORS ARE THE RELATED THEOREMS — each article's editors are its related theorems (discovery-graph neighbours sharing significant content); the most-endorsed article has ${topEditors} editors, the review IS the theorem graph`, on: topEditors >= 1 && total > 3 * 100 },
