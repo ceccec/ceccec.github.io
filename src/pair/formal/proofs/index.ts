@@ -3,6 +3,7 @@
 
 import harmonic from '../../../ui/harmonic/index.ts'
 import { abs, cos, exp, floor, merkleFold, sha256Sync, sqrt, toUuid } from '../../../0/index.ts'
+import { claySolvedByFormulas } from '../../../3/7/index.ts'
 
 // ───── module: growthRateImpossibilityUnified ─────
 // Wave 28: Unified Growth-Rate Impossibility Framework
@@ -1996,6 +1997,37 @@ export function leanVerificationIndex(root: string = typeof process !== 'undefin
   // the editor link is the editor base + the URL-encoded file: built by the client from the raw file it fetched (and by
   // lean_source on request) — embedding it per file made the index a megabyte of repeated source
   return { editor: LEAN_WEB_EDITOR, files, theorems }
+}
+
+/** How many of these theorems' propositions assert a Clay solution, by the one clay overclaim predicate (claySolvedByFormulas). */
+export const clayLeanSolvedOf = (theorems: readonly { readonly proposition: string }[]): number =>
+  theorems.filter((t) => claySolvedByFormulas(t.proposition) > 0).length
+
+/**
+ * clayLeanSolvedCount — the Clay solutions the Lean kernel has checked, counted from the propositions of the verified corpus
+ * (leanVerificationIndex), never declared. A missing index throws rather than reporting a vacuous 0.
+ */
+export function clayLeanSolvedCount(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): number {
+  return clayLeanSolvedOf(leanVerificationIndex(root).theorems)
+}
+
+/**
+ * runClayLeanSolvedCountSpecExit — clayLeanSolvedCount reads the kernel's own propositions, and the classifier it reuses is
+ * refutable: a solution-asserting proposition scores, an involution does not, and the real corpus counts 0.
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   src/pair/formal/proofs/index.ts runClayLeanSolvedCountSpecExit
+ */
+export function runClayLeanSolvedCountSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const safe = (fn: () => boolean): boolean => { try { return fn() } catch { return false } }
+  const checks: [string, boolean][] = [
+    ['the real corpus: no kernel-checked theorem asserts a Clay solution', safe(() => clayLeanSolvedCount(root) === 0)],
+    ['positive control: a solution proposition is counted', safe(() => clayLeanSolvedOf([{ proposition: 'We hereby prove the Riemann hypothesis; the millennium problem is solved. QED.' }]) === 1)],
+    ['an involution proposition is not counted', safe(() => clayLeanSolvedOf([{ proposition: '∀ C, σ (σ C) = C' }]) === 0)],
+    ['an empty index counts 0, without throwing', safe(() => clayLeanSolvedOf([]) === 0)],
+  ]
+  const bad = checks.filter(([, ok]) => !ok).map(([n]) => n)
+  console.log(`clay-lean-solved-count: ${checks.length - bad.length}/${checks.length} ${bad.length === 0 ? '→ PASS' : `FAIL (${bad.join(', ')})`}`)
+  return bad.length === 0 ? 0 : 1
 }
 
 export type ClayInvolutionWitness = {

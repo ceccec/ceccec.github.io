@@ -24,7 +24,7 @@ import { join } from 'node:path'
 import { citationTreeFacts } from '../../src/pair/enforcement/ops/index.ts'
 import { PUBLICATION_CREDIT, clayModelComputesItselfWithCompletionAndStatistics, releaseFunding } from '../../src/research/index.ts'
 import { CITATION_RECORD } from '../../src/quantum/dist/readme/index.ts'
-import { clayInvolutionWitnesses, leanVerificationIndex } from '../../src/pair/formal/proofs/index.ts'
+import { clayInvolutionWitnesses, clayLeanSolvedCount, clayLeanSolvedOf, leanVerificationIndex } from '../../src/pair/formal/proofs/index.ts'
 
 const OUT = 'release_notes.md'
 
@@ -96,7 +96,7 @@ export function releaseNotesMarkdown(root: string = process.cwd()): string {
     '',
     '## Not claimed',
     '',
-    `- No Clay Millennium Prize Problem is solved by this work: the Lean kernel machine-checks **${involutionsProved}/${witnesses.length}** Clay-case involutions and **0 solutions** — \`clayInvolutionWitnesses\` attests each case's self-inverse symmetry, never its resolution, so every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`, read from the folds, not typed).`,
+    `- No Clay Millennium Prize Problem is solved by this work: the Lean kernel machine-checks **${involutionsProved}/${witnesses.length}** Clay-case involutions, and **${clayLeanSolvedOf(theorems)}/${theorems.length}** kernel-checked theorems assert a Clay solution (counted from the propositions in the Lean index) — \`clayInvolutionWitnesses\` attests each case's self-inverse symmetry, never its resolution, so every core stays open (\`claySolvedByThisFold = ${funding.claimedByThisWork}\`, read from the folds, not typed).`,
     '- The lattice KEM is a custom involution scheme — **not** ML-KEM, **not** FIPS 203. Do not use it as post-quantum standard cryptography.',
     '- No production-readiness score, certification grade, or test-coverage percentage is claimed — no tooling in this repository produces such figures.',
     '',
@@ -124,15 +124,15 @@ export function writeReleaseNotes(root: string = process.cwd()): void {
 
 /**
  * runReleaseNotesSurfaceSpecExit — the "Not claimed" line surfaces the KERNEL-MEASURED count:
- * involutions machine-checked (read from clayInvolutionWitnesses) and 0 solutions, so the zero
- * is shown beside the measured involution total, not asserted alone. No new predicate.
+ * involutions machine-checked (read from clayInvolutionWitnesses) and the solutions the kernel checked, counted from the
+ * Lean index's propositions (clayLeanSolvedCount), so the zero is measured, not typed. No new predicate.
  * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
  *   scripts/verify/release-notes.ts runReleaseNotesSurfaceSpecExit
  */
 export function runReleaseNotesSurfaceSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
   const md = releaseNotesMarkdown(root)
   const checks: [string, boolean][] = [
-    ['surfaces the kernel involution/solution count', md.includes('machine-checks') && md.includes('0 solutions')],
+    ['surfaces the kernel involution/solution count', md.includes('machine-checks') && md.includes(`**${clayLeanSolvedCount(root)}/${leanVerificationIndex(root).theorems.length}** kernel-checked theorems assert a Clay solution`)],
     ['still reports claySolvedByThisFold read from the folds', md.includes('claySolvedByThisFold =')],
     ['surfaces the three completion axes', md.includes('Decode / model') && md.includes('Solved externally') && md.includes('Solved by this work')],
     ['surfaces a named barrier', md.toLowerCase().includes('relativization')],
