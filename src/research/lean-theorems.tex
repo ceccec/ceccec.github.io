@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent 353 theorems, each checked by the Lean 4 kernel with no Mathlib and no \texttt{sorry}. Every proposition is the Lean source, reproduced verbatim, with the tactic that proves it and the file it is in. This is a record of what the kernel checked. It is not a claim of novelty for any statement, and it does not say that any open problem is solved.
+\noindent 364 theorems, each checked by the Lean 4 kernel with no Mathlib and no \texttt{sorry}. Every proposition is the Lean source, reproduced verbatim, with the tactic that proves it and the file it is in. This is a record of what the kernel checked. It is not a claim of novelty for any statement, and it does not say that any open problem is solved.
 \end{abstract}
 \tableofcontents
 \section{How to read this document}
@@ -1437,7 +1437,7 @@ by\\
 \ \ \ \ (\allowbreak{}simp only [\allowbreak{}star,\allowbreak{} add,\allowbreak{} sub,\allowbreak{} neg,\allowbreak{} Form2.\allowbreak{}mk.\allowbreak{}injEq]; refine ⟨\allowbreak{}?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{}⟩ <;> omega)\end{lean}
 It rests on: debit: this theorem; credit: \texttt{Quot.sound} (a quotient makes equal what its relation relates — the axiom behind function extensionality) and \texttt{propext} (two propositions that imply each other are the same proposition). \end{proof}
 \section{Machine-checked registry theorems}
-\noindent 252 theorems in 12 files of \texttt{src/pair/lean/proofs}.
+\noindent 263 theorems in 13 files of \texttt{src/pair/lean/proofs}.
 \subsection{\texttt{consciousness.lean}}
 \begin{theorem}[The turn returns in three]
 \begin{lean}∀ p ∈ points, turn (turn (turn p)) = p\end{lean}
@@ -2225,6 +2225,399 @@ A scale map, not an involution: applying it twice to 1 gives 4.
 \begin{proof}\raggedright
 Definitions it unfolds, from \texttt{cross.lean}:\begin{lean}def scale (\allowbreak{}t : Nat) : Nat := 2 \textasciicircum{} t\end{lean}
 The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem scale\_\allowbreak{}is\_\allowbreak{}not\_\allowbreak{}an\_\allowbreak{}involution : scale (\allowbreak{}scale 1) ≠ 1 ∧ scale (\allowbreak{}scale 1) = 4 := by decide\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\subsection{\texttt{failover.lean}}
+\begin{theorem}[A verified answer was given and accepted]
+\begin{lean}(a : α) (b : β) : verified attempt accepts a = some b → attempt a = some b ∧ accepts b = true\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem a\_\allowbreak{}verified\_\allowbreak{}answer\_\allowbreak{}was\_\allowbreak{}given\_\allowbreak{}and\_\allowbreak{}accepted : (\allowbreak{}a : α) (\allowbreak{}b : β) : verified attempt accepts a = some b → attempt a = some b ∧ accepts b = true :=\\
+by\\
+\ \ unfold verified\\
+\ \ cases attempt a with\\
+\ \ | none => intro h; cases h\\
+\ \ | some x =>\\
+\ \ \ \ show (\allowbreak{}match accepts x with | true => some x | false => none) = some b → some x = some b ∧ accepts b = true\\
+\ \ \ \ cases hx : accepts x with\\
+\ \ \ \ | false => intro h; cases h\\
+\ \ \ \ | true => intro h; cases h; exact ⟨\allowbreak{}rfl,\allowbreak{} hx⟩\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[An accepted answer is verified]
+\begin{lean}(a : α) (b : β) : attempt a = some b → accepts b = true → verified attempt accepts a = some b\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem an\_\allowbreak{}accepted\_\allowbreak{}answer\_\allowbreak{}is\_\allowbreak{}verified : (\allowbreak{}a : α) (\allowbreak{}b : β) : attempt a = some b → accepts b = true → verified attempt accepts a = some b :=\\
+by\\
+\ \ intro ha hb\\
+\ \ unfold verified\\
+\ \ rw [\allowbreak{}ha]\\
+\ \ show (\allowbreak{}match accepts b with | true => some b | false => none) = some b\\
+\ \ rw [\allowbreak{}hb]\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[The step that accepts]
+\begin{lean}(a : α) (b : β) (rest : List α) (h : verified attempt accepts a = some b) : resolveAcross attempt accepts (a :: rest) = ⟨some (a, b), []⟩\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts : (\allowbreak{}a : α) (\allowbreak{}b : β) (\allowbreak{}rest : List α) (\allowbreak{}h : verified attempt accepts a = some b) : resolveAcross attempt accepts (\allowbreak{}a :: rest) = ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩ :=\\
+by\\
+\ \ unfold resolveAcross\\
+\ \ rw [\allowbreak{}h]\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[The step that refuses]
+\begin{lean}(a : α) (rest : List α) (h : verified attempt accepts a = none) : resolveAcross attempt accepts (a :: rest) = ⟨(resolveAcross attempt accepts rest).chosen, a :: (resolveAcross attempt accepts rest).refused⟩\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses : (\allowbreak{}a : α) (\allowbreak{}rest : List α) (\allowbreak{}h : verified attempt accepts a = none) : resolveAcross attempt accepts (\allowbreak{}a :: rest) = ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩ :=\\
+by\\
+\ \ conv => lhs; unfold resolveAcross\\
+\ \ rw [\allowbreak{}h]\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[What is returned was accepted]
+1. SOUND — whatever is returned came from a candidate that was offered, and its answer was accepted.
+\begin{lean}∀ (cs : List α) (a : α) (b : β), (resolveAcross attempt accepts cs).chosen = some (a, b) → a ∈ cs ∧ attempt a = some b ∧ accepts b = true | [], \_, \_, h => by cases h | c :: rest, a, b, h => by cases hv : verified attempt accepts c with | some x => have given\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem what\_\allowbreak{}is\_\allowbreak{}returned\_\allowbreak{}was\_\allowbreak{}accepted : ∀ (\allowbreak{}cs : List α) (\allowbreak{}a : α) (\allowbreak{}b : β),\allowbreak{} (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}chosen = some (\allowbreak{}a,\allowbreak{} b) → a ∈ cs ∧ attempt a = some b ∧ accepts b = true | [\allowbreak{}],\allowbreak{} \_\allowbreak{},\allowbreak{} \_\allowbreak{},\allowbreak{} h => by cases h | c :: rest,\allowbreak{} a,\allowbreak{} b,\allowbreak{} h => by cases hv : verified attempt accepts c with | some x => have given :=\\
+a\_\allowbreak{}verified\_\allowbreak{}answer\_\allowbreak{}was\_\allowbreak{}given\_\allowbreak{}and\_\allowbreak{}accepted attempt accepts c x hv\\
+\ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts attempt accepts c x rest hv] at h\\
+\ \ \ \ \ \ have h' : some (\allowbreak{}c,\allowbreak{} x) = some (\allowbreak{}a,\allowbreak{} b) := h\\
+\ \ \ \ \ \ cases h'\\
+\ \ \ \ \ \ exact ⟨\allowbreak{}List.\allowbreak{}Mem.\allowbreak{}head \_\allowbreak{},\allowbreak{} given⟩\\
+\ \ \ \ | none =>\\
+\ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses attempt accepts c rest hv] at h\\
+\ \ \ \ \ \ have ih := what\_\allowbreak{}is\_\allowbreak{}returned\_\allowbreak{}was\_\allowbreak{}accepted rest a b h\\
+\ \ \ \ \ \ exact ⟨\allowbreak{}List.\allowbreak{}Mem.\allowbreak{}tail \_\allowbreak{} ih.\allowbreak{}1,\allowbreak{} ih.\allowbreak{}2⟩\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[One accepting candidate is enough]
+2. COMPLETE — if any candidate gives an accepted answer, something is returned.
+\begin{lean}∀ (cs : List α) (a : α) (b : β), a ∈ cs → attempt a = some b → accepts b = true → (resolveAcross attempt accepts cs).chosen ≠ none | [], \_, \_, hmem, \_, \_ => by cases hmem | c :: rest, a, b, hmem, ha, hb => by cases hv : verified attempt accepts c with | some x => rw [the\_step\_that\_accepts attempt accepts c x rest hv] intro h; cases h | none => have good\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem one\_\allowbreak{}accepting\_\allowbreak{}candidate\_\allowbreak{}is\_\allowbreak{}enough : ∀ (\allowbreak{}cs : List α) (\allowbreak{}a : α) (\allowbreak{}b : β),\allowbreak{} a ∈ cs → attempt a = some b → accepts b = true → (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}chosen ≠ none | [\allowbreak{}],\allowbreak{} \_\allowbreak{},\allowbreak{} \_\allowbreak{},\allowbreak{} hmem,\allowbreak{} \_\allowbreak{},\allowbreak{} \_\allowbreak{} => by cases hmem | c :: rest,\allowbreak{} a,\allowbreak{} b,\allowbreak{} hmem,\allowbreak{} ha,\allowbreak{} hb => by cases hv : verified attempt accepts c with | some x => rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts attempt accepts c x rest hv] intro h; cases h | none => have good :=\\
+an\_\allowbreak{}accepted\_\allowbreak{}answer\_\allowbreak{}is\_\allowbreak{}verified attempt accepts a b ha hb\\
+\ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses attempt accepts c rest hv]\\
+\ \ \ \ \ \ cases hmem with\\
+\ \ \ \ \ \ | head =>\\
+\ \ \ \ \ \ \ \ rw [\allowbreak{}hv] at good\\
+\ \ \ \ \ \ \ \ cases good\\
+\ \ \ \ \ \ | tail \_\allowbreak{} hrest => exact one\_\allowbreak{}accepting\_\allowbreak{}candidate\_\allowbreak{}is\_\allowbreak{}enough rest a b hrest ha hb\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[The earliest accepting candidate wins]
+3. FIRST WINS — the refused list is exactly the candidates before the one returned, and none of them verified: the answer comes from the earliest accepting candidate, so the order of the list is the policy.
+\begin{lean}∀ (cs : List α) (a : α) (b : β), (resolveAcross attempt accepts cs).chosen = some (a, b) → (∃ post, cs = (resolveAcross attempt accepts cs).refused ++ a :: post) ∧ ∀ x, x ∈ (resolveAcross attempt accepts cs).refused → verified attempt accepts x = none | [], \_, \_, h => by cases h | c :: rest, a, b, h => by cases hv : verified attempt accepts c with | some x => rw [the\_step\_that\_accepts attempt accepts c x rest hv] at h ⊢ have h' : some (c, x) = some (a, b)\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem the\_\allowbreak{}earliest\_\allowbreak{}accepting\_\allowbreak{}candidate\_\allowbreak{}wins : ∀ (\allowbreak{}cs : List α) (\allowbreak{}a : α) (\allowbreak{}b : β),\allowbreak{} (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}chosen = some (\allowbreak{}a,\allowbreak{} b) → (\allowbreak{}∃ post,\allowbreak{} cs = (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}refused ++ a :: post) ∧ ∀ x,\allowbreak{} x ∈ (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}refused → verified attempt accepts x = none | [\allowbreak{}],\allowbreak{} \_\allowbreak{},\allowbreak{} \_\allowbreak{},\allowbreak{} h => by cases h | c :: rest,\allowbreak{} a,\allowbreak{} b,\allowbreak{} h => by cases hv : verified attempt accepts c with | some x => rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts attempt accepts c x rest hv] at h ⊢ have h' : some (\allowbreak{}c,\allowbreak{} x) = some (\allowbreak{}a,\allowbreak{} b) :=\\
+h\\
+\ \ \ \ \ \ cases h'\\
+\ \ \ \ \ \ exact ⟨\allowbreak{}⟨\allowbreak{}rest,\allowbreak{} rfl⟩,\allowbreak{} fun \_\allowbreak{} hx => by cases hx⟩\\
+\ \ \ \ | none =>\\
+\ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses attempt accepts c rest hv] at h ⊢\\
+\ \ \ \ \ \ have ih := the\_\allowbreak{}earliest\_\allowbreak{}accepting\_\allowbreak{}candidate\_\allowbreak{}wins rest a b h\\
+\ \ \ \ \ \ refine ⟨\allowbreak{}?\_\allowbreak{},\allowbreak{} ?\_\allowbreak{}⟩\\
+\ \ \ \ \ \ · cases ih.\allowbreak{}1 with\\
+\ \ \ \ \ \ \ \ | intro post hpost => exact ⟨\allowbreak{}post,\allowbreak{} congrArg (\allowbreak{}List.\allowbreak{}cons c) hpost⟩\\
+\ \ \ \ \ \ · intro x hx\\
+\ \ \ \ \ \ \ \ cases hx with\\
+\ \ \ \ \ \ \ \ | head => exact hv\\
+\ \ \ \ \ \ \ \ | tail \_\allowbreak{} hrest => exact ih.\allowbreak{}2 x hrest\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[Nothing returned names every candidate]
+4. HONEST REFUSAL — when nothing is returned, the refused list is the candidate list itself: every candidate is named, in order, as many times as it was offered, and none of them verified.
+\begin{lean}∀ (cs : List α), (resolveAcross attempt accepts cs).chosen = none → (resolveAcross attempt accepts cs).refused = cs ∧ ∀ x, x ∈ cs → verified attempt accepts x = none | [], \_ => ⟨rfl, fun \_ hx => by cases hx⟩ | c :: rest, h => by cases hv : verified attempt accepts c with | some x => rw [the\_step\_that\_accepts attempt accepts c x rest hv] at h have h' : some (c, x) = none\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem nothing\_\allowbreak{}returned\_\allowbreak{}names\_\allowbreak{}every\_\allowbreak{}candidate : ∀ (\allowbreak{}cs : List α),\allowbreak{} (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}chosen = none → (\allowbreak{}resolveAcross attempt accepts cs).\allowbreak{}refused = cs ∧ ∀ x,\allowbreak{} x ∈ cs → verified attempt accepts x = none | [\allowbreak{}],\allowbreak{} \_\allowbreak{} => ⟨\allowbreak{}rfl,\allowbreak{} fun \_\allowbreak{} hx => by cases hx⟩ | c :: rest,\allowbreak{} h => by cases hv : verified attempt accepts c with | some x => rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts attempt accepts c x rest hv] at h have h' : some (\allowbreak{}c,\allowbreak{} x) = none :=\\
+h\\
+\ \ \ \ \ \ cases h'\\
+\ \ \ \ | none =>\\
+\ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses attempt accepts c rest hv] at h ⊢\\
+\ \ \ \ \ \ have ih := nothing\_\allowbreak{}returned\_\allowbreak{}names\_\allowbreak{}every\_\allowbreak{}candidate rest h\\
+\ \ \ \ \ \ refine ⟨\allowbreak{}congrArg (\allowbreak{}List.\allowbreak{}cons c) ih.\allowbreak{}1,\allowbreak{} ?\_\allowbreak{}⟩\\
+\ \ \ \ \ \ intro x hx\\
+\ \ \ \ \ \ cases hx with\\
+\ \ \ \ \ \ | head => exact hv\\
+\ \ \ \ \ \ | tail \_\allowbreak{} hrest => exact ih.\allowbreak{}2 x hrest\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[The verdict is null exactly when nothing was tried]
+5. NULL IS A VALUE — the verdict is null exactly when there was no candidate to try: unreachable-because-untried is unmeasured, and it is never reported as false.
+\begin{lean}∀ (cs : List α), verdict (resolveAcross attempt accepts cs) = none ↔ cs = [] | [] => ⟨fun \_ => rfl, fun \_ => rfl⟩ | c :: rest => by constructor · intro h cases hv : verified attempt accepts c with | some x => rw [the\_step\_that\_accepts attempt accepts c x rest hv] at h have h' : some true = none\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\\
+\mbox{}\\
+def verdict \{α β : Type\} (\allowbreak{}o : Outcome α β) : Option Bool :=\\
+\ \ match o.\allowbreak{}chosen,\allowbreak{} o.\allowbreak{}refused with\\
+\ \ | some \_\allowbreak{},\allowbreak{} \_\allowbreak{} => some true\\
+\ \ | none,\allowbreak{} [\allowbreak{}] => none\\
+\ \ | none,\allowbreak{} \_\allowbreak{} :: \_\allowbreak{} => some false\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem the\_\allowbreak{}verdict\_\allowbreak{}is\_\allowbreak{}null\_\allowbreak{}exactly\_\allowbreak{}when\_\allowbreak{}nothing\_\allowbreak{}was\_\allowbreak{}tried : ∀ (\allowbreak{}cs : List α),\allowbreak{} verdict (\allowbreak{}resolveAcross attempt accepts cs) = none ↔ cs = [\allowbreak{}] | [\allowbreak{}] => ⟨\allowbreak{}fun \_\allowbreak{} => rfl,\allowbreak{} fun \_\allowbreak{} => rfl⟩ | c :: rest => by constructor · intro h cases hv : verified attempt accepts c with | some x => rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}accepts attempt accepts c x rest hv] at h have h' : some true = none :=\\
+h\\
+\ \ \ \ \ \ \ \ cases h'\\
+\ \ \ \ \ \ | none =>\\
+\ \ \ \ \ \ \ \ rw [\allowbreak{}the\_\allowbreak{}step\_\allowbreak{}that\_\allowbreak{}refuses attempt accepts c rest hv] at h\\
+\ \ \ \ \ \ \ \ cases hc : (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen with\\
+\ \ \ \ \ \ \ \ | some p =>\\
+\ \ \ \ \ \ \ \ \ \ rw [\allowbreak{}hc] at h\\
+\ \ \ \ \ \ \ \ \ \ have h' : some true = none := h\\
+\ \ \ \ \ \ \ \ \ \ cases h'\\
+\ \ \ \ \ \ \ \ | none =>\\
+\ \ \ \ \ \ \ \ \ \ rw [\allowbreak{}hc] at h\\
+\ \ \ \ \ \ \ \ \ \ have h' : some false = none := h\\
+\ \ \ \ \ \ \ \ \ \ cases h'\\
+\ \ \ \ · intro h; cases h\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[A verdict is true false or null]
+A verdict is exactly one of true, false and null — there is no fourth value for a result to hide in.
+\begin{lean}∀ v : Option Bool, v = some true ∨ v = some false ∨ v = none | some true => Or.inl rfl | some false => Or.inr (Or.inl rfl) | none => Or.inr (Or.inr rfl) /-! \#\# The shared table The TypeScript `resolveAcross` is held to this model on the rows below: `verify:failover` reads them from this file, runs each through the TypeScript, and refuses on any difference. A candidate is a number; it answers when it is listed in `answers`, and its answer is accepted when it is listed in `accepted`. -/ /-- candidates · those that answer · those whose answer is accepted · the one returned · those refused · the verdict -/ structure Case where candidates : List Nat answers : List Nat accepted : List Nat chosen : Option Nat refused : List Nat verdict : Option Bool def run (c : Case) : Outcome Nat Nat\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\\
+\mbox{}\\
+def verdict \{α β : Type\} (\allowbreak{}o : Outcome α β) : Option Bool :=\\
+\ \ match o.\allowbreak{}chosen,\allowbreak{} o.\allowbreak{}refused with\\
+\ \ | some \_\allowbreak{},\allowbreak{} \_\allowbreak{} => some true\\
+\ \ | none,\allowbreak{} [\allowbreak{}] => none\\
+\ \ | none,\allowbreak{} \_\allowbreak{} :: \_\allowbreak{} => some false\\
+\mbox{}\\
+structure Case where\\
+\ \ candidates : List Nat\\
+\ \ answers : List Nat\\
+\ \ accepted : List Nat\\
+\ \ chosen : Option Nat\\
+\ \ refused : List Nat\\
+\ \ verdict : Option Bool\\
+\mbox{}\\
+def run (\allowbreak{}c : Case) : Outcome Nat Nat :=\\
+\ \ resolveAcross (\allowbreak{}fun a => if c.\allowbreak{}answers.\allowbreak{}contains a then some a else none) (\allowbreak{}fun b => c.\allowbreak{}accepted.\allowbreak{}contains b) c.\allowbreak{}candidates\\
+\mbox{}\\
+def table : List Case := [\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}],\allowbreak{} none⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} some 1,\allowbreak{} [\allowbreak{}],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}3],\allowbreak{} some 3,\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}2],\allowbreak{} [\allowbreak{}2],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1,\allowbreak{} 1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}3,\allowbreak{} 2,\allowbreak{} 1],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} some 3,\allowbreak{} [\allowbreak{}],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}2],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem a\_\allowbreak{}verdict\_\allowbreak{}is\_\allowbreak{}true\_\allowbreak{}false\_\allowbreak{}or\_\allowbreak{}null : ∀ v : Option Bool,\allowbreak{} v = some true ∨ v = some false ∨ v = none | some true => Or.\allowbreak{}inl rfl | some false => Or.\allowbreak{}inr (\allowbreak{}Or.\allowbreak{}inl rfl) | none => Or.\allowbreak{}inr (\allowbreak{}Or.\allowbreak{}inr rfl) /-! \#\# The shared table The TypeScript `resolveAcross` is held to this model on the rows below: `verify:failover` reads them from this file,\allowbreak{} runs each through the TypeScript,\allowbreak{} and refuses on any difference.\allowbreak{} A candidate is a number; it answers when it is listed in `answers`,\allowbreak{} and its answer is accepted when it is listed in `accepted`.\allowbreak{} -/ /-- candidates · those that answer · those whose answer is accepted · the one returned · those refused · the verdict -/ structure Case where candidates : List Nat answers : List Nat accepted : List Nat chosen : Option Nat refused : List Nat verdict : Option Bool def run (\allowbreak{}c : Case) : Outcome Nat Nat :=   resolveAcross (\allowbreak{}fun a => if c.\allowbreak{}answers.\allowbreak{}contains a then some a else none) (\allowbreak{}fun b => c.\allowbreak{}accepted.\allowbreak{}contains b) c.\allowbreak{}candidates\end{lean}
+It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
+\begin{theorem}[The shared table is what the model computes]
+Every row of the shared table is what the model computes — decided by the kernel, no axiom.
+\begin{lean}table.all holds = true\end{lean}
+\end{theorem}
+\begin{proof}\raggedright
+Definitions it unfolds, from \texttt{failover.lean}:\begin{lean}structure Outcome (\allowbreak{}α β : Type) where\\
+\ \ chosen : Option (\allowbreak{}α × β)\\
+\ \ refused : List α\\
+\mbox{}\\
+def verified \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) (\allowbreak{}a : α) : Option β :=\\
+\ \ match attempt a with\\
+\ \ | none => none\\
+\ \ | some b =>\\
+\ \ \ \ match accepts b with\\
+\ \ \ \ | true => some b\\
+\ \ \ \ | false => none\\
+\mbox{}\\
+def resolveAcross \{α β : Type\} (\allowbreak{}attempt : α → Option β) (\allowbreak{}accepts : β → Bool) : List α → Outcome α β\\
+\ \ | [\allowbreak{}] => ⟨\allowbreak{}none,\allowbreak{} [\allowbreak{}]⟩\\
+\ \ | a :: rest =>\\
+\ \ \ \ match verified attempt accepts a with\\
+\ \ \ \ | some b => ⟨\allowbreak{}some (\allowbreak{}a,\allowbreak{} b),\allowbreak{} [\allowbreak{}]⟩\\
+\ \ \ \ | none => ⟨\allowbreak{}(\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}chosen,\allowbreak{} a :: (\allowbreak{}resolveAcross attempt accepts rest).\allowbreak{}refused⟩\\
+\mbox{}\\
+def verdict \{α β : Type\} (\allowbreak{}o : Outcome α β) : Option Bool :=\\
+\ \ match o.\allowbreak{}chosen,\allowbreak{} o.\allowbreak{}refused with\\
+\ \ | some \_\allowbreak{},\allowbreak{} \_\allowbreak{} => some true\\
+\ \ | none,\allowbreak{} [\allowbreak{}] => none\\
+\ \ | none,\allowbreak{} \_\allowbreak{} :: \_\allowbreak{} => some false\\
+\mbox{}\\
+structure Case where\\
+\ \ candidates : List Nat\\
+\ \ answers : List Nat\\
+\ \ accepted : List Nat\\
+\ \ chosen : Option Nat\\
+\ \ refused : List Nat\\
+\ \ verdict : Option Bool\\
+\mbox{}\\
+def run (\allowbreak{}c : Case) : Outcome Nat Nat :=\\
+\ \ resolveAcross (\allowbreak{}fun a => if c.\allowbreak{}answers.\allowbreak{}contains a then some a else none) (\allowbreak{}fun b => c.\allowbreak{}accepted.\allowbreak{}contains b) c.\allowbreak{}candidates\\
+\mbox{}\\
+def holds (\allowbreak{}c : Case) : Bool :=\\
+\ \ (\allowbreak{}(\allowbreak{}run c).\allowbreak{}chosen.\allowbreak{}map (\allowbreak{}fun p => p.\allowbreak{}1) == c.\allowbreak{}chosen) \&\& (\allowbreak{}(\allowbreak{}run c).\allowbreak{}refused == c.\allowbreak{}refused) \&\& (\allowbreak{}verdict (\allowbreak{}run c) == c.\allowbreak{}verdict)\\
+\mbox{}\\
+def table : List Case := [\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}],\allowbreak{} none⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} some 1,\allowbreak{} [\allowbreak{}],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1],\allowbreak{} [\allowbreak{}1],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}3],\allowbreak{} some 3,\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}2,\allowbreak{} 3],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}],\allowbreak{} none,\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} some false⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}2],\allowbreak{} [\allowbreak{}2],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1,\allowbreak{} 1],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}3,\allowbreak{} 2,\allowbreak{} 1],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} some 3,\allowbreak{} [\allowbreak{}],\allowbreak{} some true⟩,\allowbreak{}\\
+\ \ ⟨\allowbreak{}[\allowbreak{}1,\allowbreak{} 2],\allowbreak{} [\allowbreak{}2],\allowbreak{} [\allowbreak{}1,\allowbreak{} 2],\allowbreak{} some 2,\allowbreak{} [\allowbreak{}1],\allowbreak{} some true⟩\end{lean}
+The proof, verbatim as the Lean kernel checked it:\begin{lean}theorem the\_\allowbreak{}shared\_\allowbreak{}table\_\allowbreak{}is\_\allowbreak{}what\_\allowbreak{}the\_\allowbreak{}model\_\allowbreak{}computes : table.\allowbreak{}all holds = true := by decide\end{lean}
 It rests on: debit: this theorem; credit: \texttt{of\_decide\_eq\_true} (the kernel itself: the statement reduces to true by computation, and the rule that turns that reduction into a proof rests on no axiom). \end{proof}
 \subsection{\texttt{fallback.lean}}
 \begin{theorem}[Invert is an involution]

@@ -3,7 +3,7 @@
  *
  * src/pair/lean/proofs/failover.lean states the rule — try the candidates in order, return the first accepted answer,
  * name every candidate refused before it, verdict true / false / null — proves five laws about it for every list, and
- * decides a table of concrete cases with the kernel. src/pair/enforcement/failover is the TypeScript that runs. This
+ * decides a table of concrete cases with the kernel. src/pair/enforcement (its failover section) is the TypeScript that runs. This
  * gate closes the chain the way verify:sha-roots does for src/0: it reads the table out of the Lean file, runs every row
  * through the TypeScript, and refuses on any difference. A table nobody proved, or with no rows, decides nothing and is
  * refused as well.
@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { decided } from './status.ts'
-import { failoverVerdict, resolveAcross } from '../../src/pair/enforcement/failover/index.ts'
+import { failoverVerdict, resolveAcross } from '../../src/pair/enforcement/index.ts'
 
 export interface FailoverCase {
   readonly candidates: readonly number[]
@@ -68,7 +68,7 @@ export async function failoverFindings(lean: string): Promise<string[]> {
   return findings
 }
 
-export const FAILOVER_SOURCE = 'src/pair/enforcement/failover/index.ts'
+export const FAILOVER_SOURCE = 'src/pair/enforcement/index.ts'
 
 /** Every place the failover source could switch certificate verification off. There is no flag for it, so any is a finding. */
 export function failoverWeakenings(source: string): string[] {
@@ -81,7 +81,7 @@ export async function assertFailoverIsTheLeanModel(root: string = process.cwd())
   const findings = [...await failoverFindings(lean), ...failoverWeakenings(readFileSync(join(root, FAILOVER_SOURCE), 'utf8'))]
   console.log(`  ${failoverTable(lean).length} row(s) of ${FAILOVER_LEAN} run through resolveAcross`)
   console.log(decided('failover.typescript-differs-from-lean', findings.length, {
-    law: 'resolveAcross in src/pair/enforcement/failover is the model failover.lean proves sound, complete, first-wins, honest in refusal and three-valued — a row the TypeScript answers differently is a failover the theorems do not cover, and a switch that turns certificate verification off removes the acceptance they are stated over. THE WAY: fix the TypeScript to match the Lean model; a row is changed only together with its proof.',
+    law: 'resolveAcross in src/pair/enforcement is the model failover.lean proves sound, complete, first-wins, honest in refusal and three-valued — a row the TypeScript answers differently is a failover the theorems do not cover, and a switch that turns certificate verification off removes the acceptance they are stated over. THE WAY: fix the TypeScript to match the Lean model; a row is changed only together with its proof.',
     evidence: () => findings,
   }))
 }

@@ -4,7 +4,7 @@
 Owner, 2026-12-07: "let this be functionality of mcp via the theorems". That day the one address this machine's
 resolver returned for a host stopped answering while the host's other addresses worked. The work went on by asking
 another address for the same name and letting TLS verify the name. This file is the rule that made that safe, stated
-on a model the TypeScript mirrors (`resolveAcross`, src/pair/enforcement/failover):
+on a model the TypeScript mirrors (`resolveAcross`, src/pair/enforcement):
 
 * a **candidate** is anything that might answer for one name — a network address for a host, a holder of a file;
 * an **attempt** asks one candidate and gets an answer or nothing (it timed out, it refused the connection);

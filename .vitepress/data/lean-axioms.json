@@ -727,6 +727,19 @@
   ],
   "viscous_is_an_involution": []
  },
+ "src/pair/lean/proofs/failover.lean": {
+  "a_verdict_is_true_false_or_null": [],
+  "a_verified_answer_was_given_and_accepted": [],
+  "an_accepted_answer_is_verified": [],
+  "nothing_returned_names_every_candidate": [],
+  "one_accepting_candidate_is_enough": [],
+  "the_earliest_accepting_candidate_wins": [],
+  "the_shared_table_is_what_the_model_computes": [],
+  "the_step_that_accepts": [],
+  "the_step_that_refuses": [],
+  "the_verdict_is_null_exactly_when_nothing_was_tried": [],
+  "what_is_returned_was_accepted": []
+ },
  "src/pair/lean/proofs/fallback.lean": {
   "a_digit_over_zero_falls_back_to_its_mirror": [],
   "a_negative_reflects_to_a_positive": [

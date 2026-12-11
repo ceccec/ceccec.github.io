@@ -14,7 +14,7 @@
   "guards.no-filesystem-empty": 0,
   "imports.unresolved": 0,
   "independence.cross-checked": -473,
-  "independence.gate-exercised": -32,
+  "independence.gate-exercised": -33,
   "lean.registry-sealed": -49,
   "limits.weakest-bar": 4,
   "mcp.browser-claim-unverified": 19,

@@ -854,6 +854,22 @@ export declare function leanVerificationIndex(root?: string): {
     readonly files: readonly LeanVerificationFile[];
     readonly theorems: readonly LeanVerificationTheorem[];
 };
+/** How many of these theorems' propositions assert a Clay solution, by the one clay overclaim predicate (claySolvedByFormulas). */
+export declare const clayLeanSolvedOf: (theorems: readonly {
+    readonly proposition: string;
+}[]) => number;
+/**
+ * clayLeanSolvedCount — the Clay solutions the Lean kernel has checked, counted from the propositions of the verified corpus
+ * (leanVerificationIndex), never declared. A missing index throws rather than reporting a vacuous 0.
+ */
+export declare function clayLeanSolvedCount(root?: string): number;
+/**
+ * runClayLeanSolvedCountSpecExit — clayLeanSolvedCount reads the kernel's own propositions, and the classifier it reuses is
+ * refutable: a solution-asserting proposition scores, an involution does not, and the real corpus counts 0.
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   src/pair/formal/proofs/index.ts runClayLeanSolvedCountSpecExit
+ */
+export declare function runClayLeanSolvedCountSpecExit(root?: string, _argv?: readonly string[]): number;
 export type ClayInvolutionWitness = {
     readonly case: ClayCase;
     readonly title: string;

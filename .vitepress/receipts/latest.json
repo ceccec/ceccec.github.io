@@ -1,14 +1,17 @@
 {
-  "tree": "d17eb8caddf9b156",
-  "address": "8967e7316392f51c",
-  "gates": 74,
-  "clean": 72,
+  "tree": "f9ba2d6cdc4b21a1",
+  "address": "edc90271c4a6c6c5",
+  "gates": 76,
+  "clean": 70,
   "violated": [
-    "verify:clay-datasets",
-    "verify:theorem-sources"
+    "verify:lean-arbiter",
+    "verify:lean-corpus",
+    "verify:lean-latex",
+    "verify:lessons",
+    "verify:theorem-sources",
+    "verify:witnesses"
   ],
   "violatedLive": [
-    "verify:clay-datasets",
     "verify:theorem-sources"
   ],
   "notRun": [],
