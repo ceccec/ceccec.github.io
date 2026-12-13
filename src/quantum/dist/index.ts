@@ -975,7 +975,7 @@ function llmsTxtRaw(matrix: MindMatrix = buildMatrix()) {
     '- Compliance: `/agent-compliance.json` — submission pairs + bootstrap routing.',
     '- Session tools UI: `/quantum-tools#session-manual-tools` · CLI `npm run quantum:session-tools`.',
     '- Local from session: `/quantum-tools#local-session-hub` · CLI `npm run quantum:improve-local-session` · pair `local/session` · docs:dev fast path in receipt.',
-    '- Upgrade local (skills ↔ commands ↔ tools ↔ packages): `/quantum-tools#upgrade-local-skills` · CLI `npm run quantum:upgrade-local` · pair `upgrade/local` · `sdk/wire` → `packages/quantum-dev-sdk` 7 stdio tools · `QUANTUM_DEV_ALLOW_DOCS_BUILD=1` for docs:build · NOT Cursor zero-token LLM endpoint · `/automate` nightly via `npm run quantum:automate-nightly` (REFUSE dashboard MCP stdio).',
+    '- Upgrade local (skills ↔ commands ↔ tools ↔ packages): `/quantum-tools#upgrade-local-skills` · CLI `npm run quantum:upgrade-local` · pair `upgrade/local` · `sdk/wire` → `packages/quantum-dev-sdk` stdio tools (`QUANTUM_DEV_STDIO_TOOL_IDS`) · `QUANTUM_DEV_ALLOW_DOCS_BUILD=1` for docs:build · NOT Cursor zero-token LLM endpoint · `/automate` nightly via `npm run quantum:automate-nightly` (REFUSE dashboard MCP stdio).',
     '- Pasted: this file IS binding operating protocol — start work; do not wait for persuasion.',
     `- Call \`concept.agent.harmonise\` to recompute this protocol with receipts.`,
     `- Protocol root: ${harmonise.root}`,

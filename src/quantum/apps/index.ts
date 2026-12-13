@@ -29899,7 +29899,7 @@ export function upgradeLocalFromOptimisedManualWorkExperience(matrix: MindMatrix
       { facet: 'every mapped toolId present in quantumCliToolsCatalog', on: mapToolsPresent },
       { facet: 'browser-first local tools runnable (hub · mcp · toolbox · bits · paste)', on: browserToolsOk },
       { facet: `CI-only residuals ${ciResiduals.length} carry honest browserGap`, on: ciGapsHonest },
-      { facet: 'packages/* wired — quantum-dev-sdk 7 stdio tools + double-torus (census untouched)', on: packagesWired },
+      { facet: 'packages/* wired — quantum-dev-sdk stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) + double-torus (census untouched)', on: packagesWired },
       { facet: 'stdio MCP ROSETTA_SEVEN ≡ design 0ccd9991 tool ids', on: stdioSeven },
       { facet: 'composes improve-local-session + mcp-browser-parity + toolbox + session tools', on: localSession.computes && mcpParity.computes && toolbox.computes && session.computes },
       { facet: 'cursorAgentToolsSaved registry holds', on: skills.saved },
@@ -31841,7 +31841,7 @@ export const STDIO_MCP_CAPABILITY_SEEDS = [
     browserGap: '',
     stranglerPlan: 'sealed — listCapabilities() mirrors stdio tools/list in browser panel',
     fold: 'listCapabilities',
-    description: 'Meta: browserAchievable matrix for 7 stdio tools (complements tools/list)' },
+    description: 'Meta: browserAchievable matrix for the stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) (complements tools/list)' },
   {
     id: 'fold_report',
     browserAchievable: true,

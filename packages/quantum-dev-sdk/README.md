@@ -1,7 +1,7 @@
 # `@ceccec/quantum-dev-sdk`
 
 Thin, census-safe wrappers over sealed `src/` quantum tools + hand-rolled stdio MCP.
-Lives under `packages/` — **does not add `src/**/index.ts`** (census 110 untouched).
+Lives under `packages/` — **does not add `src/**/index.ts`** (the census `UNFOLDED_CENSUS` untouched).
 
 Design: [0ccd9991 qdsdk-design](https://github.com/ceccec/ceccec.github.io) — Channel 1 child-process → bootstrap CLI; Option B zero-dep JSON-RPC.
 
@@ -16,7 +16,7 @@ Design: [0ccd9991 qdsdk-design](https://github.com/ceccec/ceccec.github.io) — 
 | `/en/quantum-tools#automate-nightly` | Nightly npm-script Automations path · trinity → mission:gate → upgrade-local |
 | `npm run quantum:upgrade-local` | Upgrade receipt (`localUpgraded` · packagesWired) |
 | `npm run quantum:automate-nightly` | Nightly npm-script Automations receipt (`automateNightlyShipped`) |
-| `npm run quantum:dev-mcp` | Stdio MCP server (7 tools) |
+| `npm run quantum:dev-mcp` | Stdio MCP server (tool ids: `QUANTUM_DEV_STDIO_TOOL_IDS` in `src/pure.ts`) |
 | `.cursor/mcp.json` | IDE mount `quantum-dev` — **not** Automations dashboard |
 
 ## Channel 1 — bootstrap CLI
@@ -32,9 +32,9 @@ await runGate(MCP_CANONICAL_BUILD_GATE, [], { env: { [DOCS_BUILD_ALLOW_ENV]: '1'
 
 `npm run docs:build` is the **thin dual** of MCP `run_gate docs-build` (same bootstrap `docs:build-seal`) — not a parallel wet bypass (`vitepressBuildsFromMcp`).
 
-## Stdio MCP — 7 tools
+## Stdio MCP
 
-`list_capabilities` · `census_status` · `compute_from_source` · `fold_report` · `run_gate` · `run_wave` · `run_export`
+The server's tools are `QUANTUM_DEV_STDIO_TOOL_IDS` in `src/pure.ts` (each MCP family × research · edit · verify); `tools/list` returns them.
 
 - `list_capabilities` = browserAchievable meta matrix (complements `tools/list`, not a synonym dump)
 - `run_gate` names: check-types · limits-verify · mission-gate · verify-structure · **docs-build** (canonical VitePress seal) · enforcement-trinity · limits-seal · rosetta-batch

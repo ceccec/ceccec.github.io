@@ -3,7 +3,7 @@
 
 import harmonic from '../../../ui/harmonic/index.ts'
 import { abs, cos, exp, floor, merkleFold, sha256Sync, sqrt, toUuid } from '../../../0/index.ts'
-import { claySolvedByFormulas } from '../../../3/7/index.ts'
+import { claySolvedByFormulas, UNFOLDED_CENSUS } from '../../../3/7/index.ts'
 
 // ───── module: growthRateImpossibilityUnified ─────
 // Wave 28: Unified Growth-Rate Impossibility Framework
@@ -2009,6 +2009,64 @@ export const clayLeanSolvedOf = (theorems: readonly { readonly proposition: stri
  */
 export function clayLeanSolvedCount(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): number {
   return clayLeanSolvedOf(leanVerificationIndex(root).theorems)
+}
+
+/**
+ * readmeFigureVariants — the figures two READMEs state, each one variant checked against the code it describes.
+ * The harmonic README's zero-argument confidence functions are called and their stated value compared; a hand-set ✓
+ * and a `> 0 ? confidenceProven()` collapse are refused; the SDK README's tool counts, census and tool names are read
+ * against the package's own QUANTUM_DEV_STDIO_TOOL_IDS and the census UNFOLDED_CENSUS.
+ */
+export function readmeFigureVariants(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): readonly { readonly variant: string; readonly on: boolean; readonly detail: string }[] {
+  const get = (process as NodeJS.Process & { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule
+  const fs = get?.('node:fs') as typeof import('node:fs')
+  const path = get?.('node:path') as typeof import('node:path')
+  const cp = get?.('node:child_process') as typeof import('node:child_process')
+  const harmonicMd = fs.readFileSync(path.join(root, 'src/ui/harmonic/README.md'), 'utf8')
+  const sdkMd = fs.readFileSync(path.join(root, 'packages/quantum-dev-sdk/README.md'), 'utf8')
+  const pure = path.join(root, 'packages/quantum-dev-sdk/src/pure.ts')
+  const probe = cp.spawnSync(process.execPath, ['--experimental-strip-types', '--input-type=module', '-e',
+    `const m = await import(${JSON.stringify(pure)}); console.log(JSON.stringify(m.QUANTUM_DEV_STDIO_TOOL_IDS))`], { encoding: 'utf8' })
+  const toolIds = JSON.parse(probe.stdout.trim().split('\n').pop() ?? '[]') as string[]
+  const bands = harmonic as unknown as Record<string, unknown>
+  const stated = [...harmonicMd.matchAll(/^- `(confidence\w+)\(\)` — (.+)$/gm)].map(([, name, label]) => {
+    const numeric = label.match(/^(\d+(?:\.\d+)?)/)
+    const expected = numeric ? Number(numeric[1]) : /\bproven\b/i.test(label) ? harmonic.confidenceProven() : harmonic.confidenceUnknown()
+    const fn = bands[name]
+    const actual = typeof fn === 'function' ? (fn as () => number)() : NaN
+    return { name, label, expected, actual }
+  })
+  const wrong = stated.filter((s) => s.expected !== s.actual)
+  const toolCounts = [...sdkMd.matchAll(/\b(\d+) (?:stdio )?tools\b/g)].map((m) => Number(m[1]))
+  const censusFigures = [...sdkMd.matchAll(/\bcensus (\d+)\b/g)].map((m) => Number(m[1]))
+  const namedTools = [...sdkMd.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1])
+  return [
+    { variant: 'harmonic: every confidence function the README labels returns the value its label states', on: stated.length > 0 && wrong.length === 0,
+      detail: wrong.length ? wrong.map((s) => `${s.name}() labelled "${s.label}" returns ${s.actual}`).join('; ') : `${stated.length} labels agree` },
+    { variant: 'harmonic: no hand-set ✓ on the invariants', on: !/^\d+\. ✓/m.test(harmonicMd), detail: 'a check mark no gate sets is a claim wearing a tick' },
+    { variant: 'harmonic: no `> 0 ? confidenceProven()` collapse in the examples', on: !/> 0\s*\n?\s*\?\s*(?:harmonic\.)?confidenceProven\(\)/.test(harmonicMd),
+      detail: 'any positive confidence, the README\'s own 0.65, would read proven' },
+    { variant: 'sdk: the tool ids were read from the package', on: toolIds.length > 0, detail: `${toolIds.length} ids` },
+    { variant: 'sdk: every stated tool count equals QUANTUM_DEV_STDIO_TOOL_IDS.length', on: toolCounts.every((n) => n === toolIds.length),
+      detail: `stated [${toolCounts.join(', ')}] · code ${toolIds.length}` },
+    { variant: 'sdk: every stated census equals UNFOLDED_CENSUS', on: censusFigures.every((n) => n === UNFOLDED_CENSUS),
+      detail: `stated [${censusFigures.join(', ')}] · code ${UNFOLDED_CENSUS}` },
+    { variant: 'sdk: every tool name the README names is a tool of the server', on: namedTools.every((n) => toolIds.includes(n)),
+      detail: namedTools.filter((n) => !toolIds.includes(n)).join(', ') || `${namedTools.length} names known` },
+  ]
+}
+
+/**
+ * runReadmeFiguresSpecExit — one test over the README figures, each a variant (readmeFigureVariants).
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   src/pair/formal/proofs/index.ts runReadmeFiguresSpecExit
+ */
+export function runReadmeFiguresSpecExit(root: string = process.cwd(), _argv: readonly string[] = []): number {
+  const variants = readmeFigureVariants(root)
+  for (const v of variants) console.log(`${v.on ? 'ok  ' : 'FAIL'} ${v.variant} — ${v.detail}`)
+  const bad = variants.filter((v) => !v.on).length
+  console.log(`readme-figures: ${variants.length - bad}/${variants.length} ${bad === 0 ? '→ PASS' : '→ FAIL'}`)
+  return bad === 0 ? 0 : 1
 }
 
 /**

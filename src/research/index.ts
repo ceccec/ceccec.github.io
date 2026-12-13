@@ -6648,8 +6648,8 @@ export function fixedLimitsOfTheoremRelatedToolsAreTheorems(matrix: MindMatrix =
       mk(
         'limit-census-unfolded-123',
         'Unfolded census is exactly 123',
-        'Theorem. The unfolded Fibonacci census of src/ index.ts files is exactly UNFOLDED_CENSUS = 123 = 55+34+21+13 (gapless), not less, not more.',
-        'UNFOLDED_CENSUS = Σ FIBONACCI_CENSUS_BANDS = 55+34+21 = 123',
+        `Theorem. The unfolded Fibonacci census of src/ index.ts files is exactly UNFOLDED_CENSUS = ${UNFOLDED_CENSUS} = ${FIBONACCI_CENSUS_BANDS.join('+')} (gapless), not less, not more.`,
+        `UNFOLDED_CENSUS = Σ FIBONACCI_CENSUS_BANDS = ${FIBONACCI_CENSUS_BANDS.join('+')} = ${bandsSum}`,
         'Proof. FIBONACCI_CENSUS_BANDS is sealed in src/3/7; sum recomputes to 123; equals UNFOLDED_CENSUS const; auditComputationalGates HARD-fails otherwise.',
         UNFOLDED_CENSUS,
         bandsSum === UNFOLDED_CENSUS && UNFOLDED_CENSUS === 123,
