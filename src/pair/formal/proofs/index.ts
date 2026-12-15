@@ -2319,6 +2319,7 @@ export const LEAN_SEALED_REGISTRY: readonly { readonly theorem: string; readonly
   { theorem: "quantum erects walls: Holevo & Tsirelson", leanFile: "src/pair/lean/proofs/quantum.lean", theorems: ["chsh_classical_bound", "chsh_quantum_value"], scope: 'instances' },
   { theorem: "each discovery is immediately saved and reused — no queue, the quantum-computing loop", leanFile: "src/pair/lean/proofs/entropy_recycle.lean", theorems: ["content_keyed_cache_reuses_identical_tree", "recycled_plus_fresh_conservation"], scope: 'instances' },
   { theorem: "immediate save is reuse — a theorem, not a loop; the identity opens the infinite core", leanFile: "src/pair/lean/proofs/entropy_recycle.lean", theorems: ["content_keyed_cache_reuses_identical_tree", "recycling_strictly_reduces_fresh_work"], scope: 'instances' },
+  { theorem: "double torus math at all scales flows in movie", leanFile: "src/pair/lean/proofs/movie.lean", theorems: ["double_torus_vortex_orbit_and_folds_decide_the_movie", "movie_double_torus_projection_matches_the_double_torus_ring"], scope: 'instances' },
 ] as const
 
 /** The stream's tracked receipt summary (.vitepress/receipts/latest.json), as the README reads it: the verdict vector

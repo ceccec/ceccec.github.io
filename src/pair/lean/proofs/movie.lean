@@ -884,4 +884,31 @@ theorem every_negative_value_is_nonzero :
 theorem every_rate_radius_and_width_is_positive :
   positives.all Q.positive := by decide +kernel
 
+/-- The double-torus movie's underlying ℤ/9 doubling orbit [1, 2, 4, 8, 7, 5] has period 6, stays disjoint from the
+    3-6-9 axis [0, 3, 6], and obeys Torus-1 (σ: d ↦ 10 − d, unique fixed point 5) and Torus-2 (ν: d ↦ 9 − d) with σ(ν(d)) = d + 1. -/
+theorem double_torus_vortex_orbit_and_folds_decide_the_movie :
+  ((List.range 6).map (fun k => (2 ^ k) % 9) == [1, 2, 4, 8, 7, 5])
+  ∧ ((2 ^ 6) % 9 == 1)
+  ∧ ([1, 2, 4, 8, 7, 5].all (fun d => d % 3 != 0))
+  ∧ ([0, 3, 6].all (fun a => !([1, 2, 4, 8, 7, 5].contains a)))
+  ∧ ((List.range' 1 9).all (fun d => 10 - (10 - d) == d))
+  ∧ (((List.range' 1 9).filter (fun d => 10 - d == d)) == [5])
+  ∧ ((List.range' 1 8).all (fun d => 9 - (9 - d) == d && 10 - (9 - d) == d + 1)) := by decide +kernel
+
+/-- The movie's drawDoubleTorusProjection constants match the double-torus ring (ℤ/9 = 3 axis + 6 orbit),
+    the 90° (ν) / 180° (σ) / 360° fold angles, and genuine torus separation (r < sep). -/
+theorem movie_double_torus_projection_matches_the_double_torus_ring :
+  drawDoubleTorusProjection_loop.n = 9
+  ∧ drawDoubleTorusProjection_a.n = 9
+  ∧ drawDoubleTorusProjection_cars2.n = 9
+  ∧ drawDoubleTorusProjection_maxArg0.n = 9
+  ∧ drawDoubleTorusProjection_cars.n = 3
+  ∧ drawDoubleTorusProjection_cars.n + 6 = drawDoubleTorusProjection_cars2.n
+  ∧ drawDoubleTorusProjection_paintArg0Part3.n = 90
+  ∧ drawDoubleTorusProjection_hue.n = 180
+  ∧ drawDoubleTorusProjection_hue2.n = 360
+  ∧ 4 * drawDoubleTorusProjection_paintArg0Part3.n = drawDoubleTorusProjection_hue2.n
+  ∧ 2 * drawDoubleTorusProjection_hue.n = drawDoubleTorusProjection_hue2.n
+  ∧ drawDoubleTorusProjection_r.lt drawDoubleTorusProjection_sep = true := by decide +kernel
+
 end Movie

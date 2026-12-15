@@ -38,6 +38,7 @@ const COMMIT_GATES = [
   'verify:witnesses',
   'verify:stabilizer',
   'verify:pqc',
+  'verify:movie',
   'catalog:spec',
   'verify:cnsa:spec',
 ]
@@ -55,6 +56,8 @@ const REQUIRED_LEAN_SLUGS = [
   'pqc-fips205-slh-dsa-params-monotone-and-positive',
   'pqc-all-nine-fips-pqc-parameter-sets-span-categories-one-to-five',
   'pqc-grover-halved-symmetric-floors-meet-128-bit-minimum',
+  'movie-double-torus-vortex-orbit-and-folds-decide-the-movie',
+  'movie-movie-double-torus-projection-matches-the-double-torus-ring',
 ]
 
 const checkLeanCorpusSeals = () => {
