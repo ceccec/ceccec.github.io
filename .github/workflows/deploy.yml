@@ -92,10 +92,10 @@ jobs:
           {
             echo '## ISO & Author Novelty Disclosure (First-Party Automated CI)'
             echo ''
-            echo 'First-party automated verification only (ISO/IEC 17000); not third-party certification. Open Clay conjectures remain unproved.'
+            echo 'First-party automated verification only (ISO/IEC 17000); not third-party certification. Open Clay conjectures remain unproved. Any code, prose, or ISO-clause violation fails fast.'
             echo ''
             echo '```text'
-            node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate verify:prior-art verify:claims verify:pqc verify:lean-registry
+            node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate verify:canon verify:fabrication verify:tautology verify:figures verify:prior-art verify:claims verify:pqc verify:lean-registry
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build with VitePress, through the MCP door
