@@ -11,7 +11,6 @@ on:
     # the site serves; several land per day and each cost a five-minute Pages build with byte-identical output.
     paths-ignore:
       - 'scripts/verify/status.json'
-      - 'scripts/verify/prior-art.ts'
       - 'MANIFEST.md'
       - '.claude/**'
 
@@ -87,6 +86,18 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Gates through the MCP door (movie · power · Clay cross · feeling · axiom ledger)
         run: node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate verify:movie verify:power verify:clay-cross verify:feeling verify:axiom-ledger
+      - name: Author novelty, prior-art & ISO PQC disclosure (via MCP door)
+        run: |
+          set -euo pipefail
+          {
+            echo '## ISO & Author Novelty Disclosure (First-Party Automated CI)'
+            echo ''
+            echo 'First-party automated verification only (ISO/IEC 17000); not third-party certification. Open Clay conjectures remain unproved. Any code, prose, or ISO-clause violation fails fast.'
+            echo ''
+            echo '```text'
+            node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate verify:canon verify:fabrication verify:tautology verify:figures verify:prior-art verify:claims verify:pqc verify:lean-registry
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build with VitePress, through the MCP door
         run: node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate docs-build
         env:
