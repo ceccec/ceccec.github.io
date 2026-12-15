@@ -43,21 +43,42 @@ const COMMIT_GATES = [
 ]
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 
+const REQUIRED_LEAN_SLUGS = [
+  'entropy-recycle-rfc9562-v8-free-payload-partition',
+  'entropy-recycle-commit-to-push-recycles-twenty-eight-of-twenty-nine-gates',
+  'entropy-recycle-recycled-plus-fresh-conservation',
+  'entropy-recycle-recycling-strictly-reduces-fresh-work',
+  'entropy-recycle-merkle-fold-strictly-contracts-pairs',
+  'entropy-recycle-content-keyed-cache-reuses-identical-tree',
+  'pqc-fips203-ml-kem-params-monotone-and-shared-key-thirty-two',
+  'pqc-fips204-ml-dsa-params-monotone-and-positive',
+  'pqc-fips205-slh-dsa-params-monotone-and-positive',
+  'pqc-all-nine-fips-pqc-parameter-sets-span-categories-one-to-five',
+  'pqc-grover-halved-symmetric-floors-meet-128-bit-minimum',
+]
+
+const checkLeanCorpusSeals = () => {
+  const corpusPath = join(ROOT, '.vitepress/data/lean-corpus.json')
+  if (!existsSync(corpusPath)) return { matched: 0, total: REQUIRED_LEAN_SLUGS.length, missing: REQUIRED_LEAN_SLUGS }
+  const rows = JSON.parse(readFileSync(corpusPath, 'utf8'))
+  const slugs = new Set(rows.map((r) => r.slug))
+  const missing = REQUIRED_LEAN_SLUGS.filter((s) => !slugs.has(s))
+  return { matched: REQUIRED_LEAN_SLUGS.length - missing.length, total: REQUIRED_LEAN_SLUGS.length, missing }
+}
+
+// Key cache by content tree (git write-tree + working diff + untracked bytes) rather than HEAD SHA so
+// pre-commit -> pre-push recycles all 28 identical commit gate seals and runs only verify:lean.
 const computeTreeDigest = () => {
-  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
-  const status = execFileSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' })
-  const diff = execFileSync('git', ['diff', '--no-ext-diff', '--binary'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
-  const cachedDiff = execFileSync('git', ['diff', '--cached', '--no-ext-diff', '--binary'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
-  return createHash('sha256')
-    .update(head)
-    .update('\0')
-    .update(status)
-    .update('\0')
-    .update(diff)
-    .update('\0')
-    .update(cachedDiff)
-    .digest('hex')
-    .slice(0, 16)
+  const indexTree = execFileSync('git', ['write-tree'], { cwd: ROOT, encoding: 'utf8' }).trim()
+  const workDiff = execFileSync('git', ['diff', '--no-ext-diff', '--binary'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
+  const untrackedRaw = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' })
+  const untracked = untrackedRaw.split('\0').filter(Boolean).sort()
+  const h = createHash('sha256').update(indexTree).update('\0').update(workDiff)
+  for (const rel of untracked) {
+    h.update('\0').update(rel).update('\0')
+    try { h.update(readFileSync(join(ROOT, rel))) } catch { /* deleted between ls and read */ }
+  }
+  return h.digest('hex').slice(0, 16)
 }
 
 const toUuid = (input) => {
@@ -167,16 +188,18 @@ await Promise.all(Array.from({ length: lanes }, async () => {
 const wallMs = Date.now() - tWall0
 const sumMs = results.reduce((a, r) => a + r.ms, 0)
 const cachedCount = results.filter((r) => r.cached).length
+const leanSeals = checkLeanCorpusSeals()
 const root = merkleFold(results.map((r) => r.leaf))
 const c = inspectUuidSeal(root)
 const failed = results.filter((r) => !r.ok)
-const gaps = c.rfcValid ? 0 : 1
+const gaps = (c.rfcValid ? 0 : 1) + leanSeals.missing.length
 
 console.log(`cluster-gate (${PUSH ? 'push' : 'commit'} · tree ${TREE_DIGEST}) · ${GATES.length} gates across ${lanes} parallel lanes (${cachedCount} cached):`)
 for (const r of results) {
   console.log(`  ${r.ok ? '✓' : '✗'} ${r.gate.padEnd(22)} ${String(r.ms).padStart(6)}ms  ${r.leaf.slice(0, 8)}  ${r.detail}`)
 }
 console.log(`\n  rfc9562 seal:     v${c.version} · ${c.payloadBits}/122 classical payload bits (handle ${c.handleBits} + program ${c.programBits} + tail ${c.tailBits}) · gaps ${gaps}`)
+console.log(`  entropy recycled: ${cachedCount}/${GATES.length} gates cached · ${leanSeals.matched}/${leanSeals.total} Lean theorems (entropy_recycle + pqc)${leanSeals.missing.length ? ` · missing: ${leanSeals.missing.join(', ')}` : ''}`)
 console.log(`  quantum sim gate: verify:stabilizer included (real stabilizer tableau vs 2^n statevector — no fake UUID qubits)`)
 console.log(`  post-quantum gate: verify:pqc included (FIPS 203 ML-KEM · FIPS 204 ML-DSA · FIPS 205 SLH-DSA · hybrid AEAD & dual-sign)`)
 console.log(`  merkle fold root: ${root}`)

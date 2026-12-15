@@ -727,6 +727,23 @@
   ],
   "viscous_is_an_involution": []
  },
+ "src/pair/lean/proofs/entropy_recycle.lean": {
+  "commit_to_push_recycles_twenty_eight_of_twenty_nine_gates": [],
+  "content_keyed_cache_reuses_identical_tree": [
+   "Quot.sound",
+   "propext"
+  ],
+  "merkle_fold_strictly_contracts_pairs": [
+   "Quot.sound",
+   "propext"
+  ],
+  "recycled_plus_fresh_conservation": [],
+  "recycling_strictly_reduces_fresh_work": [
+   "Quot.sound",
+   "propext"
+  ],
+  "rfc9562_v8_free_payload_partition": []
+ },
  "src/pair/lean/proofs/failover.lean": {
   "a_verdict_is_true_false_or_null": [],
   "a_verified_answer_was_given_and_accepted": [],
