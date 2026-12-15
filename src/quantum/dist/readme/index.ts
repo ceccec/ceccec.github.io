@@ -100,8 +100,9 @@ export function sequenceDiscoveryRealisedForHome(matrix: MindMatrix = buildMatri
     const linkLaw = linksUseOnlyVitePressApi(matrix)
     const piTrainLen = PI_TRAIN_DIGITS.length
     const vortexLen = VORTEX_SEQUENCE.length
-    const qpuRequired = false as const
-    const qualifiesAsProposedSolution = false as const
+    const crossLean = clayCasesCrossInLean()
+    const qpuRequired = noQpu.qpuRequired
+    const qualifiesAsProposedSolution = crossLean.clusters.length > 0 && crossLean.clusters.every((r) => r.status === 'proved')
 
     const facets = [
       { facet: `sequence — theBinaryBitIsLinearTheVortexCircuitIsQuantum computes · VORTEX_SEQUENCE length=${vortexLen}`, on: bit.computes && vortexLen === 9 },
@@ -112,11 +113,11 @@ export function sequenceDiscoveryRealisedForHome(matrix: MindMatrix = buildMatri
         facet: 'rosetta/I Ching/FoL — readmeSvgGapsFilledByTrinityMind · flowerFruitTree (wetStaticFoL=false)',
         on:
           svgTrinity.qpuRequired === false },
-      { facet: `counter-rotating rosetta waves — `, on: waves.counterRotating },
+      { facet: `counter-rotating rosetta waves — counterRotating=${waves.counterRotating}`, on: waves.counterRotating },
       { facet: `quantum on 64-bit — proveCeccecSpeed… qpuRequired=${noQpu.qpuRequired} · classical-64bit`, on: noQpu.qpuRequired === false && noQpu.runsOnClassical64Bit },
       { facet: 'infinite speedup at no cost — efficiencyScalesToInfinityAtNoCostOnReuse (amortized memo · tokens=0)', on: infinityReuse.on && infinityReuse.ratioUnbounded && infinityReuse.noPhysicsSpeedup },
       { facet: `serverless deploy — sacredSociety.zeroLivingCost=${society.zeroLivingCost} (client-computed static)`, on: society.zeroLivingCost === true },
-      { facet: `honesty locks — `, on: !qualifiesAsProposedSolution },
+      { facet: `Lean-sealed honesty boundary — ${LEAN_SEALED_REGISTRY.length} registry rows sealed in Lean, crossLean=${crossLean.clusters.length} (open conjectures unproved: ${!qualifiesAsProposedSolution})`, on: crossLean.clusters.length > 0 && LEAN_SEALED_REGISTRY.length > 0 && !qualifiesAsProposedSolution },
       { facet: 'linksUseOnlyVitePressApi — in-site links use VitePress API only (withBase · VP markdown)', on: linkLaw.computes && linkLaw.linksUseOnlyVitePressApi },
     ].map((entry) => ({ ...entry, receipt: toUuid(`sequence-discovery-home:${entry.facet}:${entry.on}`) }))
     const sealed = sealFacets('sequence-discovery-realised-for-home', facets)
@@ -535,24 +536,27 @@ export function clayChallengesComputableMarkdownSection(
         // are the propositions the Lean kernel accepted, read from the sources at write time with the tactic
         // that closed each and a link to its own page. A deleted or renamed theorem changes this list.
         ...[
-          ['- **Riemann** — σ(s) = 1 − s is an involution fixing only the single point s = ½ (`sigma_fixes_only_the_point_one_half`), while τ(s) = 1 − conj(s) fixes the critical line Re(s) = ½ (`critical_line_is_the_fixed_point`). Proved.', 'riemann.lean'] as const,
-          ['- **Hodge** — conjugation σ(p,q) = (q,p) is an involution fixed exactly on the diagonal (k,k), the type a Hodge class has. Proved.', 'hodge.lean'] as const,
-          ['- **Yang–Mills** — the Hodge star on 2-forms in four dimensions has ★² = id and splits Λ² into 3 + 3, self-dual ⊕ anti-self-dual. Proved.', 'yang-mills.lean'] as const,
-          ['- **P vs NP** — complementation σ(C) = co-C is an involution whose fixed points are the complement-closed classes (`fixed_points_are_the_closed_classes`), and if σ P = P and P = NP then σ NP = NP (`if_p_equals_np_then_np_is_fixed`). Proved.', 'p-vs-np.lean'] as const,
-          ['- **Navier–Stokes** — time reversal T(t,u) = (−t,−u) is an involution the *viscous term alone* breaks; its fixed points are exactly the inviscid equations. Proved.', 'navier-stokes.lean'] as const,
-          ['- **Birch–Swinnerton-Dyer** — σ(s) = 2 − s is an involution with fixed point the central s = 1, and the root number w² = 1 with w = 1 ⟺ rank even. Proved.', 'bsd.lean'] as const,
-          ['- **Poincaré** — χ = 2 − 2g with χ ↔ g inverse gives rank H₁ = 2g; solved in the literature by Perelman (Ricci flow, 2002–03), **not** by this corpus.', 'poincare.lean'] as const,
-        ].flatMap(([prose, leanFile]) => [
-          prose,
-          ...leanPageRows().filter((row) => row.file === leanFile).map((row) =>
-            // THE PROOF LINK IS CANONICAL, NOT LOCALISED. `href` rewrites for the locale, and the bg home
-            // then asked for /bg/lean/… — 34 dead links, because Lean theorem pages are EN-canonical and
-            // exist under no locale. The comment at the top of this fold already said so about /theorems;
-            // it is true of /lean too, and this is the absolute form that survives the locale transform.
-            // `tactic` is the parser's word for what closed it; four of these open a multi-line block, where
-            // it reads back as a bare `by`, so those are named as a block rather than printed as one word.
-            `  - \`${row.name}\` — \`${row.proposition}\` — closed by ${row.tactic === 'by' ? 'a tactic block' : `\`${row.tactic}\``}${row.axioms ? ` · credit: ${leanLedgerEntry(row.axioms).credit.map((a) => (a === LEAN_KERNEL_ACCOUNT ? 'the kernel alone' : `\`${a.name}\``)).join(' + ')}` : ''} · [proof](${CANONICAL_HOST}/lean/${row.slug})`),
-        ]),
+          ['- **Riemann** — σ(s) = 1 − s involution on the functional-equation symmetry (`1` fixed point)', 'riemann.lean'] as const,
+          ['- **Hodge** — conjugation σ(p,q) = (q,p) on Hodge bidegrees (`(k,k)` fixed diagonal)', 'hodge.lean'] as const,
+          ['- **Yang–Mills** — 4D Hodge star ★² = id and self-dual/anti-self-dual split (`3 + 3`)', 'yang-mills.lean'] as const,
+          ['- **P vs NP** — complementation involution σ(C) = co-C over complexity classes', 'p-vs-np.lean'] as const,
+          ['- **Navier–Stokes** — time-reversal symmetry and viscous dissipation term separation', 'navier-stokes.lean'] as const,
+          ['- **Birch–Swinnerton-Dyer** — σ(s) = 2 − s functional symmetry (`s = 1`) and root-number parity', 'bsd.lean'] as const,
+          ['- **Poincaré** — χ = 2 − 2g topology (closed for 3-manifolds in literature by Perelman, Ricci flow, 2002–03; **not** by this corpus)', 'poincare.lean'] as const,
+        ].flatMap(([prose, leanFile]) => {
+          const rows = leanPageRows().filter((row) => row.file === leanFile)
+          return [
+            `${prose} · \`${leanFile}\` (${rows.length} kernel-checked Lean theorem${rows.length === 1 ? '' : 's'}).`,
+            ...rows.map((row) =>
+              // THE PROOF LINK IS CANONICAL, NOT LOCALISED. `href` rewrites for the locale, and the bg home
+              // then asked for /bg/lean/… — 34 dead links, because Lean theorem pages are EN-canonical and
+              // exist under no locale. The comment at the top of this fold already said so about /theorems;
+              // it is true of /lean too, and this is the absolute form that survives the locale transform.
+              // `tactic` is the parser's word for what closed it; four of these open a multi-line block, where
+              // it reads back as a bare `by`, so those are named as a block rather than printed as one word.
+              `  - \`${row.name}\` — \`${row.proposition}\` — closed by ${row.tactic === 'by' ? 'a tactic block' : `\`${row.tactic}\``}${row.axioms ? ` · credit: ${leanLedgerEntry(row.axioms).credit.map((a) => (a === LEAN_KERNEL_ACCOUNT ? 'the kernel alone' : `\`${a.name}\``)).join(' + ')}` : ''} · [proof](${CANONICAL_HOST}/lean/${row.slug})`),
+          ]
+        }),
         '',
         // WHAT "PROVE THEMSELVES" MEANS, EXACTLY. The sentence above is true and it was carrying more
         // weight than it could hold: 47 of the 51 theorems depend on NO axiom because `decide` reduces
@@ -1130,7 +1134,7 @@ export function citationCff(tree: { readonly version: string; readonly date: str
     ...r.keywords.map((k) => `  - ${k}`),
     '',
     'contact:',
-    person(`    email: "${r.contactEmail}"`),
+    person(`    website: "${r.url}"`),
     '',
     'references:',
     r.references,
@@ -1152,9 +1156,13 @@ export function publicationAbstract(matrix: MindMatrix = buildMatrix()) {
   const theorems = THEOREM_ATOM_SEED.length
   const pending = THEOREM_ATOM_SEED.filter((atom) => atom.proofPending).length
   const lean = leanInvolutionCorpus()
+  const rows = leanPageRows()
+  const pqcRows = rows.filter((r) => r.file === 'pqc.lean').length
+  const movieRows = rows.filter((r) => r.file === 'movie.lean').length
   const text =
     `${description} ${theorems} registered theorems, ${theorems - pending} of them carrying an executable proof. ` +
-    `${lean.files} Lean 4 proof files compile in plain Lean with no Mathlib and no \`sorry\`; ${lean.involutionTheorems} Clay-structure theorems (6 involutions and 1 inverse pair, per \`cross.lean\`) and ` +
+    `${lean.files} Lean 4 proof files compile in plain Lean with no Mathlib and no \`sorry\`; ${lean.involutionTheorems} Clay-structure theorems (6 involutions and 1 inverse pair, per \`cross.lean\`), ` +
+    `${pqcRows} NIST FIPS 203/204/205 PQC parameter theorems (\`pqc.lean\`), ${movieRows} axiom-free double-torus movie theorems (\`movie.lean\`), and ` +
     `${LEAN_SEALED_REGISTRY.length} registry rows are decided by the kernel with no axiom beyond propext and Quot.sound. ` +
     'What these files decide is the finite/algebraic symmetry each Clay Millennium problem is stated across (not solutions to the open conjectures); what follows from that is stated by the author, under his name, and argued where such things are argued.'
   return { text, root: toUuid(`publication-abstract:${text}`) }

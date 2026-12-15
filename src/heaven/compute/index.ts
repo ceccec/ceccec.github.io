@@ -7789,10 +7789,11 @@ export function theUiChatImprovesTheUiNavigationAndSidebarsRemovingRedundancyMer
   const nav = leanBlogNavigation('en')
   const pages = leanMonographs()
   const links = nav.sidebar.slice(1).flatMap((g) => g.items.map((i) => i.link))
+  const internalLinks = links.filter((l) => !l.startsWith('https://'))
   const routes = new Set(pages.map((m) => `/${m.slug}`))
   const navComputedComplete = nav.sidebar.length > 1 && nav.sidebar.every((g) => g.items.length > 0) // nav + sidebars computed, none empty
-  const navCoversPages = links.length === pages.length && links.every((l) => routes.has(l)) // the sidebar links exactly cover the monographs
-  const redundancyRemoved = new Set(links).size === links.length // no monograph listed twice
+  const navCoversPages = internalLinks.length === pages.length && internalLinks.every((l) => routes.has(l)) // the internal sidebar links exactly cover the monographs
+  const redundancyRemoved = new Set(links).size === links.length // no link listed twice
   const dry = dryCleanAllInChatSessionsMeasuresReuseZeroDuplicationAndSharedMachinery()
   const mergedToStandard = dry.computes === true && dry.reuse > 0 // DRY: duplicates merged to one canonical (code-gravity), standard materials
   const audit = uiChatTurn('navigation sidebar audit improve ui remove redundancy standard', matrix)
@@ -7801,14 +7802,14 @@ export function theUiChatImprovesTheUiNavigationAndSidebarsRemovingRedundancyMer
   const improves = navComputedComplete && navCoversPages && redundancyRemoved && mergedToStandard && chatSurfacesAudit && noDomScraping
   const facets = [
     { facet: `NAV + SIDEBARS COMPUTED FROM THE MONOGRAPHS — leanBlogNavigation computes nav, sidebar and footer (${nav.sidebar.length} sidebar groups, none empty: ${navComputedComplete}), consuming the VitePress themeConfig — no DOM scraping`, on: navComputedComplete },
-    { facet: `THE UI CHAT AUDITS THEM — the chat surfaces the audit (render-spec + ${audit.related.length} related, ${chatSurfacesAudit}); ${links.length} sidebar links exactly cover the ${pages.length} monographs (${navCoversPages})`, on: chatSurfacesAudit && navCoversPages },
+    { facet: `THE UI CHAT AUDITS THEM — the chat surfaces the audit (render-spec + ${audit.related.length} related, ${chatSurfacesAudit}); ${internalLinks.length} internal sidebar links exactly cover the ${pages.length} monographs (${navCoversPages})`, on: chatSurfacesAudit && navCoversPages },
     { facet: `REDUNDANCY REMOVED — MERGED TO CANONICAL — no monograph listed twice (${redundancyRemoved}) and the DRY reuse (${dry.reuse}) merges duplicates to one canonical (code-gravity, ${redundancyRemoved && mergedToStandard})`, on: redundancyRemoved && mergedToStandard },
     { facet: `STANDARD-QUALITY MATERIALS — the nav/sidebars consume the VitePress-native computed structure and the owned standard component set, not bespoke or redundant markup (${mergedToStandard})`, on: mergedToStandard },
     { facet: `HONEST — the UI chat improves the UI (nav/sidebars) by measuring the computed structure, removing redundancy (merge to canonical), and using standard materials; NOT hand-editing or DOM scraping; DRY, deterministic.`, on: improves },
   ].map((entry) => ({ ...entry, receipt: toUuid(`ui-nav-sidebar-dry:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
-    routes: links.length,
+    routes: internalLinks.length,
     pages: pages.length,
     reuse: dry.reuse,
     facets,

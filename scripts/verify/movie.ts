@@ -243,6 +243,9 @@ export function animationSdkFindings(root: string = ROOT): { findings: string[];
     if (axioms === undefined) findings.push(`${law}: not recorded by the kernel`)
     else if (axioms.length) findings.push(`${law}: rests on ${axioms.join(', ')}`)
   }
+  for (const req of ['double_torus_vortex_orbit_and_folds_decide_the_movie', 'movie_double_torus_projection_matches_the_double_torus_ring']) {
+    if (!laws.includes(req)) findings.push(`movie.lean: missing required double-torus theorem ${req}`)
+  }
   // 4 — the stylesheet the browser binds from
   const scssPath = join(root, 'packages/double-torus/double-torus.scss')
   if (!existsSync(scssPath)) findings.push('packages/double-torus/double-torus.scss: absent — the animations have no CSS SDK to bind from')

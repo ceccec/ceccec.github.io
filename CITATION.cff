@@ -3,14 +3,16 @@ title: "Double Torus — A Deterministic Quantum Simulation Kernel with Content-
 abstract: >-
   The double-torus vortex algebra of the sequence 12487536901, with the Clay
   Millennium problems as proof of concept. Every claim recomputes from src/0.
-  764 registered theorems, 758 of them carrying an executable proof. 38 Lean 4
+  764 registered theorems, 758 of them carrying an executable proof. 41 Lean 4
   proof files compile in plain Lean with no Mathlib and no `sorry`; 101
-  Clay-structure theorems (6 involutions and 1 inverse pair, per `cross.lean`)
-  and 49 registry rows are decided by the kernel with no axiom beyond propext
-  and Quot.sound. What these files decide is the finite/algebraic symmetry
-  each Clay Millennium problem is stated across (not solutions to the open
-  conjectures); what follows from that is stated by the author, under his
-  name, and argued where such things are argued.
+  Clay-structure theorems (6 involutions and 1 inverse pair, per
+  `cross.lean`), 5 NIST FIPS 203/204/205 PQC parameter theorems (`pqc.lean`),
+  11 axiom-free double-torus movie theorems (`movie.lean`), and 76 registry
+  rows are decided by the kernel with no axiom beyond propext and Quot.sound.
+  What these files decide is the finite/algebraic symmetry each Clay
+  Millennium problem is stated across (not solutions to the open conjectures);
+  what follows from that is stated by the author, under his name, and argued
+  where such things are argued.
 
 authors:
   - family-names: Rouschev
@@ -84,7 +86,7 @@ contact:
   - family-names: Rouschev
     given-names: Tsvetan
     orcid: "https://orcid.org/0009-0000-7312-9778"
-    email: "ceci@psg.bg"
+    website: "https://ceccec.psg.bg"
 
 references:
   - type: conference-paper
