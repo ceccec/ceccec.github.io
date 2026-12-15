@@ -963,6 +963,8 @@
     "verify:comments": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/comments.ts assertCommentsAreBalanced",
     "verify:figures": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/figures.ts assertPageFiguresAreStamped",
     "verify:hashes": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/hashes.ts assertHashesHold",
+    "verify:cnsa": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts assertCnsaHold",
+    "verify:cnsa:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts runCnsaSpecExit",
     "land": "bash scripts/land.sh",
     "movie:render": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/render-scenes.ts renderScenes",
     "witnesses": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/witnesses.ts writeProofWitnesses",

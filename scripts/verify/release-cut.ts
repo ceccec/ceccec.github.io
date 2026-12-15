@@ -175,6 +175,8 @@ export async function releaseReadiness(root: string = process.cwd()): Promise<{ 
     { condition: 'formulated', surface: 'repo', holds: gate('verify:titles'), says: 'every curated identity asserts a relation, none rests on a quotation' },
     // SEALED — the merkle seal over src, .vitepress and package.json
     { condition: 'sealed', surface: 'repo', holds: gate('verify:hashes'), says: 'the seal covers the tree it claims to cover' },
+    // COMPLIANT — CNSA 2.0, processed by qpu and read here from its sealed receipts only; owed is red
+    { condition: 'compliant', surface: 'cnsa', holds: gate('verify:cnsa'), says: 'every CNSA 2.0 suite qpu serves holds on every side (ACVP, native oracle, Merkle log, ML-DSA-87): .vitepress/receipts/cnsa.json' },
     // THE SURFACES THE TAG WILL WRITE TO — a version already live must not be re-cut
     // npmjs is NOT a surface the tag writes to — no workflow targets it and no NPM_TOKEN exists, so 1.4.0
     // and 1.5.0 got there by hand. Reported so the manual step is visible, never gating the tag on it.
