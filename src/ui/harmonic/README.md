@@ -34,11 +34,12 @@ Confidence state: {0=unknown, 1=proven}
 - `confidenceUnknown()` — 0.0 (uncertainty at collective level)
 - `confidenceLevel(index)` — maps palette indices to binary
 
-### Theorem Confidences
-- `confidenceRiemann()` — proven theorems
-- `confidenceYangMills()` — conjectured theorems
-- `confidenceNavierStokes()` — conjectured theorems
-- `confidenceCryptography()` — proven theorems
+### Named Confidence Bands
+A UI layer cannot read the Lean corpus, so each band says only what this layer knows: unknown. What is proved is answered by the sealed registry in `src/pair/formal/proofs`.
+- `confidenceRiemann()` — 0 (unknown)
+- `confidenceYangMills()` — 0 (unknown)
+- `confidenceNavierStokes()` — 0 (unknown)
+- `confidenceCryptography()` — 0 (unknown)
 
 ### Palette
 - `harmonicPalette` — primary/secondary/accent with hue, note, frequency
@@ -69,10 +70,10 @@ const threshold = multiplyValues(
 // Individual component: can be fractional (superposition)
 const theoremConfidence = 0.65;
 
-// Collective interface: always binary (collapse)
-const decision = theoremConfidence > 0 
+// Collective interface: always binary (collapse); only full confidence reads proven
+const decision = theoremConfidence === confidenceProven()
   ? confidenceProven()     // 1
-  : confidenceUnknown();   // 0
+  : confidenceUnknown();   // 0 — 0.65 is not proven
 ```
 
 ## Usage Example
@@ -83,8 +84,8 @@ import harmonic from './harmonic'
 // Get gate threshold for a frequency
 const threshold = harmonic.computeGateThreshold(harmonic.harmonicPalette.primary.frequencyHz)
 
-// Check if theorem is proven
-const isProven = theoremConfidence > 0
+// Check if theorem is proven: only full confidence reads proven
+const isProven = theoremConfidence === harmonic.confidenceProven()
   ? harmonic.confidenceProven()
   : harmonic.confidenceUnknown()
 
@@ -92,13 +93,12 @@ const isProven = theoremConfidence > 0
 const scaled = harmonic.harmonicScaling(frequencyHz)
 ```
 
-## Invariants (Do Not Break)
+## Aims (no gate checks them)
 
-1. ✓ Every export must be a pure function
-2. ✓ No literal numbers except constants (440, 360, 3600)
-3. ✓ All arithmetic in single-operation helpers
-4. ✓ Confidence always binary at collective interface
-5. ✓ Every value derives from involution principle
+1. Every export is a pure function
+2. Literal numbers stay few and named; the frequency anchor is `A432_HZ`
+3. Arithmetic sits in single-operation helpers
+4. Confidence is binary at the collective interface
 
 ## Cascade Principle
 
