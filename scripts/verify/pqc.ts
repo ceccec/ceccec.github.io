@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import {
   createCipheriv,
   createDecipheriv,
+  createHash,
   decapsulate,
   encapsulate,
   generateKeyPairSync,
@@ -153,7 +154,7 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
     failures.push('ML-KEM-1024 AEAD failed to reject a tampered/wrong-key input')
   }
 
-  // Hybrid Ed25519 + ML-DSA-65 dual signature
+  // Hybrid Ed25519 + ML-DSA-65 and CNSA 2.0 Category-5 Ed25519 + ML-DSA-87 dual signatures
   const edKp = generateKeyPairSync('ed25519')
   const dsaKp = generateKeyPairSync('ml-dsa-65')
   const edSig = cryptoSign(null, msg, edKp.privateKey)
@@ -161,8 +162,61 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
   const hybridOk = cryptoVerify(null, msg, edKp.publicKey, edSig) && cryptoVerify(null, msg, dsaKp.publicKey, dsaSig)
   const hybridRefusesTamper = !(cryptoVerify(null, alteredMsg, edKp.publicKey, edSig) && cryptoVerify(null, alteredMsg, dsaKp.publicKey, dsaSig))
   if (!hybridOk || !hybridRefusesTamper) failures.push('Hybrid Ed25519 + ML-DSA-65 verification failed')
+
+  const dsa87Kp = generateKeyPairSync('ml-dsa-87')
+  const wrongDsa87Kp = generateKeyPairSync('ml-dsa-87')
+  const dsa87Sig = cryptoSign(null, msg, dsa87Kp.privateKey)
+  const badDsa87Sig = Buffer.from(dsa87Sig); badDsa87Sig[0] ^= 1
+  const hybrid87Ok = dsa87Sig.length === 4627 && cryptoVerify(null, msg, edKp.publicKey, edSig) && cryptoVerify(null, msg, dsa87Kp.publicKey, dsa87Sig)
+  const hybrid87Refuses = !cryptoVerify(null, alteredMsg, dsa87Kp.publicKey, dsa87Sig)
+    && !cryptoVerify(null, msg, dsa87Kp.publicKey, badDsa87Sig)
+    && !cryptoVerify(null, msg, wrongDsa87Kp.publicKey, dsa87Sig)
+  if (!hybrid87Ok || !hybrid87Refuses) failures.push('Hybrid Ed25519 + ML-DSA-87 verification or tamper refusal failed')
+
+  // FIPS 180-4 SHA-384 KATs (CNSA 2.0 minimum hash)
+  const sha384Vectors: [string, string][] = [
+    ['', '38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b'],
+    ['abc', 'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7'],
+    ['abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu',
+      '09330c33f71147e83d192fc782cd1b4753111b173b3b05d22fa08086e3b0f712fcc7c71a557e2db966c3e9fa91746039'],
+  ]
+  const sha384Before = failures.length
+  if (createHash('sha384').update('abc').digest().length !== 48) {
+    failures.push('SHA-384 digest length != 48 bytes')
+  }
+  for (const [input, want] of sha384Vectors) {
+    const got = createHash('sha384').update(input).digest('hex')
+    if (got !== want) failures.push(`SHA-384 KAT mismatch for len=${input.length}`)
+  }
+  if (failures.length === sha384Before) {
+    console.log('  ✓ SHA-384              FIPS 180-4 3/3 KATs · 48B (CNSA 2.0 minimum hash)')
+  }
+
+  // Cloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc)
+  const wranglerBefore = failures.length
+  try {
+    const rawWrangler = readFileSync(join(root, 'wrangler.jsonc'), 'utf8')
+    const cleanJsonc = rawWrangler
+      .split('\n')
+      .filter((line) => !/^\s*\/\//.test(line))
+      .join('\n')
+      .replace(/,\s*([}\]])/g, '$1')
+    const cfg = JSON.parse(cleanJsonc) as { compatibility_date?: unknown; compatibility_flags?: unknown }
+    if (typeof cfg.compatibility_date !== 'string' || cfg.compatibility_date < '2026-12-01') {
+      failures.push(`wrangler.jsonc compatibility_date ${String(cfg.compatibility_date)} < 2026-12-01`)
+    }
+    if (!Array.isArray(cfg.compatibility_flags) || !cfg.compatibility_flags.includes('webcrypto_modern_algorithms')) {
+      failures.push('wrangler.jsonc missing compatibility_flags webcrypto_modern_algorithms')
+    }
+    if (failures.length === wranglerBefore) {
+      console.log(`  ✓ wrangler.jsonc       compatibility_date=${String(cfg.compatibility_date)} · webcrypto_modern_algorithms=true`)
+    }
+  } catch (e) {
+    failures.push(`wrangler.jsonc check failed: ${(e as Error).message}`)
+  }
+
   const receipt = toUuid(`pqc:${allParams.length}:${leanMatched}:${failures.length}`)
-  console.log(`  ✓ Hybrid AEAD + Sig  ML-KEM-1024/HKDF-SHA512/AES-256-GCM + Ed25519/ML-DSA-65 · lean ${leanMatched}/9 · receipt ${receipt}`)
+  console.log(`  ✓ Hybrid AEAD + Sig  ML-KEM-1024/HKDF-SHA512/AES-256-GCM + Ed25519/ML-DSA-65+87 + SHA-384 + wrangler · lean ${leanMatched}/9 · receipt ${receipt}`)
 
   console.log(decided('pqc.fips-compliance-failures', failures.length, {
     law: 'every FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA parameter set in PQC_STANDARD_FAMILIES matches Lean pqc.lean and its published sizes, round-trips cleanly, and refuses all tampered/forged inputs',

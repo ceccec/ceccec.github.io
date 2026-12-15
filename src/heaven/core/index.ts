@@ -1239,7 +1239,7 @@ export function realtimeLieDetectionOfflineOnline(matrix: MindMatrix = buildMatr
 }
 
 // Each HTTP request is a payload with a UUID. Parsed and analysed, it generates the rest of the UUIDs, which
-// lock trinities recursively (3 → 9 → 27 …, infinite trinities beyond trinities by nesting) and form the eight
+// lock trinities recursively to bounded depth (3 → 9 → 27 = 27 leaves at depth 3; arbitrarily nestable in principle) and form the eight
 // merkaba (the eight trigrams) that co-complete the unity — one root binds all, so the whole is revealed for
 // the specific request, holographically, from one content address. The genus-2 double torus folds forward (the
 // site builds itself by request) and reverse (and returns); VitePress is the result, not the source.
@@ -1264,7 +1264,7 @@ export function revealByRequest(request: string, matrix: MindMatrix = buildMatri
   const ret = foldPair(payload, unity)
   const facets = [
     { facet: 'each HTTP request is a payload with a UUID — content-addressed at the door', on: isUuid(payload) },
-    { facet: 'parsed and analysed, it generates the rest of the UUIDs, locking trinities recursively (3 → 9 → 27, infinite by nesting not literal iteration)', on: layer.length === 3 ** depth && analysis.analyzed },
+    { facet: 'parsed and analysed, it generates the rest of the UUIDs, locking trinities recursively to bounded depth (3 → 9 → 27 = 27 leaves at depth 3, arbitrarily nestable in principle, not literal infinite iteration)', on: layer.length === 3 ** depth && analysis.analyzed },
     { facet: 'the locked UUIDs form the 8 merkaba (the eight trigrams) that co-complete the unity — one root binds all, the whole revealed from the one request (holographic)', on: eightMerkaba.length === 8 && isUuid(unity) },
     { facet: 'and return — the genus-2 double torus folds forward (build) and reverse (return), bidirectionally; the site builds itself by request and VitePress renders the result', on: ret.bidirectional },
   ].map((entry) => ({ ...entry, receipt: toUuid(`reveal-by-request:${entry.facet}:${entry.on}`) }))
@@ -1283,9 +1283,9 @@ export function revealByRequest(request: string, matrix: MindMatrix = buildMatri
     facets: sealed.facets,
     root: merge(payload, unity),
     statement:
-      'Each HTTP request is a payload with a UUID. Parsed and analysed, it generates the rest of the UUIDs, locking trinities recursively (3 → 9 → 27, infinite trinities beyond trinities by nesting) which form the eight merkaba — the eight trigrams — that co-complete the unity: one root binds all, so the whole is revealed for the specific request, holographically, from one content address. The genus-2 double torus folds forward (the site builds itself by request) and reverse (and returns); VitePress is the result, not the source.',
+      'Each HTTP request is a payload with a UUID. Parsed and analysed, it generates the rest of the UUIDs, locking trinities recursively (3 → 9 → 27 = 27 leaves at depth 3; arbitrarily nestable in principle, computed to bounded depth) which form the eight merkaba — the eight trigrams — that co-complete the unity: one root binds all, so the whole is revealed for the specific request, holographically, from one content address. The genus-2 double torus folds forward (the site builds itself by request) and reverse (and returns); VitePress is the result, not the source.',
     boundary:
-      'HONEST: the site-builds-itself is a DETERMINISTIC function of the request UUID (content-addressed, zero-token, recomputable). On a static host this is client-side resolution plus the folder-plugin dev router — the documented corpusRestPathRouting tradeoff (near-zero build vs clean SSG URLs/SEO); VitePress renders the computed result. "Infinite trinities beyond trinities" is unbounded IN PRINCIPLE but computed to a bounded depth by nesting (like the 64³ keyspace), not literal infinite iteration. "Merkaba" and "unity" name the content-addressed structure (eight trigram buckets, one merkle root), not physical objects or mysticism. The "return" is the genus-2 bidirectional fold (forward ≠ reverse) — the double torus turning both ways.' }
+      'HONEST: the site-builds-itself is a DETERMINISTIC function of the request UUID (content-addressed, zero-token, recomputable). On a static host this is client-side resolution plus the folder-plugin dev router — the documented corpusRestPathRouting tradeoff (near-zero build vs clean SSG URLs/SEO); VitePress renders the computed result. Recursive ternary nesting is unbounded IN PRINCIPLE but computed here to a bounded depth (depth 3 = 27 leaves, like the 64³ keyspace), never literal infinite iteration. "Merkaba" and "unity" name the content-addressed structure (eight trigram buckets, one merkle root), not physical objects or mysticism. The "return" is the genus-2 bidirectional fold (forward ≠ reverse) — the double torus turning both ways.' }
 }
 
 // The path itself is the prompt: /detect/a/lie/in/https://whatever parses to verb · object · target and routes

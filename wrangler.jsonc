@@ -24,6 +24,9 @@
 //   [   ] secrets    Secrets Store (SECRET_UUID) — the secret UUID generator — a private seed every binding access is signed with; tampering: each binding call is signed by the trinity-derived key; a forgery needs the secret.
 {
   "name": "double-torus",
-  "compatibility_date": "2025-06-01",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "webcrypto_modern_algorithms"
+  ],
   "pages_build_output_dir": ".vitepress/dist"
 }
