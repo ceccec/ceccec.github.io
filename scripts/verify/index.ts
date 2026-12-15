@@ -17,6 +17,7 @@ import { deutschJozsa, simon } from '../../src/9/1'
 import { shorsAlgorithm } from '../../src/crypto/reverse'
 import { verifyQuantumKEMRoundtrip } from '../../src/quantum'
 import { quantumTestFramework } from '../../src/quantum/testing'
+import { assertPqcCompliance } from './pqc.ts'
 
 export function runVerification(): void {
   let failures = 0
@@ -61,9 +62,20 @@ export function runVerification(): void {
     check(`factor ${n}`, !!f && f[0] * f[1] === n && f[0] > 1 && f[1] > 1, f ? `${f[0]} x ${f[1]}` : 'no factors found')
   }
 
-  console.log('\n=== Lattice KEM (src/quantum) — NOT ML-KEM, NOT FIPS 203 ===')
+  console.log('\n=== Lattice KEM (src/quantum) — legacy toy mock (NOT ML-KEM, NOT FIPS 203) ===')
   const kem = verifyQuantumKEMRoundtrip()
   known('roundtrip does not close', !kem.success, 'no key generation exists — see RELEASE-AUDIT-uuidna.md')
+
+  console.log('\n=== Real Post-Quantum Cryptography (delegated to verify:pqc — zero duplicate heat) ===')
+  let pqcReport: ReturnType<typeof assertPqcCompliance> | null = null
+  let pqcDetail = 'not run'
+  try {
+    pqcReport = assertPqcCompliance()
+    pqcDetail = `all ${pqcReport.tested} FIPS sets (${pqcReport.leanTuples}/9 Lean-bound) + hybrid AEAD & dual-sign · receipt ${pqcReport.receipt.slice(0, 13)}…`
+  } catch (err) {
+    pqcDetail = err instanceof Error ? err.message : String(err)
+  }
+  check('FIPS 203/204/205 PQC suite (verify:pqc)', Boolean(pqcReport?.passed), pqcDetail)
 
   console.log('\n=== In-tree framework (src/quantum/testing) ===')
   const fw = quantumTestFramework()

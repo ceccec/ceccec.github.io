@@ -6,6 +6,7 @@ type Plugin = { name: string; [key: string]: unknown }
 // node:fs / node:path are loaded LAZILY inside the dist generators (node/SSR only) via
 // process.getBuiltinModule, so this barrel stays browser-eval-safe — a top-level
 // `import { readFileSync } from 'node:fs'` eager-binds and throws in the client.
+import { memoByRoot } from '../../0/index.ts'
 import {
   agentHarmonise,
   discoverFromSealedFold,
@@ -114,7 +115,7 @@ export function workflowsJson(matrix: MindMatrix = buildMatrix()) {
  * Pair: session/tools · tool/envelope · compose agentHarmonise (never a second wet list).
  */
 export function agentsJson(matrix: MindMatrix = buildMatrix()) {
-  return agentsJsonRaw(matrix).replace(/\\?\/en\//g, '/')
+  return memoByRoot('agentsJson', matrix, () => agentsJsonRaw(matrix).replace(/\\?\/en\//g, '/'))
 }
 function agentsJsonRaw(matrix: MindMatrix = buildMatrix()) {
   // CITATION FIRST — every agent surface serves the same computed attribution payload (one payload, one address).
@@ -923,7 +924,7 @@ export function skillsJson(matrix: MindMatrix = buildMatrix(), corePath = '') {
 }
 
 export function llmsTxt(matrix: MindMatrix = buildMatrix()) {
-  return llmsTxtRaw(matrix).replace(/\/en\//g, '/') // every emitted link passes the locale law (servedRoute)
+  return memoByRoot('llmsTxt', matrix, () => llmsTxtRaw(matrix).replace(/\/en\//g, '/')) // every emitted link passes the locale law (servedRoute)
 }
 function llmsTxtRaw(matrix: MindMatrix = buildMatrix()) {
   const harmonise = agentHarmonise(matrix)

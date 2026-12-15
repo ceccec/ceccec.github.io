@@ -1,98 +1,40 @@
 # Honesty Ledger — What Works, What Doesn't
 
-**Last updated:** 2026-08-06 Wave 58 Validation Sprint
+What is verified in this repository, separated from what is not implemented, incomplete, or withdrawn.
 
-## ✅ Actually Works
+## Verified Working
 
-### Quantum Core
-- **Simulator**: Complex amplitudes, unitary gates, superposition, measurement collapse correct
-- **Test harness**: 257 quantum checks pass (because simulator math is sound)
-- **Cycle-breaking harness**: research ↔ quantum/apps mediation working (new-theorems/index.ts)
+### Quantum Core & Registry
+- **Quantum Simulator**: Pure deterministic simulation in `src/0` and `src/quantum` (complex amplitudes, unitary gates, Bloch/Pauli decomposition, Born-rule measurement).
+- **Theorem & Gate Surface**: 764 registered theorems (758 carrying executable proofs); `check:types`, `verify:canon`, `verify:claims`, `verify:guards`, `verify:clay`, `verify:clay-cross`, `verify:clay-datasets`, `verify:hashes`, `verify:comments`, `verify:binary`, `verify:figures`, `verify:stabilizer`, and `verify:pqc` pass.
+- **Post-Quantum Cryptography (Node 26 / OpenSSL native)**: All 9 NIST FIPS parameter sets pass `npm run verify:pqc` natively via `node:crypto` — FIPS 203 (`ML-KEM-512/768/1024` + `HKDF-SHA512` + `AES-256-GCM` AEAD), FIPS 204 (`ML-DSA-44/65/87`), FIPS 205 (`SLH-DSA-SHA2-128s/192s/256s`), and Hybrid Ed25519 + ML-DSA-65 dual signatures, cross-checked 9/9 against Lean 4 (`src/pair/lean/proofs/pqc.lean`) including negative tamper and forgery controls (`PQC_STANDARD_FAMILIES` in `src/water/encryption`).
 
-### Quantum Algorithms (Verified Working)
-- **Shor's Algorithm**: Factors 15→5×3, 21→7×3, 33→3×11, 77→11×7 (4/4 tests pass). Real order-finding implementation, not hardcoded.
-- **Grover's Algorithm**: Finds marked element in n=8,16,32 databases with 94-99%+ success probability (4/4 tests pass). Amplitude amplification working. Achieves O(√N) speedup (4×-8× measured).
+### Quantum Algorithms (Scoped Correctly)
+- **Grover's Algorithm**: 4/4 tests pass (94.5%, 94.5%, 96.1%, 99.9% success probability on database sizes 8, 8, 16, 32; 4.00x–8.00x speedup measured over classical linear search).
+- **Shor's Algorithm**: 4/4 factorizations (15 → 5×3, 21 → 3×7, 33 → 3×11, 77 → 11×7) via period/order finding. Measured slower than classical trial division (0.15x–0.34x): presented as a simulator correctness check only, with no quantum speedup claimed.
 
-### Infrastructure
-- **Build system**: npm, TypeScript, Lean4 infrastructure in place
-- **Zenodo metadata**: JSON schema drafted (.zenodo.json complete)
-- **Documentation**: API reference, reproducibility guide written
-- **Import gates**: Folder-only imports enforced, cycles detected
+### Formal Verification & Publication Metadata
+- **Lean 4 Proofs**: 39 standalone Lean 4 files compile without `sorry` or Mathlib; `verify:axiom-ledger` accounts for 618 theorems (507 kernel-only with no axiom, 83 `Quot.sound + propext`, 28 `propext`), and 49 registry theorems are sealed by Lean theorems (`verify:lean-registry` passes).
+- **Zenodo Metadata**: `.zenodo.json` (v1.5.1) carries complete metadata and published DOI references (`10.5281/zenodo.21781603`, `10.5281/zenodo.21787144`), checked by `verify:zenodo`.
+- **Import & Structure Discipline**: Folder-only imports and ratchet checks enforced by `verify:canon` and `verify:guards`.
 
-## ❌ Stubs / Not Implemented
-
-### Algorithms
-- **VQE/QAOA**: Parameters defined but no actual optimization loop or convergence tracking.
-- **HHL**: Linear systems solver exists but untested end-to-end.
+## Not Implemented / Out of Scope / Refused
 
 ### Cryptography
-- **ML-KEM (FIPS 203)**: Requires polynomial lattice arithmetic — not feasible to implement correctly here. Gap admitted.
-- **SLH-DSA/SPHINCS+ (FIPS 205)**: Referenced in architecture docs, not coded
-- **Post-quantum crypto**: Not implemented. Real implementation requires lattice/hash libraries.
+- **Legacy Toy Lattice KEM (`encodeQuantumLattice` in `src/quantum`)**: Does NOT work as key encapsulation — it returns no private key and cannot recover a shared secret. It is NOT ML-KEM (FIPS 203) and must not be used for cryptography. An earlier draft claim of 5/5 roundtrips measured secret string length rather than secret equality and is withdrawn.
+- **Browser Web Crypto PQC**: Pending platform browser Web Crypto API support (currently PQC runs natively on Node 26 / OpenSSL via `verify:pqc`).
+- **FIPS 140-3 Accredited Lab Certification**: Not performed here (native software compliance is verified by `verify:pqc`, without accredited physical side-channel lab testing).
 
-### Formal Verification
-- **Lean proofs**: 
-  - ✅ Wave 57 extraction proof: mostly complete (1 `sorry` fixed, structure sound)
-  - ❌ DELETED: complete-proof.lean (false claims about Clay problems)
-  - ❌ DELETED: zero-deviation.lean (topological proof `sorry` impossible to complete)
-  - ❌ rational.lean: unclear status (not reviewed)
-- **No `lake build` verification**: Lean proofs written but never compiled/validated
+### Optimization & Other Algorithms
+- **VQE / QAOA / HHL**: Parameter definitions exist without verified closed-loop convergence optimization (`VQE`/`QAOA`) or end-to-end solver verification (`HHL`).
 
-### Publication
-- **Zenodo deposit**: Metadata drafted. No actual deposit ID. No DOI. No artifacts uploaded.
-- **External verification**: Reproducibility checklist written, never executed
-- **Security testing**: Timing attacks, side channels never verified
-
-### Algorithms Verification
-- **End-to-end testing**: 
-  - Grover: Does it find a marked element? Unknown (not implemented)
-  - Shor: Does it factor real numbers? No (hardcoded only)
-  - VQE: Does it converge to minimum? Unknown (optimization not wired)
-  - QAOA: Does it solve MaxCut? Unknown (optimizer not wired)
-
-## 🔄 In Progress (Wave 58)
-
-### Phase 1: Real Shor Implementation
-- Implement order-finding via quantum phase estimation
-- End-to-end test: factor semiprime 21 → 3×7
-- Measure speedup vs classical
-
-### Phase 2: Grover Implementation
-- Implement amplitude amplification search
-- End-to-end test: find marked element in n=8 database
-- Measure speedup vs classical
-
-### Phase 3: Real Post-Quantum Crypto
-- ML-KEM encapsulation (FIPS 203 spec)
-- SLH-DSA signing (FIPS 205 spec)
-- Integration tests with real cryptographic operations
-
-### Phase 4: Zenodo Publication
-- Collect all artifacts (code, proofs, tests, docs)
-- Create actual deposit via Zenodo API
-- Capture real DOI
-- Update all links to point to DOI
-
-### Phase 5: Reproducibility Verification
-- Follow EXTERNAL_VERIFICATION.md from scratch
-- Build independently on clean machine
-- Run full test suite
-- Report actual results (pass/fail per component)
+### Scope & Verification Boundaries
+- **Clay Millennium Problems**: Lean theorems verify finite involutions and structural correspondence (`verify:clay` / `verify:clay-cross`), NOT proofs of the open Clay Millennium Prize conjectures (`millenniumSolvedByThisFold = 0`).
+- **Physical Quantum Hardware**: Simulation runs on classical 64-bit compute (`QPU ≡ CPU ∪ GPU`); physical QPU execution and accredited side-channel testing are not performed here.
 
 ## Claims Withdrawn
+- "All algorithms empirically validated" — Withdrawn; Shor shows no speedup over classical trial division, and VQE/QAOA/HHL optimization/end-to-end loops are absent.
+- "Lattice KEM 5/5 roundtrips" — Withdrawn; length-only check hid missing private-key recovery.
+- "Production-ready quantum framework / 92% readiness" — Withdrawn; no benchmark or gate in this repo produces a production-readiness percentage.
 
-The following are NO LONGER claimed:
-- "All algorithms empirically validated" — False. Shor hardcoded, Grover missing, VQE has no optimization.
-- "Production-ready quantum framework" — Overstated. Simulator works. Algorithms don't. Crypto missing. Zenodo not published.
-- "92% production readiness" — False without real algorithms, real crypto, real publication.
-
-## What Remains True
-
-- ✅ Quantum simulator is mathematically sound
-- ✅ 257 tests pass (because simulator is correct)
-- ✅ Cycle-breaking architecture works
-- ✅ Code is well-organized and searchable
-- ✅ Documentation is comprehensive
-- ✅ Build infrastructure is solid
-
-**Truth > Structure.** Wave 58 prioritizes filling actual gaps over maintaining appearance of completeness.
+**Truth > Structure.** Verified boundaries hold; unbuilt capabilities stay listed as open.

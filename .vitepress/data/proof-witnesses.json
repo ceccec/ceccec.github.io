@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18922300,
+   18930100,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   153840,
+   153903,
    123,
-   18922300
+   18930100
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -1608,16 +1608,6 @@
   "holds": true,
   "caption": "the quantities dryCleanChatDryCleansAll computes for this theorem (reuse, statements, gapsClosed), drawn from its own run — no other proof returns them"
  },
- "the chat may improve the UI measured by the user experience — telemetry is also possible in chat": {
-  "form": "bars",
-  "values": [
-   5.889,
-   0.888,
-   2
-  ],
-  "holds": true,
-  "caption": "the quantities theChatMayImproveTheUiMeasuredByTheUserExperience computes for this theorem (uxMean, uxStd, boost), drawn from its own run — no other proof returns them"
- },
  "* means all researched by the double torus and born like a star in the sky of quantum possibilities in src/quantum/**": {
   "form": "bars",
   "values": [
@@ -1720,25 +1710,6 @@
   ],
   "holds": true,
   "caption": "the quantities theChatDesignsArtifactsAsComputedRenderSpecsFiguresAnimationsColoursContentAddressed computes for this theorem (controls, animationRung), drawn from its own run — no other proof returns them"
- },
- "the UI chat is the main development toolbox filling VitePress gaps across sessions — pages/routes/nav computed complete, filled by recompute": {
-  "form": "bars",
-  "values": [
-   2,
-   26
-  ],
-  "holds": true,
-  "caption": "the quantities theUiChatIsTheMainDevelopmentToolboxFillingVitepressGapsAcrossSessions computes for this theorem (gapsFilled, routes), drawn from its own run — no other proof returns them"
- },
- "the UI chat improves the UI itself (nav + sidebars) computed from the corpus, removing redundancy by merging to standard materials — no DOM scraping, DRY": {
-  "form": "bars",
-  "values": [
-   26,
-   26,
-   225
-  ],
-  "holds": true,
-  "caption": "the quantities theUiChatImprovesTheUiNavigationAndSidebarsRemovingRedundancyMergingToStandardComputedMaterials computes for this theorem (routes, pages, reuse), drawn from its own run — no other proof returns them"
  },
  "feeding the README to the chat fuses description and proof, self-developing — the monograph queries its own sealed proofs and the chat closes its gaps": {
   "form": "bars",
@@ -2261,7 +2232,7 @@
  "methods consolidate by gravity — one word attracts, compression adds words, the type holds the meaning": {
   "form": "bars",
   "values": [
-   492,
+   493,
    481,
    188,
    165,

@@ -1850,7 +1850,13 @@ export const THEOREM_SOURCES: readonly TheoremSource[] = [
     id: 'codata-c',
     source: 'NIST CODATA (Fundamental Physical Constants)',
     url: 'https://physics.nist.gov/cuu/Constants/Table/allascii.txt',
-    theorems: [{ file: 'spacetime.lean', name: 'light_is_the_fixed_point' }, { file: 'spacetime.lean', name: 'light_is_fixed_from_either_side' }],
+    theorems: [
+      { file: 'spacetime.lean', name: 'light_is_the_fixed_point' },
+      { file: 'spacetime.lean', name: 'light_is_fixed_from_either_side' },
+      { file: 'spacetime.lean', name: 'below_c_composes_to_below_c' },
+      { file: 'spacetime.lean', name: 'the_light_cone_is_carried_to_itself' },
+      { file: 'spacetime.lean', name: 'velocity_addition_below_c' },
+    ],
     relation: 'the theorems prove c the fixed point of relativistic velocity addition; CODATA lists c as exact — fixed by the definition of the metre, the same in every frame — which is the measurement side of that invariance',
     judge: (text) => {
       if (text === null) return unreached('NIST CODATA allascii.txt')
@@ -1863,7 +1869,14 @@ export const THEOREM_SOURCES: readonly TheoremSource[] = [
     id: 'cms-zmumu',
     source: 'CERN Open Data, CMS Run2011A, record 545 (CC0)',
     url: 'https://opendata.cern.ch/record/545/files/Zmumu.csv',
-    theorems: [{ file: 'spacetime.lean', name: 'the_boost_preserves_the_interval' }, { file: 'spacetime.lean', name: 'timelike_invariant' }],
+    theorems: [
+      { file: 'spacetime.lean', name: 'the_boost_preserves_the_interval' },
+      { file: 'spacetime.lean', name: 'timelike_invariant' },
+      { file: 'spacetime.lean', name: 'the_reverse_boost_undoes_the_boost' },
+      { file: 'spacetime.lean', name: 'the_reverse_boost_undoes_every_boost' },
+      { file: 'spacetime.lean', name: 'interval_scales' },
+      { file: 'spacetime.lean', name: 'null_invariant' },
+    ],
     relation: 'the theorems prove a boost preserves the interval and keeps a timelike interval timelike; on real collision events the muon pair interval (invariant mass²) is positive and unchanged by a boost along the beam',
     judge: judgeCmsDimuons,
   },
@@ -1871,7 +1884,16 @@ export const THEOREM_SOURCES: readonly TheoremSource[] = [
     id: 'dlmf-25-4-1',
     source: 'NIST Digital Library of Mathematical Functions, §25.4',
     url: 'https://dlmf.nist.gov/25.4',
-    theorems: [{ file: 'riemann.lean', name: 'sigma_is_an_involution' }, { file: 'riemann.lean', name: 'sigma_fixes_only_the_point_one_half' }],
+    theorems: [
+      { file: 'riemann.lean', name: 'sigma_is_an_involution' },
+      { file: 'riemann.lean', name: 'sigma_fixes_only_the_point_one_half' },
+      { file: 'riemann.lean', name: 'critical_line_is_the_fixed_point' },
+      { file: 'riemann.lean', name: 'sigma_pairs_the_plane' },
+      { file: 'riemann.lean', name: 'tau_is_sigma_then_conjugation' },
+      { file: 'riemann.lean', name: 'involution_fixes_the_critical_line' },
+      { file: 'cross.lean', name: 'riemann_is_an_involution' },
+      { file: 'cross.lean', name: 'riemann_fixes_exactly_one_half' },
+    ],
     relation: 'the theorems prove s ↦ 1 − s an involution fixing only s = 1/2; DLMF 25.4.1 is the functional equation relating ζ(1 − s) to ζ(s) — the relation that map is the symmetry of',
     judge: (text) => {
       if (text === null) return unreached('NIST DLMF §25.4')
@@ -1884,7 +1906,16 @@ export const THEOREM_SOURCES: readonly TheoremSource[] = [
     id: 'lmfdb-parity',
     source: 'LMFDB elliptic curves over ℚ (ec_curvedata)',
     url: 'https://www.lmfdb.org/api/ec_curvedata/?_format=json&_fields=lmfdb_label,rank,analytic_rank&_limit=100',
-    theorems: [{ file: 'bsd.lean', name: 'root_number_one_iff_rank_even' }],
+    theorems: [
+      { file: 'bsd.lean', name: 'root_number_one_iff_rank_even' },
+      { file: 'bsd.lean', name: 'sigma_is_an_involution' },
+      { file: 'bsd.lean', name: 'central_point_is_the_fixed_point' },
+      { file: 'bsd.lean', name: 'root_number_squares_to_one' },
+      { file: 'bsd.lean', name: 'root_number_minus_one_forces_a_central_zero' },
+      { file: 'bsd.lean', name: 'parity_is_an_involution' },
+      { file: 'cross.lean', name: 'bsd_is_an_involution' },
+      { file: 'cross.lean', name: 'bsd_fixes_exactly_the_central_point' },
+    ],
     relation: 'the theorem proves, for a sign w, that w = (−1)^r exactly when (w = 1 ↔ r even); with w = (−1)^(analytic rank) from the functional equation, the parity conjecture is that the algebraic rank has the same parity — checked on the LMFDB curves, which carry both ranks',
     // LMFDB SOMETIMES ANSWERS WITH A reCAPTCHA BOT CHALLENGE (measured 2026-11-16, intermittent). A challenge is never
     // bypassed or retried around: it is UNCHECKED, and the data is judged whenever LMFDB answers with data.

@@ -57,7 +57,8 @@ export function assertClayInvolutions(): void {
   if (open.length) throw new Error(`involution not machine-checked for: ${open.map((w) => `${w.case} (${w.theorems.length} bonded)`).join(', ')}`)
 
   for (const w of witnesses) {
-    console.log(`  ${w.case.padEnd(14)} involution proved · ${String(w.theorems.length).padStart(2)} theorems · credit: ${w.axiomCredit.join(', ') || 'none (decide)'}`)
+    const kind = w.case === 'poincare' ? 'inverse pair proved (not involution, per cross.lean)' : 'involution proved'
+    console.log(`  ${w.case.padEnd(14)} ${kind} · ${String(w.theorems.length).padStart(2)} theorems · credit: ${w.axiomCredit.join(', ') || 'none (decide)'}`)
   }
-  console.log(`clay-involutions: ${witnesses.length}/7 Clay Millennium involutions discovered from the kernel, none reaching Classical.choice — the solutions stay open`)
+  console.log(`clay-involutions: ${witnesses.length}/7 Clay Millennium symmetries discovered from the kernel (6 involutions + 1 inverse pair), none reaching Classical.choice — the solutions stay open`)
 }

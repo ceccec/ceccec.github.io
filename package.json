@@ -60,6 +60,7 @@
     "quantum:automation-continuous": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/quantum/waves/index.ts runContinuousAutomationExit",
     "lean:check": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean.ts runLeanCheckExit",
     "verify:stabilizer": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/stabilizer.ts assertStabilizerFormulas",
+    "verify:pqc": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/pqc.ts assertPqcCompliance",
     "verify:sha-roots": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/sha-roots.ts assertShaConstantsAreLeanDerived",
     "lessons": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lessons.ts writeLessons",
     "verify:lessons": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lessons.ts assertLessons",

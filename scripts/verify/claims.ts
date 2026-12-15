@@ -27,7 +27,7 @@
  * DIRECTION OF FAILURE: this reports and ratchets. It cannot know that a sentence is true — only that the
  * boolean beside it is about something else entirely.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { ratchet, everyRatchet, decided } from './status.ts'
 import { stripNonCode } from './corpus.ts'
@@ -194,6 +194,66 @@ export function findUntriedClaims(root: string = process.cwd()): { published: nu
   return { published, refused, refutable, untried }
 }
 
+export type FalseUnderclaim = { file: string; line: number; rule: 'false-underclaim'; statement: string; reason: string }
+
+const PQC_ENTITY = /\b(?:ML-KEM|ML-DSA|SLH-DSA|SPHINCS\+|FIPS\s*(?:203|204|205)|post-quantum(?:\s+cryptography)?)\b/i
+const UNDERCLAIM_DENIAL = /\b(?:not\s+implemented|unimplemented|absent|missing|no\s+(?:SLH-DSA|ML-DSA|ML-KEM|post-quantum|PQC)\s+support)\b/i
+const SCOPED_BOUNDARY = /\b(?:encodeQuantumLattice|legacy\s+toy|toy\s+mock|browser|Web\s*Crypto|FIPS\s*140-3|accredited|lab[-\s]certif|physical\s+hardware|classical\s+device)\b/i
+
+/** Check whether a line makes a false underclaim against verified in-tree PQC capabilities. */
+export function isFalsePqcUnderclaimLine(line: string, pqcVerified: boolean): boolean {
+  if (!pqcVerified) return false
+  if (/^\s*[-*]*\s*\*\*(?:Browser|FIPS\s*140-3)/i.test(line)) return false
+  return PQC_ENTITY.test(line) && UNDERCLAIM_DENIAL.test(line) && !SCOPED_BOUNDARY.test(line)
+}
+
+export function findFalseUnderclaims(root: string = process.cwd()): FalseUnderclaim[] {
+  const pqcScript = join(root, 'scripts/verify/pqc.ts')
+  const pqcVerified = existsSync(pqcScript) && /assertPqcCompliance/.test(readFileSync(pqcScript, 'utf8'))
+
+  // Self-control (same treatment as overclaims): a planted false denial MUST trigger, while scoped refusals survive.
+  const planted = '- **SLH-DSA / SPHINCS+ (FIPS 205)**: Not implemented.'
+  if (pqcVerified && !isFalsePqcUnderclaimLine(planted, pqcVerified)) {
+    throw new Error('false-underclaim control failed: planted SLH-DSA denial passed uncaught')
+  }
+  const scopedA = '- **Legacy Toy Lattice KEM (`encodeQuantumLattice` in `src/quantum`)**: Does NOT work — NOT ML-KEM (FIPS 203).'
+  const scopedB = 'not FIPS 140-3 lab-certified; browser Web Crypto PQC pending platform support; SLH-DSA not implemented in browser Web Crypto.'
+  if (isFalsePqcUnderclaimLine(scopedA, pqcVerified) || isFalsePqcUnderclaimLine(scopedB, pqcVerified)) {
+    throw new Error('false-underclaim control failed: drained a legitimate scoped boundary')
+  }
+
+  const docs = new Set(['HONESTY.md', 'MANIFEST.md', 'README.md', 'packages/double-torus/README.md', 'src/0/README.md'])
+  const docsDir = join(root, 'docs')
+  if (existsSync(docsDir)) {
+    const walkDocs = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = join(d, e.name)
+        if (e.isDirectory()) walkDocs(p)
+        else if (e.name.endsWith('.md')) docs.add(relative(root, p).replace(/\\/g, '/'))
+      }
+    }
+    walkDocs(docsDir)
+  }
+
+  const out: FalseUnderclaim[] = []
+  for (const rel of docs) {
+    const abs = join(root, rel)
+    if (!existsSync(abs)) continue
+    readFileSync(abs, 'utf8').split('\n').forEach((line, i) => {
+      if (isFalsePqcUnderclaimLine(line, pqcVerified)) {
+        out.push({
+          file: rel,
+          line: i + 1,
+          rule: 'false-underclaim',
+          statement: line.trim().slice(0, 120),
+          reason: 'falsely claims FIPS 203/204/205 PQC is absent despite scripts/verify/pqc.ts verifying all 9 parameter sets',
+        })
+      }
+    })
+  }
+  return out
+}
+
 export function assertClaimsMatchEvidence(): void {
   everyRatchet(() => {
     const gaps = findClaimGaps()
@@ -203,6 +263,11 @@ export function assertClaimsMatchEvidence(): void {
     for (const g of gaps.slice(0, 12)) console.log(`  [${g.rule}] ${g.file}:${g.line}\n      ${g.label}\n      on: ${g.on}`)
     console.log(decided('claims.spelled-comparison', spelled.length, { evidence: () => spelled.map((g) => `${g.file}:${g.line}  ${g.label}`) }))
     console.log(decided('claims.cost-vs-evidence', cost.length, { evidence: () => cost.map((g) => `${g.file}:${g.line}  ${g.label}`) }))
+
+    const underclaims = findFalseUnderclaims()
+    console.log(`claims: ${underclaims.length} false underclaim(s) denying verified PQC capabilities`)
+    for (const u of underclaims.slice(0, 12)) console.log(`  [${u.rule}] ${u.file}:${u.line}  ${u.statement} (${u.reason})`)
+    console.log(decided('claims.false-underclaims', underclaims.length, { evidence: () => underclaims.map((u) => `${u.file}:${u.line}  ${u.statement}`) }))
 
     const trial = findUntriedClaims()
     console.log(`claims: ${trial.published} published statement(s) tried — ${trial.refused} refuse rather than assert, ${trial.refutable} come from a fold with a facet that can fail, ${trial.untried.length} from a fold with nothing in it that can`)

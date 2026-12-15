@@ -46,7 +46,7 @@
 
 - **No certification grade.** Nothing external audited this; a self-awarded grade carries no information.
 - **Not line coverage.** The figure above counts exported symbols NAMED by a test. Executing them requires an instrumented runtime this repository does not have.
-- **The lattice KEM does not round-trip.** It exposes no key generation, so the shared secret cannot be recovered. Not ML-KEM, not FIPS 203.
+- **Legacy toy KEM mock in `src/quantum` does not round-trip.** `encodeQuantumLattice` has no key generation (not ML-KEM, not FIPS 203). Real FIPS 203 (`ML-KEM-512/768/1024`), FIPS 204 (`ML-DSA-44/65/87`), FIPS 205 (`SLH-DSA-SHA2-128s/192s/256s`), and hybrid AEAD/dual-sign run natively on Node 26 / OpenSSL (`npm run verify:pqc`; not FIPS 140-3 lab-certified; browser Web Crypto PQC pending platform support).
 - **Shor is slower than classical here** (0.15×–0.34×). Offered as a correctness result only.
 
 ## Reproduce

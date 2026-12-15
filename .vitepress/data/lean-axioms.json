@@ -795,6 +795,19 @@
   "the_void_is_one_radius_in_every_painter": [],
   "the_width_breakpoints_rise": []
  },
+ "src/pair/lean/proofs/pqc.lean": {
+  "all_nine_fips_pqc_parameter_sets_span_categories_one_to_five": [],
+  "fips203_ml_kem_params_monotone_and_shared_key_thirty_two": [
+   "propext"
+  ],
+  "fips204_ml_dsa_params_monotone_and_positive": [
+   "propext"
+  ],
+  "fips205_slh_dsa_params_monotone_and_positive": [
+   "propext"
+  ],
+  "grover_halved_symmetric_floors_meet_128_bit_minimum": []
+ },
  "src/pair/lean/proofs/quantum.lean": {
   "a_two_to_one_fold_of_addresses_is_many_to_one_by_pigeonhole": [],
   "alice_changes_the_pair": [],

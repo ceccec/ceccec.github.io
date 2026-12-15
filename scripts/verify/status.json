@@ -16,7 +16,7 @@
   "independence.cross-checked": -473,
   "independence.gate-exercised": -33,
   "lean.registry-sealed": -49,
-  "limits.weakest-bar": 4,
+  "limits.weakest-bar": 3,
   "mcp.browser-claim-unverified": 19,
   "movie.animation-clocks": 3,
   "movie.draw-calls-per-frame": 527,
@@ -33,6 +33,6 @@
   "release.open-leads": 1,
   "scope.boundaries": 2570,
   "scope.narrated": 506,
-  "sources.theorems-without-dataset": 590,
+  "sources.theorems-without-dataset": 581,
   "theorems.without-algebraic-statement": 521
 }

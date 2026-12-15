@@ -93,7 +93,7 @@ export function manifestMarkdown(): string {
   L.push('')
   L.push('- **No certification grade.** Nothing external audited this; a self-awarded grade carries no information.')
   L.push('- **Not line coverage.** The figure above counts exported symbols NAMED by a test. Executing them requires an instrumented runtime this repository does not have.')
-  L.push('- **The lattice KEM does not round-trip.** It exposes no key generation, so the shared secret cannot be recovered. Not ML-KEM, not FIPS 203.')
+  L.push('- **Legacy toy KEM mock in `src/quantum` does not round-trip.** `encodeQuantumLattice` has no key generation (not ML-KEM, not FIPS 203). Real FIPS 203 (`ML-KEM-512/768/1024`), FIPS 204 (`ML-DSA-44/65/87`), FIPS 205 (`SLH-DSA-SHA2-128s/192s/256s`), and hybrid AEAD/dual-sign run natively on Node 26 / OpenSSL (`npm run verify:pqc`; not FIPS 140-3 lab-certified; browser Web Crypto PQC pending platform support).')
   L.push('- **Shor is slower than classical here** (0.15×–0.34×). Offered as a correctness result only.')
   L.push('')
   L.push('## Reproduce')
@@ -170,6 +170,39 @@ export function manifestDrift(): void {
  * asks for is not a guarantee. The generated-artefact surface is this function, so the README joins it here:
  * MANIFEST.md, the web manifest, and README.md all answer the same question in one place.
  */
+/** Anti-traitor gate: fail closed if README.md or HONESTY.md contradicts the Lean 4 proofs or verified repo state. */
+export function assertReadmeMatchesLean(committed: string): void {
+  const flat = committed.replace(/\s+/g, ' ')
+  const bad: string[] = []
+  if (/proves that involution for all 7|involution of all 7|What IS proved here — the involution of every problem/i.test(flat))
+    bad.push('README.md claims an involution for all 7 Clay problems — contradicts cross.lean (poincare_is_an_inverse_pair_not_an_involution)')
+  if (/σ\(s\) = 1 − s is an involution whose \*?unique fixed point is the critical line\*?/i.test(flat))
+    bad.push('README.md claims sigma(s)=1-s fixes the critical line — contradicts riemann.lean (sigma_fixes_only_the_point_one_half)')
+  if (/P and PSPACE are its fixed points/i.test(flat))
+    bad.push('README.md claims PSPACE is a fixed point of p-vs-np.lean — p-vs-np.lean never mentions PSPACE')
+  if (/unique animations for \d+ unique proofs|an animation without a proven theorem behind it cannot exist/i.test(flat))
+    bad.push('README.md claims 764 unique proven animations — contradicts pending proofs and Lean-sealed registry count')
+  if (/linear UUID stacking.{0,40}entangl|entanglement.{0,40}(?:with|via) linear UUID stacking/i.test(flat) && !/never faked|not faked|cannot/i.test(flat))
+    bad.push('README.md claims linear UUID stacking implements quantum entanglement — qubits/entanglement live on 2^n tensor products or stabilizer tableaus')
+  const clusterGatePath = join(process.cwd(), '.githooks/cluster-gate.mjs')
+  if (existsSync(clusterGatePath)) {
+    const cg = readFileSync(clusterGatePath, 'utf8')
+    if (/\bfree qubits\b|\buuid qubit space\b/i.test(cg))
+      bad.push('.githooks/cluster-gate.mjs fakes qubits by labeling classical UUID payload bits as "free qubits"')
+  }
+  const honestyPath = join(process.cwd(), 'HONESTY.md')
+  if (existsSync(honestyPath)) {
+    const h = readFileSync(honestyPath, 'utf8')
+    if (/Quantum Algorithms \(Verified Working\)/.test(h) && /Grover: Does it find a marked element\? Unknown/i.test(h))
+      bad.push('HONESTY.md contradicts itself on Shor/Grover working vs unimplemented')
+    if (/No lake build verification|No actual deposit ID/i.test(h))
+      bad.push('HONESTY.md claims Lean/Zenodo do not exist while Lean 4 files and .zenodo.json are present')
+    if (/linear UUID stacking.{0,40}entangl/i.test(h) && !/never faked|not faked|cannot/i.test(h))
+      bad.push('HONESTY.md asserts linear UUID stacking as entanglement')
+  }
+  if (bad.length) throw new Error(`readme/honesty anti-traitor check failed:\n  - ${bad.join('\n  - ')}`)
+}
+
 export function readmeDrift(): void {
   const path = join(process.cwd(), 'README.md')
   const committed = existsSync(path) ? readFileSync(path, 'utf8') : ''
@@ -177,4 +210,5 @@ export function readmeDrift(): void {
   const ok = committed === computed
   console.log(`README.md: computed=${toUuid(computed).slice(0, 8)} committed=${toUuid(committed).slice(0, 8)} ${ok ? 'IN SYNC' : 'DRIFTED'} (${computed.length} bytes)`)
   if (!ok) throw new Error('README.md has drifted from readmeMarkdown() — run the readme sync; it is generated, not written')
+  assertReadmeMatchesLean(committed)
 }
