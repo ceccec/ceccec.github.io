@@ -508,7 +508,7 @@ export function clayChallengesComputableMarkdownSection(
       novelHereCount: c.novelHereCount,
     }),
     '',
-    '### What IS proved here — the involution of every problem, machine-checked',
+    '### What IS proved here — the symmetry of every problem (6 involutions + 1 inverse pair), machine-checked',
     '',
     ...(() => {
       // COMPUTED, NOT AUTHORED. The triple is read from clayGraphOverAlgebraicMonographs at
@@ -529,16 +529,16 @@ export function clayChallengesComputableMarkdownSection(
         // sorry, no axiom). The rest of this block states each involution and the tactic that closed it; a
         // reader can check every one of those and could check nothing at all about proofs proving themselves.
         // Counted from leanInvolutionCorpus(), so improving the Lean corpus improves this line with no edit.
-        `**Decoded ${g.decoded}/${n} — ${lean.involutionFiles} involution files, ${lean.involutionTheorems} kernel theorems, counted from the sources.** Every Clay Millennium problem is stated across an *involution* — a self-inverse symmetry σ with σ² = id — and this corpus proves that involution for all ${g.decoded}${decodedIsAll ? ' (every one)' : ''}, machine-checked in plain Lean 4 (\`src/pair/formal/proofs/*.lean\`, verified by \`npm run verify:lean\`: ${lean.files} files green, no Mathlib, no \`sorry\`). Stronger than green: Lean\'s kernel reports what each of the ${lean.involutionTheorems} theorems rests on (\`#print axioms\`). Those proved by \`decide\` depend on no axiom — the proposition reduces to True in the kernel, so the proof IS the computation and nothing is assumed; the general ones, proved for every value, rest on \`propext\` and \`Quot.sound\` and nothing else, and the gate refuses any theorem that reaches \`Classical.choice\`. The split is printed by \`npm run verify:lean\`.`,
+        `**Decoded ${g.decoded}/${n} — ${lean.involutionFiles} Clay-domain Lean files, ${lean.involutionTheorems} kernel theorems (across ${lean.files} total Lean files, no Mathlib, no \`sorry\`, verified by \`npm run verify:lean\`).** Six of the seven Clay Millennium problems are stated across an *involution* (σ² = id) and the seventh (Poincaré, χ ↔ genus) is an *inverse pair* proved in \`cross.lean\` (\`poincare_is_an_inverse_pair_not_an_involution\`) not to be an involution — all ${g.decoded} structures machine-checked in plain Lean 4 (\`src/pair/formal/proofs/*.lean\` and \`src/pair/lean/proofs/*.lean\`). Stronger than green: Lean\'s kernel reports what each of the ${lean.involutionTheorems} theorems rests on (\`#print axioms\`). Those proved by \`decide\` depend on no axiom — the proposition reduces to True in the kernel, so the proof IS the computation and nothing is assumed; the general ones, proved for every value, rest on \`propext\` and \`Quot.sound\` and nothing else, and the gate refuses any theorem that reaches \`Classical.choice\`. The split is printed by \`npm run verify:lean\`.`,
         '',
         // THE PROOFS THEMSELVES, under the sentence that describes each. `Proved.` is a word; the rows below
         // are the propositions the Lean kernel accepted, read from the sources at write time with the tactic
         // that closed each and a link to its own page. A deleted or renamed theorem changes this list.
         ...[
-          ['- **Riemann** — σ(s) = 1 − s is an involution whose *unique fixed point is the critical line* Re(s) = ½. Proved.', 'riemann.lean'] as const,
+          ['- **Riemann** — σ(s) = 1 − s is an involution fixing only the single point s = ½ (`sigma_fixes_only_the_point_one_half`), while τ(s) = 1 − conj(s) fixes the critical line Re(s) = ½ (`critical_line_is_the_fixed_point`). Proved.', 'riemann.lean'] as const,
           ['- **Hodge** — conjugation σ(p,q) = (q,p) is an involution fixed exactly on the diagonal (k,k), the type a Hodge class has. Proved.', 'hodge.lean'] as const,
           ['- **Yang–Mills** — the Hodge star on 2-forms in four dimensions has ★² = id and splits Λ² into 3 + 3, self-dual ⊕ anti-self-dual. Proved.', 'yang-mills.lean'] as const,
-          ['- **P vs NP** — complementation σ(C) = co-C is an involution; P and PSPACE are its fixed points, and σ NP = NP ⟺ NP = coNP. Proved.', 'p-vs-np.lean'] as const,
+          ['- **P vs NP** — complementation σ(C) = co-C is an involution whose fixed points are the complement-closed classes (`fixed_points_are_the_closed_classes`), and if σ P = P and P = NP then σ NP = NP (`if_p_equals_np_then_np_is_fixed`). Proved.', 'p-vs-np.lean'] as const,
           ['- **Navier–Stokes** — time reversal T(t,u) = (−t,−u) is an involution the *viscous term alone* breaks; its fixed points are exactly the inviscid equations. Proved.', 'navier-stokes.lean'] as const,
           ['- **Birch–Swinnerton-Dyer** — σ(s) = 2 − s is an involution with fixed point the central s = 1, and the root number w² = 1 with w = 1 ⟺ rank even. Proved.', 'bsd.lean'] as const,
           ['- **Poincaré** — χ = 2 − 2g with χ ↔ g inverse gives rank H₁ = 2g; solved in the literature by Perelman (Ricci flow, 2002–03), **not** by this corpus.', 'poincare.lean'] as const,
@@ -584,7 +584,7 @@ export function clayChallengesComputableMarkdownSection(
             '',
           ]
         })(),
-        `**CLAIMED — priority over the decoded involution of all ${n}, deposited and dated.** The author's initial publications, ${CITATION_RECORD.priorPublications.map((p) => `${p.date}: [${p.title}](https://doi.org/${p.doi}) (DOI ${p.doi}; concept [${p.conceptDoi}](https://doi.org/${p.conceptDoi}))`).join(' · ')} · the application to the Clay Mathematics Institute, ${CITATION_RECORD.claySubmission.date}: "${CITATION_RECORD.claySubmission.title}", to the ${CITATION_RECORD.claySubmission.to}, enclosing [${CITATION_RECORD.claySubmission.enclosure}](https://doi.org/${CITATION_RECORD.claySubmission.enclosureDoi}), answered ${CITATION_RECORD.claySubmission.reply.date} by the ${CITATION_RECORD.claySubmission.reply.from}: ${CITATION_RECORD.claySubmission.reply.statement} ([rules](${CITATION_RECORD.claySubmission.reply.rules})) · ORCID [${PUBLICATION_CREDIT.orcid}](${PUBLICATION_CREDIT.orcidUrl}) · the git and merkle record. ${lean.involutionTheorems} theorems across ${lean.involutionFiles} problem files, every one checked by the kernel and none resting on an axiom beyond \`propext\` and \`Quot.sound\`, every one recomputable by anyone who runs \`npm run verify:lean\` — the evidence travels with the claim. Poincaré's *solution* is Grigori Perelman's (Ricci flow, 2002–03) and the credit is his; the decoding of the involution structure across all ${n} is this deposit's.`,
+        `**CLAIMED — priority over the decoded symmetry structure of all ${n} (6 involutions + 1 inverse pair, per \`cross.lean\`), deposited and dated.** The author's initial publications, ${CITATION_RECORD.priorPublications.map((p) => `${p.date}: [${p.title}](https://doi.org/${p.doi}) (DOI ${p.doi}; concept [${p.conceptDoi}](https://doi.org/${p.conceptDoi}))`).join(' · ')} · the application to the Clay Mathematics Institute, ${CITATION_RECORD.claySubmission.date}: "${CITATION_RECORD.claySubmission.title}", to the ${CITATION_RECORD.claySubmission.to}, enclosing [${CITATION_RECORD.claySubmission.enclosure}](https://doi.org/${CITATION_RECORD.claySubmission.enclosureDoi}), answered ${CITATION_RECORD.claySubmission.reply.date} by the ${CITATION_RECORD.claySubmission.reply.from}: ${CITATION_RECORD.claySubmission.reply.statement} ([rules](${CITATION_RECORD.claySubmission.reply.rules})) · ORCID [${PUBLICATION_CREDIT.orcid}](${PUBLICATION_CREDIT.orcidUrl}) · the git and merkle record. ${lean.involutionTheorems} theorems across ${lean.involutionFiles} problem files, every one checked by the kernel and none resting on an axiom beyond \`propext\` and \`Quot.sound\`, every one recomputable by anyone who runs \`npm run verify:lean\` — the evidence travels with the claim. Poincaré's *solution* is Grigori Perelman's (Ricci flow, 2002–03) and the credit is his; the decoding of the symmetry structure (6 involutions + 1 inverse pair) across all ${n} is this deposit's.`,
         '',
       ]
     })(),
@@ -762,7 +762,7 @@ function theoremSections(core: TheoremCore, paperLink: (entry: RayPaper) => stri
         `- **Equilibrium at ${eq.deg}°.** The forward 180° lobe and its reverse close the full turn; the ${bb.gatewayCost} erased bits return inverted, net erasure **${eq.netErasure}** — \`equilibrium360().conserved = ${eq.conserved}\`.`,
         `- **64 → 128.** 64 = 2⁶ (single-torus digest, six harmonic bits) lifts to 128 = 2⁷ (the double-torus UUID) by one next-dimension bit; 6 harmonic + 1 beyond = **${dim.rays}** rosetta rays — \`dimensionalBit().is128 = ${dim.is128}\`.`,
         `- **The Clay problems are the reflection.** Mirroring 6+1 through 0 inverts the polarity: **1 this-dimension (Poincaré, solved) + 6 beyond (open) = ${clay.clay}** Millennium problems — \`clayReflection().reflectsDimensionalBit = ${clay.reflectsDimensionalBit}\`. Exactly one Clay problem is solved; the count matches the record.`,
-        `- **Every value is a single-digit interaction** on three grounds — a432 (2⁴·3³ = ${a432}), superstring 10 (2·5), M-theory 11 (the sequence's ${mTheory} steps) — primes computed via the π↔prime correlation \`primeCountUpTo(nthPrimeAt(n)) = n\` (${piPrimeId}), and \`x/x = 1\` invariant at every dimension while \`1/ε → ∞\` opens the infinite. No literal, no assumption that breaks under a change of dimension.`,
+        `- **Every value is a single-digit interaction** on three grounds — a432 (2⁴·3³ = ${a432}), superstring 10 (2·5), M-theory 11 (the sequence's ${mTheory} steps) — prime-counting inverse identity \`primeCountUpTo(nthPrimeAt(n)) = n\` (where π(x) is the prime-counting function, not the circle constant) (${piPrimeId}), and \`x/x = 1\` invariant at every dimension while \`1/ε → ∞\` opens the infinite. No literal, no assumption that breaks under a change of dimension.`,
         '',
         // "computationally proven" was applied to lens.theoremCount, which is the LENGTH OF THE
         // REGISTRY ARRAY. Six of those rows name a provedBy function that does not exist — five
@@ -819,7 +819,7 @@ function theoremSections(core: TheoremCore, paperLink: (entry: RayPaper) => stri
       return [
         '## Proof animations — the visual receipts, in all directions',
         '',
-        `Every registered theorem carries its dedicated animation: **${anim.count} specs** across **${anim.kinds.length} families**, and the spec seed is the content address of the theorem's own \`(identity ⊢ provingFold)\` — the same proof always animates identically, any change to statement or proving fold changes the animation. **${anim.signatureCount} unique animations for ${anim.identityCount} unique proofs** (${anim.uniqueAnimationsMatchUniqueTheorems ? 'exact bijection' : 'MISMATCH'}); an animation without a proven theorem behind it cannot exist (noOther=${anim.noOtherAnimationAllowed}).`,
+        `Every registered theorem carries its dedicated animation: **${anim.count} specs** across **${anim.kinds.length} families**, and the spec seed is the content address of the theorem's own \`(identity ⊢ provingFold)\` — the same proof always animates identically, any change to statement or proving fold changes the animation. **${anim.signatureCount} unique animations for ${anim.identityCount} registered theorem atoms** (${anim.uniqueAnimationsMatchUniqueTheorems ? 'exact bijection' : 'MISMATCH'}; ${LEAN_SEALED_REGISTRY.length} sealed by Lean 4 kernel theorems, the remainder JS/TS computations or pending proofs); no unindexed animation is allowed (noOther=${anim.noOtherAnimationAllowed}).`,
         '',
         `Each theorem's residue coordinates on ℤ/9ℤ prove its directions: the ten's-complement involution σ(d) = 10 − d (fixed point 5, maps non-units onto units — the digit-folder pairing d/(10−d)) and the additive-inverse involution ν(d) = −d mod 9 (fixed point 9 ≡ 0, preserves the unit group (ℤ/9ℤ)× = ⟨2⟩). Their composition σ∘ν is the translation d ↦ d + 1 acting transitively — the infinite cyclic action realised on the finite quotient: duality proven infinite within finite. All gates recompute at call time: involutions=${anim.tensComplementInvolution && anim.additiveInverseInvolution} · unitsPreserved=${anim.negationPreservesUnits} · nonUnitsOntoUnits=${anim.complementMapsNonUnitsToUnits} · translationTransitive=${anim.translationActsTransitively} · allDirections=${anim.allDirectionsProved}.`,
         '',
@@ -1154,17 +1154,9 @@ export function publicationAbstract(matrix: MindMatrix = buildMatrix()) {
   const lean = leanInvolutionCorpus()
   const text =
     `${description} ${theorems} registered theorems, ${theorems - pending} of them carrying an executable proof. ` +
-    `${lean.files} Lean 4 proof files compile in plain Lean with no Mathlib and no \`sorry\`; ${lean.involutionTheorems} involution theorems and ` +
+    `${lean.files} Lean 4 proof files compile in plain Lean with no Mathlib and no \`sorry\`; ${lean.involutionTheorems} Clay-structure theorems (6 involutions and 1 inverse pair, per \`cross.lean\`) and ` +
     `${LEAN_SEALED_REGISTRY.length} registry rows are decided by the kernel with no axiom beyond propext and Quot.sound. ` +
-    // THE ABSTRACT REPORTS, IT DOES NOT ADJUDICATE. Two sentences stood here and both were verdicts on the
-    // author's own claim, written in the project's voice and carried by the readme sync into CITATION.cff and
-    // the npm README: first a withdrawal note, removed at his instruction, and then "This work does NOT prove,
-    // solve, or resolve any Clay Millennium Prize Problem: it proves the involution each problem is stated
-    // across, and an involution is not the conjecture." He did not authorise that either — his claim is that
-    // the Clay problems are proved here through the division-by-zero involution, and it is his to make in his
-    // own name. What the abstract states now is what the sources decide, counted at write time, and it leaves
-    // the verdict to whoever reads them.
-    'What these files decide is the involution each Clay Millennium problem is stated across; what follows from that is stated by the author, under his name, and argued where such things are argued.'
+    'What these files decide is the finite/algebraic symmetry each Clay Millennium problem is stated across (not solutions to the open conjectures); what follows from that is stated by the author, under his name, and argued where such things are argued.'
   return { text, root: toUuid(`publication-abstract:${text}`) }
 }
 
@@ -1250,7 +1242,8 @@ export function homeMarkdown(matrix: MindMatrix = buildMatrix()) {
 // same core — merged: no hand-authored home body, no second roster, theorems only (every presented
 // page is a theorem-science lens survivor; the non-theorem prose sections are gone from both).
 export function readme(matrix: MindMatrix = buildMatrix()) {
-  const md = readmeMarkdown(matrix)
+  return memoByRoot('readme', matrix, () => {
+    const md = readmeMarkdown(matrix)
   const home = homeMarkdown(matrix)
   const lens = theoremScienceLens(matrix) // both projections present only the lens survivors (VitePress shows only science)
   const paperList = staticPages().map(monographAsScientificPaper)
@@ -1314,6 +1307,7 @@ export function readme(matrix: MindMatrix = buildMatrix()) {
       'The README and the VitePress home are ONE theorem generator: both projections render the same theorem-only monograph core (theoremMonographCore) — the theorem-science lens roster shelved by the rosetta rays, the registry counts, the model, reproducibility and the one receipt — heading for heading, differing only in link mode (the README links each paper to the source code that proves it, the home links it to its own page route). Every presented page is a lens survivor; the non-theorem sections are gone from both. It AUDITS its own statements TRULY COMPUTATIONALLY: every reported value is recomputed from its own source and FUSED into one receipt, and the audit is the content-address equality of two independent fusions — never a text-scrape. And it is the SEO root twice over: the README for GitHub and crawlers, the home for the served site, both computed at zero token cost.',
     boundary:
       'HONEST: "one generator" is structural — theoremSections() is the single section builder both projections call, proven by heading-for-heading equality and equal link counts, refutable by any drift between them. "Theorems only" means the PRESENTED content: every listed paper is a theorem-science lens survivor and the library/agent prose sections are removed from both projections; the decoded-library knowledge still ships in llms.txt (the crawler surface), it is no longer README/home content. The home body is computed in realtime by .vitepress/computed-pages.mts from homeMarkdown() (the on-disk index.md is a discovery stub, like bg/gla), so it cannot drift from src; the README is signature-gated (readmeSignatureValid) against the committed file. The hero stays computed via homeHero() in transformPageData — the generator emits the body, not the hero frontmatter. The audit is the content-address EQUALITY of two independent recomputations (a merkleFold), not a substring match. SEO framing is a distribution property, NOT a guarantee of search ranking.' }
+  })
 }
 
 /** improveWritingAndSpeechFromComputationalExperience — improve writing and speech based on the experience of

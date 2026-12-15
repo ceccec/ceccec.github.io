@@ -84,52 +84,68 @@ export function leanMonographPaths(): { params: { monograph: string; title: stri
 /** THE BLOG'S NAVIGATION, COMPUTED FROM THE MONOGRAPHS: the feed, the Clay cases, the subjects — the same three groups in nav,
  *  sidebar and footer, every link a page that exists (a monograph, or the feed). Nothing is listed by hand. The Glagolitic
  *  edition's links lead to its own feed and to the shared monographs. */
+const COMPANION_SITE = 'https://ceccec.psg.bg/millennium-solutions'
+const COMPANION_REPO = 'https://github.com/ceccec/millennium-solutions'
+
 export function leanBlogNavigation(locale: LocaleName = 'en', base = '/') {
   // the Glagolitic edition has no monograph pages of its own: its links stay on the shared pages, only the labels are in its script
   const label = (text: string) => (locale === 'gla' ? toGlagolitic(text) : text)
   const home = locale === 'en' ? '/' : `/${locale}/`
+  const companionHome = locale === 'bg' ? `${COMPANION_SITE}/bg/` : `${COMPANION_SITE}/`
   const monographs = leanMonographs()
   const item = (m: (typeof monographs)[number]) => ({ text: label(m.title), link: `/${m.slug}` })
   const clay = monographs.filter((m) => m.kind === 'clay').map(item)
   const subjects = monographs.filter((m) => m.kind === 'subject').map(item)
+  const companionItems = [
+    { text: label('Millennium Solutions (ℤ/9) ↗'), link: companionHome },
+    { text: label('Solutions (adjudicated) ↗'), link: `${COMPANION_SITE}/solutions` },
+    { text: label('Collected Paper ↗'), link: `${COMPANION_SITE}/paper` },
+    { text: label('Verify (live app) ↗'), link: `${COMPANION_SITE}/verify` },
+    { text: label('Quantum Hardware & ISO 4879 ↗'), link: `${COMPANION_SITE}/hardware` },
+    { text: label('GitHub Repo ↗'), link: COMPANION_REPO },
+  ]
+  const companionGroup = { text: label('Millennium Solutions'), items: companionItems }
   const groups = [{ text: label('Clay cases'), items: clay }, { text: label('Subjects'), items: subjects }]
+  const allGroups = [...groups, companionGroup]
   return {
-    nav: [{ text: label('Feed'), link: home }, ...groups],
-    sidebar: [{ text: label('Feed'), items: [{ text: label('All theorems'), link: home }] }, ...groups.map((g) => ({ ...g, collapsed: false }))],
+    nav: [{ text: label('Feed'), link: home }, ...allGroups],
+    sidebar: [{ text: label('Feed'), items: [{ text: label('All theorems'), link: home }] }, ...allGroups.map((g) => ({ ...g, collapsed: false }))],
     // the theme's footer is a line of links and a copyright line
     footer: {
       // footer.message is raw HTML, where VitePress applies no base — so the base is applied here, from the config's own
-      message: [{ text: label('Feed'), link: home }, ...clay].map((l) => `<a href="${base.replace(/\/$/, '')}${l.link}">${l.text}</a>`).join(' · '),
+      message: `${[{ text: label('Feed'), link: home }, ...clay].map((l) => `<a href="${base.replace(/\/$/, '')}${l.link}">${l.text}</a>`).join(' · ')} · <a href="${companionHome}">${label('Millennium Solutions')}</a>`,
       copyright: label('Open, recomputable, content-addressed — the Double Torus.'),
     },
   }
 }
 
-/** THE BLOG'S DESTINATIONS: every distinct link its navigation carries — the feed, then each monograph — once, with the
- *  position of the nav entry it sits under (1 = the feed). */
+/** THE BLOG'S DESTINATIONS: every distinct internal link its navigation carries — the feed, then each monograph — once, with the
+ *  position of the nav entry it sits under (1 = the feed). External companion links are excluded here so internal route consumers stay internal. */
 export function leanBlogDestinations(locale: LocaleName = 'en') {
   const all = leanBlogNavigation(locale).nav.flatMap((entry, g) => ('items' in entry ? entry.items : [entry]).map((d) => ({ text: d.text, link: d.link, entry: g + 1 })))
-  return all.filter((d, i) => all.findIndex((x) => x.link === d.link) === i)
+  return all.filter((d, i) => !d.link.startsWith('https://') && all.findIndex((x) => x.link === d.link) === i)
 }
 
-/** THE BLOG'S NAVIGATION, CHECKED: every link is the feed or a monograph that exists, every monograph is listed, none twice;
- *  the sidebar's groups are the nav's, link for link; the footer carries the feed and every Clay case. Each part refutable. */
+/** THE BLOG'S NAVIGATION, CHECKED: every internal link is the feed or a monograph that exists, every monograph is listed, none twice;
+ *  the sidebar's groups are the nav's, link for link; the footer carries the feed and every Clay case; and companion links resolve to Millennium Solutions. */
 export function leanBlogNavigationHolds(locale: LocaleName = 'en') {
   const nav = leanBlogNavigation(locale)
   const home = locale === 'en' ? '/' : `/${locale}/`
   const routes = new Set(leanMonographs().map((m) => `/${m.slug}`))
   const destinations = leanBlogDestinations(locale)
   const groupLinks = (groups: readonly unknown[]) => groups.flatMap((g) => (g && typeof g === 'object' && 'items' in g ? (g as { items: { link: string }[] }).items.map((i) => i.link) : []))
-  const linked = groupLinks(nav.nav)
+  const linkedAll = groupLinks(nav.nav)
+  const linkedInternal = linkedAll.filter((l) => !l.startsWith('https://'))
   const everyLinkExists = destinations.every((d) => d.link === home || routes.has(d.link))
-  const monographsCovered = [...routes].every((r) => linked.includes(r))
-  const noneTwice = new Set(linked).size === linked.length
-  const sidebarIsNav = linked.join(' ') === groupLinks(nav.sidebar.slice(1)).join(' ')
+  const monographsCovered = [...routes].every((r) => linkedInternal.includes(r))
+  const noneTwice = new Set(linkedAll).size === linkedAll.length
+  const sidebarIsNav = linkedAll.join(' ') === groupLinks(nav.sidebar.slice(1)).join(' ')
   const clay = nav.nav[1] && 'items' in nav.nav[1] ? nav.nav[1].items : []
   const footerCarriesClay = nav.footer.message.includes(`href="${home}"`) && clay.length > 0 && clay.every((i) => nav.footer.message.includes(`href="${i.link}"`))
+  const companionLinked = nav.footer.message.includes(COMPANION_SITE) && linkedAll.some((l) => l.startsWith(COMPANION_SITE))
   return {
-    computes: everyLinkExists && monographsCovered && noneTwice && sidebarIsNav && footerCarriesClay,
-    destinations: destinations.length, monographs: routes.size, everyLinkExists, monographsCovered, noneTwice, sidebarIsNav, footerCarriesClay,
+    computes: everyLinkExists && monographsCovered && noneTwice && sidebarIsNav && footerCarriesClay && companionLinked,
+    destinations: destinations.length, monographs: routes.size, everyLinkExists, monographsCovered, noneTwice, sidebarIsNav, footerCarriesClay, companionLinked,
   }
 }
 

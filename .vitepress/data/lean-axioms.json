@@ -586,6 +586,25 @@
   ],
   "three_pairs_and_a_fixed_point": []
  },
+ "src/pair/lean/proofs/classical_algebra.lean": {
+  "alternating_eight_order_equals_gl_four_two": [],
+  "busy_beaver_two_halts_in_six_steps_with_four_ones": [
+   "propext"
+  ],
+  "catalan_eight_and_nine_unique_consecutive_powers_in_window": [],
+  "descartes_angular_defect_is_four_pi_on_all_five_platonic_solids": [],
+  "eight_puzzle_solvable_states_is_half_nine_factorial": [],
+  "erdos_ko_rado_star_size_is_n_minus_one": [],
+  "fermat_euler_congruences_on_primes_and_moduli_to_twenty": [],
+  "lucas_binomial_congruence_for_primes_two_three_five": [],
+  "mantel_complete_bipartite_edges_equal_floor_n_sq_over_four": [],
+  "picks_theorem_doubled_for_every_integer_rectangle": [],
+  "prime_moduli_are_fields_and_composites_have_zero_divisors": [],
+  "ptolemy_brahmagupta_identity_for_all_integers": [],
+  "pythagorean_parametrization_identity_for_all_m_n": [],
+  "universal_lossless_compression_impossible_by_pigeonhole": [],
+  "waring_cubes_twenty_three_needs_nine_and_all_to_hundred_fit_in_nine": []
+ },
  "src/pair/lean/proofs/consciousness.lean": {
   "a_chain_has_a_one_way_cut": [],
   "after_broadcast_every_module_holds_the_winner": [],
@@ -727,6 +746,23 @@
   ],
   "viscous_is_an_involution": []
  },
+ "src/pair/lean/proofs/entropy_recycle.lean": {
+  "commit_to_push_recycles_twenty_eight_of_twenty_nine_gates": [],
+  "content_keyed_cache_reuses_identical_tree": [
+   "Quot.sound",
+   "propext"
+  ],
+  "merkle_fold_strictly_contracts_pairs": [
+   "Quot.sound",
+   "propext"
+  ],
+  "recycled_plus_fresh_conservation": [],
+  "recycling_strictly_reduces_fresh_work": [
+   "Quot.sound",
+   "propext"
+  ],
+  "rfc9562_v8_free_payload_partition": []
+ },
  "src/pair/lean/proofs/failover.lean": {
   "a_verdict_is_true_false_or_null": [],
   "a_verified_answer_was_given_and_accepted": [],
@@ -794,6 +830,19 @@
   "every_rate_radius_and_width_is_positive": [],
   "the_void_is_one_radius_in_every_painter": [],
   "the_width_breakpoints_rise": []
+ },
+ "src/pair/lean/proofs/pqc.lean": {
+  "all_nine_fips_pqc_parameter_sets_span_categories_one_to_five": [],
+  "fips203_ml_kem_params_monotone_and_shared_key_thirty_two": [
+   "propext"
+  ],
+  "fips204_ml_dsa_params_monotone_and_positive": [
+   "propext"
+  ],
+  "fips205_slh_dsa_params_monotone_and_positive": [
+   "propext"
+  ],
+  "grover_halved_symmetric_floors_meet_128_bit_minimum": []
  },
  "src/pair/lean/proofs/quantum.lean": {
   "a_two_to_one_fold_of_addresses_is_many_to_one_by_pigeonhole": [],

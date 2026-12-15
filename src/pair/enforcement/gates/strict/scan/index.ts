@@ -4235,7 +4235,7 @@ export function theTenDimensionsAreEntangledInInfiniteFoldsTheProfileIsEncodedIn
   const withReference = 'a [[reference]] too'
   const markers = (text: string, dim: number) => computeProseTenDimensions(text)[dim]! // one aspect's count for a sentence
   const texts = [
-    earned(shortHead, [{ facet: 'one aspect', on: 'one aspect'.length > 0 }], `a small scope`),
+    earned(shortHead, [{ facet: 'one aspect', on: markers(shortHead, 0) === shortHead.length }], `a small scope`),
     earned(longHead, [{ facet: withInterpolation, on: markers(withInterpolation, 4) === markers(withInterpolation.replace('${x}', ''), 4) + 1 }, { facet: withReference, on: markers(withReference, 5) === markers(withReference.replace('[[reference]]', ''), 5) + 1 }], `a longer scope that does NOT stay short and carries no fewer than three clauses`),
     earned(middleHead, [{ facet: 'middle aspect', on: shortHead.length < middleHead.length && middleHead.length < longHead.length }], `a middling scope with one NOT`),
   ]

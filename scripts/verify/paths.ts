@@ -91,15 +91,19 @@ export function findDeadPaths(root: string = process.cwd()): DeadPath[] {
   return [...missing].map(([path, who]) => ({ path, citedBy: [...who] })).sort((a, b) => a.path.localeCompare(b.path))
 }
 
-/** Every path named by a `scripts.*` entry in package.json exists on disk. */
-/** Is the path in git's index — the only test that speaks for a clone rather than for this disk. */
-function tracked(root: string, rel: string): boolean {
-  try { return execFileSync('git', ['ls-files', '--error-unmatch', rel], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().length > 0 }
-  catch { return false }
+/** Every tracked path in git's index — one `git ls-files -z` call instead of 200+ subprocess spawns. */
+function trackedFilesSet(root: string): Set<string> {
+  try {
+    const raw = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+    return new Set(raw.split('\0').filter(Boolean))
+  } catch {
+    return new Set()
+  }
 }
 
 export function findDeadScriptPaths(root: string = process.cwd()): DeadScript[] {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { scripts?: Record<string, string> }
+  const trackedSet = trackedFilesSet(root)
   const out: DeadScript[] = []
   for (const [name, cmd] of Object.entries(pkg.scripts ?? {})) {
     for (const m of cmd.matchAll(SCRIPT_PATH)) {
@@ -110,7 +114,7 @@ export function findDeadScriptPaths(root: string = process.cwd()): DeadScript[] 
       // exists to catch a command that cannot launch could not see the one case where the command launches for
       // the author alone.
       if (!existsSync(join(root, p))) out.push({ name, path: p })
-      else if (!tracked(root, p)) out.push({ name, path: `${p} (untracked — dead in a fresh clone)` })
+      else if (!trackedSet.has(p)) out.push({ name, path: `${p} (untracked — dead in a fresh clone)` })
     }
   }
   return out.sort((a, b) => a.path.localeCompare(b.path) || a.name.localeCompare(b.name))

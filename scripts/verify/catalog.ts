@@ -148,8 +148,8 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   const product = (slug: string, module: string, theorem: string, vs: CatalogVariant[]): CatalogProduct =>
     ({ title: slug, slug, standard: 'cnsa-2.0', tool: `ACVP-${slug}`, lean: { module, theorem }, variants: vs, address: `p-${slug}`, sha256: `s-${slug}` })
   const goods = [
-    product('aes', 'lean/vectors/AesGcm.lean', 'aes_gcm_vectors_hold', [variant(true, 1), variant(true, 2)]),
-    product('sha2', 'lean/vectors/Sha2.lean', 'sha2_256_vectors_hold', [variant(true, 3)]),
+    product('aes', 'src/pair/lean/proofs/pqc.lean', 'aes_gcm_vectors_hold', [variant(true, 1), variant(true, 2)]),
+    product('sha2', 'src/pair/lean/proofs/roots.lean', 'sha2_256_vectors_hold', [variant(true, 3)]),
   ]
   const whole: Catalog = { pin: catalogDigest(goods), license: 'CC-BY-NC-ND-4.0', products: goods }
 
@@ -159,7 +159,7 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   check('a wrong pin is caught', catalogFindings({ ...whole, pin: 'deadbeef' }).some((f) => f.includes('pin')), true)
   const missing = { ...whole, products: [{ ...goods[0], theorem: undefined, lean: { module: 'm', theorem: '' } } as unknown as CatalogProduct], pin: '' }
   check('a product missing its lean theorem is caught', catalogFindings(missing as Catalog).some((f) => f.includes('lean must name both')), true)
-  const untested = { products: [product('x', 'lean/vectors/X.lean', 'x_hold', [variant(false, 9)])] } as { products: CatalogProduct[] }
+  const untested = { products: [product('x', 'src/pair/lean/proofs/corpus.lean', 'x_hold', [variant(false, 9)])] } as { products: CatalogProduct[] }
   check('an unverified variant keeps its product in the catalogue but is still shaped', catalogFindings({ ...untested, pin: catalogDigest(untested.products), license: '' } as Catalog), [])
 
   console.log(fails === 0 ? '  ALL PASS' : `  ${fails} FAIL`)

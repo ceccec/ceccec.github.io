@@ -204,15 +204,15 @@ fake. The third residual, the deliberate cutover, is taken. The math and structu
 
 ## How the rest of the tree consumes it
 
-`src/0` exports; two barrels re-export so callers import unchanged:
+`src/0` exports; downstream barrels re-export it directly:
 
-- **`src/quantum/heaven/mind`** (→ `src/render/ui/lib/quantumMind`) — the kernel, the engine, the motion math, the
+- **`src/quantum/heaven/mind`** — the kernel, the engine, the motion math, the
   fold + presentations, the cost math, and `uuidHero`.
-- **`src/quantum`** (→ `src/render/ui/lib/hero`) — the engine and the fold + presentations, for the hero.
+- **`src/quantum`** — the engine and the fold + presentations, for the hero.
 - **`src/quantum/heaven/library`** — re-exports `Uuid`/`Entry`/`merkabaFoldUrl`/`entry` (byte-for-byte).
 
 ```ts
-import { fold, asVortex, asMerkle, asTrace, createAnimationEngine } from '../lib/quantumMind'
+import { fold, asVortex, asMerkle, asTrace, createAnimationEngine } from '../quantum/heaven/mind'
 
 const f = fold('Tesla', 'Glagolitic')   // one object
 asVortex(f).digit                        // → 1..9 (exact: the fold on ℤ/9)

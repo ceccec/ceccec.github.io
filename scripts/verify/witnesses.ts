@@ -125,19 +125,33 @@ const clockLike = (x: number): boolean => Math.abs(x - Date.now()) < ONE_YEAR_MS
 
   const runs: { theorem: string; provedBy: string; candidates: Candidate[] }[] = []
   const seen = new Map<string, number>()
+  const callCache = new Map<string, { ok: boolean; out: unknown }>()
   for (const row of THEOREM_ATOM_SEED) {
     if (hand.has(row.theorem)) continue
-    const prove = homes[row.home]?.[row.provedBy]
-    if (typeof prove !== 'function') continue
-    let out: unknown
-    try { out = (prove as () => unknown)(); if (out instanceof Promise) out = await out } catch { continue }
-    if (!verdictOf(out)) continue
+    const callKey = `${row.home}::${row.provedBy}`
+    let res = callCache.get(callKey)
+    if (res === undefined) {
+      const prove = homes[row.home]?.[row.provedBy]
+      if (typeof prove !== 'function') {
+        res = { ok: false, out: undefined }
+      } else {
+        try {
+          let out = (prove as () => unknown)()
+          if (out instanceof Promise) out = await out
+          res = { ok: verdictOf(out), out }
+        } catch {
+          res = { ok: false, out: undefined }
+        }
+      }
+      callCache.set(callKey, res)
+    }
+    if (!res.ok) continue
     // The clock reading is DROPPED from the series, not used to reject it: the same fold computes seven
     // quantities that do not move (liveBits, classicalSearchBits, shorLogicalQubits, slowerByBits …), and
     // throwing those away with the timestamp cost the theorem its witness and pushed it back onto a drawn
     // template — movie.theorems-drawn-from-a-template 539 → 540, which is how the first attempt announced
     // that it had removed more than the defect.
-    const candidates = candidatesOf(out)
+    const candidates = candidatesOf(res.out)
       .map((c) => ({ ...c, data: c.data.filter((x) => !clockLike(x)) }))
       .filter((c) => new Set(c.data).size > 1)
     runs.push({ theorem: row.theorem, provedBy: row.provedBy, candidates })
