@@ -14,7 +14,7 @@ What is verified in this repository, separated from what is not implemented, inc
 - **Shor's Algorithm**: 4/4 factorizations (15 → 5×3, 21 → 3×7, 33 → 3×11, 77 → 11×7) via period/order finding. Measured slower than classical trial division (0.15x–0.34x): presented as a simulator correctness check only, with no quantum speedup claimed.
 
 ### Formal Verification & Publication Metadata
-- **Lean 4 Proofs**: 40 standalone Lean 4 files compile without `sorry` or Mathlib (including `pqc.lean` and `entropy_recycle.lean`); `verify:axiom-ledger` accounts for 624 theorems (510 kernel-only with no axiom, 86 `Quot.sound + propext`, 28 `propext`), and 54 registry theorems are sealed by Lean theorems (`verify:lean-registry` passes).
+- **Lean 4 Proofs**: 41 standalone Lean 4 files compile without `sorry` or Mathlib (including `pqc.lean`, `entropy_recycle.lean`, and `classical_algebra.lean`); `verify:axiom-ledger` accounts for 639 theorems (524 kernel-only with no axiom, 86 `Quot.sound + propext`, 29 `propext`), and 75 registry theorems are sealed by Lean theorems (`verify:lean-registry` passes).
 - **Zenodo Metadata**: `.zenodo.json` (v1.5.1) carries complete metadata and published DOI references (`10.5281/zenodo.21781603`, `10.5281/zenodo.21787144`), checked by `verify:zenodo`.
 - **Import & Structure Discipline**: Folder-only imports and ratchet checks enforced by `verify:canon` and `verify:guards`.
 
