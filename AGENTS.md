@@ -743,4 +743,11 @@ These hold in every repo, this one included. Stated as prose here; the theorem-b
 - **One licence, stated the same way everywhere it is stated:** CC BY-NC-ND 4.0 plus a commercial licence for partners. Third-party licences are kept as their maintainers set them; `verify:licence` gates it where that gate exists.
 - **No attribution trailers:** commits carry no `Co-Authored-By` line; pull requests carry no generated-by line.
 - **Never push by hand or with `--no-verify`:** push is the step the repo's sanctioned deploy/land chain runs after a green build.
+- **Massive batches run on crypto logic, for minimum time and cost at all times:**
+  - Key every item by its content address (`toUuid`, SHA-256).
+  - An item whose address is already sealed is checked with one hash comparison (qpu `verify { uuid, content }`), never recomputed or asked again.
+  - Split the rest with qpu `shard { list, index, count: 16 }`; its shares cover the list exactly once (`textbook_shards_cover`, `textbook_shards_disjoint`). Run the shares in parallel.
+  - Fold the results with `merkleFold` (`src/0/index.ts`) into one root, so the whole batch is verified by one comparison, and memoise by that root (`memoByRoot`, `src/0/index.ts`).
+  - Here the same law already runs in the commit hook (each gate's result cached by the content-tree digest and shared by every worktree, `.githooks/cluster-gate.mjs`) and in `docs:build` (an unchanged `srcMerkle` skips the full trinity).
+  - Report a batch's wall time and how many items were actually recomputed.
 - **Every repo is served by the Payload SDK (Next.js)**, bindings or not; old concepts are refactored toward it.
