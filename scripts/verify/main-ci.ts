@@ -150,6 +150,14 @@ function readMap(root: string): Sidecar | null {
   return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as Sidecar) : null
 }
 
+function committedMap(root: string): Sidecar | null {
+  try {
+    return JSON.parse(execSync(`git show HEAD:${MAP}`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString()) as Sidecar
+  } catch {
+    return null
+  }
+}
+
 /** Script files (scripts/, bin/, deploy/) whose own text runs a deploy. */
 function deploySources(root: string): Map<string, number> {
   const found = new Map<string, number>()
@@ -177,7 +185,8 @@ function realScripts(root: string): Record<string, string> {
   const pkg = join(root, 'package.json')
   if (!existsSync(pkg)) return {}
   const scripts = (JSON.parse(readFileSync(pkg, 'utf8')).scripts ?? {}) as Record<string, string>
-  const map = readMap(root)
+  // the map as it stands, else as the last commit holds it: a deleted map loses no command the codemod can recover
+  const map = readMap(root) ?? committedMap(root)
   return Object.fromEntries(Object.entries(scripts).map(([n, c]) => [n, c === `${GUARD_CALL} ${n}` && map?.scripts[n] ? map.scripts[n]!.command : c]))
 }
 
@@ -278,6 +287,13 @@ export function scan(root = process.cwd()): Finding[] {
   const flows = workflows(root, branch)
   const map = readMap(root)
   const deployNames = Object.keys(scripts).filter((n) => scriptDeploys(scripts[n]!, sources))
+  // A script already routed through the guard whose command is gone from the map: the guard would refuse it
+  // everywhere, and its real command can only come back from history, so the repository's session restores it.
+  const orphans = Object.keys(raw).filter((n) => raw[n] === `${GUARD_CALL} ${n}` && scripts[n] === raw[n])
+  for (const n of orphans) {
+    const line = pkgText.split('\n').findIndex((l) => l.includes(JSON.stringify(n) + ':')) + 1
+    out.push({ file: MAP, line, kind: 'map', detail: `"${n}" runs through the guard but the map has no command for it: restore its entry from git history (git log -p -- ${MAP})`, fixable: false })
+  }
 
   for (const n of deployNames) {
     const line = pkgText.split('\n').findIndex((l) => l.includes(JSON.stringify(n) + ':')) + 1
@@ -320,7 +336,7 @@ export function scan(root = process.cwd()): Finding[] {
     })
   }
 
-  if (deployNames.length || sources.size || out.some((f) => f.kind === 'step')) {
+  if (deployNames.length || orphans.length || sources.size || out.some((f) => f.kind === 'step')) {
     const guard = join(root, GUARD)
     if (!existsSync(guard) || readFileSync(guard, 'utf8') !== GUARD_SOURCE) out.push({ file: GUARD, line: 1, kind: 'guard', detail: 'missing or stale', fixable: true })
     if (!map || map.branch !== branch) out.push({ file: MAP, line: 1, kind: 'map', detail: `missing or not on ${branch}`, fixable: true })
