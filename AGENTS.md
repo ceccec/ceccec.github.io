@@ -751,3 +751,9 @@ These hold in every repo, this one included. Stated as prose here; the theorem-b
   - Here the same law already runs in the commit hook (each gate's result cached by the content-tree digest and shared by every worktree, `.githooks/cluster-gate.mjs`) and in `docs:build` (an unchanged `srcMerkle` skips the full trinity).
   - Report a batch's wall time and how many items were actually recomputed.
 - **Every repo is served by the Payload SDK (Next.js)**, bindings or not; old concepts are refactored toward it.
+- **Massive batches run on crypto logic, for minimum time and cost, at all times** (author, 2026-12-21: "use cypto logic to handle massive batches for minimum time and costs at all times"):
+  - **Address first.** Each item gets its content address (`toUuid`, `src/0/index.ts`) before any work. An item whose address is already sealed is checked with qpu `verify { uuid, content }` in one step. It is never recomputed or asked again (`textbook_court_audits_repo`).
+  - **Write only on change.** A write goes out only when the item's address changed. The same address means no write: no database row, no commit, no publish, no cache renewal.
+  - **Shard, never overlap.** A large list is split with qpu `shard { list, index, count: 16 }`. The shares cover the list exactly once (`textbook_shards_cover`, `textbook_shards_disjoint`), so they run in parallel with no gap and no double work.
+  - **One root per batch.** Each batch folds to one Merkle root (`merkleFold`, `src/0/index.ts`), and one root comparison decides the whole batch. On a mismatch, descend the tree to the leaves that changed and redo only those.
+  - **Read whole, write paced.** Read a collection in one keyed query, not page by page. Pace writes to what the store accepts. A retry storm costs more than the batch it retries.
