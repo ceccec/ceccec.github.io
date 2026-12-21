@@ -329,7 +329,7 @@ export function quantumDynamicsSimulationAt(at = 0, matrix: MindMatrix = buildMa
         basis,
         probability: roundTo(probability, 6),
         phase,
-        hue: roundTo((index * (9 * 5 * 2) + phase * 360) % 360, 2),
+        hue: roundTo((A432_HUE + index * (9 * 5 * 2) + phase * 360) % 360, 2),
         receipt: toUuid(`qdynamics-amp:${basis}:${probability}:${step}`) }
     }).filter((entry) => entry.probability > 1e-6)
     const qsim = __ns_up_up_fire_li.quantumSimulation(matrix, 2)
@@ -343,7 +343,7 @@ export function quantumDynamicsSimulationAt(at = 0, matrix: MindMatrix = buildMa
         on: evolution.decoded && superposition },
       {
         id: 'quantum-ghz-collapse',
-        hue: qsim.entangled ? (8 * 7 * 5) : (8 * 5 * 3),
+        hue: qsim.entangled ? (A432_HUE + 360 / 2) % 360 : A432_HUE,
         phase: roundTo((step / 8) % 1, 4),
         alpha: collapsed.outcome !== undefined ? (1 - 7 / (5 * 5 * 2)) : (6 / (5 * 5)),
         receipt: qsim.root,

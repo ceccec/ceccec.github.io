@@ -26,7 +26,7 @@ import { derivePublicKey, tamperEvident } from '../../5/5/index.ts'
 import { trinityKey, proseToTone } from '../../0/index.ts'
 import { movieCanvasHex } from '../../quantum/science/index.ts'
 import { MAX_TAMPERING_COST_PRINCIPLE } from '../../4/6/index.ts'
-import { DIMENSION_GATES, MAJOR_MOONS, TAU, UNFOLDED_CENSUS, a432Base } from '../../3/7/index.ts'
+import { A432_HUE, DIMENSION_GATES, MAJOR_MOONS, TAU, UNFOLDED_CENSUS, a432Base } from '../../3/7/index.ts'
 export { MAJOR_MOONS } from '../../3/7/index.ts' // hosted in the zero-import leaf to break the SSR TDZ; public path unchanged
 import { DIMENSIONS, DIMENSION_NAMES, tenDimensionalAnimation } from '../../quantum/mountain/dimensions/index.ts'
 import {
@@ -88,7 +88,7 @@ export function a432Semitones(hz: number): number { return (6 * 2) * log2(max(hz
 export function colorFromSound(frequency: number) {
   const ref = a432NoteHz(-(7 * 3)) // C3 from the A432 source (≈128.43 Hz, three octaves + a sixth below A4=432)
   const octaveFraction = (((log2(max(frequency, 1) / ref)) % 1) + 1) % 1
-  const hue = round(octaveFraction * 360)
+  const hue = (A432_HUE + round(octaveFraction * 360)) % 360
   return { frequency, hue, hsl: movieCanvasHex(hue, { L: 11 / 16 }) }
 }
 
@@ -1823,7 +1823,7 @@ export function artistPalette(seed = 'double-torus') {
     ] as const
   }
   const toHex = (n: number) => n.toString(16).padStart(2, '0')
-  const baseHue = parseInt(hex.slice(0, 4), 16) % 360
+  const baseHue = (A432_HUE + parseInt(hex.slice(0, 4), 16)) % 360
   const colors = Array.from({ length: 5 }, (_, index) => {
     const hue = (baseHue + index * (9 * 8)) % 360 // five hues evenly around the wheel
     const sat = 55 + (parseInt(hex.slice(4 + index, 6 + index), 16) % (6 * 5)) // 55–85%

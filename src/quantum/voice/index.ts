@@ -3,7 +3,7 @@
 // Dual: src/spirit/voice/quantum (browse/display primitives). Pure, only src/0 imports.
 
 // ☷ Kūn · Earth · receptive · lower·yin · spread — content-addressing and merkle primitives
-import { servedRouteFromSlugs, theoremScienceVisible } from '../../3/7/index.ts'
+import { A432_HUE, servedRouteFromSlugs, theoremScienceVisible } from '../../3/7/index.ts'
 import { STATIC_PAGE_SEED } from '../../8/2/index.ts'
 import { toUuid, merkleFold } from '../../0/index.ts'
 import { movieCanvasHex } from '../science/index.ts'
@@ -51,7 +51,7 @@ export function playLearn(word = 'play') {
       step,
       note: NOTE[step],
       frequency: SCALE[step],
-      hue: value % 360,
+      hue: (A432_HUE + value) % 360,
       hsl: movieCanvasHex(value % 360, { L: 13 / 16 }),
       receipt: seed }
   })

@@ -1,4 +1,4 @@
-import { A432_FOLDED, DIMENSION_GATES, FOLDED_CENSUS, HOMOLOGY_LOOPS, TAU, UNFOLDED_CENSUS } from '../../3/7/index.ts'
+import { A432_FOLDED, A432_HUE, DIMENSION_GATES, FOLDED_CENSUS, HOMOLOGY_LOOPS, TAU, UNFOLDED_CENSUS } from '../../3/7/index.ts'
 import { initialBearing, phase } from '../../6/4/index.ts'
 import { buildMatrix, fleetCacheEconomicsDecoded, maxEfficiencyCpuGpuMemoryStorageCooperation } from '../../heaven/compute/index.ts'
 import { completeCorpus } from '../routes/corpus/index.ts'
@@ -954,7 +954,7 @@ export function fusionReactorPartsDryPlasmaStreams(path = '/', matrix: MindMatri
     uuid: entry.uuid,
     label: entry.label.slice(0, (6 * 2)),
     kind: 'math' as const,
-    hue: ((entry.hueSeed % 360) + 360) % 360 }))
+    hue: __ns_up_quantum_science.quantumScaleHue(entry.hueSeed) }))
 }
 
 /** Deep research gate — parts saved, legend separated, dry plasma bounded at call time. */
@@ -2451,7 +2451,7 @@ export function thunderGoldGraphFromPreciseGpsCoordinates(at = 0, matrix: MindMa
 export function thunderGoldGraphPaintSamples(at = 0, width = 360, height = (9 * 5 * 4), matrix: MindMatrix = buildMatrix()) {
   const graph = thunderGoldGraphFromPreciseGpsCoordinates(at, matrix)
   const phase = schumannPhaseAt(at)
-  const samples: ThunderGoldGraphPaintSample[] = graph.nodes.map((n, i) => ({ u: ((n.lon + (9 * 5 * 4)) / 360) * width, v: (((9 * 5 * 2) - n.lat) / (9 * 5 * 4)) * height, hue: roundTo((phase + i / graph.nodes.length) % 1, 4), alpha: (3 / 5), receipt: toUuid(`tg-paint:${n.id}`) }))
+  const samples: ThunderGoldGraphPaintSample[] = graph.nodes.map((n, i) => ({ u: ((n.lon + (9 * 5 * 4)) / 360) * width, v: (((9 * 5 * 2) - n.lat) / (9 * 5 * 4)) * height, hue: roundTo((A432_HUE + ((phase + i / graph.nodes.length) % 1) * 360) % 360, 4), alpha: (3 / 5), receipt: toUuid(`tg-paint:${n.id}`) }))
   return { painted: samples.length > 0, samples, root: merkleFold(samples.map((s) => s.receipt)) }
 }
 

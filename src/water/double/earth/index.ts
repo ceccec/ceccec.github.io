@@ -33,7 +33,7 @@ import {
 import { vortexPaintTiers } from '../../../mountain/vortex/index.ts'
 import { staticPages, theoremScienceLens } from '../../../wind/site/index.ts'
 import { balanced, cryptoReview, transact } from '../../../pair/debit/credit/index.ts'
-import { GREAT_PYRAMID_HEIGHT_M, GREAT_PYRAMID_MASS_KG, HUMAN_SUSTAINED_POWER_W, JULIAN_YEAR_SECONDS, STANDARD_GRAVITY, TAU, earned } from '../../../3/7/index.ts'
+import { A432_HUE, GREAT_PYRAMID_HEIGHT_M, GREAT_PYRAMID_MASS_KG, HUMAN_SUSTAINED_POWER_W, JULIAN_YEAR_SECONDS, STANDARD_GRAVITY, TAU, earned } from '../../../3/7/index.ts'
 
 export {
   doubleTorusEarthWeatherFlowsInMovie,
@@ -223,7 +223,7 @@ function computableEarthGateways(path: string, earth: EarthSheet, matrix: MindMa
     realm: gateway.realm,
     trinityLeg: gateway.trinityLeg,
     glyph: gateway.glyph,
-    hue: parseInt(toUuid(`earth-gw:${earth}:${gateway.slug}:${path}`).slice(0, 6), 16) % 360,
+    hue: (A432_HUE + parseInt(toUuid(`earth-gw:${earth}:${gateway.slug}:${path}`).slice(0, 6), 16)) % 360,
     receipt: toUuid(`earth-gateway:${earth}:t${torus}:${gateway.slug}:${path}`) }))
 }
 

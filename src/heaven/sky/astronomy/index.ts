@@ -504,7 +504,7 @@ export function astronomySimulationAt(at = 0, matrix: MindMatrix = buildMatrix()
       const orbitPhase = hasOrbit
         ? roundTo(((atan2(body.y, body.x) / (TAU)) + 1) % 1, 4)
         : roundTo((sequence.phaseDigit / 9 + seedFromText(body.name) % 9 / (27 * 3)) % 1, 4)
-      const hue = roundTo((mapping.vortexDigit * (8 * 5) + orbitPhase * 360) % 360, 2)
+      const hue = roundTo((A432_HUE + mapping.vortexDigit * (8 * 5) + orbitPhase * 360) % 360, 2)
       return {
         name: body.name,
         kind: body.kind,
@@ -518,7 +518,7 @@ export function astronomySimulationAt(at = 0, matrix: MindMatrix = buildMatrix()
     const channels: AstronomySimulationChannel[] = [
       {
         id: 'astronomy-sequence-decode',
-        hue: sequence.phaseDigit * (8 * 5),
+        hue: (A432_HUE + sequence.phaseDigit * (8 * 5)) % 360,
         phase: bodies[0]?.orbitPhase ?? 0,
         alpha: sequence.decoded ? roundTo(0.68 + (8 / (5 * 5)) * (bodies[0]?.orbitPhase ?? 0), 3) : (6 / (5 * 5)),
         receipt: sequence.root,
@@ -594,7 +594,7 @@ export function planetBatchFacetsComputes(batch: number, matrix: MindMatrix = bu
     const sys = solarSystem(matrix, at)
     const chunk = sys.planets.slice((batch - 1) * 3, batch * 3)
     const facets = chunk.map((p) => {
-      const hue = (Number.parseInt(toUuid(`planet-paint:${p.name}`).slice(0, 2), 16) * 360) / (16 * 16)
+      const hue = (A432_HUE + Number.parseInt(toUuid(`planet-paint:${p.name}`).slice(0, 2), 16) * GOLDEN_ANGLE) % 360
       const on = Number.isFinite(p.angle) && Number.isFinite(p.x) && Number.isFinite(p.y) && p.periodYr > 0
       return { facet: `${p.name} — ${p.au} au · ${p.periodYr} yr · angle ${p.angle} · hue ${round(hue)}`, on, receipt: toUuid(`planet-batch:${batch}:${p.name}:${on}`) }
     })

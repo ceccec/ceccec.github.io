@@ -40,7 +40,7 @@
 | `magic-numbers` | 4 / 4 | `22ea284e-e85c-81bb-8f37-740431e3a07e` |
 | `432-acoustic` | 4 / 4 | `c08f9981-0f45-828d-ab87-32784bf44ccb` |
 | `merkaba-axis-null` | 4 / 4 | `e0efd9b5-e71f-864a-afbf-dd37b68435ab` |
-| `colour-maps` | 3 / 3 | `abc6b36d-a5f6-8251-ba15-ce0718679125` |
+| `colour-maps` | 2 / 3 | `dc812bba-1054-8ef1-90f6-c044d217c13c` |
 
 ## Not claimed
 

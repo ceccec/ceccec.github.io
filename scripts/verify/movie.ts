@@ -81,6 +81,35 @@ const SHAPES: { shape: string; re: RegExp }[] = [
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
+/** ONE HARMONIC HUE. Every colour the movie paints is the A432 anchor (A432_HUE = 432 mod 360) turned by a law: the
+ *  golden step quantumScaleHue(n), a station offset, or an offset from a hue already derived that way. A hue MINTED
+ *  anywhere else — `seedFromText(x) % 360`, a frequency mod 360, a digit times a station with no anchor — paints a
+ *  colour the anchor never produced, so that stream is not fused with the rest. This reads every file that paints
+ *  (fillStyle, strokeStyle, the movie canvas) or mints a stream hue, and lists each hue-named assignment whose value
+ *  is built from seeds, digits or numbers without reading another hue or the anchor. Seeds, biases and shifts are
+ *  indices and offsets, not hues; constant tables and arrow helpers are not mints. */
+export function movieHuesOffTheAnchor(root: string = ROOT): MovieSite[] {
+  const painters = walk(join(root, 'src'), (p) => p.endsWith('.ts') && /fillStyle|strokeStyle|movieCanvas|hueSeed/.test(readFileSync(p, 'utf8')))
+  const files = [...new Set([...painters, ...movieFiles(root)])].sort()
+  const found: MovieSite[] = []
+  for (const file of files) {
+    codeLines(readFileSync(file, 'utf8')).forEach((code, i) => {
+      for (const m of code.matchAll(/(?:\b(?:const|let|var)\s+|(?:^|[{,])\s*)(\w*[hH]ue)\s*(?::|=)(?![=>])\s*([^,;]+)/g)) {
+        const [, name, value] = m as unknown as [string, string, string]
+        const before = code.slice(0, m.index)
+        if ([`'`, '"', '`'].some((q) => before.split(q).length % 2 === 0)) continue // inside a string: prose, not code
+        const v = value.trim()
+        if (/^(?:number|string|boolean|readonly)\b/.test(v) || /^\(\s*\w+\s*:/.test(v)) continue // a type, or an arrow helper
+        if (/[hH]ue|HUE|A432/.test(v.replace(/\w*[hH]ueSeed\b/g, 'seed'))) continue // derived from a hue or from the anchor (a hueSeed is an index, not a hue)
+        if (!/[A-Za-z_$]/.test(v.replace(/\b\d+(?:\.\d+)?\b/g, ''))) continue // a constant: a table offset or modulus
+        if (!/seed|frequency|digit|circuit|VORTEX|toUuid|\d/i.test(v)) continue
+        found.push({ file: file.slice(root.length + 1), line: i + 1, shape: `${name} minted off the anchor`, text: v.slice(0, 100) })
+      }
+    })
+  }
+  return found
+}
+
 export function movieCannotFail(root: string = ROOT): MovieSite[] {
   const found: MovieSite[] = []
   for (const file of movieFiles(root)) {
@@ -274,6 +303,8 @@ export function assertMovieMeasuresWhatItShows(): void {
     for (const s of cannot) byShape.set(s.shape, (byShape.get(s.shape) ?? 0) + 1)
     for (const [shape, n] of [...byShape].sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(3)}  ${shape}`)
     console.log(decided('movie.orbit-joins-the-axis', joins.length, { evidence: list(joins) }))
+    const offAnchor = movieHuesOffTheAnchor()
+    console.log(decided('movie.hues-off-the-anchor', offAnchor.length, { evidence: list(offAnchor) }))
 
     // THE THEOREM ANIMATIONS DRAW THEIR OWN PROOFS. A theorem with a witness is drawn from the data its proof computes,
     // and that data must still prove the claim; a theorem without one falls back to a title-keyword template (731

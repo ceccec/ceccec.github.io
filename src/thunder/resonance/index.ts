@@ -191,7 +191,7 @@ export function resonanceSimulationAt(at = 0, matrix: MindMatrix = buildMatrix()
         on: schumann.harmonised || isUuid(schumann.root) },
       {
         id: 'resonance-harmonics',
-        hue: sequence.phaseDigit * (8 * 5),
+        hue: (A432_HUE + sequence.phaseDigit * (8 * 5)) % 360,
         phase: schumannPhase,
         alpha: sequence.decoded ? roundTo((1 - 7 / (5 * 4)) + (7 / (5 * 4)) * schumannPhase, 3) : (6 / (5 * 5)),
         receipt: sequence.root,

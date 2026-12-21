@@ -1,7 +1,7 @@
 // ☱ Duì · Lake — music & sound: the a432 thread as real acoustics (harmonic series, just/equal temperament, the one shared audio engine, healing-frequency honesty, aksak rhythm), dissolved out of the monolith. Cross-fold deps via the barrel; folds.ts back-imports the gate folds.
 import { enforcementScanRoot } from '../pair/enforcement/gates/computational/index.ts'
 import * as __ns_up_up_vortex_math from '../mountain/vortex/index.ts'
-import { DIMENSION_GATES, LN2, UNFOLDED_CENSUS, rat, ratEq, vortexContinuedFrac, vortexHarmonicRatios } from '../3/7/index.ts'
+import { A432_HUE, DIMENSION_GATES, LN2, UNFOLDED_CENSUS, rat, ratEq, vortexContinuedFrac, vortexHarmonicRatios } from '../3/7/index.ts'
 import * as __ns_up_up_thunder_trading from '../thunder/trading/index.ts'
 import * as __ns_up_up_mountain_geometry from '../mountain/geometry/index.ts'
 import * as __ns_up_up_quantum_science from '../quantum/science/index.ts'
@@ -236,7 +236,7 @@ export function a432DigitSpectrum(matrix: MindMatrix = buildMatrix()) {
         digit: d,
         slot,                                                       // position in the ring 1-2-4-8-7-5-3-6-9-(0)
         bearing: (AXIS_UNIT * slot) % 360,                          // ring angle by POSITION (ceccec)
-        hue: (AXIS_UNIT * d) % 360,                                 // digit hue by VALUE (zeropoint 36d) → mod-3 class
+        hue: (A432_HUE + AXIS_UNIT * d) % 360,                                 // digit hue by VALUE (zeropoint 36d) → mod-3 class
         klass: d % 3,                                               // 0:{3,6,9,0} · 1:{1,4,7} · 2:{2,8,5}
         role: d === 0 ? 'void' : isAxis(d) ? 'axis' : 'ring',
         ringHz,
@@ -708,7 +708,7 @@ function harmonicColorAndMusicOrNotQuantumRaw(matrix: MindMatrix = buildMatrix()
   const colour = colorRootsAtA432HeartBalances(matrix) // the a432 harmonic colour ladder
   const things = [completeQuantumSolutionsImplemented(matrix).root, evolutionCrossesQuantumThreshold(matrix).root, quantumImpossibleMadePossible(matrix).root, nothingImpossibleHonestlyBounded(matrix).root]
   const rendered = things.map((addr) => {
-    const hue = roundTo((Number.parseInt(addr.replace(/[^0-9a-f]/gi, '').slice(0, 2) || '0', 16) / 255) * 360, 1)
+    const hue = roundTo((A432_HUE + (Number.parseInt(addr.replace(/[^0-9a-f]/gi, '').slice(0, 2) || '0', 16) / 255) * 360) % 360, 1)
     const hz = roundTo(proseToTone(addr).hz, 2)
     return { addr, hue, hz, harmonicColor: isUuid(addr), music: hz > 0 }
   })

@@ -7,7 +7,7 @@ import type { Dims } from '../../mountain/dimensions/index.ts'
 import { movieCanvasPolarity, movieCanvasRgba } from '../../science/index.ts'
 import type { ProofAnimationSpec } from '../../../thunder/waves/index.ts'
 import { FIBONACCI } from '../../../3/7/index.ts'
-import { PHI, TAU } from '../../../3/7/index.ts'
+import { A432_HUE, PHI, TAU } from '../../../3/7/index.ts'
 import { VORTEX_SEQUENCE, abs, atan, cos, exp, floor, hypot, log, max, min, pow, sin, sqrt, toUuid } from '../../../0/index.ts'
 
 /**
@@ -1295,7 +1295,7 @@ export function kernelTheoremStreams(record: KernelTheoremRecord, p: number): { 
     theorem,
     file,
     axioms: record[file]?.[theorem] ?? [],
-    hue: (circuit[fileIndex % circuit.length]! * MOVIE_STATION) % MOVIE_TURN,
+    hue: (A432_HUE + circuit[fileIndex % circuit.length]! * MOVIE_STATION) % MOVIE_TURN,
   })))
   const count = all.length
   const start = count === 0 ? 0 : floor((((p % 1) + 1) % 1) * count)

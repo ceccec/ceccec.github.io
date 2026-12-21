@@ -31,7 +31,7 @@ import type { MindMatrix } from '../types/index.ts'
 import { doubleTorusEarthHingeComputesAll, bothEarthsAreOneWhiteBlackHoleThroatProvenByMath } from '../water/double/earth/index.ts'
 import { type BothEarthsMerkabaRotation } from '../mountain/geometry/index.ts'
 import { quantumProjectionParams, type QuantumProjection } from './apps/index.ts'
-import { FIBONACCI, GOLDEN_ANGLE, GOLDEN_ANGLE_RAD, PHI, ROSETTA_RAYS, ROSETTA_SEVEN, TAU, entangledArmField, type LatticeArm } from '../3/7/index.ts'
+import { A432_HUE, FIBONACCI, GOLDEN_ANGLE, GOLDEN_ANGLE_RAD, PHI, ROSETTA_RAYS, ROSETTA_SEVEN, TAU, entangledArmField, type LatticeArm } from '../3/7/index.ts'
 import { FOLDED_CENSUS } from '../pair/enforcement/gates/computational/index.ts'
 import { memoByRoot, gcd, createAnimationEngine } from '../0/index.ts'
 import { FORGE_FLOOR_BITS, UUID_LAYOUT, addressEntropyBits, addressSearchCostsLog2, isUuid, merge, minimalRegisterWidth, readUuid, sealUuid, uuidOfBytes, uuidRegister, uuidStamp, verifyUuid, type UuidVariant } from '../0/index.ts'
@@ -10701,13 +10701,13 @@ export function theMovieCarriesEveryKernelTheoremInOneCycle(record: KernelTheore
   for (let k = 0; k < all.length; k += 1) for (const stream of kernelTheoremStreams(record, (k + 1 / 2) / all.length).visible) seen.add(stream.uuid)
   const missing = all.filter((stream) => !seen.has(stream.uuid))
   const distinct = new Set(all.map((stream) => stream.uuid)).size
-  const onStation = all.every((stream) => stream.hue % MOVIE_ANGLES.station === 0)
+  const onStation = all.every((stream) => (stream.hue - A432_HUE + MOVIE_ANGLES.turn) % MOVIE_ANGLES.station === 0)
   const files = new Set(all.map((stream) => stream.file)).size
   const axiomFree = all.filter((stream) => stream.axioms.length === 0).length
   const facets = [
     { facet: `EVERY THEOREM — all ${all.length} theorems the kernel recorded in ${files} files are on screen at some phase of one cycle; ${missing.length} never are`, on: all.length > 0 && missing.length === 0 },
     { facet: `ONE ADDRESS EACH — ${distinct} distinct stream addresses for ${all.length} theorems`, on: distinct === all.length },
-    { facet: `ON THE CIRCUIT — every theorem stream's hue is a ${MOVIE_ANGLES.station}° station of its file`, on: onStation },
+    { facet: `ON THE CIRCUIT — every theorem stream's hue is the A432 hue turned by a ${MOVIE_ANGLES.station}° station of its file`, on: onStation },
     { facet: `WHAT EACH RESTS ON — ${axiomFree} of ${all.length} rest on no axiom, as the kernel recorded; the rest are drawn with their axioms named, not hidden`, on: axiomFree <= all.length },
   ].map((entry) => ({ ...entry, receipt: toUuid(`movie-theorems:${entry.facet}:${entry.on}`) }))
   return {

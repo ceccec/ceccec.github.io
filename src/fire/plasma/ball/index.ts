@@ -755,7 +755,7 @@ function wiredGatewaysForRoute(path: string, matrix: MindMatrix): WiredGateway[]
     titleBg: `${realm} портал`,
     realm,
     glyph,
-    hue: seedFromText(`${path}:${realm}`, 360) % 360 }))
+    hue: quantumScaleHue(seedFromText(`${path}:${realm}`, 360)) }))
 }
 
 function wiredPathsForRoute(path: string, matrix: MindMatrix): WiredPath[] {
@@ -763,7 +763,7 @@ function wiredPathsForRoute(path: string, matrix: MindMatrix): WiredPath[] {
     slug: page.slug,
     titleEn: page.title.en,
     titleBg: page.title.bg,
-    hue: seedFromText(`${path}:${page.slug}`, 360) % 360,
+    hue: quantumScaleHue(seedFromText(`${path}:${page.slug}`, 360)),
     score: (seedFromText(`${path}:${page.slug}:score`, 100) % 100) / 100,
     shared: ((page as { keywords?: readonly string[] }).keywords ?? []).slice(0, 3) }))
 }
@@ -774,7 +774,7 @@ export function plasmaWiredUuidStreams(path: string, matrix: MindMatrix = buildM
       uuid: stream.uuid,
       kind: 'wiring' as PlasmaWiredStreamKind,
       label: stream.label,
-      hue: ((stream.hueSeed % 360) + 360) % 360,
+      hue: quantumScaleHue(stream.hueSeed),
       slug: wiringRouteKey(path),
       root: stream.uuid })),
   )
@@ -836,7 +836,7 @@ export function movieSeedPlasmaStreams(streams: readonly MovieSeedStream[]): Pla
     uuid: stream.uuid,
     kind: 'flow' as PlasmaWiredStreamKind,
     label: stream.label,
-    hue: ((stream.hueSeed % 360) + 360) % 360,
+    hue: quantumScaleHue(stream.hueSeed),
     root: stream.uuid }))
 }
 
@@ -854,7 +854,7 @@ export function plasmaContentStreams(path: string, movieText: string, matrix: Mi
       uuid: toUuid(`plasma-content:${path}:${index}:${token}`),
       kind: 'compute' as PlasmaWiredStreamKind,
       label: token,
-      hue: seedFromText(token, 360) % 360,
+      hue: quantumScaleHue(seedFromText(token, 360)),
       root: toUuid(`plasma-content:${path}:${index}:${token}`) }))
 }
 
@@ -943,7 +943,7 @@ export function realtimeComputationsMovieStreams(path = '/', matrix: MindMatrix 
     id,
     label: `${id} · station ${VORTEX_SEQUENCE[i % (NINE - 3)]}`,
     value: VORTEX_SEQUENCE[i % (NINE - 3)]! / NINE,
-    hue: (VORTEX_SEQUENCE[i % (NINE - 3)]! * STATION_DEGREES) % TURN_DEGREES,
+    hue: (A432_HUE + VORTEX_SEQUENCE[i % (NINE - 3)]! * STATION_DEGREES) % TURN_DEGREES,
     receipt: toUuid(`rt-channel:${path}:${id}`) }))
 }
 

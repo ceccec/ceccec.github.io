@@ -419,7 +419,7 @@ function proseToAudioVisual3dProofRaw(matrix: MindMatrix = buildMatrix()) {
     const point = uuidPoint(addr) // 3D: x, y, z in [−1,1]³
     const tone = proseToTone(prose) // audio: an a432-tempered pitch
     const movie = textToMovie(prose.slice(0, (16 * 3))) // visual: deterministic particle film
-    const hue = roundTo((Number.parseInt(addr.replace(/[^0-9a-f]/gi, '').slice(0, 2) || '0', 16) / (2 ** 8 - 1)) * 360, 1)
+    const hue = roundTo((A432_HUE + (Number.parseInt(addr.replace(/[^0-9a-f]/gi, '').slice(0, 2) || '0', 16) / (2 ** 8 - 1)) * 360) % 360, 1)
     const deterministic = toUuid(prose) === addr && proseToTone(prose).hz === tone.hz && textToMovie(prose.slice(0, (16 * 3))).root === movie.root
     return { addr, point, hz: roundTo(tone.hz, 2), hue, movieRoot: movie.root, is3D: point.length === 3, deterministic, receipt: toUuid(`av3d:${addr}`) }
   })
@@ -752,7 +752,7 @@ export function heroSvgFromUuid(uuid: string, opts: { animate?: boolean } = {}):
   const LOOPS = [0, 1, 2, 3].map((k) => ({
     r: (16 * 6) + (byte(k) % 88),
     dur: fractalClockS(round(fractalClockS(1) / ((5 * 2) + (byte(k + 4) % 16)))),
-    hue: round(byte(k + 8) * 360 / (64 * 4)) }))
+    hue: round(A432_HUE + byte(k + 8) * 360 / (64 * 4)) % 360 }))
   const torus = (sx: number, spin: string, off: string) =>
     `<g transform="translate(${sx} ${cy})"><animateTransform attributeName="transform" type="rotate" ${spin} dur="${fractalClockDur(4)}" repeatCount="indefinite" additive="sum"/><animateTransform attributeName="transform" type="scale" values="1 1;1 0.6;1 1" dur="${fractalClockDur(6 * 2)}" begin="${off}" repeatCount="indefinite" additive="sum"/><ellipse rx="104" ry="58"/><ellipse rx="44" ry="22"/></g>`
   const svg = [
