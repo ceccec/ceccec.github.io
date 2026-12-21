@@ -886,6 +886,9 @@ theorem six_is_the_first_perfect_number_and_a_tetrahedron_sums_to_720 :
   properDivisorSum 6 = 6 ∧ (List.range' 1 5).all (fun n => properDivisorSum n != n)
   ∧ 4 * 3 * 60 = 720 ∧ 4 * 180 = 720 ∧ 432 * 5 = 360 * 6 := by decide
 
+/-- when coins fuse to coils the colour is green, the heart chakra's: the coin's a432 hue (72) advanced by a ninth of the key (48) is 120, cyan and yellow full in CMYK -/
+theorem textbook_coil_green : 432 % 360 + 432 / 9 = 120 := by decide
+
 /-! ### The nine digits at forty degrees -/
 /-- The angle of digit `d` on the nine-point circle, in degrees: 9 sits at 0. -/
 def angle (d : Nat) : Nat := 40 * d % 360

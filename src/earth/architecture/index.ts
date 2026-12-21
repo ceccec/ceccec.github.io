@@ -4,7 +4,7 @@ import { phase } from '../../6/4/index.ts'
 // call-time namespace edge (cycle-safe): thunder/waves reaches back here via the mind barrel; the registry reads at call time
 import * as __ns_thunder_waves from '../../thunder/waves/index.ts'
 import { MONOLITH_FILE_BYTES } from '../../pair/enforcement/gates/strict/scan/index.ts'
-import { A432_FOLDED, UNFOLDED_CENSUS, fibonacci } from '../../3/7/index.ts'
+import { A432_FOLDED, A432_HUE, UNFOLDED_CENSUS, a432Base, fibonacci } from '../../3/7/index.ts'
 import { CANONICAL_ROOT_FOLDERS, DIMENSION_GATES, EULER_CHI, FIBONACCI_CENSUS_BANDS, FOLDED_CENSUS, FORBIDDEN_FOLDER_NAMES, HARMONICS_LADDER_LENGTH, HOMOLOGY_LOOPS, ICHING_EIGHT_FOLD, ICHING_TRIGRAMS, MAX_SUBFOLDERS_PER_FOLDER, ROSETTA_AREAS, ROSETTA_FOLD_LABEL, ROSETTA_SEVEN, ROSETTA_SIX, SCHEMA_TWO_LEVEL_MODEL, SIEGE_PER_WAVE, SIEGE_TOTAL_FORGES, SIEGE_WAVES, SRC_SCIENCE_MODEL_ACTION_SCHEMA, folderTailFromMethodName, isForbiddenFolderName, renderUiPathFromScienceModelAction, scienceModelActionFromMindTail, scienceModelActionMaskRowsFromMindTails, splitMethodWords, srcLogicPathFromScienceModelAction } from '../../pair/enforcement/gates/computational/index.ts'
 import type { DigitFolderReport, DigitMath, DigitMathBinding, MindMatrix, PiTrainDiamond } from '../../types/index.ts'
 import { buildMatrix, proofReport, reciprocity, verifyRoot } from '../../heaven/compute/index.ts'
@@ -35,6 +35,11 @@ import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 export { ICHING_NUMBERS } from '../../0/index.ts'
+/** The brand hue as CSS: 432 % 360 written out as calc(432 − ⌊432/360⌋·360) — every number canonical (ICHING_NUMBERS),
+ *  no mod() needed; the value is A432_HUE, qpu's textbook_coil_green 432 % 360. */
+export function a432HueCss(): string {
+  return `calc(${a432Base()} - ${Math.floor(a432Base() / 360)} * 360)`
+}
 
 
 // Folded census of the file distribution. The gapless-Fibonacci count is the
@@ -1895,15 +1900,15 @@ export function ichingTokens() {
   // for the live∕holds tints, the cyan wash hexagram 35; warning and danger keep the framework's amber and red
   // (referenced, never a literal). The accent washes are the brand, success, fifth and cyan hues at small alphas.
   const lineage: Array<[string, string]> = [
-    ['--dt-a432-hue', '5'], //                          frequencyToLight(432).hue — 631 nm red (5 = a vortex digit)
+    ['--dt-a432-hue', a432HueCss()], //                calc(432 - 1 * 360) = 72 — A432_HUE (qpu textbook_coil_green)
     ['--dt-a432-fifth-hue', 'calc(360 * 2 * 5 * 5 / 64)'], // hexagram 50 → 281°, the perfect-fifth violet (≈285° wheel-locked)
     ['--ich-hue-success', hue('27')], //                152° — hexagram 27 (green, a432 octave)
     ['--ich-hue-cyan', hue('5 * 7')], //                197° — hexagram 35 (the cyan wash)
     ['--ich-hue-warn', hue('8')], //                    45° — hexagram 8 (amber-gold warn; not purple)
-    ['--ich-hue-error', hue('4')], //                   22.5° — hexagram 4 (deep alert near brand)
+    ['--ich-hue-error', hue('4')], //                   22.5° — hexagram 4 (deep alert)
     ['--ich-hue-ci', hue('2')], //                      11.25° — hexagram 2 (muted CI-only)
   ]
-  const HB = 'var(--dt-a432-hue)' // the brand red
+  const HB = 'var(--dt-a432-hue)' // the brand hue, a432 on the circle
   const HV = 'var(--dt-a432-fifth-hue)' // the perfect-fifth violet
   const HS = 'var(--ich-hue-success)'
   const HC = 'var(--ich-hue-cyan)'
@@ -2306,9 +2311,9 @@ export function cssIsIChingComputed(matrix: { root: string } = { root: toUuid('i
   // The vortex doubling rides the spatial grid exactly: spN for the vortex digits = unit × digit.
   const spaceNames = new Set(light.map(([k]) => k))
   const vortexOnGrid = VORTEX_SEQUENCE.every((d) => spaceNames.has(`--ich-sp${d * 2}`) || d === 9) // 9→36px is off-grid by design
-  // Colour descends from the a432 frequency lineage: the brand hue is frequencyToLight(432).hue = 5, its fifth is
+  // Colour descends from the a432 lineage: the brand hue is A432_HUE = 432 % 360 = 72 (qpu textbook_coil_green), the CSS token the same value, its fifth is
   // the hexagram-50 violet, and the success∕cyan washes ride the hexagram wheel (hue = n × 360°/64).
-  const brandFromA432 = light.some(([k, v]) => k === '--dt-a432-hue' && v === '5') && light.some(([k]) => k === '--dt-a432-fifth-hue')
+  const brandFromA432 = light.some(([k, v]) => k === '--dt-a432-hue' && v === a432HueCss()) && a432Base() - Math.floor(a432Base() / 360) * 360 === A432_HUE && light.some(([k]) => k === '--dt-a432-fifth-hue')
   const wheelHues = light.filter(([k]) => k.startsWith('--ich-hue-')).every(([, v]) => /360deg \* /.test(v))
   // Completeness — token families + status palette + body line-height (--ich-lh-body).
   const families = ['--ich-unit', '--ich-sp8', '--ich-stage-h', '--ich-text-md', '--ich-dur', '--dt-a432-hue', '--ich-success-1', '--ich-glow', '--ich-oklch-l-glyph', '--ich-rosetta-measure', '--status-ready', '--ich-lh-body']

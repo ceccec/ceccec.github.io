@@ -2662,7 +2662,7 @@ export function doubleTorusDynamicsGeometryAlignsWithUniverse(
     const phase = doubleTorusUniversePhaseAt(atMs)
     const spinDivisor = 9 * 2 // living-torus fractal-clock rung (matches drawLivingTorusFrame)
     const spinPeriodMs = HERO_CYCLE_MS / spinDivisor
-    const a432Ok = A432_HUE === 5
+    const a432Ok = A432_HUE === 72
     const heroClockOk = HERO_CYCLE_MS === A432_FOLDED * 1e3
     const facets = [
       { facet: 'geometry radii · H₁ · TAU · c · φ align with sealed universe constants', on: geometry.aligns },

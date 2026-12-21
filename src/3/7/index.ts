@@ -396,7 +396,7 @@ export function resonanceBandwidth(omega0: number, q: number): number {
 // consumer barrel (quantum/science ↔ quantum/icons ↔ heaven/*) runs — removing the SSR-bundle
 // temporal-dead-zone "Cannot access 'A432_HUE' before initialization". frequencyToLight is a hoisted
 // declaration, so A432_HUE's initializer depends only on SPEED_OF_LIGHT (local) and Math. quantum/science
-// re-exports these for the existing public path; the value stays DERIVED (A432_HUE === frequencyToLight(432).hue).
+// re-exports these for the existing public path; the value stays DERIVED (A432_HUE === a432Base() % 360).
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
 export function frequencyToLight(hz: number): { octaves: number; thz: number; nm: number; hue: number; band: string } {
   let f = Math.max(1, hz)
@@ -408,8 +408,10 @@ export function frequencyToLight(hz: number): { octaves: number; thz: number; nm
   return { octaves, thz: Math.round((f / 1e12) * 10) / 10, nm: Math.round(nm), hue, band }
 }
 
-/** 432 Hz carried up the octaves to visible light → hue 5 (red-orange) — the brand anchor, DERIVED not typed. */
-export const A432_HUE = frequencyToLight(a432Base()).hue // 5 — red-orange, the colour of 432 Hz, the brand anchor
+/** The brand hue — the a432 anchor folded onto the hue circle, 432 % 360 = 72: qpu's textbook_coil_green
+ *  (432 % 360 + 432 / 9 = 120, served verbatim into quantum.lean), the same hue qpu's css door serves as --a432-hue.
+ *  The octave bridge still gives 432 Hz its light, frequencyToLight(432).hue = 5 (red); that is physics, not the brand. */
+export const A432_HUE = a432Base() % 360 // 72
 /** φ = (1+√5)/2 — golden ratio, the defining radical (not a hand-typed decimal). */
 export const PHI = (1 + Math.sqrt(5)) / 2
 /** 360° / φ² — the golden angle in DEGREES, COMPUTED from φ (never a re-typed 137.5077… literal). */

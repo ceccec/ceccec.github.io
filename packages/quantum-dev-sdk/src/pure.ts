@@ -259,10 +259,10 @@ export function censusStatus() {
   }
 }
 
-/** a432-hue is constant 5; other ops deferred to bootstrap-bundled compute-exit. */
+/** a432-hue is A432_HUE = 432 % 360 = 72 (qpu textbook_coil_green); other ops deferred to bootstrap-bundled compute-exit. */
 export function computeFromSourceLocal(args: { op?: string; seed?: string; name?: string } = {}) {
   const op = args.op ?? 'a432-hue'
-  if (op === 'a432-hue') return { op, value: 5 as const, note: 'A432_HUE sealed constant' }
+  if (op === 'a432-hue') return { op, value: 72 as const, note: 'A432_HUE = 432 % 360 (qpu textbook_coil_green)' }
   return {
     op,
     deferred: true as const,

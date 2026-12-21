@@ -17,7 +17,7 @@ import type { MindMatrix, WaveCoordination, WavePolarity, ChessPiece, QuantumChe
 import { analogComputationDecoded, buildMatrix, proofReport } from '../../heaven/compute/index.ts'
 import { VORTEX_REVERSE, VORTEX_SEQUENCE, abs, antichainLevels, atan2, ceil, cos, createAnimationEngine, floor, foldPair, gcd, grover, hypot, isUuid, log2, max, memoByRoot, merge, merkleFold, min, prng, round, roundTo, sample, sealFacets, seedFromText, sin, sqrt, toUuid } from '../../0/index.ts'
 import { crossProduct7, fanoLines, stringTheoryAlgebraDecoded, omegaCOverOmegaBCmbBudgetQuantumGapsInTheorems } from '../../water/cosmos/index.ts'
-import { A432_HUE, DIMENSION_GATES, EULER_CHI, FOLDED_CENSUS, HOMOLOGY_LOOPS, SQRT2, UNFOLDED_CENSUS, earned, frequencyToLight, rosettaRayOfContent } from '../../3/7/index.ts'
+import { A432_HUE, DIMENSION_GATES, EULER_CHI, FOLDED_CENSUS, HOMOLOGY_LOOPS, SQRT2, UNFOLDED_CENSUS, a432Base, earned, frequencyToLight, rosettaRayOfContent } from '../../3/7/index.ts'
 import { groupOrbit, axiomsBecomeTheorems } from '../../4/6/index.ts'
 import { quantumZeno } from '../../6/4/index.ts'
 import { allAnimationsInOneOg, holographic, navigationAroundHero } from '../../ui/index.ts'
@@ -829,7 +829,7 @@ function computeHarmonisedBuildWave(matrix: MindMatrix = buildMatrix()) {
   const depsResolveBackward = groups.every((g) => g.dependsOn.every((dep) => groups.some((d) => d.sphere.startsWith(dep) && d.slot < g.slot) || dep === 'gates'))
   const facets = [
     { facet: 'ONE shared kernel — sharedHeroAt + A432_HUE + createAnimationEngine all exist (one phase clock, one colour, one rAF driver)', on: typeof __ns_quantum.sharedHeroAt === 'function' && typeof A432_HUE === 'number' && typeof createAnimationEngine === 'function' },
-    { facet: 'A432 single-source — every tone/colour recomputes from the one A432 anchor (A432_HUE === frequencyToLight(432).hue)', on: A432_HUE === frequencyToLight(432).hue },
+    { facet: 'A432 single-source — every tone/colour recomputes from the one A432 anchor (A432_HUE === a432Base() % 360, qpu textbook_coil_green)', on: A432_HUE === a432Base() % 360 },
     { facet: 'census-123 NET-0 — exactly 123 unfolded, 121 folded, 432 dimension gates; new functions join existing barrels, no new index.ts', on: UNFOLDED_CENSUS === FIBONACCI_CENSUS_BANDS.reduce((s, b) => s + b, 0) && FOLDED_CENSUS === UNFOLDED_CENSUS + EULER_CHI && DIMENSION_GATES === HOMOLOGY_LOOPS * A432_FOLDED },
     { facet: 'OG via EXISTING symbols — microdata() + allAnimationsInOneOg() wire every animation, no new OG symbol invented', on: typeof __ns_mountain_og.microdata === 'function' && typeof allAnimationsInOneOg === 'function' },
     { facet: 'VORTEX-ordered schedule — 11 groups spin by VORTEX_SEQUENCE/groupOrbit(2,9), keystone proveAllDeterministicCore last (it folds all roots)', on: groups.length === 11 && keystoneLast && orbit.length === 6 },

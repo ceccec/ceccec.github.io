@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18937100,
+   18938000,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   153960,
+   153967,
    123,
-   18937100
+   18938000
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -2752,7 +2752,7 @@
  "css becomes another use case of the theorems — the blog ui is holographic and reusable": {
   "form": "bars",
   "values": [
-   13589,
+   13607,
    6
   ],
   "holds": true,
@@ -3020,7 +3020,7 @@
  "The axioms are the cracks — replace with theorems and all fits and moves": {
   "form": "bars",
   "values": [
-   0,
+   134,
    45,
    50,
    2
@@ -3031,7 +3031,7 @@
  "The gates are refutable theorems that fail closed with a witness": {
   "form": "bars",
   "values": [
-   0,
+   134,
    0,
    45
   ],

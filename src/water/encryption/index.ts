@@ -2578,7 +2578,7 @@ export function quantumStandardsAuditSuite(matrix: MindMatrix = buildMatrix(), a
       .filter((row) => row.inverse !== null)
       .every((row) => row.reverse !== row.inverse)
     const productionRefused = productionCeilingRefuseHolds().holds
-    const a432Ok = A432_HUE === frequencyToLight(432).hue && A432_HUE === 5
+    const a432Ok = A432_HUE === 72 && frequencyToLight(432).hue === 5
     const censusOk = FOLDED_CENSUS === UNFOLDED_CENSUS - 2 && DIMENSION_GATES === 4 * A432_FOLDED && DIMENSION_GATES === (6 * 6 * 6 * 2) && UNFOLDED_CENSUS === FOLDED_CENSUS + 2
     const dimsOk = DIMENSIONS === (5 * 2) && DIMENSION_NAMES.length === DIMENSIONS
     const merkleProbe = merkleFold([toUuid('audit:a'), toUuid('audit:b')])

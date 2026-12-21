@@ -70,7 +70,7 @@
   --ich-dur-breath: calc(1s * 4);
   --ich-dur-spin: calc(1s * 2 * 9);
   --ich-dur-paper: calc(1s * 6 / 5);
-  --dt-a432-hue: 5;
+  --dt-a432-hue: calc(432 - 1 * 360);
   --dt-a432-fifth-hue: calc(360 * 2 * 5 * 5 / 64);
   --ich-hue-success: calc(360deg * 27 / 64);
   --ich-hue-cyan: calc(360deg * 5 * 7 / 64);

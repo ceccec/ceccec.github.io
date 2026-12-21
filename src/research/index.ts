@@ -13464,7 +13464,7 @@ export function aEquals432FoldToNineConnectingBitEntersInfinity(
     const aEquals432 =
       A432_HZ === 432 &&
       (A432_OCTAVES as readonly number[]).includes(A432_HZ) &&
-      A432_HUE === 5
+      A432_HUE === 72
     // Fold 4+3+2 → 9 (whole-digit path; digitalRoot; no Math.*).
     const digitFour = 4
     const digitThree = 3
@@ -16697,7 +16697,7 @@ export function navCrossPyramidComputesQuantumAtNoCostScaleByBoundaryTheorems(
       // 7. Powered by wave A432 = theorem of theorems (+ a432/nine: A=432→9−1→∞).
       const a432Nine = aEquals432FoldToNineConnectingBitEntersInfinity(matrix, at)
       const a432WaveTheoremOfTheorems =
-        A432_HUE === 5 &&
+        A432_HUE === 72 &&
         has('a432/wave') &&
         has('a432/nine') &&
         a432Nine.computes &&

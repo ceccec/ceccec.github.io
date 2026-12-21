@@ -1028,7 +1028,7 @@ export function nuclearHexagramFold(matrix: MindMatrix = buildMatrix()) {
 // were each RE-DERIVED component after component (frequencyToLight(432).hue recomputed in ~8 scenes, GOLDEN_ANGLE
 // = 137.5… copy-pasted in 6+, the [anchor, anchor±step] lobe pattern twice). They now come from one place beside
 // frequencyToLight in science: A432_HUE, GOLDEN_ANGLE, lobeHues(). This proves the single source is internally
-// consistent and matches the CSS brand hue (the a432 lineage, hue 5) — colour is one lineage across both layers.
+// consistent and matches the CSS brand hue (the a432 lineage, hue 72) — colour is one lineage across both layers.
 export function colorDerivationFusedToOneSource(matrix: MindMatrix = buildMatrix()) {
   return memoByRoot('colorDerivationFusedToOneSource', matrix, () => colorDerivationFusedToOneSourceRaw(matrix))
 }
@@ -1036,10 +1036,10 @@ function colorDerivationFusedToOneSourceRaw(matrix: MindMatrix = buildMatrix()) 
   const complement = lobeHues() // [A432_HUE, (A432_HUE + 180) % 360] — the two lobes of the genus-2 surface
   const golden = lobeHues(A432_HUE, 'golden') // [A432_HUE, (A432_HUE + GOLDEN_ANGLE) % 360] — the fold's pair
   const facets = [
-    { facet: 'the brand anchor is one exported constant — A432_HUE equals frequencyToLight(432).hue (5, red-orange), no longer recomputed per component', on: A432_HUE === frequencyToLight(432).hue && A432_HUE === 5 },
+    { facet: 'the brand anchor is one exported constant — A432_HUE is a432 folded onto the hue circle, 432 % 360 = 72 (qpu textbook_coil_green), no longer recomputed per component; 432 Hz itself is still red light, frequencyToLight(432).hue = 5', on: A432_HUE === 72 && frequencyToLight(432).hue === 5 },
     { facet: 'the hue step is one constant — GOLDEN_ANGLE = 360/φ² (≈137.508), no longer copy-pasted across scenes', on: abs(GOLDEN_ANGLE * PHI * PHI - 360) < 1e-9 },
     { facet: 'the genus-2 lobe hues come from one helper — complement (180°, the double torus) and golden-angle (the fold) modes, byte-for-byte the old inline pairs', on: complement[0] === A432_HUE && complement[1] === (A432_HUE + (9 * 5 * 4)) % 360 && golden[1] === (A432_HUE + GOLDEN_ANGLE) % 360 },
-    { facet: 'the CSS brand hue and the JS anchor are the same a432 value (hue 5) — colour is fused across the style and script layers', on: A432_HUE === 5 },
+    { facet: 'the CSS brand hue and the JS anchor are the same a432 value (hue 72) — colour is fused across the style and script layers', on: A432_HUE === 72 },
   ]
   const sealed = sealFacets('color-fused', facets)
   return {
@@ -1050,9 +1050,9 @@ function colorDerivationFusedToOneSourceRaw(matrix: MindMatrix = buildMatrix()) 
     facets: sealed.facets,
     root: merge(matrix.root, sealed.root),
     statement:
-      'Colour fused to one source. The brand anchor hue (432 Hz carried to visible light — red-orange, hue 5), the golden-angle hue step (360°/φ²) and the genus-2 lobe-hue pairing were each re-derived independently in scene after scene; they now come from one place beside frequencyToLight: A432_HUE, GOLDEN_ANGLE and lobeHues(). Eight scenes that recomputed frequencyToLight(432).hue and six that copy-pasted the golden angle now import the one constant; the two double-torus scenes share one lobe-hue helper — complement for the surface, golden-angle for the fold. The CSS brand hue and the JS anchor are the same a432 value, so colour is one lineage across the style and the script layers.',
+      'Colour fused to one source. The brand anchor hue (a432 folded onto the hue circle, 432 % 360 = 72), the golden-angle hue step (360°/φ²) and the genus-2 lobe-hue pairing were each re-derived independently in scene after scene; they now come from one place beside frequencyToLight: A432_HUE, GOLDEN_ANGLE and lobeHues(). Eight scenes that recomputed the anchor hue and six that copy-pasted the golden angle now import the one constant; the two double-torus scenes share one lobe-hue helper — complement for the surface, golden-angle for the fold. The CSS brand hue and the JS anchor are the same a432 value, so colour is one lineage across the style and the script layers.',
     boundary:
-      'A DRY consolidation of the colour DERIVATION — it removes recomputation, it does not change any rendered hue (A432_HUE is exactly frequencyToLight(432).hue = 5; lobeHues reproduces [anchor, anchor±step] byte-for-byte). The base colour functions are NOT merged: frequencyToLight (spectrum band), colorFromSound (sound→wheel) and hueOf (seed) compute genuinely different things and stay where they belong. Per-component scoped-style colour literals (the <style> hexes) are a separate detox handled elsewhere. This asserts the one source is self-consistent and matches the CSS brand token; it is not a claim that every colour in the system is now a single value.' }
+      'A DRY consolidation of the colour DERIVATION — it removes recomputation, it does not change any rendered hue by itself (A432_HUE is exactly 432 % 360 = 72, the qpu theorem textbook_coil_green served into quantum.lean, while 432 Hz light stays frequencyToLight(432).hue = 5; lobeHues reproduces [anchor, anchor±step] byte-for-byte). The base colour functions are NOT merged: frequencyToLight (spectrum band), colorFromSound (sound→wheel) and hueOf (seed) compute genuinely different things and stay where they belong. Per-component scoped-style colour literals (the <style> hexes) are a separate detox handled elsewhere. This asserts the one source is self-consistent and matches the CSS brand token; it is not a claim that every colour in the system is now a single value.' }
 }
 
 // Keep converting the UI/UX from flat document style to 3D quantum style. The shared card surface (.dt-card,

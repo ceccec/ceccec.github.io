@@ -48,7 +48,7 @@ import { rgbDecodingMatrixMovieInTheMovie } from '../../thunder/movie/narrative/
 import { computedSeo, oneJsonLdTemplateServesAll } from '../../mountain/og/index.ts'
 import { BIRTH_LIFE_DEATH_TRIAD, birthLifeDeathTriadComputes } from '../../earth/life/index.ts'
 import { allComputedNoFiles } from '../../wind/fusion/index.ts'
-import { BOLTZMANN, LN2, PHI, PLANCK, A432_FOLDED, EULER_CHI, earned, landauerLimit, rat, ratEq, ratInv, foldVerdict} from '../../3/7/index.ts'
+import { BOLTZMANN, LN2, PHI, PLANCK, A432_FOLDED, EULER_CHI, a432Base, earned, landauerLimit, rat, ratEq, ratInv, foldVerdict} from '../../3/7/index.ts'
 import * as __ns_enforcement_scan from '../../pair/enforcement/gates/strict/scan/index.ts'
 import * as __ns_water_encryption from '../encryption/index.ts'
 import { agentsUseTrinitiesForQuantumSpeedupOnEveryBuildPath } from '../../pair/enforcement/gates/index.ts'
@@ -1733,7 +1733,7 @@ export function onlyComputedValuesWithQuantumMath(matrix: MindMatrix = buildMatr
     const censusOs = __ns_up_up_quantum_os.CENSUS_FIBONACCI
     const checks = [
       { id: 'golden-angle', expr: 'GOLDEN_ANGLE === 360 / φ²', on: abs(__ns_up_up_quantum_science.GOLDEN_ANGLE - goldenAngleDerived) < 1e-9 },
-      { id: 'a432-hue', expr: 'A432_HUE === frequencyToLight(432).hue', on: __ns_up_up_quantum_science.A432_HUE === __ns_up_up_quantum_science.frequencyToLight(432).hue },
+      { id: 'a432-hue', expr: 'A432_HUE === 432 % 360 (qpu textbook_coil_green)', on: __ns_up_up_quantum_science.A432_HUE === a432Base() % 360 },
       { id: 'census-bands', expr: 'quantum/os CENSUS_FIBONACCI === FIBONACCI_CENSUS_BANDS', on: censusOs.length === FIBONACCI_CENSUS_BANDS.length && censusOs.every((b, i) => b === FIBONACCI_CENSUS_BANDS[i]) },
       { id: 'census-sum', expr: 'Σ FIBONACCI_CENSUS_BANDS === UNFOLDED_CENSUS', on: FIBONACCI_CENSUS_BANDS.reduce((s, b) => s + b, 0) === UNFOLDED_CENSUS },
       { id: 'dimension-gates', expr: 'DIMENSION_GATES === HOMOLOGY_LOOPS × A432_FOLDED', on: DIMENSION_GATES === HOMOLOGY_LOOPS * A432_FOLDED },

@@ -20690,7 +20690,7 @@ export function allColorsDryCleanWiredToRosettaAndThemes(matrix: MindMatrix = bu
       (COLOR_ROSETTA_THEME_TOKEN_IDS as readonly string[]).includes(`status-${k}`),
     )
     const a432Brand =
-      A432_HUE === 5 &&
+      A432_HUE === 72 &&
       tokenIds.includes('vp-c-brand-1') &&
       tokenIds.includes('dt-a432-hue') &&
       yangScale !== yinScale &&

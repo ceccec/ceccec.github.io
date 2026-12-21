@@ -1,6 +1,6 @@
 // ☶ Gèn · Mountain — vortex / math: 1-2-4-8-7-5 lattice, paint tiers (dissolved src/math compose mount).
 import type { MindMatrix } from '../../types/index.ts'
-import { earned, fibonacci, frequencyToLight, rat, ratEq, ratInv, type Rational, vortexHarmonicRatios } from '../../3/7/index.ts'
+import { A432_HUE, earned, fibonacci, frequencyToLight, rat, ratEq, ratInv, type Rational, vortexHarmonicRatios } from '../../3/7/index.ts'
 import { buildMatrix, oneMathManyPresentations } from '../../heaven/compute/index.ts'
 import { VORTEX_SEQUENCE, abs, asMerkaba, computesGate, cos, digitalRoot, doubleTorusSurface, fold, foldPair, foldVortex, isUuid, memoByRoot, merge, merkleFold, sealFacets, sin, toUuid, trunc, vortexNext, vortexPrev, max, min, round , modUnits, gcd } from '../../0/index.ts'
 import { merkaba } from '../geometry/index.ts'
@@ -813,7 +813,7 @@ export function sequenceScientificDescription(matrix: MindMatrix = buildMatrix()
       { facet: `ANGLES CLOSE THE CIRCLE — ten slots × 36° = 360° exactly (${anglesClose}), and the ⟨2⟩ flow sits on its own hexagon at 60° per doubling (the vortex quantum of angle, sixtyDegreesDecodesPi)`, on: anglesClose && rows.every((row) => row.flowAngle === null || row.flowAngle % (6 * 5 * 2) === 0) },
       { facet: `POLARITIES BALANCE — six ascents against four descents with exactly the four computed gateways carrying the reversals (${polaritiesBalance}); every digit's in/out stroke pair is computed from the tour, never assigned`, on: polaritiesBalance },
       { facet: `SOUND IS THE d/9 LADDER OF THE ANCHOR — f_d = 432·d/9 = 48·d Hz with the anchor exact at d = 9 (${anchorAtNine}); the void 0 carries silence, stated not painted`, on: anchorAtNine && rows.find((row) => row.digit === 0)!.hz === 0 },
-      { facet: `COLOR IS THE SEALED OCTAVE BRIDGE — each tone doubles into the visible band via frequencyToLight (THz · nm · band), the same derivation that computes the brand hue A432_HUE = ${frequencyToLight(432).hue}; no hue is hand-picked`, on: rows.filter((row) => row.digit > 0).every((row) => frequencyToLight(row.hz).nm > 0) },
+      { facet: `COLOR IS THE SEALED OCTAVE BRIDGE — each tone doubles into the visible band via frequencyToLight (THz · nm · band), 432 Hz itself lands on hue ${frequencyToLight(432).hue}, while the brand hue A432_HUE = ${A432_HUE} is a432 folded onto the circle (432 % 360); no hue is hand-picked`, on: rows.filter((row) => row.digit > 0).every((row) => frequencyToLight(row.hz).nm > 0) },
       { facet: `AND ALL IT REPRESENTS RIDES SEALED — the two computed lines (${lines.computes}), the 54-element affine symmetry with its unit-shift commutator, and the one-orbit entanglement with its equilibriums (${entangled.computes}) — the description JOINS folds, it does not restate them`, on: lines.computes && entangled.computes },
       // A finding the table itself computed: TRUE doubling is octave equivalence, so 48·{1,2,4,8} land on ONE
       // visible color — and the digital-root wrap 16→7 EXITS the pitch class: mod-9 doubling is not sound-octave

@@ -760,7 +760,7 @@ export { componentRosettaGroups } from '../../wind/routes/corpus/index.ts'
 // placement LAW); the balance across naming, content and page-count is MEASURED here, not faked — content-
 // addressing gives a uniform law whose even distribution is the large-N limit, not a forced quota (forcing a
 // quota would break the seed-is-the-magnet principle). It composes a432 and quantumDecoded to bound the claim
-// honestly: a432 is the deterministic SEED (highly-composite 432, brand hue 5), not the universe's substrate;
+// honestly: a432 is the deterministic SEED (highly-composite 432, brand hue 72), not the universe's substrate;
 // the system computes content-ADDRESSES with perfect reproducibility, not physical objects; "quantum" is the
 // computational metaphor (discrete unit + Hilbert + Born), not a theory of everything.
 // The natural-language manipulation discriminator, GROUNDED in the verified deception-detection literature

@@ -276,7 +276,7 @@ export function resonanceApplications() {
 }
 
 // frequencyToLight · A432_HUE · GOLDEN_ANGLE moved to the zero-import leaf src/3/7 (imported + re-exported above)
-// to break the SSR-bundle TDZ; they remain DERIVED there (A432_HUE === frequencyToLight(432).hue).
+// to break the SSR-bundle TDZ; they remain DERIVED there (A432_HUE === a432Base() % 360).
 export function lobeHues(anchor: number = A432_HUE, mode: 'complement' | 'golden' = 'complement'): [number, number] {
   return [anchor, (anchor + (mode === 'golden' ? GOLDEN_ANGLE : 360 / 2)) % 360]
 }
