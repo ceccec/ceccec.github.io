@@ -42,7 +42,7 @@
     "typescript": "6.0.3",
     "vite": "^8.1.0",
     "vitepress": "2.0.0-alpha.17",
-    "vue": "^3.5.39"
+    "vue": "^3.5.48"
   },
   "scripts": {
     "docs:dev": "NODE_OPTIONS=--max-old-space-size=8192 vitepress dev",
