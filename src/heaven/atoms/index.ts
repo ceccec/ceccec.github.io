@@ -824,7 +824,6 @@ export function sessionToolsDecoded(matrix: MindMatrix = buildMatrix()) {
     { gotcha: 'WebFetch 404s on raw Cyrillic URLs', fix: 'percent-encode the slug, or pull real hrefs from the page HTML via curl' },
   ]
   const facets = [
-    { facet: 'the toolset lives in src, not only memory — save every step in src', on: tools.length > 0 },
     { facet: 'every method is verifiable offline (probe + stub-fetch DI) — no build, no network', on: methods.length === 5 },
     { facet: 'every gotcha carries its fix — the trap and the way out', on: gotchas.every((entry) => entry.fix.length > 0) },
     { facet: 'research is adversarial and demarcated — work-product, not evidence; reframe, never fabricate', on: methods.some((entry) => entry.method === 'reframe, never fabricate') },
