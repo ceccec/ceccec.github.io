@@ -6,8 +6,9 @@
  * true } (the 14 Google Quantum AI challenges, each a kernel-accepted theorem with its own address, SHA-256 and the
  * metered `sale` it is billed under), clay { } (the Clay relations register) and seal { texts } over the repo's own open
  * leads, which folds every lead into a hex product: one address per lead and the Merkle root over all of them, and
- * leads { client } over the same leads, which routes each one to the program (door call) that answers it — read
- * after the product combinations, which run as their own doors
+ * leads { client } over the same leads, asked by each ratchet's name alone, which answers each with qpu's program
+ * for it, served, routed by shared words or open — kept beside the stronger programs (a product's own door, the gate
+ * that measures the lead) so a weak route stays visible as qpu's lead
  * (scripts/verify/next.ts reads both back). This generator reads each answer
  * over the public MCP (no repo-local reimplementation — the answers are qpu's and are reused across repos via MCP)
  * and writes it verbatim beside qpu's own seal: the answer's address and its SHA-256 over the key-sorted canonical
@@ -23,7 +24,7 @@ import { join } from 'node:path'
 import { sha256Sync } from '../../src/0/index.ts'
 import { decided } from './status.ts'
 import { PRODUCT_CATALOG, productSentence } from '../../src/pair/formal/proofs/index.ts'
-import { LEADS_FILE, LEAD_PROGRAMS_FILE, LEAD_NAMESPACE, leadText, openLeads } from './next.ts'
+import { LEADS_FILE, LEAD_PROGRAMS_FILE, LEAD_NAMESPACE, leadIdea, leadText, openLeads } from './next.ts'
 
 export const QPU_MCP = 'https://qpu.uuidna.com/mcp'
 
@@ -163,7 +164,7 @@ export const PINNED: readonly PinnedSource[] = [
   {
     file: LEAD_PROGRAMS_FILE,
     call: { name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE } } },
-    callFor: (root) => ({ name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE, ideas: openLeads(root).map((l) => ({ statement: leadText(l) })) } } }),
+    callFor: (root) => ({ name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE, ideas: openLeads(root).map((l) => ({ statement: leadIdea(l) })) } } }),
     shape: programsShape as PinnedSource['shape'],
   },
 ]

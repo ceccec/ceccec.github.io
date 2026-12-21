@@ -76,14 +76,20 @@ export const LEAD_NAMESPACE = 'ceccec'
 type Call = { readonly name: string; readonly arguments: Record<string, unknown> }
 /** A product combination: one product (its theorem) under one variant — the pair a product is billed and licensed as. */
 export interface Combination { readonly product: string; readonly variant: string }
-/** The program a lead runs as, and where it came from: a product combination first (the product's own door), else
- *  the program qpu's leads door routed, else open (qpu holds no program for it yet), else unrouted (not pinned). */
+/** The program a lead runs as, and where it came from, strongest first: a product combination (the product's own
+ *  door); the gate that measures the lead's own number (ceccec's run_gate); a program qpu's matcher served for it;
+ *  a route qpu found only by words the lead shares with a theorem (weak — the words, not the meaning, matched); open
+ *  (qpu holds no program for it); unrouted (not pinned). */
 export interface LeadProgram {
-  readonly from: 'combination' | 'routed' | 'open' | 'unrouted'
+  readonly from: 'combination' | 'gate' | 'served' | 'routed' | 'open' | 'unrouted'
   readonly combinations: readonly Combination[]
   readonly call: Call | null
   readonly by: string | null
 }
+/** The programs that decide their lead: a product's own door, the gate that measures it, or a call qpu's matcher served. */
+export const STRONG: ReadonlySet<LeadProgram['from']> = new Set(['combination', 'gate', 'served'])
+/** What qpu's leads door is asked for a ratchet: its name alone — the ledger's own key, no field names to match on. */
+export const leadIdea = (l: Lead): string => l.ratchet
 /** EVERY PRODUCT A LEAD AS WELL: the challenges and Clay relations pinned beside the catalogue, each with the
  *  combinations it is billed under and its own door — read from the pins, never written here. */
 export interface ProductLead { readonly family: 'challenge' | 'clay'; readonly key: string; readonly combinations: readonly Combination[]; readonly door: Call }
@@ -103,8 +109,8 @@ const routedTheorem = (call: Call | null, by: string | null): string | null =>
   ?? (call?.arguments?.evaluate as { theorem?: string } | undefined)?.theorem
   ?? /^theorem ([^\s:]+)/.exec(by ?? '')?.[1] ?? null
 /** THE ONE LEAD BOOK. Every lead — the ratchets in the ledger and the products beside the catalogue — with its hex
- *  address (ratchets, from the seal pin) and its program, resolved product combinations first: a product runs as its
- *  own door; a ratchet whose routed theorem is a product runs as that product's door; the rest run as routed. */
+ *  address (ratchets, from the seal pin), its program resolved strongest first, and what qpu's leads door answered
+ *  for it (kept beside the program, so a weak or open route stays visible as qpu's lead, not ceccec's program). */
 export function leadBook(root: string = process.cwd()) {
   const read = (f: string) => { const file = join(root, f); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null }
   const seal = read(LEADS_FILE) as { recompute?: { arguments?: { texts?: string[] } }; answer?: { items?: { address?: string }[]; root?: { address?: string } } } | null
@@ -115,19 +121,26 @@ export function leadBook(root: string = process.cwd()) {
   const products = productLeads(root).map((p) => ({ ...p, program: { from: 'combination' as const, combinations: p.combinations, call: p.door, by: null } satisfies LeadProgram }))
   const byTheorem = new Map<string, (typeof products)[number]>()
   for (const p of products) for (const c of p.combinations) if (!byTheorem.has(c.product)) byTheorem.set(c.product, p)
-  const programOf = (l: Lead): LeadProgram => {
-    const r = routeOf.get(leadText(l))
+  const qpuOf = (l: Lead): LeadProgram => {
+    const r = routeOf.get(leadIdea(l))
     if (!r) return { from: 'unrouted', combinations: [], call: null, by: null }
-    const theorem = routedTheorem(r.call ?? null, r.by ?? null), product = theorem ? byTheorem.get(theorem) : undefined
-    if (product) return { from: 'combination', combinations: product.combinations.filter((c) => c.product === theorem), call: product.door, by: r.by ?? null }
-    return r.call ? { from: 'routed', combinations: [], call: r.call, by: r.by ?? null } : { from: 'open', combinations: [], call: null, by: r.by ?? null }
+    return { from: r.call ? (r.status === 'served' ? 'served' : 'routed') : 'open', combinations: [], call: r.call ?? null, by: r.by ?? null }
   }
-  const ratchets = openLeads(root).map((l) => ({ ...l, address: addressOf.get(leadText(l)) ?? null, program: programOf(l) }))
+  const programOf = (l: Lead, qpu: LeadProgram): LeadProgram => {
+    // a product combination first — but only through a call qpu's matcher served: a word route names no product
+    const theorem = qpu.from === 'served' ? routedTheorem(qpu.call, qpu.by) : null, product = theorem ? byTheorem.get(theorem) : undefined
+    if (product) return { from: 'combination', combinations: product.combinations.filter((c) => c.product === theorem), call: product.door, by: qpu.by }
+    // then the gate that measures the lead's own number: one run of it decides the lead, with its evidence
+    if (l.gate) return { from: 'gate', combinations: [], call: { name: 'run_gate', arguments: { name: l.gate, evidence: true } }, by: `the gate that measures ${l.ratchet}` }
+    return qpu
+  }
+  const ratchets = openLeads(root).map((l) => { const qpu = qpuOf(l); return { ...l, address: addressOf.get(leadText(l)) ?? null, program: programOf(l, qpu), qpu } })
   return { root: seal?.answer?.root?.address ?? null, ratchets, products }
 }
 /** A program as one line: where it came from, its door and arguments (named only by key when they run long). */
 export const programLine = (p: LeadProgram): string => {
   if (!p.call) return p.from
+  if (p.from === 'routed') return `routed (weak, by shared words): ${p.call.name} — ${p.by ?? ''}`.slice(0, 140)
   const args = JSON.stringify(p.call.arguments)
   const combo = p.combinations.length ? ` · ${p.combinations.map((c) => `${c.product}/${c.variant}`).join(', ')}` : ''
   return `${p.from}: ${p.call.name} ${args.length <= 80 ? args : `{ ${Object.keys(p.call.arguments).join(', ')} }`}${combo}`
@@ -190,6 +203,9 @@ export function runNextJsonExit(root: string = process.cwd()): number {
     sealedRoot: book.root,
     unsealed: leads.filter((l) => l.address === null).length,
     unrouted: leads.filter((l) => l.program.from === 'unrouted').length,
+    strong: [...leads, ...book.products].filter((l) => STRONG.has(l.program.from)).length,
+    weak: [...leads, ...book.products].filter((l) => !STRONG.has(l.program.from)).length,
+    qpu: Object.fromEntries((['served', 'routed', 'open', 'unrouted'] as const).map((k) => [k, leads.filter((l) => l.qpu.from === k).length])),
     products: book.products.map((p) => ({ family: p.family, key: p.key, program: p.program })),
     unitsAreNotComparable: 'the total sums kilobytes, counts, densities and draw calls — cell totals compare, the sum does not',
     cells: floors.length,
@@ -220,8 +236,10 @@ export function runNextExit(root: string = process.cwd()): number {
   console.log(book.root
     ? `  folded: every lead a hex product sealed by qpu, the ledger's root ${book.root}${unsealed ? ` — ${unsealed} moved since the pin (npm run catalog seals them again)` : ''}`
     : `  folded: no lead sealed yet — npm run catalog seals each one into a hex product`)
-  const count = (from: LeadProgram['from']) => [...leads, ...book.products].filter((l) => l.program.from === from).length
-  console.log(`  run: product combinations first — ${count('combination')} run as a product's own door, ${count('routed')} as qpu's leads door routed, ${count('open')} open${count('unrouted') ? `, ${count('unrouted')} unrouted (npm run catalog)` : ''}`)
+  const all = [...leads, ...book.products], count = (from: LeadProgram['from']) => all.filter((l) => l.program.from === from).length
+  const weak = all.filter((l) => !STRONG.has(l.program.from)).length, qpu = (from: LeadProgram['from']) => leads.filter((l) => l.qpu.from === from).length
+  console.log(`  run: strongest first — ${count('combination')} as a product's own door, ${count('gate')} as the gate that measures them, ${count('served')} as qpu served; ${weak} weak`)
+  console.log(`  qpu's leads door for the ratchets: ${qpu('served')} served, ${qpu('routed')} routed by shared words only, ${qpu('open')} open${qpu('unrouted') ? `, ${qpu('unrouted')} unrouted (npm run catalog)` : ''} — qpu's own leads, shown beside each`)
   for (const c of ceilings) for (const l of c.leads) console.log(`  CEILING, not a target: ${l.ratchet} (${l.open}) via ${l.gate} — its own gate says so`)
   console.log(`  every number below is a floor that may only fall; one run of the gate answers its whole cell\n`)
   for (const cell of floors) {
@@ -229,6 +247,7 @@ export function runNextExit(root: string = process.cwd()): number {
     for (const lead of cell.leads) {
       console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(42)} ${lead.address ?? 'unsealed'}`)
       console.log(`             ${programLine(lead.program)}`)
+      if (lead.program.from !== lead.qpu.from) console.log(`             qpu: ${programLine(lead.qpu)}`)
     }
   }
   if (book.products.length) {
