@@ -5,8 +5,10 @@
  * theorems with module, statement and Lean doc; textbook theorems with Lean text and `says`), google { challenges:
  * true } (the 14 Google Quantum AI challenges, each a kernel-accepted theorem with its own address, SHA-256 and the
  * metered `sale` it is billed under), clay { } (the Clay relations register) and seal { texts } over the repo's own open
- * leads, which folds every lead into a hex product: one address per lead and the Merkle root over all of them
- * (scripts/verify/next.ts reads them back). This generator reads each answer
+ * leads, which folds every lead into a hex product: one address per lead and the Merkle root over all of them, and
+ * leads { client } over the same leads, which routes each one to the program (door call) that answers it — read
+ * after the product combinations, which run as their own doors
+ * (scripts/verify/next.ts reads both back). This generator reads each answer
  * over the public MCP (no repo-local reimplementation — the answers are qpu's and are reused across repos via MCP)
  * and writes it verbatim beside qpu's own seal: the answer's address and its SHA-256 over the key-sorted canonical
  * form. The seal is recomputed here, so a copy that no longer matches is refused; the repo reads the pinned copy
@@ -21,7 +23,7 @@ import { join } from 'node:path'
 import { sha256Sync } from '../../src/0/index.ts'
 import { decided } from './status.ts'
 import { PRODUCT_CATALOG, productSentence } from '../../src/pair/formal/proofs/index.ts'
-import { LEADS_FILE, leadText, openLeads } from './next.ts'
+import { LEADS_FILE, LEAD_PROGRAMS_FILE, LEAD_NAMESPACE, leadText, openLeads } from './next.ts'
 
 export const QPU_MCP = 'https://qpu.uuidna.com/mcp'
 
@@ -62,6 +64,13 @@ export interface LeadsAnswer {
   readonly count: number
   readonly items: readonly { readonly bytes: number; readonly sha256: string; readonly address: string }[]
   readonly root: { readonly rfc: number; readonly sha256: string; readonly address: string }
+  readonly [field: string]: unknown
+}
+/** qpu's leads door over the client's ideas: one row per lead, the program it routes the lead to (the door call
+ *  that answers it), the example or theorem that chose it, and the kernel theorems it stands on. */
+export interface LeadProgramsAnswer {
+  readonly total: number
+  readonly rows: readonly { readonly id: string; readonly statement: string; readonly status: string; readonly by?: string; readonly call?: { readonly name: string; readonly arguments: Record<string, unknown> }; readonly theorems?: readonly string[] }[]
   readonly [field: string]: unknown
 }
 export interface Pinned<A = unknown> {
@@ -123,6 +132,24 @@ const leadsShape = (answer: LeadsAnswer, pinned: Pinned): string[] => {
   return f
 }
 
+const programsShape = (answer: LeadProgramsAnswer, pinned: Pinned): string[] => {
+  if (!Array.isArray(answer?.rows)) return ['no rows array — not the leads door\'s answer']
+  const ideas = (((pinned?.recompute?.arguments?.client as { ideas?: { statement: string }[] } | undefined)?.ideas) ?? []).map((i) => i.statement)
+  const f: string[] = []
+  if (ideas.length === 0) f.push('no lead ideas in the recompute call — nothing was routed')
+  if (answer.rows.length !== ideas.length || answer.total !== ideas.length) f.push(`${answer.rows.length} rows (total ${answer.total}) for ${ideas.length} leads — one was dropped`)
+  const rowOf = new Map(answer.rows.map((r) => [r.statement, r] as const))
+  ideas.forEach((text, i) => {
+    const r = rowOf.get(text)
+    if (!r) { f.push(`lead ${i}: no row for its text — it was not routed`); return }
+    if (!r.id) f.push(`lead ${i}: no id — the door gave it no address`)
+    // an open row is qpu's honest answer — a lead still owed, kept and shown; only a routed row without its call is broken
+    if (!r.status) f.push(`lead ${i} (${r.id}): no status`)
+    if (r.status === 'routed' && !r.call?.name) f.push(`lead ${i} (${r.id}): routed, but no program — no door call answers it`)
+  })
+  return f
+}
+
 export const PINNED: readonly PinnedSource[] = [
   { file: PRODUCT_CATALOG, call: { name: 'textbook', arguments: { theorems: true } }, shape: textbookShape as PinnedSource['shape'] },
   { file: '.vitepress/data/challenges.json', call: { name: 'google', arguments: { challenges: true } }, shape: challengesShape as PinnedSource['shape'] },
@@ -132,6 +159,12 @@ export const PINNED: readonly PinnedSource[] = [
     call: { name: 'seal', arguments: { brief: true } },
     callFor: (root) => ({ name: 'seal', arguments: { texts: openLeads(root).map(leadText), brief: true } }),
     shape: leadsShape as PinnedSource['shape'],
+  },
+  {
+    file: LEAD_PROGRAMS_FILE,
+    call: { name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE } } },
+    callFor: (root) => ({ name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE, ideas: openLeads(root).map((l) => ({ statement: leadText(l) })) } } }),
+    shape: programsShape as PinnedSource['shape'],
   },
 ]
 export const CATALOG_FILE = PRODUCT_CATALOG
@@ -174,7 +207,8 @@ export function assertCatalogPinned(root: string = process.cwd()): void {
     if (!existsSync(file)) { findings.push(`${source.file}: absent — run npm run catalog`); continue }
     const pinned = JSON.parse(readFileSync(file, 'utf8')) as Pinned
     findings.push(...pinnedFindings(source, pinned))
-    console.log(`  ${source.file}: ${source.call.name} ${source.callFor ? `{ ${((pinned.recompute?.arguments?.texts ?? []) as unknown[]).length} texts }` : JSON.stringify(source.call.arguments)} sealed ${pinned.sha256?.slice(0, 12)}… at ${pinned.address}`)
+    const asked = (pinned.recompute?.arguments?.texts ?? (pinned.recompute?.arguments?.client as { ideas?: unknown[] } | undefined)?.ideas ?? []) as unknown[]
+    console.log(`  ${source.file}: ${source.call.name} ${source.callFor ? `{ ${asked.length} leads }` : JSON.stringify(source.call.arguments)} sealed ${pinned.sha256?.slice(0, 12)}… at ${pinned.address}`)
   }
   console.log(decided('catalog.pinned-and-whole', findings.length, {
     law: 'QPU\'S ANSWERS ARE PINNED WHOLE: every file under PINNED is exactly the answer its call served — its canonical SHA-256 equal to qpu\'s seal, its licence kept, every product named, every challenge with its own theorem, address and sha256 and the sale it is billed under, and no list shorter than the total it states',
@@ -222,7 +256,7 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
     if (g !== w) { fails++; console.log(`  FAIL ${name}: got ${g} want ${w}`) } else console.log(`  PASS ${name}`)
   }
   const seal = <A,>(answer: A): Pinned<A> => ({ address: 'u', sha256: catalogDigest(answer), recompute: { name: 'x', arguments: {} }, license: { spdx: 'CC-BY-NC-ND-4.0' }, answer })
-  const [textbook, challenges, clay, leadsSource] = PINNED as [PinnedSource, PinnedSource, PinnedSource, PinnedSource]
+  const [textbook, challenges, clay, leadsSource, programsSource] = PINNED as [PinnedSource, PinnedSource, PinnedSource, PinnedSource, PinnedSource]
 
   const answer: CatalogAnswer = {
     whole: true,
@@ -257,6 +291,15 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   check('a dropped lead is caught', pinnedFindings(leadsSource, sealLeads({ ...la, count: 1, items: la.items.slice(1) })).some((f) => f.includes('dropped')), true)
   check('a lead whose text no longer digests to its seal is caught', pinnedFindings(leadsSource, sealLeads(la, [texts[0]!, texts[0]!])).some((f) => f.includes('digests to')), true)
   check('leads without a root are not folded', pinnedFindings(leadsSource, sealLeads({ ...la, root: { rfc: 6962, sha256: '', address: '' } })).some((f) => f.includes('root')), true)
+
+  const ideas = texts.map((statement) => ({ statement }))
+  const routed: LeadProgramsAnswer = { total: 2, rows: texts.map((t, i) => ({ id: `l${i}`, statement: t, status: 'routed', by: 'theorem T', call: { name: 'verify', arguments: { theorem: 'T' } }, theorems: ['T'] })) }
+  const routeLeads = (answer: LeadProgramsAnswer, is = ideas): Pinned<LeadProgramsAnswer> => ({ ...seal(answer), recompute: { name: 'leads', arguments: { client: { namespace: LEAD_NAMESPACE, ideas: is } } } })
+  check('every lead routed to a program has no findings', pinnedFindings(programsSource, routeLeads(routed)), [])
+  check('a dropped program row is caught', pinnedFindings(programsSource, routeLeads({ total: 1, rows: routed.rows.slice(1) })).some((f) => f.includes('dropped')), true)
+  check('a routed lead with no door call is caught', pinnedFindings(programsSource, routeLeads({ ...routed, rows: [{ ...routed.rows[0]!, call: undefined }, routed.rows[1]!] })).some((f) => f.includes('no program')), true)
+  check('an open lead qpu cannot route yet is kept, not refused', pinnedFindings(programsSource, routeLeads({ ...routed, rows: [{ ...routed.rows[0]!, status: 'open', call: undefined }, routed.rows[1]!] })), [])
+  check('a lead whose text was not routed is caught', pinnedFindings(programsSource, routeLeads(routed, [ideas[0]!, { statement: 'other' }])).some((f) => f.includes('not routed')), true)
 
   // the reader, over the pinned textbook file itself
   const pinned = JSON.parse(readFileSync(join(_root, CATALOG_FILE), 'utf8')) as Catalog

@@ -68,15 +68,69 @@ export function ratchetKind(ratchet: string, gate: string, root: string = proces
 export const LEADS_FILE = '.vitepress/data/leads.json'
 /** A lead's sealed text: its five fields, keys in sorted order — catalog.ts's canonical() of the same record. */
 export const leadText = (l: Lead): string => JSON.stringify({ family: l.family, gate: l.gate, kind: l.kind, open: l.open, ratchet: l.ratchet })
-export interface SealedLeads { readonly root: string | null; readonly addressOf: (l: Lead) => string | null; readonly pinnedAt: number }
-/** The hex address qpu sealed each lead under, read from the pin; a lead whose floor moved since is unsealed (null). */
-export function sealedLeads(root: string = process.cwd()): SealedLeads {
-  const file = join(root, LEADS_FILE)
-  if (!existsSync(file)) return { root: null, addressOf: () => null, pinnedAt: 0 }
-  const pinned = JSON.parse(readFileSync(file, 'utf8')) as { recompute?: { arguments?: { texts?: string[] } }; answer?: { items?: { address?: string }[]; root?: { address?: string } } }
-  const texts = pinned.recompute?.arguments?.texts ?? [], items = pinned.answer?.items ?? []
-  const byText = new Map(texts.map((t, i) => [t, items[i]?.address ?? null] as const))
-  return { root: pinned.answer?.root?.address ?? null, addressOf: (l) => byText.get(leadText(l)) ?? null, pinnedAt: texts.length }
+/** EVERY LEAD RUN AS A QPU PROGRAM. qpu's leads door routes each ratchet lead (its sealed text, as a client idea
+ * under the ceccec namespace) to one program: the door call that answers it and the example or theorem that chose
+ * it. `npm run catalog` asks the door and pins the answer (scripts/verify/catalog.ts, gated by verify:catalog). */
+export const LEAD_PROGRAMS_FILE = '.vitepress/data/lead-programs.json'
+export const LEAD_NAMESPACE = 'ceccec'
+type Call = { readonly name: string; readonly arguments: Record<string, unknown> }
+/** A product combination: one product (its theorem) under one variant — the pair a product is billed and licensed as. */
+export interface Combination { readonly product: string; readonly variant: string }
+/** The program a lead runs as, and where it came from: a product combination first (the product's own door), else
+ *  the program qpu's leads door routed, else open (qpu holds no program for it yet), else unrouted (not pinned). */
+export interface LeadProgram {
+  readonly from: 'combination' | 'routed' | 'open' | 'unrouted'
+  readonly combinations: readonly Combination[]
+  readonly call: Call | null
+  readonly by: string | null
+}
+/** EVERY PRODUCT A LEAD AS WELL: the challenges and Clay relations pinned beside the catalogue, each with the
+ *  combinations it is billed under and its own door — read from the pins, never written here. */
+export interface ProductLead { readonly family: 'challenge' | 'clay'; readonly key: string; readonly combinations: readonly Combination[]; readonly door: Call }
+export function productLeads(root: string = process.cwd()): ProductLead[] {
+  const read = (f: string) => { const file = join(root, f); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).answer : null }
+  const ch = read('.vitepress/data/challenges.json') as { challenges?: { id: string; theorem: string; door: { tool: string; arguments: Record<string, unknown> } }[] } | null
+  const cl = read('.vitepress/data/clay.json') as { relations?: { name: string; variants: Combination[] }[] } | null
+  return [
+    ...(ch?.challenges ?? []).map((c) => ({ family: 'challenge' as const, key: c.id, combinations: [{ product: c.theorem, variant: c.id }], door: { name: c.door.tool, arguments: c.door.arguments } })),
+    // a relation's door is the register's: clay { } recomputes every relation, this one with them
+    ...(cl?.relations ?? []).map((r) => ({ family: 'clay' as const, key: r.name, combinations: r.variants, door: { name: 'clay', arguments: {} } })),
+  ]
+}
+/** The theorem a routed program stands on: the call's own theorem argument, else the one its `by` names. */
+const routedTheorem = (call: Call | null, by: string | null): string | null =>
+  (typeof call?.arguments?.theorem === 'string' ? call.arguments.theorem : null)
+  ?? (call?.arguments?.evaluate as { theorem?: string } | undefined)?.theorem
+  ?? /^theorem ([^\s:]+)/.exec(by ?? '')?.[1] ?? null
+/** THE ONE LEAD BOOK. Every lead — the ratchets in the ledger and the products beside the catalogue — with its hex
+ *  address (ratchets, from the seal pin) and its program, resolved product combinations first: a product runs as its
+ *  own door; a ratchet whose routed theorem is a product runs as that product's door; the rest run as routed. */
+export function leadBook(root: string = process.cwd()) {
+  const read = (f: string) => { const file = join(root, f); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null }
+  const seal = read(LEADS_FILE) as { recompute?: { arguments?: { texts?: string[] } }; answer?: { items?: { address?: string }[]; root?: { address?: string } } } | null
+  const texts = seal?.recompute?.arguments?.texts ?? [], items = seal?.answer?.items ?? []
+  const addressOf = new Map(texts.map((t, i) => [t, items[i]?.address ?? null] as const))
+  const routes = (read(LEAD_PROGRAMS_FILE) as { answer?: { rows?: { statement: string; status: string; by?: string; call?: Call }[] } } | null)?.answer?.rows ?? []
+  const routeOf = new Map(routes.map((r) => [r.statement, r] as const))
+  const products = productLeads(root).map((p) => ({ ...p, program: { from: 'combination' as const, combinations: p.combinations, call: p.door, by: null } satisfies LeadProgram }))
+  const byTheorem = new Map<string, (typeof products)[number]>()
+  for (const p of products) for (const c of p.combinations) if (!byTheorem.has(c.product)) byTheorem.set(c.product, p)
+  const programOf = (l: Lead): LeadProgram => {
+    const r = routeOf.get(leadText(l))
+    if (!r) return { from: 'unrouted', combinations: [], call: null, by: null }
+    const theorem = routedTheorem(r.call ?? null, r.by ?? null), product = theorem ? byTheorem.get(theorem) : undefined
+    if (product) return { from: 'combination', combinations: product.combinations.filter((c) => c.product === theorem), call: product.door, by: r.by ?? null }
+    return r.call ? { from: 'routed', combinations: [], call: r.call, by: r.by ?? null } : { from: 'open', combinations: [], call: null, by: r.by ?? null }
+  }
+  const ratchets = openLeads(root).map((l) => ({ ...l, address: addressOf.get(leadText(l)) ?? null, program: programOf(l) }))
+  return { root: seal?.answer?.root?.address ?? null, ratchets, products }
+}
+/** A program as one line: where it came from, its door and arguments (named only by key when they run long). */
+export const programLine = (p: LeadProgram): string => {
+  if (!p.call) return p.from
+  const args = JSON.stringify(p.call.arguments)
+  const combo = p.combinations.length ? ` · ${p.combinations.map((c) => `${c.product}/${c.variant}`).join(', ')}` : ''
+  return `${p.from}: ${p.call.name} ${args.length <= 80 ? args : `{ ${Object.keys(p.call.arguments).join(', ')} }`}${combo}`
 }
 
 export function openLeads(root: string = process.cwd()): Lead[] {
@@ -102,8 +156,7 @@ export function runNextJsonExit(root: string = process.cwd()): number {
   // ceilings and this did not, for one commit — so `npm run next` put movie at the top and next_leads still
   // put scope there. Two renderings of one measurement is only true while both read the same fields; caught
   // by calling the MCP tool after changing the report, which is the only reason it did not ship.
-  const sealed = sealedLeads(root)
-  const leads = openLeads(root).map((l) => ({ ...l, address: sealed.addressOf(l) }))
+  const book = leadBook(root), leads = book.ratchets
   const floors = leads.filter((l) => l.kind === 'floor')
   const ceilings = leads.filter((l) => l.kind === 'ceiling')
   const families = [...new Set(floors.map((l) => l.family))].map((family) => {
@@ -114,9 +167,11 @@ export function runNextJsonExit(root: string = process.cwd()): number {
     ok: true,
     ratchetsOpen: leads.length,
     floorsOpen: floors.length,
-    ceilings: ceilings.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, address: l.address, note: 'its own gate calls this a cap, not a target' })),
-    sealedRoot: sealed.root,
+    ceilings: ceilings.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, address: l.address, program: l.program, note: 'its own gate calls this a cap, not a target' })),
+    sealedRoot: book.root,
     unsealed: leads.filter((l) => l.address === null).length,
+    unrouted: leads.filter((l) => l.program.from === 'unrouted').length,
+    products: book.products.map((p) => ({ family: p.family, key: p.key, program: p.program })),
     unitsAreNotComparable: 'the total sums kilobytes, counts, densities and draw calls — family totals compare, the sum does not',
     families: families.length,
     unitsOfWork: floors.reduce((sum, l) => sum + l.open, 0),
@@ -141,8 +196,7 @@ export function runNextLeadExit(root: string = process.cwd()): number {
 }
 
 export function runNextExit(root: string = process.cwd()): number {
-  const sealed = sealedLeads(root)
-  const leads = openLeads(root)
+  const book = leadBook(root), leads = book.ratchets
   const floors = leads.filter((l) => l.kind === 'floor')
   const ceilings = leads.filter((l) => l.kind === 'ceiling')
   const families = [...new Set(floors.map((l) => l.family))]
@@ -152,15 +206,24 @@ export function runNextExit(root: string = process.cwd()): number {
   const total = floors.reduce((sum, l) => sum + l.open, 0)
   console.log(`  ${floors.length} open floor(s) across ${families.length} families · ${total} units`)
   console.log('  the total sums UNLIKE units — kilobytes, counts, densities, draw calls; family totals compare, the sum does not')
-  const unsealed = leads.filter((l) => sealed.addressOf(l) === null).length
-  console.log(sealed.root
-    ? `  folded: every lead a hex product sealed by qpu, the ledger's root ${sealed.root}${unsealed ? ` — ${unsealed} moved since the pin (npm run catalog seals them again)` : ''}`
+  const unsealed = leads.filter((l) => l.address === null).length
+  console.log(book.root
+    ? `  folded: every lead a hex product sealed by qpu, the ledger's root ${book.root}${unsealed ? ` — ${unsealed} moved since the pin (npm run catalog seals them again)` : ''}`
     : `  folded: no lead sealed yet — npm run catalog seals each one into a hex product`)
+  const count = (from: LeadProgram['from']) => [...leads, ...book.products].filter((l) => l.program.from === from).length
+  console.log(`  run: product combinations first — ${count('combination')} run as a product's own door, ${count('routed')} as qpu's leads door routed, ${count('open')} open${count('unrouted') ? `, ${count('unrouted')} unrouted (npm run catalog)` : ''}`)
   for (const c of ceilings) console.log(`  CEILING, not a target: ${c.ratchet} (${c.open}) via ${c.gate} — its own gate says so`)
   console.log(`  every number below is a floor that may only fall, and the gate that measures it\n`)
   for (const group of families) {
     console.log(`  ${group.family} — ${group.total}`)
-    for (const lead of group.leads) console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(38)} ${lead.gate.padEnd(22)} ${sealed.addressOf(lead) ?? 'unsealed'}`)
+    for (const lead of group.leads) {
+      console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(38)} ${lead.gate.padEnd(22)} ${lead.address ?? 'unsealed'}`)
+      console.log(`             ${programLine(lead.program)}`)
+    }
+  }
+  if (book.products.length) {
+    console.log(`\n  products — ${book.products.length} leads as well, each its own combination and door`)
+    for (const p of book.products) console.log(`    ${p.family.padEnd(9)} ${p.key.padEnd(38)} ${programLine(p.program)}`)
   }
   console.log(`\n  evidence for any one of them: run_gate {name: <gate>, evidence: true} — or VERIFY_EVIDENCE=1 npm run <gate>`)
   console.log(`  the external records, which this does not read: npm run verify:release-live`)
