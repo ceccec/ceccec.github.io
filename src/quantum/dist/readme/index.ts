@@ -45,6 +45,7 @@ import { proofAnimations, vortexCircuitPiecewiseLaw } from '../../../thunder/wav
 import { theoremPagePaths } from '../../../wind/routes/corpus/index.ts'
 import { counterRotatingRosettaQuantumWaves } from '../../apps/index.ts'
 import { theQuantumUuidIsReadSealedAndCountedByItsTheorems } from '../../index.ts'
+import { hmacSha256MatchesRfc4231, pqcLeanParametersMatchTheFipsTables, standardiseCryptoInWavesWaveOneSha256NistKnownAnswerTests, theAesBlockCipherComputesWithItsInverseIso18033 } from '../../../water/crypto/index.ts'
 import {
   buildMatrix,
   conceptCommands,
@@ -793,7 +794,7 @@ function theoremSections(core: TheoremCore, paperLink: (entry: RayPaper) => stri
     '- One trinity unites all: cross · fold · weave (genus 2 → two trinities → nine folds → the one whole); the site groups itself trinity-first.',
     '- Ten dimensions, at every scale: the 4 homology loops of the torus (H₁ = ℤ⁴) + the 6 cross-fold appearance axes drive every animation, self-similar at every nested scale.',
     '- 432 = 4 × 108 gates; the sign is a distinction is one bit is the fold.',
-    '- Encryption is the core math: every value content-addressed (the fold / UUID); the cipher is AES-256-GCM.',
+    '- Encryption is the core math: every value content-addressed (the fold / UUID).',
     '- Zero-entropy indexing, exactly: H(deterministic) = 0 is the Shannon identity, so one-value-one-address content addressing carries zero index entropy — decoded from the origin repo, thermodynamic free-lunch claims flagged (`zeropointNodeMissingInfoDecoded`).',
     '- Every digit is entangled in all vectors, forming equilibriums: mirror 10-pairs, polar 9-pairs, the exact 6+3 flow/axis partition and the tour slot fingerprint each digit, and ⟨D, m⟩ = AGL(1, ℤ/9) puts all residues in ONE orbit — a local edit breaks every balance at once (`everyDigitIsEntangledInAllVectorsFormingEquilibriums`).',
     '- One source, no mirroring: the locales (Glagolitic `/`, Latin `/en/`, Cyrillic `/bg/`) are computed by math, not copied; visitors are routed to their language, default English.',
@@ -913,10 +914,16 @@ function theoremSections(core: TheoremCore, paperLink: (entry: RayPaper) => stri
     '',
     `The seal recomputes from src: forging one reported value means re-deriving the whole content-addressed structure to a different receipt (\`${core.receipt.slice(0, 8)}\`), so the address is the proof, not a signature over prose. The proof reproduces: clone the link and the whole structure recomputes.`,
     '',
+    '### Standards checked',
+    '',
+    '| Standard | Clause | Check in src | Passed | Verdict |',
+    '|---|---|---|---|---|',
+    ...readmeStandardsConformance(matrix).map((row) => `| ${row.standard} | ${row.clause} | \`${row.check}\` | ${row.passed}/${row.total} | ${row.holds ? 'holds' : 'fails'} |`),
+    '',
     '## 6. Limitations',
     '',
     `- ${mono.boundary}`,
-    '- "1 Gbit" and "64 × 64 × 64" name the keyspace structure, not cipher strength (AES-256-GCM) or throughput.',
+    '- "1 Gbit" and "64 × 64 × 64" name the keyspace structure, not cipher strength or throughput.',
     '- The neuroscience terms (reentry, pattern completion, holographic) are analogs, not claims about neurons.',
     '',
     '## References',
@@ -1208,6 +1215,26 @@ export function withPublicationAbstract(path: string, text: string, abstract: st
   if (a >= 0 && b > a) return `${text.slice(0, a)}${block}${text.slice(b + ABSTRACT_CLOSE.length)}`
   const brk = text.indexOf('\n\n')
   return brk < 0 ? text : `${text.slice(0, brk)}\n\n${block}${text.slice(brk)}`
+}
+
+/** THE STANDARDS THIS TREE CHECKS ITSELF AGAINST — one row per standard that a check in src runs, the clause that
+ *  check reproduces (each read from the standard's own text: RFC 4231 and RFC 9562 from rfc-editor.org; FIPS 180-4,
+ *  FIPS 197, FIPS 203, 204 and 205 from nvlpubs.nist.gov) and the verdict computed now. A standard with no row here is
+ *  not named in the README: scripts/verify/manifest.ts refuses it. */
+export function readmeStandardsConformance(matrix: MindMatrix = buildMatrix()) {
+  const sha = standardiseCryptoInWavesWaveOneSha256NistKnownAnswerTests()
+  const hmac = hmacSha256MatchesRfc4231(matrix)
+  const aes = theAesBlockCipherComputesWithItsInverseIso18033(matrix)
+  const uuid = theQuantumUuidIsReadSealedAndCountedByItsTheorems(matrix)
+  const pqc = pqcLeanParametersMatchTheFipsTables()
+  const uuidFacets = uuid.facets.filter((entry) => /^(READ|VARIANT) /.test(entry.facet))
+  return [
+    { standard: 'FIPS 180-4', clause: '§6.2 SHA-256', check: 'standardiseCryptoInWavesWaveOneSha256NistKnownAnswerTests', passed: sha.passCount, total: sha.total, holds: sha.computes },
+    { standard: 'RFC 4231', clause: '§4.2–§4.5 Test Cases 1–4', check: 'hmacSha256MatchesRfc4231', passed: hmac.holding, total: hmac.vectors, holds: hmac.computes },
+    { standard: 'FIPS 197', clause: '§5.1 Cipher(); the vector of the 2001 edition, Appendix C.1', check: 'theAesBlockCipherComputesWithItsInverseIso18033', passed: aes.facets.filter((entry) => entry.on).length, total: aes.facets.length, holds: aes.computes },
+    { standard: 'RFC 9562', clause: '§4.1 Variant Field, §4.2 Version Field', check: 'theQuantumUuidIsReadSealedAndCountedByItsTheorems', passed: uuidFacets.filter((entry) => entry.on).length, total: uuidFacets.length, holds: uuidFacets.length === 2 && uuidFacets.every((entry) => entry.on) },
+    ...pqc.results.map((r) => ({ standard: r.standard, clause: r.clause, check: 'pqcLeanParametersMatchTheFipsTables', passed: r.holds ? r.values : 0, total: r.values, holds: r.holds && pqc.computes })),
+  ]
 }
 
 export function readmeMarkdown(matrix: MindMatrix = buildMatrix()) {

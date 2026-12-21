@@ -28,7 +28,7 @@ A science portal: **764** registered theorems, **758** of them carrying an execu
 - One trinity unites all: cross · fold · weave (genus 2 → two trinities → nine folds → the one whole); the site groups itself trinity-first.
 - Ten dimensions, at every scale: the 4 homology loops of the torus (H₁ = ℤ⁴) + the 6 cross-fold appearance axes drive every animation, self-similar at every nested scale.
 - 432 = 4 × 108 gates; the sign is a distinction is one bit is the fold.
-- Encryption is the core math: every value content-addressed (the fold / UUID); the cipher is AES-256-GCM.
+- Encryption is the core math: every value content-addressed (the fold / UUID).
 - Zero-entropy indexing, exactly: H(deterministic) = 0 is the Shannon identity, so one-value-one-address content addressing carries zero index entropy — decoded from the origin repo, thermodynamic free-lunch claims flagged (`zeropointNodeMissingInfoDecoded`).
 - Every digit is entangled in all vectors, forming equilibriums: mirror 10-pairs, polar 9-pairs, the exact 6+3 flow/axis partition and the tour slot fingerprint each digit, and ⟨D, m⟩ = AGL(1, ℤ/9) puts all residues in ONE orbit — a local edit breaks every balance at once (`everyDigitIsEntangledInAllVectorsFormingEquilibriums`).
 - One source, no mirroring: the locales (Glagolitic `/`, Latin `/en/`, Cyrillic `/bg/`) are computed by math, not copied; visitors are routed to their language, default English.
@@ -289,10 +289,22 @@ npm run docs:build   # build, then seal: enforcement trinity (cross · fold · w
 
 The seal recomputes from src: forging one reported value means re-deriving the whole content-addressed structure to a different receipt (`b9162e90`), so the address is the proof, not a signature over prose. The proof reproduces: clone the link and the whole structure recomputes.
 
+### Standards checked
+
+| Standard | Clause | Check in src | Passed | Verdict |
+|---|---|---|---|---|
+| FIPS 180-4 | §6.2 SHA-256 | `standardiseCryptoInWavesWaveOneSha256NistKnownAnswerTests` | 3/3 | holds |
+| RFC 4231 | §4.2–§4.5 Test Cases 1–4 | `hmacSha256MatchesRfc4231` | 4/4 | holds |
+| FIPS 197 | §5.1 Cipher(); the vector of the 2001 edition, Appendix C.1 | `theAesBlockCipherComputesWithItsInverseIso18033` | 4/4 | holds |
+| RFC 9562 | §4.1 Variant Field, §4.2 Version Field | `theQuantumUuidIsReadSealedAndCountedByItsTheorems` | 2/2 | holds |
+| FIPS 203 | §8 Table 3 | `pqcLeanParametersMatchTheFipsTables` | 12/12 | holds |
+| FIPS 204 | §4 Tables 1–2 | `pqcLeanParametersMatchTheFipsTables` | 9/9 | holds |
+| FIPS 205 | §11 Table 2 | `pqcLeanParametersMatchTheFipsTables` | 9/9 | holds |
+
 ## 6. Limitations
 
 - A compact reference index of the portal's knowledge, each entry content-addressed (so "zero entropy" means no duplicate keys, not thermodynamics). Searchable via the intuitive search; a distilled index, not the full text.
-- "1 Gbit" and "64 × 64 × 64" name the keyspace structure, not cipher strength (AES-256-GCM) or throughput.
+- "1 Gbit" and "64 × 64 × 64" name the keyspace structure, not cipher strength or throughput.
 - The neuroscience terms (reentry, pattern completion, holographic) are analogs, not claims about neurons.
 
 ## References

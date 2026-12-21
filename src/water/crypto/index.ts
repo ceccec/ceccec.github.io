@@ -2676,3 +2676,50 @@ export function theNyquistRateIsTheAliasingBoundaryFsGt2B(matrix: MindMatrix = b
     statement: `${title} — ${facets.filter((entry) => entry.on).length}/${facets.length}. Sampling collapses a frequency f and its fold f_s−f onto the identical sample sequence by the exact identity cos(2π f n/f_s) = cos(2π(f_s−f) n/f_s), so the folding map f ↦ f_s−f is an involution about the Nyquist frequency f_s/2. Above the Nyquist rate (f_s = ${fs} > 2B = ${2 * B}) every in-band frequency in [0, f_s/2) samples to a distinct sequence — reconstruction is a bijection; below it (an undersampled component at f=${B}, alias ${alias(B)}) distinct frequencies collapse and the information is irrecoverably lost. The boundary f_s = 2B is where sampling stops being injective.`,
     boundary: `DOCUMENTED (Nyquist 1928; Shannon 1949, "Communication in the Presence of Noise"; Whittaker–Kotelnikov–Shannon sampling theorem, arXiv eess.SP / cs.IT). EXACT and refutable — the aliasing identity, the fold involution, the above-Nyquist bijection and the below-Nyquist collapse are all recomputed from cosine samples (rounded to 9 places to compare float sequences). HONEST SCOPE: the theorem is stated for an IDEAL band-limited signal and ideal (sinc) reconstruction; a strictly band-limited signal cannot be time-limited, so real systems use f_s STRICTLY greater than 2B with an anti-alias filter and accept a small residual error — the classic f_s ≥ 2B is the ideal limit, f_s > 2B the practical one. This is reconstruction of a KNOWN band-limited class from uniform samples; sub-Nyquist recovery IS possible under extra structure (compressed sensing needs sparsity, not more samples) — that does not violate the theorem, it changes the signal model. Aliasing here is the honest inverse boundary, not a defect to hide.` }
 }
+
+/** pqcLeanParametersMatchTheFipsTables — the parameter tuples `pqc.lean` proves its theorems over are the published
+ * ones. Each `rows` entry is a vector read off the standard's own table — FIPS 203 §8 Table 3, FIPS 204 §4 Tables 1–2,
+ * FIPS 205 §11 Table 2 (the SHA2/SHAKE "s" sets), read from nvlpubs.nist.gov — and the check parses the Lean `def`
+ * lists and compares them tuple for tuple, the way a known-answer test compares a digest. The Lean theorems decide
+ * properties OF the tuples (monotone, categories 1–5); this decides that the tuples ARE the standard's. */
+export function pqcLeanParametersMatchTheFipsTables(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.') {
+  const fs = typeof process !== 'undefined'
+    ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:fs') }).getBuiltinModule?.('node:fs')
+    : undefined
+  const file = 'src/pair/lean/proofs/pqc.lean'
+  const text = fs?.existsSync(`${root}/${file}`) ? fs.readFileSync(`${root}/${file}`, 'utf8') : ''
+  const leanTuples = (name: string, source: string = text): number[][] => {
+    const list = source.match(new RegExp(`def ${name}[^=]*:=\\s*\\[([^\\]]*)\\]`))
+    return list ? [...list[1]!.matchAll(/\(([^)]*)\)/g)].map((tuple) => tuple[1]!.split(',').map((value) => Number(value.trim()))) : []
+  }
+  const TABLES = [
+    { standard: 'FIPS 203', clause: '§8 Table 3', def: 'mlKemParams', rows: [[1, 800, 768, 32], [3, 1184, 1088, 32], [5, 1568, 1568, 32]] },
+    { standard: 'FIPS 204', clause: '§4 Tables 1–2', def: 'mlDsaParams', rows: [[2, 1312, 2420], [3, 1952, 3309], [5, 2592, 4627]] },
+    { standard: 'FIPS 205', clause: '§11 Table 2', def: 'slhDsaParams', rows: [[1, 32, 7856], [3, 48, 16224], [5, 64, 29792]] },
+  ] as const
+  const equal = (lean: readonly number[][], rows: readonly (readonly number[])[]) =>
+    lean.length === rows.length && rows.every((row, i) => row.length === lean[i]!.length && row.every((value, j) => value === lean[i]![j]))
+  const results = TABLES.map((table) => {
+    const lean = leanTuples(table.def)
+    return { standard: table.standard, clause: table.clause, def: table.def, tuples: lean.length, values: table.rows.flat().length, holds: equal(lean, table.rows) }
+  })
+  // the control: one byte off in the source is refused, so a pass is not a parse that matches anything
+  const tampered = text.replace('(1, 800, 768, 32)', '(1, 801, 768, 32)')
+  const defs = (text.match(/^def /gm) ?? []).length
+  const controlRefuses = tampered !== text && !equal(leanTuples('mlKemParams', tampered), TABLES[0].rows)
+  const facets = [
+    ...results.map((r) => ({ facet: `${r.standard} ${r.clause} — the ${r.tuples} tuples of \`${r.def}\` in ${file} equal the table's ${r.values} values`, on: r.holds })),
+    { facet: `the control: ${file} with ML-KEM-512's encapsulation key changed 800 → 801 is refused`, on: controlRefuses },
+  ].map((entry) => ({ ...entry, receipt: toUuid(`pqc-fips-tables:${entry.facet}:${entry.on}`) }))
+  return {
+    computes: facets.every((entry) => entry.on),
+    file,
+    results,
+    facets,
+    root: merkleFold(facets.map((entry) => entry.receipt)),
+    statement: `The parameter tuples ${file} proves over equal FIPS 203/204/205's published tables — ${results.filter((r) => r.holds).length}/${results.length}`,
+    boundary: earned('EXACT — tuple-for-tuple equality with the published tables:', facets, [
+      { facet: `the sizes only — every \`def\` in ${file} (${defs}) is one of the ${TABLES.length} compared; no key generation, encapsulation or signing is run`, on: defs === TABLES.length },
+    ]),
+  }
+}

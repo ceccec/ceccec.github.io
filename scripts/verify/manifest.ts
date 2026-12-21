@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { computedWebManifest } from '../../src/wind/site/index.ts'
 import { readmeMarkdown } from '../../src/quantum/dist/index.ts'
+import { readmeStandardsConformance } from '../../src/quantum/dist/readme/index.ts'
 import { PUBLICATION_CREDIT } from '../../src/research/index.ts'
 import { THEOREM_ATOM_SEED } from '../../src/4/6/index.ts'
 import { leanInvolutionCorpus } from '../../src/pair/formal/proofs/index.ts'
@@ -223,6 +224,20 @@ export function readmeDrift(): void {
   console.log(`README.md: Clay 1000-bit register ${thousand ? 'documented and holding' : 'MISSING OR REFUTED'}`)
   if (!thousand) throw new Error('README.md must document the Clay 1000-bit register, decided (holds)')
   assertReadmeCountsStatedOnce(committed)
+  assertReadmeStandardsChecked(committed)
+}
+
+/** A STANDARD IS NAMED ONLY WHERE IT IS CHECKED. Every standard the README names (FIPS, RFC, ISO/IEC, NIST SP, or an
+ *  AES mode) must have a row in readmeStandardsConformance() whose check holds now — a name with no check behind it,
+ *  or a check that fails, is a claim the tree does not keep. */
+export function assertReadmeStandardsChecked(committed: string): void {
+  const rows = readmeStandardsConformance()
+  const holding = new Set(rows.filter((row) => row.holds).map((row) => row.standard))
+  const failing = rows.filter((row) => !row.holds).map((row) => `${row.standard} ${row.clause}`)
+  const named = [...new Set([...committed.matchAll(/\b(FIPS[ -]\d{3}(?:-\d)?|RFC ?\d{3,4}|ISO(?:\/IEC)?[ -]\d{3,5}(?:-\d+)*|IEC \d{4,5}(?:-\d+)*|SP 800-\d+[A-Z]?|AES-\d{3}-[A-Z]{2,4})\b/g)].map((m) => m[1]!.replace(/^(FIPS|RFC)[ -]?/, '$1 ')))]
+  const unchecked = named.filter((name) => !holding.has(name))
+  console.log(`README.md: ${named.length} standards named, ${rows.length} checks (${holding.size} standards holding)${unchecked.length ? ` — UNCHECKED: ${unchecked.join(', ')}` : ''}${failing.length ? ` — FAILING: ${failing.join('; ')}` : ''}`)
+  if (unchecked.length || failing.length) throw new Error(`README.md names a standard no passing check in src keeps: ${[...unchecked, ...failing].join(', ')}`)
 }
 
 /** ONE COUNT, ONE PLACE. The abstract is spliced whole into other surfaces (publicationAbstract), so it stands alone;
