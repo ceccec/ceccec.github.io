@@ -156,11 +156,16 @@ function deploySources(root: string): Map<string, number> {
   for (const dir of ['scripts', 'bin', 'deploy']) {
     for (const p of files(join(root, dir), (f) => /\.(?:m?[jt]s|sh)$/.test(f))) {
       const sh = p.endsWith('.sh')
-      const at = readFileSync(p, 'utf8').split('\n').findIndex((l) => {
+      const lines = readFileSync(p, 'utf8').split('\n')
+      const code = (l: string) => {
         const t = l.trim()
-        if (!t || t.startsWith('#') || t.startsWith('//') || t.startsWith('*') || /\bconsole\.(?:log|error|warn|info)\(/.test(t)) return false
-        return sh ? isDeploy(t) : EXECUTES.test(t) && isDeploy(unquote(t))
-      })
+        return Boolean(t) && !t.startsWith('#') && !t.startsWith('//') && !t.startsWith('*') && !/\bconsole\.(?:log|error|warn|info)\(/.test(t)
+      }
+      // A file deploys when it runs commands anywhere and names a deploy anywhere: the command often sits in an
+      // array literal on one line (['wrangler', 'deploy']) and the spawn that runs it on another.
+      const runs = sh || lines.some((l) => code(l) && EXECUTES.test(l))
+      const argv = (l: string) => /\[\s*['"`]/.test(l) && /['"`]\s*,\s*['"`]/.test(l)
+      const at = !runs ? -1 : lines.findIndex((l) => code(l) && (sh ? isDeploy(l.trim()) : isDeploy(unquote(l)) && (EXECUTES.test(l) || argv(l))))
       if (at >= 0) found.set(relative(root, p), at + 1)
     }
   }
@@ -224,18 +229,21 @@ function workflows(root: string, branch: string): Workflow[] {
 
 const isDeployStep = (full: string, sources: Map<string, number>) => {
   const text = full.split('\n').filter((l) => !/^\s*(?:-\s+)?name:/.test(l) && !/^\s*#/.test(l)).join('\n')
-  return !DRY.test(text) && (DEPLOY_ACTIONS.test(text) || isDeploy(text) || [...sources.keys()].some((s) => text.includes(s))
+  // a dry run inside an expression (${{ inputs.dry && '--dry-run' || '' }}) is a choice, not a guarantee
+  return !DRY.test(text.replace(/\$\{\{[^}]*\}\}/g, '')) && (DEPLOY_ACTIONS.test(text) || isDeploy(text) || [...sources.keys()].some((s) => text.includes(s))
     || /\b(?:npm|pnpm|yarn)\s+(?:run\s+)?(?:deploy|ship|publish)(?::[\w-]+)?\b/.test(text))
 }
 
 /** The CI workflow that runs a deploy script, directly or through the scripts that call it. */
-function workflowFor(name: string, scripts: Record<string, string>, flows: Workflow[]): { workflow: string | null; onPush: boolean } {
+function workflowFor(name: string, scripts: Record<string, string>, flows: Workflow[], sources: Map<string, number> = new Map()): { workflow: string | null; onPush: boolean } {
   const callers = new Set([name])
   for (let grew = true; grew;) {
     grew = false
     for (const [n, c] of Object.entries(scripts)) if (!callers.has(n) && [...callers].some((x) => invokes(c, x))) { callers.add(n); grew = true }
   }
-  const hit = flows.filter((w) => (w.dispatch || w.onPush) && w.steps.some((s) => [...callers].some((x) => invokes(s.text, x))))
+  // a step runs the script by its name, or runs the script file the script runs (npx tsx scripts/ship.ts)
+  const files = [...sources.keys()].filter((src) => scripts[name]?.includes(src))
+  const hit = flows.filter((w) => (w.dispatch || w.onPush) && w.steps.some((s) => [...callers].some((x) => invokes(s.text, x)) || files.some((f) => s.text.includes(f))))
   const best = hit.find((w) => w.onPush) ?? hit[0]
   return { workflow: best ? best.file.replace(/^\.github\/workflows\//, '') : null, onPush: Boolean(best?.onPush) }
 }
@@ -275,7 +283,7 @@ export function scan(root = process.cwd()): Finding[] {
     const line = pkgText.split('\n').findIndex((l) => l.includes(JSON.stringify(n) + ':')) + 1
     if (raw[n] !== `${GUARD_CALL} ${n}`) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" deploys from wherever it is run: ${scripts[n]!.slice(0, 110)}`, fixable: true })
     else {
-      const want = { command: scripts[n]!, ...workflowFor(n, scripts, flows) }
+      const want = { command: scripts[n]!, ...workflowFor(n, scripts, flows, sources) }
       const have = map?.scripts[n]
       if (!have || have.workflow !== want.workflow || have.onPush !== want.onPush) out.push({ file: MAP, line: 1, kind: 'map', detail: `"${n}" is mapped to ${have?.workflow ?? 'nothing'}; the workflow that runs it is ${want.workflow ?? 'none'}`, fixable: true })
       if (!want.workflow) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" has no CI workflow that runs it on ${branch}: add one (workflow_dispatch or push to ${branch}) that runs it`, fixable: false })
@@ -353,7 +361,7 @@ export function codemod(root = process.cwd()): { changed: string[]; left: Findin
     const kept = lines.map((l) => {
       if (!hookDeploys(l, scripts0, deployNames0)) return l
       const name = deployNames0.find((n) => invokes(l, n)) ?? deployNames0.find((n) => /^(?:deploy|ship)$/.test(n)) ?? deployNames0[0]
-      const flow = name ? workflowFor(name, scripts0, flows) : { workflow: null, onPush: false }
+      const flow = name ? workflowFor(name, scripts0, flows, sources) : { workflow: null, onPush: false }
       if (!flow.workflow) return l
       const w = flows.find((x) => x.file.endsWith(flow.workflow!))!
       const next = addPushTrigger(w, branch)
@@ -368,7 +376,7 @@ export function codemod(root = process.cwd()): { changed: string[]; left: Findin
   const scripts = realScripts(root)
   const deployNames = Object.keys(scripts).filter((n) => scriptDeploys(scripts[n]!, sources))
   const map: Sidecar = { branch, scripts: {}, sources: {} }
-  for (const n of deployNames) map.scripts[n] = { command: scripts[n]!, ...workflowFor(n, scripts, flows) }
+  for (const n of deployNames) map.scripts[n] = { command: scripts[n]!, ...workflowFor(n, scripts, flows, sources) }
   for (const src of sources.keys()) {
     const caller = deployNames.find((n) => scripts[n]!.includes(src))
     map.sources[src] = caller ? { workflow: map.scripts[caller]!.workflow, onPush: map.scripts[caller]!.onPush } : { workflow: null, onPush: false }
