@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { computedWebManifest } from '../../src/wind/site/index.ts'
 import { readmeMarkdown } from '../../src/quantum/dist/index.ts'
+import { PUBLICATION_CREDIT } from '../../src/research/index.ts'
 import { toUuid } from '../../src/0'
 import { quantumTestFramework, quantumAlgorithmBenchmarks } from '../../src/quantum/testing'
 import { quantumTestCoverageReport } from '../../src/quantum'
@@ -27,7 +28,7 @@ import {
 } from '../../src/quantum/dynamics'
 import { driftDetectionMeasuresRatherThanDeclares } from '../../src/quantum'
 import { crossUuidIsAnAuthenticationTagNotASignature } from '../../src/quantum/solution/cli'
-import { censusIsDerivedFromHomologyAndTheDigitLattice } from '../../src/3/7'
+import { censusIsDerivedFromHomologyAndTheDigitLattice, SOURCE_REPO } from '../../src/3/7'
 import { nuclearMagicNumbersAreSpinOrbitNotFiveArithmetic, fourThirtyTwoHertzIsAcousticNotNuclear, merkabaCounterRotationNullsTheAxis, colourMapsAreTwoMapsAndOnlyOneRoundTrips } from '../../src/fire/physics'
 
 const MANIFEST = 'MANIFEST.md'
@@ -211,4 +212,37 @@ export function readmeDrift(): void {
   console.log(`README.md: computed=${toUuid(computed).slice(0, 8)} committed=${toUuid(committed).slice(0, 8)} ${ok ? 'IN SYNC' : 'DRIFTED'} (${computed.length} bytes)`)
   if (!ok) throw new Error('README.md has drifted from readmeMarkdown() — run the readme sync; it is generated, not written')
   assertReadmeMatchesLean(committed)
+  assertReadmeRepoLinksExist(committed)
+  assertReadmeLicenceMatchesLicenseFile(committed)
+}
+
+/** THE README'S LICENCE IS THE LICENSE FILE'S. The SPDX id is read back into the title Creative Commons gives the
+ *  licence (CC-BY-NC-ND-4.0 → "Attribution-NonCommercial-NoDerivatives 4.0 International"), and that title must be
+ *  the LICENSE file's first line; package.json must carry the same id, and the README must state it. */
+export function assertReadmeLicenceMatchesLicenseFile(committed: string): void {
+  const spdx = PUBLICATION_CREDIT.licence
+  const terms: Record<string, string> = { BY: 'Attribution', NC: 'NonCommercial', ND: 'NoDerivatives', SA: 'ShareAlike' }
+  const m = /^CC-((?:BY|NC|ND|SA)(?:-(?:BY|NC|ND|SA))*)-(\d+\.\d+)$/.exec(spdx)
+  const title = m ? `${m[1]!.split('-').map((t) => terms[t]).join('-')} ${m[2]} International` : ''
+  const licenseFile = existsSync(join(process.cwd(), 'LICENSE')) ? readFileSync(join(process.cwd(), 'LICENSE'), 'utf8').split('\n')[0]!.trim() : ''
+  const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')) as { license?: string }
+  const bad = [
+    ...(title && licenseFile === title ? [] : [`LICENSE begins "${licenseFile}", not "${title || spdx}"`]),
+    ...(pkg.license === spdx ? [] : [`package.json license is ${pkg.license}, not ${spdx}`]),
+    ...(committed.includes(`\`${spdx}\``) && committed.includes('](./LICENSE)') ? [] : [`README.md does not state ${spdx} and link LICENSE`]),
+  ]
+  console.log(`README.md: licence ${spdx} — LICENSE "${licenseFile}", package.json ${pkg.license}${bad.length ? ' — MISMATCH' : ' — one licence'}`)
+  if (bad.length) throw new Error(`licence statements disagree:\n  - ${bad.join('\n  - ')}`)
+}
+
+/** A LINK INTO THIS REPOSITORY RESOLVES ONLY IF ITS FILE IS IN THE TREE. Ten README source links named .vue files
+ *  that were never committed and answered 404 on GitHub; nothing checked them, because the README equalled its
+ *  generator. This reads every SOURCE_REPO link and every relative link and refuses one whose path is absent. */
+export function assertReadmeRepoLinksExist(committed: string): void {
+  const targets = [...committed.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!)
+  const paths = targets.flatMap((t) => t.startsWith(`${SOURCE_REPO}/`) ? [t.slice(SOURCE_REPO.length + 1)] : /^\.?\//.test(t) && !t.startsWith('//') ? [t.replace(/^\.?\//, '')] : [])
+    .map((t) => decodeURIComponent(t.replace(/[#?].*$/, '')))
+  const missing = [...new Set(paths)].filter((t) => t && !existsSync(join(process.cwd(), t)))
+  console.log(`README.md: ${new Set(paths).size} repository link(s), ${missing.length} absent`)
+  if (missing.length) throw new Error(`README.md links to files that are not in the tree:\n  - ${missing.join('\n  - ')}`)
 }

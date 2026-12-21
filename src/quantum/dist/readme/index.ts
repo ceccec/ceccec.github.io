@@ -688,14 +688,16 @@ function theoremMonographCore(matrix: MindMatrix) {
       return {
         slug: page.slug,
         paper,
-        // Co-located display dual: EncryptionTools → src/water/encryption/index.vue (not legacy render/ui).
+        // THE SOURCE IS A FILE THAT EXISTS. This named src/render/ui/components/<Component>.vue, and
+        // src/water/encryption/index.vue, src/quantum/apps/index.vue and src/quantum/heaven/mind/site.ts — none
+        // of which is in the tree, so ten README links answered 404. A page's component is a name resolved at
+        // render time, not a file; the page itself is its STATIC_PAGE_SEED row in src/8/2, and the two tool
+        // pages have their folds beside it. readmeDrift refuses a repo link whose file is absent.
         source: paper.results?.[0] === 'EncryptionTools'
-          ? 'src/water/encryption/index.vue'
+          ? 'src/water/encryption/index.ts'
           : paper.results?.[0] === 'QuantumTools'
-            ? 'src/quantum/apps/index.vue'
-            : paper.results?.[0]
-              ? `src/render/ui/components/${paper.results[0]}.vue`
-              : 'src/quantum/heaven/mind/site.ts' }
+            ? 'src/quantum/apps/index.ts'
+            : 'src/8/2/index.ts' }
     }) }))
   // The monograph's own Receipt — the template's 11th section ("the content address is the receipt"). The
   // corpus roots and every reported count fold to one address that reproduces from src and changes if any value does.
@@ -913,6 +915,9 @@ function theoremSections(core: TheoremCore, paperLink: (entry: RayPaper) => stri
     '',
     `- The model: \`src/quantum/heaven/mind\`. The sitemap root: \`${sitemap.root}\`. The monograph-index root: \`${mono.root}\`.`,
     `- Template root (the receipt of this monograph form): \`${template.root}\`.`,
+    // THE LICENCE, FROM THE ONE RECORD THAT CARRIES IT. readmeDrift holds it to the LICENSE file's own title and
+    // to package.json's SPDX id, so the three cannot disagree.
+    `- Licence: \`${PUBLICATION_CREDIT.licence}\` ([deed](${PUBLICATION_CREDIT.licenceUrl})) — the full text is [LICENSE](./LICENSE).`,
     // The lineage (user, 2026-07-28: "zeropoint-node readme has important info missing here" — the provenance):
     // one computed line, single source in wind/research, demarcation signed by the fold.
     zeropointNodeReferenceLine(),
