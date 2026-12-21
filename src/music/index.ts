@@ -267,7 +267,7 @@ export function a432DigitSpectrum(matrix: MindMatrix = buildMatrix()) {
       { facet: 'the void carries no tone — 0 silent and lightless in both voicings', on: voidRow.digit === 0 && voidRow.ringHz === 0 && voidRow.axisHz === 0 && voidRow.ringLight === null && voidRow.axisLight === null },
       { facet: `every voiced tone bridges to a named visible band — frequencyToLight thz>0, band≠∅ · measured voiced.length=${voiced.length}`, on: voiced.length === VORTEX_SEQUENCE.length && voiced.every((r) => r.ringLight !== null && r.ringLight.thz > 0 && r.ringLight.band !== '') },
       { facet: 'the ÷12 axis IS the a432 octave ladder — 36·3=108, 36·6=216 ∈ A432_OCTAVES', on: A432_OCTAVES.includes(AXIS_UNIT * 3) && A432_OCTAVES.includes(AXIS_UNIT * 6) },
-      { facet: 'the two units coincide on the axis — hue°(36d) === axis Hz (one integer, both readings)', on: axisRows.every((r) => r.hue === r.axisHz) },
+      { facet: 'the two units coincide on the axis — the hue\'s turn from the A432 anchor, 36d°, === axis Hz (one integer, both readings)', on: axisRows.every((r) => (r.hue - A432_HUE + 360) % 360 === r.axisHz) },
       { facet: 'σ mirror is the sealed involution summing to 10 — reflectThroughZero∘reflectThroughZero = id', on: rows.every((r) => reflectThroughZero(r.mirror) === r.digit) },
       { facet: 'mod-3 folds three colour classes — |{3,6,9,0}|=4, |{1,4,7}|=3, |{2,8,5}|=3', on: rows.filter((r) => r.klass === 0).length === 4 && rows.filter((r) => r.klass === 1).length === 3 && rows.filter((r) => r.klass === 2).length === 3 },
     ])
