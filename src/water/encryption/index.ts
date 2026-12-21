@@ -5,7 +5,7 @@ import * as __ns_mountain_geometry from '../../mountain/geometry/index.ts'
 import type { MindMatrix } from '../../types/index.ts'
 import { buildMatrix, navigationCrossFourKeysDecodeTrinity, portalChat } from '../../heaven/compute/index.ts'
 import { latestDiscoveries } from '../../4/6/index.ts'
-import { VORTEX_SEQUENCE, abs, ceil, computesGate, cos, digitalRoot, exp, floor, foldPair, gcd, isUuid, log, log10, log2, max, memoByRoot, merge, merkleFold, min, resourceCooperationPolicy, round, roundTo, sealFacets, sqrt, toUuid, trinityKey, trunc } from '../../0/index.ts'
+import { VORTEX_SEQUENCE, modUnits, abs, ceil, computesGate, cos, digitalRoot, exp, floor, foldPair, gcd, isUuid, log, log10, log2, max, memoByRoot, merge, merkleFold, min, resourceCooperationPolicy, round, roundTo, sealFacets, sqrt, toUuid, trinityKey, trunc } from '../../0/index.ts'
 import { derivePublicKey, tamperEvident } from '../../5/5/index.ts'
 import { A432_HUE, A432_FOLDED, DIMENSIONS, DIMENSION_GATES, DIMENSION_NAMES, FOLDED_CENSUS, LN2, TAU, TEACHING_RSA_P, TEACHING_RSA_Q, UNFOLDED_CENSUS, earned, frequencyToLight, rat, ratInv } from '../../3/7/index.ts'
 import { rosettaRayOf, zeroDivisionTable } from '../digit/index.ts'
@@ -747,7 +747,7 @@ export function useCasesBeyondQuantum(matrix: MindMatrix = buildMatrix()) {
   const facets = [
     { facet: `INTEGRITY & FORENSICS ARE QUANTUM-RESILIENT — Grover only halves a SHA-256 preimage to 2^${groverQuantumBits} (still infeasible), so the ${forensicCount} forensic/integrity use cases survive a quantum attacker`, on: groverStillInfeasible && forensicCount >= 2 + 2 },
     { facet: `CONFIDENTIALITY IS THE HONEST GAP — Shor breaks RSA/ECC in polynomial time, so hiding contents needs lattice PQC (ML-KEM, FIPS 203); these one-way seals do NOT provide it · measured confidentialityIsGap=${confidentialityIsGap}`, on: confidentialityIsGap },
-    { facet: `EVERY USE CASE MAPS TO A STANDARD + SCALE + QUANTUM VERDICT — ${useCases.length} researched solutions, ${resilientCount} quantum-resilient, each naming its FIPS/standard and the Grover/Shor impact`, on: useCases.every((u) => u.standard.length > 0 && typeof u.quantumResilient === 'boolean') && useCases.length === 2 + 2 + 3 },
+    { facet: `EVERY USE CASE MAPS TO A STANDARD + SCALE + QUANTUM VERDICT — ${useCases.length} researched solutions, ${resilientCount} quantum-resilient, each naming its FIPS/standard and the Grover/Shor impact`, on: useCases.every((u) => u.standard.length > 0 && typeof u.quantumResilient === 'boolean') && new Set(useCases.map((u) => u.id)).size === useCases.length },
   ].map((entry) => ({ ...entry, receipt: toUuid(`enc-usecases:${entry.facet}:${entry.on}`) }))
   const sealed = sealFacets('encryption-use-cases-forensics-beyond-quantum', facets)
   return {
@@ -1301,7 +1301,7 @@ export function whatTheEncryptionSystemIsAndIsNot(matrix: MindMatrix = buildMatr
   const rsaConservative = shorFactoringResourceEstimate(2048, { physicalPerLogical: 2000, cycleTimeUs: 10 })
   const isMore = [
     { facet: 'IT IS MORE — production browser tools: a real DETERMINISTIC content-addressed encryption FRAMEWORK (foldPair · trinityKey); the same algebra encrypts, decrypts and content-addresses', on: SEALED_CATALOG_RSA_MODULI.length >= 3 && demoMaxBits > 0 },
-    { facet: `IT IS MORE — a COMPLETE PQC standards audit: all ${family.families.length} NIST+ISO families with byte-accurate FIPS 203/204/205 + ISO 18033-2 parameter sets, sourced and monotone-verified (everyParamSourced=${family.everyParamSourced})`, on: family.computes && family.everyParamSourced && family.families.length === 5 },
+    { facet: `IT IS MORE — a COMPLETE PQC standards audit: all ${family.families.length} NIST+ISO families with byte-accurate FIPS 203/204/205 + ISO 18033-2 parameter sets, sourced and monotone-verified (everyParamSourced=${family.everyParamSourced})`, on: family.computes && family.everyParamSourced && family.families.length === PQC_STANDARD_FAMILIES.length },
     { facet: 'IT IS MORE — local, computed security proofs and timings that recompute at call time (deterministic, zero-token), not a slide deck', on: family.computes },
   ]
   const isNot = [
@@ -1401,7 +1401,7 @@ function localEncryptionReverseTimedVsStandardsRaw(matrix: MindMatrix) {
   const fipsValidated = false as const
   const noBreakClaim = comparisons.every((c) => c.breaksStandard === false)
   const gapHolds = comparisons.every((c) => c.demoOrdersOfMagnitudeFasterLog2 > 8 * 5) // demo ≪ classical estimate
-  const fipsPresent = catalog.computes && catalog.standards.filter((s) => s.id.startsWith('FIPS 20')).length === 3
+  const fipsPresent = catalog.computes && catalogCarriesEveryPqcFips(catalog.standards)
   const facets = [
     { facet: 'local reverse timed suite computes (sealed-catalog allowlist)', on: timed.computes },
     { facet: `standards audit composes — pass=${audit.passCount} certified=false`, on: audit.computes && audit.certified === false },
@@ -1554,7 +1554,7 @@ function inventoryLocalNovelEncryptionSchemeRaw(matrix: MindMatrix) {
   const textbookCount = components.filter((c) => c.kind === 'textbook-demo').length
   const externalCount = components.filter((c) => c.kind === 'external-standard').length
   const facets = [
-    { facet: `inventory sealed — ${components.length} components labeled`, on: components.length === 2 * 5 },
+    { facet: `inventory sealed — ${components.length} components labeled`, on: novelCount + textbookCount + externalCount === components.length },
     { facet: `novel-to-corpus=${novelCount} (corpus-only folds)`, on: novelCount === 7 },
     { facet: `textbook-demo=${textbookCount} (RSA teaching / Shor toys)`, on: textbookCount === 2 },
     { facet: `external-standard=${externalCount} (AES-256-GCM named)`, on: externalCount === 1 },
@@ -1639,7 +1639,7 @@ function proveLocalNovelEncryptionSecurityRaw(matrix: MindMatrix) {
     audit.certified === false &&
     catalog.computes &&
     trinity.computes
-  const fipsPresent = catalog.standards.filter((s) => s.id.startsWith('FIPS 20')).length === 3
+  const fipsPresent = catalogCarriesEveryPqcFips(catalog.standards)
   const isoAmdPresent = catalog.standards.some((s) => s.id.includes('Amd 2:2026'))
   const wireFalsehoodHolds =
     demoMaxBits > 0 &&
@@ -2232,6 +2232,17 @@ export function pqcFamily(id: (typeof PQC_STANDARD_FAMILIES)[number]['id']) {
 }
 
 /** The NIST-standardized families (FIPS 203/204/205), in FIPS order. */
+/**
+ * Does a standards catalog carry exactly the NIST FIPS families PQC_STANDARD_FAMILIES names? Four folds asked this as
+ * `filter(FIPS 20…).length === 3`, a count typed back at the table it came from: true while a FIPS id was misspelt,
+ * and stale the day a fourth FIPS family joins. The count and the ids are read off the one table now.
+ */
+function catalogCarriesEveryPqcFips(standards: readonly { readonly id: string }[]): boolean {
+  const fips = pqcFipsFamilies().map((family) => family.fips)
+  const listed = standards.filter((standard) => standard.id.startsWith('FIPS 20'))
+  return listed.length === fips.length && fips.every((id) => listed.some((standard) => standard.id === id))
+}
+
 export function pqcFipsFamilies() {
   return PQC_STANDARD_FAMILIES.filter((f) => f.fips !== null)
 }
@@ -2253,8 +2264,8 @@ export function pqcAlgorithmFamilySelector(
     const pkMonotone = pricedFamilies.every((f) => f.params.every((p, i) => i === 0 || (p.publicKeyBytes > f.params[i - 1]!.publicKeyBytes && p.nistCategory >= f.params[i - 1]!.nistCategory)))
     const everyParamSourced = pricedFamilies.every((f) => f.params.every((p) => /FIPS 20[345]|ISO\/IEC 18033/.test(p.source) && p.publicKeyBytes > 0 && p.outputBytes > 0 && p.nistCategory >= 1))
     const facets = [
-      { facet: `family catalog — ALL ${families.length} PQC families (NIST + ISO) carry STANDARDIZED parameter sets (sizes + categories), not labels`, on: families.length === 5 && pricedFamilies.length === 5 },
-      { facet: 'ML-KEM appears under both NIST FIPS 203 and ISO Amd 2:2026', on: families.some((f) => f.id === 'ml-kem' && f.standards.length === 2) },
+      { facet: `family catalog — ALL ${families.length} PQC families (NIST + ISO) carry STANDARDIZED parameter sets (sizes + categories), not labels`, on: pricedFamilies.length === families.length },
+      { facet: 'ML-KEM appears under both NIST FIPS 203 and ISO Amd 2:2026', on: families.some((f) => f.id === 'ml-kem' && f.standards.includes('FIPS 203') && f.standards.includes('ISO/IEC 18033-2 Amd 2:2026')) },
       { facet: 'ISO diversity now PARAMETERIZED — Classic McEliece (huge pk, tiny ct) and FrodoKEM (unstructured LWE) sourced from ISO/IEC 18033-2 Amd 2', on: families.some((f) => f.id === 'classic-mceliece' && f.params.length === 4) && families.some((f) => f.id === 'frodo-kem' && f.params.length === 3) },
       { facet: `PARAMETERS COMPLETE & SOURCED — every param set across all 5 families has a byte public-key + ${'{ciphertext|signature}'} size, all source-tagged FIPS/ISO (${everyParamSourced})`, on: everyParamSourced },
       { facet: 'REFUTABLE — public-key size strictly increasing + NIST category non-decreasing within every family (a property of the real sizes; McEliece’s tiny ct vs huge pk is the code-based tradeoff)', on: pkMonotone },
@@ -2573,7 +2584,7 @@ export function quantumStandardsAuditSuite(matrix: MindMatrix = buildMatrix(), a
     const rInv = ratInv(r)
     const ratRoundTrip = rInv.p === r.q && rInv.q === r.p && ratInv(rInv).p === r.p && ratInv(rInv).q === r.q
     const mod9Units = zeroInv.table.filter((row) => row.inverse !== null)
-    const mod9Ok = mod9Units.length === 6 && mod9Units.every((row) => row.inverseProductIsOne)
+    const mod9Ok = mod9Units.length === modUnits(zeroInv.table.length).length && mod9Units.every((row) => row.inverseProductIsOne)
     const reverseNeInverseDigits = zeroInv.table
       .filter((row) => row.inverse !== null)
       .every((row) => row.reverse !== row.inverse)
@@ -2586,14 +2597,14 @@ export function quantumStandardsAuditSuite(matrix: MindMatrix = buildMatrix(), a
 
     const kemOpen = migrate.openCount >= 2 && migrate.steps.some((s) => s.id === 'kem' && !s.done)
     const audits: QuantumAuditRow[] = [
-      auditRow({ id: 'pqc-nist-fips', standardOrDimension: 'NIST FIPS 203/204/205', auditExport: 'isoNistPqcStandardsCatalog', reverseOrInverse: 'neither', on: catalog.computes && catalog.standards.filter((s) => s.id.startsWith('FIPS 20')).length === 3, root: catalog.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Alignment audit — NOT FIPS validation' }),
+      auditRow({ id: 'pqc-nist-fips', standardOrDimension: 'NIST FIPS 203/204/205', auditExport: 'isoNistPqcStandardsCatalog', reverseOrInverse: 'neither', on: catalog.computes && catalogCarriesEveryPqcFips(catalog.standards), root: catalog.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Alignment audit — NOT FIPS validation' }),
       auditRow({ id: 'iso-18033-amd2', standardOrDimension: 'ISO/IEC 18033-2 Amd 2:2026', auditExport: 'isoNistPqcStandardsCatalog', reverseOrInverse: 'neither', on: catalog.computes && catalog.standards.some((s) => s.id.includes('Amd 2:2026')), root: catalog.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'ISO publication status snapshot 2026-07 — NOT ISO certified' }),
       auditRow({ id: 'iso-14888-sig', standardOrDimension: 'ISO/IEC 14888 signatures (PQC uptake)', auditExport: 'isoAlignedHashSignatureTaxonomy', reverseOrInverse: 'neither', on: taxonomy.computes, coverage: 'partial', root: taxonomy.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: '14888-4:2024 stateful HBS covered in taxonomy; ML-DSA/SLH ISO parts still aligning — PARTIAL' }),
       auditRow({ id: 'iso-11770-km', standardOrDimension: 'ISO/IEC 11770 key management (hybrid KEM)', auditExport: 'postQuantumMigrationChecklist', reverseOrInverse: 'neither', on: migrate.computes, coverage: 'partial', root: migrate.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Structural KM checklist only — NOT ISO 11770 conformance' }),
       auditRow({ id: 'iso-19790-modules', standardOrDimension: 'ISO/IEC 19790 crypto modules', auditExport: 'isoNistPqcStandardsCatalog', reverseOrInverse: 'neither', on: catalog.computes && catalog.standards.some((s) => s.id === 'ISO/IEC 19790'), coverage: 'gap', root: catalog.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Catalog names the standard — module evaluation requires accredited lab (unclosable here)' }),
       auditRow({ id: 'iso-hash-sig-taxonomy', standardOrDimension: 'ISO/IEC 10118 · 14888 · FIPS 205', auditExport: 'isoAlignedHashSignatureTaxonomy', reverseOrInverse: 'neither', on: taxonomy.computes, root: taxonomy.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Taxonomy mapping audit — not an evaluated signature module' }),
       auditRow({ id: 'pqc-migration', standardOrDimension: 'NIST IR 8547 migration', auditExport: 'postQuantumMigrationChecklist', reverseOrInverse: 'neither', on: migrate.computes && migrate.steps.some((s) => s.id === 'honesty' && s.done), coverage: kemOpen ? 'partial' : 'covered', root: migrate.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Checklist audit — OPEN KEM/sig items are honest PARTIAL (no Web Crypto PQC yet)' }),
-      auditRow({ id: 'pqc-family-selector', standardOrDimension: 'PQC algorithm families (NIST+ISO)', auditExport: 'pqcAlgorithmFamilySelector', reverseOrInverse: 'neither', on: family.computes && family.families.length === 5 && family.everyParamSourced && family.pkMonotone, coverage: 'covered', root: family.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Standardized FIPS 203/204/205 parameter sets — public-key + ciphertext/signature bytes and NIST categories, monotone-verified. No keygen (Web Crypto lacks PQC; hand-rolled lattice crypto unsafe). Not FIPS validated.' }),
+      auditRow({ id: 'pqc-family-selector', standardOrDimension: 'PQC algorithm families (NIST+ISO)', auditExport: 'pqcAlgorithmFamilySelector', reverseOrInverse: 'neither', on: family.computes && family.families.length === PQC_STANDARD_FAMILIES.length && family.everyParamSourced && family.pkMonotone, coverage: 'covered', root: family.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Standardized FIPS 203/204/205 parameter sets — public-key + ciphertext/signature bytes and NIST categories, monotone-verified. No keygen (Web Crypto lacks PQC; hand-rolled lattice crypto unsafe). Not FIPS validated.' }),
       auditRow({ id: 'shor-break-map', standardOrDimension: 'Shor PKC break map', auditExport: 'shorBreaksWhichPublicKey', reverseOrInverse: 'neither', on: shorMap.computes && shorMap.brokenCount === 4, root: shorMap.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'Educational taxonomy — not live cryptanalysis' }),
       auditRow({ id: 'pqc-necessity', standardOrDimension: 'PQC necessity theorem (Shor→PQC)', auditExport: 'pqcNecessityFromShorCompose', reverseOrInverse: 'both', on: necessity.computes && !necessity.certified, root: necessity.root, route: '/encryption#quantum-standards-audit', browserRunnable: true, browserGap: '', boundary: 'MODELED composition — not Clay progress, not certified' }),
       auditRow({ id: 'forward-pqc-catalog', standardOrDimension: 'Forward — PQC replace catalog (NIST+ISO)', auditExport: 'isoNistPqcStandardsCatalog', reverseOrInverse: 'forward', on: catalog.computes && catalog.count >= (8 * 2), root: catalog.root, route: '/encryption#iso-pqc-catalog', browserRunnable: true, browserGap: '', boundary: 'Forward direction = named PQC migrate targets — MODELED alignment' }),
@@ -3324,7 +3335,7 @@ export function proveLocalEncryptionMagnitudesStrongerThanIsoAllDirections(matri
     { facet: 'composes localEncryptionReverseTimedVsStandards + proveLocalNovel + iso catalog + directional trinity', on: localTimed.computes && localNovel.localSecurityProved && localNovel.overallWireClaimProved === false && localNovel.strongerThanNistPqc === false && catalog.computes && trinity.computes },
     { facet: `composes isoPqcRequirementsGapFill (#23) — certified=${isoGap.certified} isoOfficialStandard=${isoGap.isoOfficialStandard}`, on: isoGap.computes && isoGap.certified === false && isoGap.isoOfficialStandard === false },
     { facet: `isoRequiresPostQuantumSecurity=${isoRequires.isoRequiresPostQuantumSecurity} (no universal mandate)`, on: isoRequires.computes && isoRequires.isoRequiresPostQuantumSecurity === false },
-    { facet: `perDirection rows=${perDirection.length} (3 directions x 3 models)`, on: perDirection.length === 3 * 3 },
+    { facet: `perDirection rows=${perDirection.length} (3 directions x 3 models)`, on: perDirection.length === directions.length * new Set(perDirection.map((row) => row.model)).size },
     { facet: `certified=${certified} isoOfficialStandard=${isoOfficialStandard} fipsValidated=${fipsValidated} productionReverseRefused=${productionReverseRefused}`, on: audit.computes && audit.gapCount + audit.partialCount > 0 && demoMaxBits > 0 && demoMaxBits < PRODUCTION_RSA_BIT_CLASS },
     { facet: `breaksNistPqc=${breaksNistPqc} `, on: localTimed.comparisons.length > 0 && localTimed.comparisons.every((c) => c.demoMaxBits < c.classicalSecurityBits) },
   ]
@@ -3503,7 +3514,7 @@ export function isoRequiresPostQuantumSecurity(matrix: MindMatrix = buildMatrix(
     const publishedIsoPqcAmd =
       catalog.computes && catalog.standards.some((s) => s.id.includes('18033-2:2006/Amd 2:2026'))
     const nistFipsFinal =
-      catalog.computes && catalog.standards.filter((s) => s.id.startsWith('FIPS 20')).length === 3
+      catalog.computes && catalogCarriesEveryPqcFips(catalog.standards)
     const sc27Sd8 =
       catalog.computes && catalog.standards.some((s) => s.id.includes('SC 27 WG 2 SD8'))
     const facets = [
@@ -3627,12 +3638,12 @@ export function isoPqcRequirementsGapFillAllQuantumDirections(matrix: MindMatrix
       { facet: `needs sealed — ${needs.length} · covered=${covered.length} partial=${partial.length} gap=${gaps.length}`, on: needs.length >= (8 * 2) && needs.every((n) => isUuid(n.receipt)) },
       { facet: 'all quantum directions probed (forward · inverse · reverse)', on: allDirectionsProbed && trinity.computes },
       { facet: `audit suite coverage facets present — covered|partial|gap`, on: audit.computes && audit.partialCount >= 0 && audit.gapCount >= 2 },
-      { facet: 'lab gaps named unclosable (19790 · FIPS CMVP · ISO/CC) — not faked closed', on: labGaps.length === 3 && labGaps.every((n) => n.coverage === 'gap') },
+      { facet: 'lab gaps named unclosable (19790 · FIPS CMVP · ISO/CC) — not faked closed', on: (['iso-19790-modules', 'fips-cmvp', 'iso-cc-cert'] as const).every((id) => labGaps.some((n) => n.id === id)) && labGaps.every((n) => n.coverage === 'gap') },
       { facet: `closable needs filled or partial — ${closableFilled} rows`, on: closableFilled >= (8 + 4) },
       { facet: 'local reverse vs standards + local novel security compose', on: localTimed.computes && localNovel.localSecurityProved },
       { facet: '1 Tbit honesty: wire.proved=false', on: oneTbit.computes && !oneTbit.wire.provedAtCallTime },
       { facet: 'certified=false · fipsValidated=false · production/Bitcoin reverse refused', on: !necessity.certified && localTimed.productionRefused && localTimed.bitcoinRefused },
-      { facet: `family demo labels — ${family.families.length} PQC families (no keygen)`, on: family.computes && family.families.length === 5 },
+      { facet: `family demo labels — ${family.families.length} PQC families (no keygen)`, on: family.computes && family.families.length === PQC_STANDARD_FAMILIES.length },
     ].map((entry) => ({ ...entry, receipt: toUuid(`iso-gap-fill:${entry.facet}:${entry.on}`) }))
     const sealed = sealFacets('iso-pqc-requirements-gap-fill-all-quantum-directions', facets)
 
@@ -4073,7 +4084,7 @@ export function polesFormCrossSignaturesForPostQuantumEncryptionIncludingCertifi
       mk.tetraUp.every((v, i) => mk.tetraDown[i]!.every((c, k) => c === -v[k]!))
       && mk.counterRotating
       && fourScales
-    const fourPoles = earth.poles.length === 4
+    const fourPoles = earth.poles.length === mk.scales.length // one pole per merkaba scale — the isomorphism below pairs them by index
     const scaleSpinIsomorphism =
       fourPoles
       && fourScales
@@ -4113,7 +4124,7 @@ export function polesFormCrossSignaturesForPostQuantumEncryptionIncludingCertifi
         receipt: toUuid(`dir-cross:${bearing}:${opposite}:${arm.merged}`) }
     })
     const allDirectionsCross =
-      directionalCrosses.length === 3
+      directionalCrosses.length * 2 === hexBearings.length && directionalCrosses.every((d) => hexBearings.includes(d.opposite))
       && directionalCrosses.every((d) => d.bidirectional && isUuid(d.arm))
       && navCross.computed
       && navCross.dimensionTable.length === 3
@@ -4211,9 +4222,9 @@ export function polesFormCrossSignaturesForPostQuantumEncryptionIncludingCertifi
       { facet: 'N↔S arm forms — bearings 0°·180° · opposite ±y · foldPair bidirectional', on: nsOpposite && nsArm.bidirectional },
       { facet: 'E↔W arm forms — bearings 90°·270° · opposite ±x · foldPair bidirectional', on: ewOpposite && ewArm.bidirectional },
       { facet: `cross signature forms — orthogonal arms foldPair · forward≠reverse · UUID root · measured crossForms=${crossForms}`, on: crossForms },
-      { facet: 'four tip signatures sealed — poles × tipKey under merkaba spin law', on: tipSignatures.length === 4 && tipSignatures.every((t) => t.bidirectional && isUuid(t.tipKey)) && scaleSpinIsomorphism },
+      { facet: 'four tip signatures sealed — poles × tipKey under merkaba spin law', on: tipSignatures.length === earth.poles.length && tipSignatures.every((t) => t.bidirectional && isUuid(t.tipKey)) && scaleSpinIsomorphism },
       { facet: `certificate structures sealed — ${certificateStructures.length} envelopes incl. merkaba-rosetta-bind`, on: certificateStructures.length === (2 * 3) && certificateStructures.every((c) => !c.industryPki && isUuid(c.envelope)) },
-      { facet: 'ISO/NIST PQC catalog present — FIPS 203 KEM + FIPS 204/205 signatures (MODELED maps)', on: pqc.computes && Boolean(nistKemRow) && nistSigRows.length === 2 },
+      { facet: 'ISO/NIST PQC catalog present — FIPS 203 KEM + FIPS 204/205 signatures (MODELED maps)', on: pqc.computes && Boolean(nistKemRow) && nistSigRows.length === pqcFipsFamilies().filter((f) => f.role.startsWith('digital signatures')).length },
       { facet: 'composes directional trinity · beyond-RSA toolkit · max-bits · migration honesty', on: trinity.computes && beyond.computes && maxBits.computes && migrate.computes },
       // THE FIVE NEGATIONS WERE FIVE `false as const` NAMES, SO THIS FACET COULD NOT FAIL. It read as the
       // most guarded line in the fold — five conditions — and was unfalsifiable: nothing about the corpus
@@ -4488,7 +4499,7 @@ export function secp256k1FieldPrimeInvertAndDecode(matrix: MindMatrix = buildMat
       { facet: `construction invert — signed Σ±2^e reconstructs p (${terms.length} terms incl. −1)`, on: constructionInverted && reconstructed === p },
       { facet: `mod-p inverse of sample units {${sampleUnits.join(',')}} — a·a⁻¹≡1 (mod p)`, on: allUnitsInvert && modulusNotAUnit },
       { facet: `decode — subtraction chain 256−32−9−8−7−6−4−1 · compact residue=${SECP256K1_FIELD_PRIME_LOW_RESIDUE}`, on: decodeChain.compactResidue === SECP256K1_FIELD_PRIME_LOW_RESIDUE && decodeChain.negativeExps.join(',') === expectedNegJoin },
-      { facet: `limbs64×4 — little-endian ${limbBits}-bit limbs of p`, on: limbs64.length === 4 && limbs64.reduce((a, b, i) => a + (b << BigInt(i * limbBits)), 0n) === p },
+      { facet: `limbs64×4 — little-endian ${limbBits}-bit limbs of p`, on: limbs64.length * limbBits === bitLength && limbs64.reduce((a, b, i) => a + (b << BigInt(i * limbBits)), 0n) === p },
       { facet: `directional trinity composes — digit mod-9 inverse ≠ mod-p field inverse · measured trinity.computes=${trinity.computes}`, on: trinity.computes && trinity.boundary.includes('NOT ten') },
       { facet: 'ECC facet map — Shor breaks ECC named · Bitcoin/mainnet material REFUSED', on: eccFacet },
       { facet: `honesty — certified=${certified} bitcoinOwnershipClaimed=${bitcoinOwnershipClaimed}`, on: bitcoinRefuse.allowed === false && bitcoinRefuse.reason.includes('secp256k1') && sampleUnits.every((a) => a.toString(2).length < limbBits) },
