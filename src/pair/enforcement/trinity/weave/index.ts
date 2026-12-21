@@ -4,6 +4,7 @@
 // them so the intelligent cross-audit collects every wave in one pass; runWeave is the standalone
 // wrapper that prints and returns an exit code.
 import { CANONICAL_HOST } from '../../../../3/7/index.ts'
+import { EIGHT_FOLD_SCIENCES } from '../../../../8/2/index.ts'
 import { UNFOLDED_CENSUS, sourceAtlasJson, theoremSourcesJson } from '../../gates/computational/index.ts'
 import type { Plugin } from 'vite'
 import { readFileSync, existsSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs'
@@ -474,7 +475,7 @@ const walkFanout = (dir) => {
   if (subs.length > eightFold) overEightFold.push({ dir: relative(root, dir) || 'src', count: subs.length })
   for (const sub of subs) walkFanout(join(dir, sub.name))
 }
-const CANONICAL_SCIENCES = ['earth', 'fire', 'water', 'wind', 'mountain', 'lake', 'thunder', 'heaven'] as const
+const CANONICAL_SCIENCES = EIGHT_FOLD_SCIENCES
 for (const science of CANONICAL_SCIENCES) {
   const scienceDir = join(root, 'src', science)
   if (existsSync(scienceDir)) walkFanout(scienceDir)

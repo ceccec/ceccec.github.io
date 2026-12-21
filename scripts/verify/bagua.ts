@@ -64,11 +64,15 @@ export function parallelBaguaTables(root: string = process.cwd()): string[] {
       const text = readFileSync(p, 'utf8')
       // A literal array carrying three or more trigram names as QUOTED STRINGS in one expression.
       // `use is not mention`: a comment listing the names is prose, so the match requires the
-      // bracket-and-quote syntax of an actual table, not the words themselves.
+      // bracket-and-quote syntax of an actual table, not the words themselves. And a table of
+      // ANOTHER vocabulary is not the bagua: the four classical elements (fire, earth, air, water),
+      // the five phases (wood, fire, earth, metal, water) or a list of folder paths share names with
+      // the eight but are not spelling it, so a table counts only when every string it quotes is a trigram.
       for (const m of text.matchAll(/\[[^\]\n]{0,400}\]/g)) {
         const frag = m[0]
-        const named = EIGHT.filter((t) => frag.includes(`'${t}'`) || frag.includes(`"${t}"`))
-        if (named.length >= 3) { hits.push(p.replace(`${root}/`, '')); break }
+        const quoted = [...frag.matchAll(/'([^'\n]*)'|"([^"\n]*)"/g)].map((q) => q[1] ?? q[2] ?? '')
+        const named = EIGHT.filter((t) => quoted.includes(t))
+        if (named.length >= 3 && quoted.every((q) => EIGHT.includes(q))) { hits.push(p.replace(`${root}/`, '')); break }
       }
     }
   }

@@ -1,6 +1,7 @@
 // Strict gate scans — import · index · vitepress · file-size · snapshot collectors.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, dirname, basename } from 'node:path'
+import { EIGHT_FOLD_SCIENCES } from '../../../../../8/2/index.ts'
 import { ICHING_NUMBERS, abs, ceil, exp, floor, foldPair, isUuid, log, log10, log2, max, memoByRoot, merge, merkleFold, min, round, roundTo, sqrt, toUuid } from '../../../../../0/index.ts'
 import { CRACK_LEDGER, CRACK_LAW_AMENDMENTS, CRACK_RESEARCH_TARGETS, crackLedgerAccounts, algebraicStatementOf, type CrackProvenance, foldVerdict} from '../../../../../3/7/index.ts'
 import { THEOREM_ATOM_SEED, CANDIDATE_THEOREMS } from '../../../../../4/6/index.ts'
@@ -287,7 +288,7 @@ export function quantumCodeSubcategoriesAwaitTheirRoutes(codeFiles: readonly str
   }
   const subcats = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, files]) => ({ name, files }))
   // the trigram folder names are internal double-torus architecture, not user-facing quantum topics
-  const trigrams = new Set(['heaven', 'lake', 'fire', 'thunder', 'wind', 'water', 'mountain', 'earth'])
+  const trigrams = new Set<string>(EIGHT_FOLD_SCIENCES)
   const topics = subcats.filter((s) => !trigrams.has(s.name))
   const computerFiles = counts.get('computer') ?? 0
   // the same tree read a second way (path segments, not the regex): the segment after the first `quantum` folder
@@ -2418,7 +2419,7 @@ export function gravityIsThePullToOneCanonicalFixedPointMovingWithoutMoving(root
 // FIT (the gate closes) and MOVE (it gravitates to its canonical home). This fold reads the two gravity tools; it
 // does not author the plan. Uses the same bāguà list computePathMigration dissolves. [[gravity-is-the-pull]].
 export function theAxiomsAreTheCracksReplaceWithTheoremsAndTheGravityFitsAndMoves(root: string = enforcementScanRoot()) {
-  const BAGUA = new Set(['heaven', 'earth', 'water', 'fire', 'thunder', 'wind', 'mountain', 'lake'])
+  const BAGUA = new Set<string>(EIGHT_FOLD_SCIENCES)
   const literal = scanCrackSurface(root) // hardcoded-value axioms — asserted, not derived
   const path = computePathMigration(root) // metaphor-name axioms — fire & the bāguà folders that compute nothing
   const litCracks = literal.length
@@ -2455,7 +2456,7 @@ const _migrationByRoot = new Map<string, { folders: FolderMigration[]; totalFile
 export function computePathMigration(root: string = enforcementScanRoot()): { folders: FolderMigration[]; totalFiles: number; collisions: readonly string[] } {
   const memo = _migrationByRoot.get(root)
   if (memo) return memo
-  const NON_SCIENTIFIC_TOP = ['heaven', 'earth', 'water', 'fire', 'thunder', 'wind', 'mountain', 'lake']
+  const NON_SCIENTIFIC_TOP = EIGHT_FOLD_SCIENCES
   const srcDir = join(root, 'src')
   const countIndex = (d: string): number => {
     let n = 0
@@ -3368,7 +3369,7 @@ export function theGatesAreRefutableTheoremsThatFailClosedWithAWitness(root: str
 // computes nothing — caught to dissolve; a WORD (pair, quantum, render) already names its meaning.
 export type TopFolderClass = { name: string; kind: 'digit-number' | 'bagua-metaphor' | 'word'; caught: boolean; keep: boolean }
 export function classifyTopFolders(root: string = enforcementScanRoot()): TopFolderClass[] {
-  const BAGUA = new Set(['heaven', 'earth', 'water', 'fire', 'thunder', 'wind', 'mountain', 'lake'])
+  const BAGUA = new Set<string>(EIGHT_FOLD_SCIENCES)
   const tops = readdirSync(join(root, 'src'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
   return tops
     .map((name): TopFolderClass => {

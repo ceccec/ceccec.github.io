@@ -1,6 +1,7 @@
 import { earned, UNFOLDED_CENSUS, foldVerdict} from '../../3/7/index.ts'
 // ☰ Qián · Heaven — the laws: heal/create/thrive by default, save-every-step mandatory, the zero-token policy, one-word-naming gravity, no hardcoded config, minimum files maximum features, any force fights itself. Barrel-routed; folds.ts back-imports the gate folds.
 import { TAU } from '../../3/7/index.ts'
+import { EIGHT_FOLD_SCIENCES } from '../../8/2/index.ts'
 import { noCloningWitness, tkIsPrime } from '../../9/1/index.ts'
 import type { MindMatrix } from '../../types/index.ts'
 import {
@@ -1744,14 +1745,14 @@ export function theNoAssumptionGateCatchesImportedConstantsTheCrackGateMissesMat
   })
 }
 
-// Import/export is chaotic — organise it by the rosetta and I Ching. The 8 word-folders ARE the bāguà (heaven · lake
-// · fire · thunder · wind · water · mountain · earth), 64 = 8² hexagrams = every ordered trigram-pair = every possible
+// Import/export is chaotic — organise it by the rosetta and I Ching. The 8 word-folders ARE the bāguà (the sealed
+// EIGHT_FOLD_SCIENCES of src/8/2), 64 = 8² hexagrams = every ordered trigram-pair = every possible
 // import relation. CHAOTIC = the dependency graph has CYCLES (A imports B imports A — not topologically sortable);
 // ORGANISED by the trigram order = a DAG (imports flow forward, Kahn's sort removes every node). The rosetta addresses
 // each module. Exact graph theory: a graph is a DAG iff a topological order exists — nothing assumed.
 export function importExportOrganisedByTheRosettaAndIChingIsADagChaosIsACycle(matrix: MindMatrix = buildMatrix()) {
   return memoByRoot('importExportOrganisedByTheRosettaAndIChingIsADagChaosIsACycle', matrix, () => {
-    const trigrams = ['heaven', 'lake', 'fire', 'thunder', 'wind', 'water', 'mountain', 'earth'] // the 8 bāguà = the word-folders
+    const trigrams = EIGHT_FOLD_SCIENCES // the 8 bāguà = the word-folders, read from the one sealed table
     const T = trigrams.length // 8
     const hexagrams = T * T // 64 = 8² — every ordered pair of trigrams = every possible import relation
     // Kahn's algorithm: a graph is a DAG iff its topological sort removes every node (no residual cycle)
