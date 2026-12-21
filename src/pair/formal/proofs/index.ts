@@ -1514,7 +1514,36 @@ export function leanLedger(rows: readonly { readonly name: string; readonly file
  *  can tell a corpus it could not read from a corpus with nothing in it (verify:guards, guards.no-filesystem-empty). */
 const LEAN_THEOREMS_ABSENT: readonly LeanTheoremLatex[] & { readonly source: 'absent' } = Object.freeze(Object.assign([] as LeanTheoremLatex[], { source: 'absent' as const }))
 
+/** readLeanTheorems READS THE SAME FILES MANY TIMES IN ONE RUN — agentsJson reached it through a dozen folds, and the
+ * witnesses gate spent 77 of its 97 s here (measured 2026-12-21, CPU profile). The result is a pure function of the
+ * directory's .lean files and the axiom ledger, so it is kept per directory under a key made of every file's name, size
+ * and modification time and the ledger's: any write to any of them is a different key and a fresh read. Each caller
+ * gets its own copy of the array, so none can reorder another's. */
+const LEAN_THEOREMS_READ = new Map<string, { key: string; rows: readonly LeanTheoremLatex[] }>()
+
 function readLeanTheorems(root: string, relDir: string): readonly LeanTheoremLatex[] {
+  const fsKey = typeof process !== 'undefined'
+    ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:fs') }).getBuiltinModule?.('node:fs')
+    : undefined
+  const pathKey = typeof process !== 'undefined'
+    ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:path') }).getBuiltinModule?.('node:path')
+    : undefined
+  if (!fsKey || !pathKey) return LEAN_THEOREMS_ABSENT
+  const dirKey = pathKey.join(root, ...relDir.split('/'))
+  if (!fsKey.existsSync(dirKey)) return LEAN_THEOREMS_ABSENT
+  const stamp = (file: string) => { try { const st = fsKey.statSync(file); return `${st.size}:${st.mtimeMs}` } catch { return 'absent' } }
+  const key = [
+    stamp(`${root.replace(/\/+$/, '')}/${LEAN_AXIOMS_RECORD}`),
+    ...fsKey.readdirSync(dirKey).filter((f: string) => f.endsWith('.lean')).sort().map((f: string) => `${f}=${stamp(pathKey.join(dirKey, f))}`),
+  ].join('|')
+  const held = LEAN_THEOREMS_READ.get(dirKey)
+  if (held?.key === key) return [...held.rows]
+  const rows = readLeanTheoremsFresh(root, relDir)
+  if (rows !== LEAN_THEOREMS_ABSENT) LEAN_THEOREMS_READ.set(dirKey, { key, rows })
+  return rows === LEAN_THEOREMS_ABSENT ? rows : [...rows]
+}
+
+function readLeanTheoremsFresh(root: string, relDir: string): readonly LeanTheoremLatex[] {
   const fs = typeof process !== 'undefined'
     ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:fs') }).getBuiltinModule?.('node:fs')
     : undefined
@@ -1547,11 +1576,17 @@ function readLeanTheorems(root: string, relDir: string): readonly LeanTheoremLat
       const d = /^(?:def|abbrev|structure|inductive)\s+([A-Za-z_\u0370-\u03FF][\w'\u0370-\u03FF]*)/.exec(lines[i] ?? '')
       if (d) definitions.set(d[1]!, lines.slice(i, declarationEnd(i)).join('\n'))
     }
-    const namedIn = (text: string) => [...definitions.keys()].filter((name) => new RegExp(`(^|[^\\w'\\u0370-\\u03FF.])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'\\u0370-\\u03FF])`).test(text))
+    // One pattern per definition name, compiled once per file (the walk below asked for the same names thousands of
+    // times, building a fresh RegExp each time), and each definition's references found once: a definition's text does
+    // not change while its file is read, so neither does the list of names it uses.
+    const namePattern = new Map([...definitions.keys()].map((name) => [name, new RegExp(`(^|[^\\w'\\u0370-\\u03FF.])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'\\u0370-\\u03FF])`)] as const))
+    const namedIn = (text: string) => [...namePattern].filter(([, pattern]) => pattern.test(text)).map(([name]) => name)
+    const usedBy = new Map<string, readonly string[]>()
+    const namedInDefinition = (name: string) => { let hit = usedBy.get(name); if (!hit) { hit = namedIn(definitions.get(name)!); usedBy.set(name, hit) } return hit }
     const definitionsFor = (proposition: string) => {
       const seen = new Set<string>()
       const queue = namedIn(proposition)
-      while (queue.length) { const n = queue.shift()!; if (seen.has(n)) continue; seen.add(n); queue.push(...namedIn(definitions.get(n)!)) }
+      while (queue.length) { const n = queue.shift()!; if (seen.has(n)) continue; seen.add(n); queue.push(...namedInDefinition(n)) }
       return [...definitions.keys()].filter((n) => seen.has(n)).map((name) => ({ name, text: definitions.get(name)! }))
     }
     for (let i = 0; i < lines.length; i += 1) {
