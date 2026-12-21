@@ -23,7 +23,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { ANIMATION_DESIGN, animationScss, type KernelTheoremRecord } from '../../src/quantum/wind/geometry/index.ts'
-import { theMovieCarriesEveryKernelTheoremInOneCycle, theMovieTurnsByTheAnglesTheTheoremsDecide } from '../../src/quantum/index.ts'
+import { theMovieCarriesEveryKernelTheoremInOneCycle, theMovieTurnsByTheAnglesTheTheoremsDecide, theMoviePixelsCarryTheEntanglementOfTheirSuperposition } from '../../src/quantum/index.ts'
 import { ratchet, everyRatchet, decided } from './status.ts'
 import { VORTEX_SEQUENCE } from '../../src/0/index.ts'
 import { theVortexNeverTouchesTheAxisAndReflectionIsTheOnlyBridge } from '../../src/quantum/dynamics/index.ts'
@@ -305,6 +305,10 @@ export function assertMovieMeasuresWhatItShows(): void {
     console.log(decided('movie.orbit-joins-the-axis', joins.length, { evidence: list(joins) }))
     const offAnchor = movieHuesOffTheAnchor()
     console.log(decided('movie.hues-off-the-anchor', offAnchor.length, { evidence: list(offAnchor) }))
+    const pixels = theMoviePixelsCarryTheEntanglementOfTheirSuperposition()
+    for (const f of pixels.facets) console.log(`  ${f.on ? '✓' : '✗'} ${f.facet}`)
+    const dark = pixels.facets.filter((f) => !f.on).map((f) => f.facet)
+    console.log(decided('movie.pixels-ignore-entanglement', dark.length, { evidence: () => dark }))
 
     // THE THEOREM ANIMATIONS DRAW THEIR OWN PROOFS. A theorem with a witness is drawn from the data its proof computes,
     // and that data must still prove the claim; a theorem without one falls back to a title-keyword template (731

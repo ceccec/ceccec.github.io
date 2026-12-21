@@ -9,7 +9,7 @@
 // The render subfolders (the hero's dimensions) are: seed (page→identity), dimensions (the continuous phase), geometry
 // (the trinity of rotation + perspective), fractal (the self-similar arms), flower (the fruit of life),
 // calendars (the coupled-torus clock), architecture (the 9-folder ring), bursts (the tap payload).
-import { GATES, applyGate, cnot, multiplicativeOrder, qubits } from '../0/index.ts'
+import { GATES, applyGate, cnot, multiplicativeOrder, qubits, roundTo, type QuantumState } from '../0/index.ts'
 import { phase } from '../6/4/index.ts'
 import { dims, dimWalk } from './mountain/dimensions/index.ts'
 import { vortexStrokeKinds, twoBySevenPoints, theTenComplementFixesExactlyFive, pisanoWheelOnTheNine } from '../mountain/vortex/index.ts'
@@ -112,7 +112,53 @@ export function seedOf(text: string): number {
 }
 
 export function hueOf(seed: number): number {
-  return ((seed >>> 0) * GOLDEN_ANGLE) % 360
+  return quantumScaleHue(seed >>> 0) // the A432 anchor turned by the golden step — never a hue off the anchor
+}
+
+/** THE ENTANGLEMENT OF THE SUPERPOSITION A STREAM'S ADDRESS ENCODES. The first eight hex digits of the address are
+ *  four complex amplitudes (re, im per nibble, centred so none is zero), normalised: a two-qubit pure state. Its
+ *  concurrence (src/9/1) is 0 for a product state and 1 for a Bell pair. The movie lights every pixel of a stream by
+ *  it, so a separable stream paints at half strength and a maximally entangled one at full. A MODEL: an address holds
+ *  no physical qubit pair; the concurrence of the state it encodes is computed exactly. */
+const ADDRESS_ENTANGLEMENT = new Map<string, number>()
+export function addressSuperposition(uuid: string): QuantumState {
+  const hex = uuid.replace(/-/g, '')
+  const amp = (k: number) => Number.parseInt(hex[k] ?? '0', 16) - 15 / 2
+  const re = [0, 2, 4, 6].map(amp)
+  const im = [1, 3, 5, 7].map(amp)
+  const norm = sqrt(re.reduce((sum, x, i) => sum + x * x + im[i]! * im[i]!, 0))
+  return { n: 2, re: re.map((x) => x / norm), im: im.map((x) => x / norm) }
+}
+export function addressEntanglement(uuid: string): number {
+  const held = ADDRESS_ENTANGLEMENT.get(uuid)
+  if (held !== undefined) return held
+  const c = min(1, concurrence(addressSuperposition(uuid)))
+  ADDRESS_ENTANGLEMENT.set(uuid, c)
+  return c
+}
+/** A pixel's strength under its superposition's entanglement: half when separable, whole when a Bell pair. */
+export function entangledAlpha(alpha: number, uuid: string | undefined): number {
+  return uuid ? alpha * ((1 / 2) + addressEntanglement(uuid) / 2) : alpha
+}
+
+/** THE MOVIE'S PIXELS CARRY THE ENTANGLEMENT OF THEIR SUPERPOSITION — held by facets that can come out false: the
+ *  measure separates a product state from a Bell pair, the movie's own streams do not all share one value (a constant
+ *  would be decoration), and every pixel's strength is (1 + C)/2 of its paint. */
+export function theMoviePixelsCarryTheEntanglementOfTheirSuperposition(path = '/') {
+  const product = concurrence({ n: 2, re: [1, 0, 0, 0], im: [0, 0, 0, 0] })
+  const bell = concurrence({ n: 2, re: [1 / sqrt(2), 0, 0, 1 / sqrt(2)], im: [0, 0, 0, 0] })
+  const streams = plasmaMovieStreams(path).streams
+  const values = streams.map((stream) => addressEntanglement(stream.uuid))
+  const lowest = min(...values)
+  const highest = max(...values)
+  const inRange = values.every((c) => c >= 0 && c <= 1)
+  const pixelLaw = streams.every((stream, i) => abs(entangledAlpha(1, stream.uuid) - (1 + values[i]!) / 2) < 1e-12)
+  const facets = [
+    { facet: `the measure separates: concurrence is ${roundTo(product, 6)} on |00⟩ and ${roundTo(bell, 6)} on the Bell pair (|00⟩ + |11⟩)/√2`, on: abs(product) < 1e-12 && abs(bell - 1) < 1e-12 },
+    { facet: `the ${streams.length} streams of ${path} encode superpositions with concurrence from ${roundTo(lowest, 4)} to ${roundTo(highest, 4)}, every one in [0, 1], not one shared value`, on: streams.length > 1 && inRange && highest - lowest > 0 },
+    { facet: `every pixel of every stream paints at (1 + C)/2 of its strength — half when separable, whole when a Bell pair`, on: streams.length > 0 && pixelLaw },
+  ]
+  return { computes: facets.every((entry) => entry.on), streams: streams.length, lowest, highest, facets }
 }
 
 export function armsOf(seed: number): number {
@@ -356,13 +402,13 @@ function drawPlasmaRays(
   ctx.globalCompositeOperation = palette.dark ? 'lighter' : 'source-over'
   for (let r = 0; r < rayCount; r += 1) {
     const stream = streams[r % max(1, streams.length)]
-    const hue = stream?.hue ?? (hueShift + r * GOLDEN_ANGLE_RAD) % MOVIE_ANGLES.turn
+    const hue = stream?.hue ?? quantumScaleHue(r, (A432_HUE + hueShift) % MOVIE_ANGLES.turn)
     // Life (forward) arm seats on the lattice cell lifeAngleRad (entangledWiringOf's field), NOT r/rayCount×τ
     // index; golden-angle spin + time drift are ADDED on top so the visual character is unchanged.
     const angle = lifeRayBaseAngle(r) + p * GOLDEN_ANGLE_RAD + t * ANIMATION_DESIGN.drawPlasmaRays.angle
     const len = voidR * (ANIMATION_DESIGN.drawPlasmaRays.len + ANIMATION_DESIGN.drawPlasmaRays.len2 * ((1 / 2) + (1 / 2) * sin(t * ANIMATION_DESIGN.drawPlasmaRays.sinArg0Part + r * ANIMATION_DESIGN.drawPlasmaRays.sinArg0Part2)))
     const pulse = ANIMATION_DESIGN.drawPlasmaRays.pulse + ANIMATION_DESIGN.drawPlasmaRays.pulse2 * sin(t * ANIMATION_DESIGN.drawPlasmaRays.sinArg0Part3 + r * PHI ** -2)
-    const alpha = palette.canvas.streamAlpha(ANIMATION_DESIGN.drawPlasmaRays.streamAlphaArg0, true, pulse)
+    const alpha = entangledAlpha(palette.canvas.streamAlpha(ANIMATION_DESIGN.drawPlasmaRays.streamAlphaArg0, true, pulse), stream?.uuid)
     ctx.strokeStyle = palette.canvas.streamFill(hue, alpha, true)
     ctx.lineWidth = ANIMATION_DESIGN.drawPlasmaRays.lineWidth + (r % PLASMA_TIERS[0]) * ANIMATION_DESIGN.drawPlasmaRays.lineWidth2
     ctx.shadowColor = palette.canvas.streamGlow(hue, alpha)
@@ -516,9 +562,10 @@ function drawPlasmaBall(
       const alpha =
         palette.canvas.streamAlpha((1 / 2) + (1 / 2) * wave, true, 1) * (ANIMATION_DESIGN.drawPlasmaBall.alpha + ANIMATION_DESIGN.drawPlasmaBall.alpha2 * ((1 / 2) + (1 / 2) * wave))
       ctx.font = `${max(ANIMATION_DESIGN.drawPlasmaBall.maxArg0, round(voidR * (ANIMATION_DESIGN.drawPlasmaBall.roundArg0Part - layer * ANIMATION_DESIGN.drawPlasmaBall.roundArg0Part2)))}px "SF Mono", "Cascadia Code", "Fira Code", monospace`
-      ctx.shadowColor = palette.canvas.ballGlyphGlow(stream.hue, alpha)
+      const lit = entangledAlpha(alpha, stream.uuid)
+      ctx.shadowColor = palette.canvas.ballGlyphGlow(stream.hue, lit)
       ctx.shadowBlur = ANIMATION_DESIGN.drawPlasmaBall.shadowBlur + layer * 2
-      ctx.fillStyle = palette.canvas.ballGlyph(stream.hue, alpha, layer)
+      ctx.fillStyle = palette.canvas.ballGlyph(stream.hue, lit, layer)
       ctx.fillText(nibble, px, py)
     }
   }
@@ -564,7 +611,7 @@ function drawWiredUuidStreams(
       const streamHue = wired?.hue ?? quantumScaleHue(s + charIdx + trail, scene.palette.waveHue)
       const nearVoid = r < voidR * ANIMATION_DESIGN.drawWiredUuidStreams.nearVoid
       const trailFade = 1 - trail / trailLen
-      const alpha = scene.palette.canvas.streamAlpha(inbound, nearVoid, trailFade)
+      const alpha = entangledAlpha(scene.palette.canvas.streamAlpha(inbound, nearVoid, trailFade), wired?.uuid)
       const fontSize = max(ANIMATION_DESIGN.drawWiredUuidStreams.maxArg02, round(size * (ANIMATION_DESIGN.drawWiredUuidStreams.roundArg0Part + ANIMATION_DESIGN.drawWiredUuidStreams.roundArg0Part2 * inbound)))
       const glow = nearVoid && trail === 0 ? ANIMATION_DESIGN.drawWiredUuidStreams.glow + inbound * ANIMATION_DESIGN.drawWiredUuidStreams.glow2 : trail === 0 ? ANIMATION_DESIGN.drawWiredUuidStreams.glow3 : 0
       ctx.font = `${fontSize}px "SF Mono", "Cascadia Code", "Fira Code", monospace`
@@ -9642,7 +9689,7 @@ export function quantumResearchDisplayInfo(domainId: string): QuantumResearchDis
  * - P vs NP: σ(problem)=verify(solution), fixed point → verifier=solver
  */
 
-import { tkIsPrime } from '../9/1/index.ts' // one-math gate: the prime predicate is homed in src/9/1
+import { concurrence, tkIsPrime } from '../9/1/index.ts' // one-math gate: the prime predicate is homed in src/9/1
 
 export type FixedPoint = {
   value: string
