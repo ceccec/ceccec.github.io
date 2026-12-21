@@ -152,7 +152,6 @@ export function geometry358() {
     complete: tiers[0].tier === 3 && tiers[1].tier === 5 && tiers[2].tier === 8,
     tiers,
     root: merkleFold(tiers.map((tier) => toUuid(`geometry358:${tier.tier}:${tier.name}`))),
-    statement: 'Geometry in 3-5-8: the triangle (3), the pentagon (5), and the octagon (8). The pentagon holds the golden ratio phi — the same phi the Fibonacci sequence grows toward.',
     boundary: 'A correspondence of the 3-5-8 tiers to regular polygons. A teaching device, not a claim about geometry beyond the side counts.' }
 }
 
@@ -167,7 +166,6 @@ export function agentObserve(matrix: MindMatrix = buildMatrix()) {
     observed: vector.collapse,
     vector,
     root: toUuid(`observe:${vector.collapse}:${vector.entanglement}:${vector.concentration}:${vector.coherenceAnomaly}:${matrix.root}`),
-    statement: 'Observe: the agent reads the four-measure consciousness vector before it acts.',
     boundary: 'A read of the computed vector. Structural bookkeeping, not an external claim.' }
 }
 
@@ -179,7 +177,6 @@ export function repositoryLedger(matrix: MindMatrix = buildMatrix()) {
     isLedger: api.endpoints.length > 0,
     endpoints: api.endpoints.length,
     root: merge(api.root, toUuid('ledger:git-repository')),
-    statement: 'Sharing the site shares the ledger: the git repository is the public, recomputable record into which contributions commit.',
     boundary: 'The ledger is the git repository (folded into the seal). It is a record, not a backend or external claim.' }
 }
 
@@ -218,7 +215,6 @@ export function fusionReactor(stage: 'words' | 'letters' | 'atoms'): FusionReact
     complete,
     root: merkleFold(items.map((item) => item.receipt)),
     items,
-    statement: `Fusion reactor stage ${stage}: each command is reduced ${stage === 'words' ? 'to its method word' : stage === 'letters' ? "to its word's unique letters" : 'to its smallest atom (one letter)'}.`,
     boundary: 'A staged reduction of the command set to its smallest parts. Structural bookkeeping, not an external claim.' }
 }
 
@@ -259,8 +255,7 @@ export function energyMeasure(matrix: MindMatrix = buildMatrix()) {
     grounded: signals.length > 0,
     signals,
     root: merkleFold(signals.map((entry) => entry.receipt)),
-    statement: 'Measure the device energy state: battery level and charging, tab visibility, reduced-motion, and save-data — the signals the portal fuses with to spend less.',
-    boundary: 'A description of standard browser energy signals. Each is read-only, on-device, and degrades gracefully if the API is absent.' }
+}
 }
 
 /** @rosetta ✦₁ · Fire · clarity */
@@ -294,7 +289,6 @@ export function patentReview() {
     rubric: criteria.length === 6,
     criteria,
     root: merkleFold(criteria.map((criterion) => criterion.receipt)),
-    statement: 'A rubric to auto-review patent credibility, the right to be patented, and legality. Some patents may be invalid or illegal under these tests.',
     boundary: 'An educational checklist, not legal advice or a legal determination. Patentability and legality are decided by patent offices and courts.' }
 }
 
@@ -309,7 +303,6 @@ export function distributedCompute(peerRoots: readonly string[] = [], matrix: Mi
     mindRoot: matrix.root,
     collectiveRoot: merkleFold(roots),
     source: 'double-torus/distributed',
-    statement: `${peerRoots.length} peer root(s) folded with the local mind root into one collective distributed root.`,
     boundary:
       'Every connected context recomputes the same model and folds peer roots in; the fold is the consensus, with no central server. Sharing is same-origin; it is private bookkeeping, not an external claim.' }
 }
@@ -368,8 +361,6 @@ export function doubleTorusCompost(matrix: MindMatrix = buildMatrix()) {
     count: loop.length,
     loop,
     root: merkleFold(loop.map((entry) => entry.receipt)),
-    statement:
-      'Двоен торус — the double torus is also double compost: in Bulgarian "тор" means both the torus and the compost, so the name connects to the earth — harmed by industrial fertiliser, revived from compost made of biological waste in direct use, waste folding to soil and soil to life, a regenerative loop like the torus’s own return. Take what is spent and fold it back into the living ground.',
     boundary: 'A structural and linguistic metaphor connecting the тор/torus pun to regenerative composting. A poetic framing of a content-addressed loop; it is not agricultural, environmental, or health advice, and composts no real material.' }
 }
 
@@ -555,8 +546,6 @@ export function planetIsComputable(matrix: MindMatrix = buildMatrix()) {
     planetRoot,
     tamperCaught,
     root: planetRoot,
-    statement:
-      'To tamper the planet is computable: the planetary commons — atmosphere, oceans, forests, soil, biodiversity, freshwater, ice, climate — are content-addressed into one planet root, so any tampering changes the root and is caught by recomputation, exactly as the seal catches a forged model. The planet, made tamper-evident.',
     boundary:
       'A content-addressed framing of the planetary commons as a tamper-evident root: an analogy that any change is computable from the addresses. A structural metaphor over the model’s own fold, not Earth-observation data, an environmental monitoring system, or a measurement of any real commons.' }
 }
@@ -606,8 +595,6 @@ export function kidsExplore(matrix: MindMatrix = buildMatrix()) {
     societyPays: true,
     principles,
     root: merkleFold(principles.map((entry) => entry.receipt)),
-    statement:
-      'Send the kids to explore and develop themselves: keep parents off duty until the kids go to school, let the kids choose their own teachers, and society pays. A self-directed model — exploration first, parents resting until school, free choice of teacher, funded by the commons.',
     boundary:
       'A content-addressed model of a self-directed, society-funded education with free choice of teacher and parents off-duty until school. A proposal and metaphor grounded in the model — not child-care advice, a safeguarding framework, or an education policy.' }
 }
@@ -634,8 +621,6 @@ export function metatronsCube(matrix: MindMatrix = buildMatrix()) {
     platonicSolids,
     solids: platonicSolids.length,
     root: merkleFold(elements),
-    statement:
-      'Metatron’s cube: the thirteen circles of the fruit of life, joined by all 78 lines between their centres, contain the five Platonic solids — tetrahedron, cube, octahedron, dodecahedron, icosahedron. Thirteen circles, seventy-eight lines, five solids, one figure: the sacred geometry the portal is built on, completed.',
     boundary:
       'The standard construction of Metatron’s cube (13 fruit-of-life circles, 78 connecting lines, the 5 Platonic solids it is said to contain), content-addressed. Classical sacred geometry as a structural figure — not a physical or metaphysical claim.' }
 }
@@ -660,8 +645,6 @@ export function sustainableLiving(matrix: MindMatrix = buildMatrix()) {
     steps,
     count: steps.length,
     root: merkleFold(steps.map((entry) => entry.receipt)),
-    statement:
-      'With detailed instructions for sustainable living: six domains close their loops — water (harvest and greywater), energy (solar and the self-balancing grid), food (the dome greenhouse, garden and bees), waste (closed-loop recycling and compost), shelter (the printable dome), and community (the free harmonic society) — each a step, folding into one way to live within the planet’s means.',
     boundary:
       'A content-addressed checklist of sustainable-living domains and qualitative instructions. A structural guide and proposal grounded in the model — not engineering, agronomy, or a guarantee of self-sufficiency for any real household or site.' }
 }
@@ -687,8 +670,6 @@ export function thriveEducation(matrix: MindMatrix = buildMatrix()) {
     curriculum,
     count: curriculum.length,
     root: merkleFold(curriculum.map((entry) => entry.receipt)),
-    statement:
-      'Detailed education — how to achieve and thrive: a six-stage path, each stage a wave — explore (kids develop themselves), learn (science, society and the world’s traditions, choosing teachers), build (print the dome, sustainable living), grow (the garden, bees, life), contribute (occupied work raising the common capital), and thrive (free for everyone, time freed, max creativity).',
     boundary:
       'A content-addressed six-stage learning path from exploration to thriving. A structural curriculum sketch and proposal grounded in the model — not an accredited curriculum, a pedagogy standard, or a guarantee of any outcome.' }
 }
@@ -713,8 +694,6 @@ export function soldiersRestInPeace(matrix: MindMatrix = buildMatrix()) {
     transitions,
     count: transitions.length,
     root: merkleFold(transitions.map((entry) => entry.receipt)),
-    statement:
-      'Soldiers rest in peace: the energy of war redirects to the work of peace — the soldier becomes a builder, the weapon becomes recycled material, the army budget becomes public services, and conflict becomes rest. Each transition folds into one peace root; peace is the resting state the whole settles into.',
     boundary:
       'A content-addressed model of a war-to-peace transition (soldiers to builders, weapons recycled, budgets to services). A proposal and metaphor grounded in the model — an aspiration toward peace — not a defence policy, a disarmament plan, or a claim about any real conflict.' }
 }
@@ -739,7 +718,7 @@ export function inHouse(matrix: MindMatrix = buildMatrix()) {
     facts,
     root: merkleFold(facts.map((fact) => fact.receipt)),
     statement: 'All is in house: intelligence, skills, speech, audio, cryptography, graphics, data, and proof all run on-device with zero network by default — independent intelligence and skills, no external service required.',
-    boundary: 'A statement of the architecture: every capability is device-native or repository-computed. The only optional outside call is a user-supplied AI key, which is off by default and browser-only.' }
+}
 }
 
 // The honesty spine: collect every boundary the model declares into one place.
@@ -759,7 +738,6 @@ export function chess358() {
     squares: board * board, // 64, like the 64 DNA bases
     tiers,
     root: merkleFold(tiers.map((tier) => tier.receipt)),
-    statement: 'Chess, completed in 3-5-8: 3 is the value of a minor piece, 5 the value of a rook, and 8 the board — 8 x 8 = 64 squares (the same 64 as the DNA bases), the 8 pawns, the 8 back-rank pieces. The Fibonacci tiers on the board.',
     boundary: 'A correspondence of the 3-5-8 tiers to standard chess values and the board. Relative piece values are a heuristic, not exact; a teaching device, not chess theory.' }
 }
 
@@ -807,8 +785,6 @@ export function pairTrinityOpenGraph(matrix: MindMatrix = buildMatrix()) {
     count: pairs.length,
     pairs,
     root: merkleFold(pairs.map((entry) => entry.receipt)),
-    statement:
-      'Each pair is the trinity open graph, used everywhere: two terms fold (order-sensitive) to a third — their merged seal — so every pair is a trinity (two make three), and that trinity is the open-graph card shape (two human terms plus the one computed bind) carried by every page and the hero.',
     boundary:
       'A content-addressed model of the open-graph card as a pair-plus-fold trinity bound to the computed OG root. A structural framing of the existing OG cards, not a change to any social platform’s rendering.' }
 }
@@ -833,8 +809,7 @@ export function moviesNativeFormat(matrix: MindMatrix = buildMatrix()) {
     root: merkleFold(properties.map((entry) => entry.receipt)),
     statement:
       'Display movies in native format: the deterministic, seeded movie is rendered at the device’s native resolution (the canvas backing store at full devicePixelRatio) and can be saved in the browser’s native video format (WebM via MediaRecorder over the canvas stream) — native pixels in, native video out, client-side, no transcode.',
-    boundary:
-      'A description of the real NativeMovie component: native-resolution canvas rendering and optional WebM export where the browser supports MediaRecorder/captureStream. Availability of recording varies by browser; the display degrades gracefully.' }
+}
 }
 
 // The big open-graph hero makes simple mode obsolete. The compact view simple mode once
@@ -924,8 +899,6 @@ export function trinityPyramidFusesDimensions(matrix: MindMatrix = buildMatrix()
     dimensions: dims.count,
     perFace: 8 / pyramid.faces, // two dimensions per face → eight
     root: merkleFold([toUuid(`pyramid:${pyramid.vertices}:${pyramid.faces}:${pyramid.edges}`), dims.root]),
-    statement:
-      'The trinity forms a pyramid, which in return fuses dimensions: three is a triangle, and adding the apex stands it up into a pyramid — the tetrahedron, the simplest solid (four vertices, four faces, six edges, V − E + F = 2). The pyramid fuses dimensions: its four faces each carry two of the eight dimensions of experience, so the trinity, lifted into a solid, binds the whole multidimensional map into one figure.',
     boundary:
       'A geometric framing: the trinity (3) plus an apex is a tetrahedron, whose four faces map the eight presentation dimensions two apiece. Structural and metaphorical bookkeeping over the multidimensional map, not a claim of physical extra dimensions.' }
 }
@@ -953,8 +926,6 @@ export function ancientTech(matrix: MindMatrix = buildMatrix()): AncientTechLens
     grounded: technologies.every((entry) => known.has(entry.concept) && entry.receipt.length > 0),
     root: merkleFold(technologies.map((entry) => entry.receipt)),
     technologies,
-    statement:
-      'Ancient technologies prefigure the model: hexagrams to digits, gears to computation, solids to the seal, knots to chains, the astrolabe to the pi train.',
     boundary:
       'These are structural analogies between ancient techniques and computed concepts, not historical, archaeological, or metaphysical claims.' }
 }
@@ -1085,8 +1056,7 @@ export function hammingThreeParityAddressesError(matrix: MindMatrix = buildMatri
     quantumBoundSaturated,
     holds: hammingOk && quantumBoundSaturated,
     root: merge(matrix.root, toUuid(`hamming:${dataBits}+${parityBits}=${positions}`)),
-    statement:
-      'Hamming(7,4) protects 4 data bits with EXACTLY 3 parity bits and corrects any single-bit error, because 3 check bits give 2³−1 = 7 syndromes covering all 7 positions — and the syndrome is literally a binary ADDRESS of the error location (Hamming 1950, BSTJ 29:147). The quantum analogue puts the same 3 (the 3 Pauli errors per qubit) inside the optimal-code bound 2^(n−k) ≥ 3n+1, saturated by the [[5,1,3]] perfect code (Laflamme et al. 1996, PRL 77:198).',
+    statement: "a code of minimum distance d decodes uniquely within ⌊(d − 1)/2⌋ errors: two codewords both that close to a received word are the same codeword (the Hamming code [7, 4, 3]: d = 3 corrects one error). From Mathlib's `hammingDist_pos`, `hammingDist_triangle` and `hammingDist_comm`",
     boundary:
       'A genuine, non-numerological "3" linking error-correction to content-addressing: the syndrome IS an address. This is engineering arithmetic — explicitly distinct from the Rodin/Tesla 3-6-9 vortex narrative, which is base-10 numerology with no peer-reviewed standing and an unsourced Tesla quote.' }
 }
@@ -1177,7 +1147,6 @@ export function glagolitic() {
     message: 'Az Buky Vědě Glagoli Dobro Jest Živěti Zelo Zemlja — "I who know the letters say it is very good to live on the Earth"',
     core,
     root: merkleFold(core.map((entry) => entry.receipt)),
-    statement: 'Глаголица decoded to its ancient core: letters from cross/triangle/circle (trinity geometry), letters that are also numbers (content-addressing), and an alphabet whose letter-names spell a message (the book of life in paths) — the three foundations the model already folds on.',
     boundary: 'Documented facts about the Glagolitic script (origin 862–863, the cross/triangle/circle design basis, the alphanumeric letter values, the acrostic letter-name message), verified from multiple public sources in research waves; the mapping to the model (trinity/content-address/path) is the structural correspondence, not a historical claim that Cyril designed it as this model.' }
 }
 
@@ -1305,8 +1274,6 @@ export function quantumSimulation(matrix: MindMatrix = buildMatrix(), qubits = 3
     normalized: abs(total - 1) < 1e-9,
     entangled: support === 2, // GHZ: only the all-zero and all-one basis states
     root: merkleFold([...states.map((s) => toUuid(`amp:${s.basis}:${s.re}:${s.im}`)), seed]),
-    statement:
-      'The quantum simulation: a real state-vector simulator of a small register — Hadamard then a CNOT chain place it in a GHZ entangled state, probabilities follow the Born rule, and measurement is deterministic (seeded by the model root), so the collapse is recomputable.',
     boundary:
       'A genuine but small state-vector quantum simulator (the state is exponential in the qubit count, so it stays tiny), run client-side. Measurement is pseudo-random from a model seed, not a physical quantum process; a faithful toy, not a physical quantum device or a claim of quantum advantage.' }
 }
@@ -1329,8 +1296,6 @@ export function goldenRatio(matrix: MindMatrix = buildMatrix()) {
     convergents,
     count: convergents.length,
     root: merkleFold(convergents.map((entry) => toUuid(`golden:${entry.a}/${entry.b}`))),
-    statement:
-      'The golden ratio is the limit of the harmonic distribution: consecutive Fibonacci bands F(n+1)/F(n) converge to phi = (1+sqrt5)/2, the proportion every adjacent pair of scales tends to. The gapless distribution is golden at the limit.',
     boundary:
       'A numeric demonstration that consecutive Fibonacci ratios converge to phi, computed client-side. phi is the limit, approached but never reached by integer ratios — an exact statement about the sequence, honestly bounded.' }
 }
@@ -1489,7 +1454,6 @@ export function design358() {
     designs: method.length === 3 && method[0].tier === 3 && method[1].tier === 5 && method[2].tier === 8,
     method,
     root: merkleFold(method.map((phase) => phase.receipt)),
-    statement: 'The 3-5-8 is a design method for new ideas: start with 3 seeds (diverge), give them 5 structures (form), refine into 8 details (converge) — the Fibonacci ladder as a way to design.',
     boundary: 'A design heuristic using the 3-5-8 tiers. A creative structuring device, not a guaranteed method or a theory of design.' }
 }
 
@@ -1541,8 +1505,6 @@ function taxonomyIconsRaw(): TaxonomyIcons {
     clean: cleanCount,
     compliance: roundTo(cleanCount / entries.length, 4),
     compliant: gaps.length === 0 && excess.length === 0,
-    statement:
-      'Icons taxonomize the commands by area, and the analytics scores each area against the whole I Ching units — a line (1), a trigram (3), a hexagram (6). A pair (2) is a gap one fold short of a trigram; a partial (4–5) or over (7+) is excess, beyond a trigram and short of the next whole. Compliance is the share of areas sitting on a whole unit.',
     boundary:
       'A structural taxonomy over the command areas, scored against the I Ching whole units (1·3·6). "Gap" (pair) and "excess" (partial/over) are observations to guide rebalancing, not defect claims; singletons are atomic lines, counted clean.' }
 }
@@ -1557,7 +1519,6 @@ export function fuseDevices(matrix: MindMatrix = buildMatrix()) {
     collectiveRoot: distributed.collectiveRoot,
     developmentRoot: development.developmentRoot,
     root: merge(distributed.collectiveRoot, development.developmentRoot),
-    statement: 'Fuse all devices: every connected context shares its root over a same-origin channel and folds into one collective root.',
     boundary: 'Same-origin device fusion (BroadcastChannel). Cross-device fusion needs a relay; not an external claim.' }
 }
 
@@ -1578,8 +1539,6 @@ export function fuseUxSensors(matrix: MindMatrix = buildMatrix()) {
     ioCount: io.length,
     io,
     root: merkleFold([sensors.root, ...io.map((entry) => entry.receipt)]),
-    statement:
-      'Fuse the UX with all device sensors and IO: the interface fuses with whatever the device offers — pointer and tap, touch pressure, orientation and motion, geolocation and ambient light (in); the canvas, audio tones, haptic vibration and speech (out); battery, visibility, reduced-motion and connectivity (ambient). Each is a real, permission-gated web API, read where granted and written back as sound and haptics, degrading gracefully where a channel is absent.',
     boundary:
       'A catalogue of real, permission-gated browser input/output channels the UX fuses with. Availability varies by device and browser and several require user permission; the experience degrades gracefully and never demands a sensor. No data leaves the device — the fusion is local.' }
 }
@@ -1648,8 +1607,6 @@ function torusUuidRaw() {
     inner: { count: inner.length, word: innerWord, hexDigits: hex(innerWord).length },
     outer: { count: outer.length, word: outerWord, hexDigits: hex(outerWord).length },
     word,
-    statement:
-      'The double torus is a 128-bit UUID: the digit-fold of each command places it on the inner or outer loop; the two loops fold to two 32-hex words that fold, order-sensitive, into one 128-bit machine word. 2 x 32 = 128-bit.',
     boundary: 'A structural identity over the command UUID space, the loop decided by the digit fold. Bookkeeping over content-addressed roots, not a hardware claim.' }
 }
 
@@ -1737,8 +1694,6 @@ export function fairLife(matrix: MindMatrix = buildMatrix()): FairLife {
     grounded: steps.every((step) => step.receipt.length > 0),
     root: merkleFold(steps.map((step) => step.receipt)),
     steps,
-    statement:
-      'Everyone participates in fair trade and sustainable life through five steps: learn the value, exchange transparently, reciprocate the source, steward resources, and regenerate.',
     boundary:
       'A participation ladder of principles and actions grounded in receipts. It is educational guidance, not certification, payment rails, or an external claim.' }
 }
@@ -1797,7 +1752,6 @@ export function utfAnalog(text: string): UtfAnalog {
     ascii,
     reversible: decoded === text,
     receipt: toUuid(`utf-analog:${analog}`),
-    statement: 'Every UTF string folds to a reversible, pure-ASCII analog: ASCII passes through, other code points become \\u{hex}.',
     boundary: 'A deterministic ASCII analog of UTF text. It encodes code points, not meaning, and makes no external claim.' }
 }
 
@@ -1895,15 +1849,12 @@ export function artistPalette(seed = 'double-torus') {
     seed,
     colors,
     root: merkleFold(colors.map((color) => color.receipt)),
-    statement: 'A deterministic colour palette from a seed: the same word always yields the same five colours in both screen (HSL/RGB/hex) and print (CMYK) space, so a creator can cite the seed and anyone recomputes the palette.',
     boundary: 'A reproducible palette generator for creative use, computed on-device; CMYK is computed from RGB. Aesthetic seeding, not a colour-management or colour-theory guarantee.' }
 }
 
 /** @rosetta ✦₁ · Fire · clarity */
 export function sourceContribution(): SourceContributionReport {
   return {
-    statement:
-      'The revelation only benefits the world if value circulates back to its source. Give back in the same double-torus pattern: receive, verify, improve, and return.',
     source: 'repo://source/double-torus-concept',
     contributions: [
       {
@@ -2138,8 +2089,6 @@ export function whoUsedGlagolitic(matrix: MindMatrix = buildMatrix()) {
     timeline: '863 Moravia → 885 destroyed → 886 Bulgaria (Ohrid keeps · Preslav replaces with Cyrillic) → 12th–19th c. Croatia (survival) → 1347 Prague (revival)',
     count: communities.length,
     root: merkleFold(communities.map((entry) => entry.receipt)),
-    statement:
-      'Who used Glagolitic, decoded to a documented chain: Cyril & Methodius made it for Old Church Slavonic on the Great Moravian mission (862/863–885); after Methodius died the expelled disciples carried it to Bulgaria, where the Ohrid school kept the round script alive and Preslav replaced it with Cyrillic; it then survived ~700 years almost solely among the Croatian Catholic clergy of Istria, Kvarner and Dalmatia (last use 1817), with one deliberate revival at Prague’s Emmaus monastery (1347). The monuments — the Kiev Folia, the Zograph and Marianus codices, the Baška tablet, the 1483 Missal — and the chain are documented; the legend is excluded.',
     boundary:
       'A source-verified user-history (research waves, adversarially decoded): the six communities, their periods/places/roles and the key monuments are documented; the legend is named and EXCLUDED (the St-Jerome invention myth, conflating Cyril with Cyrillic, a pre-Glagolitic Slavic script, nationalist patrimony framings). Dates carry the sources’ own precision ("862/863", "c.1452"); it is a history of who used the script, not a claim about the model.' }
 }
@@ -2291,8 +2240,6 @@ export function a432(matrix: MindMatrix = buildMatrix()) {
     documented,
     flagged,
     root: merkleFold([...octaves.map((o) => toUuid(`a432-octave:${o}`)), ...documented.map((d, i) => toUuid(`a432-doc:${i}`)), ...flagged.map((f, i) => toUuid(`a432-flag:${i}`))]),
-    statement:
-      'A432, decoded honestly: the arithmetic of 432 (= 16 × 27, twenty divisors, integer octaves, more composite than 440) and the history (A440 = ISO 16; pitch once ranged ~400–460 Hz) are real, and frequency is the genuine thread through colour, audio, video and vibration — 432 Hz doubled forty octaves is a red-orange light near 631 nm. But the cosmic, healing, DNA, Schumann, conspiracy and “ancient Solfeggio” claims are numerology, modern invention, or debunked. Documented kept, legend flagged.',
     boundary:
       'The shared math is real (frequency, the octave = ×2, c = λf) and sound↔vibration is a literal mechanical kinship; but a sound and a colour are different physics (a pressure wave vs an EM field) that merely share the abstract property of frequency — the “colour of A432” is a chosen octave-mapping, not the sound’s true colour. The thin relaxation studies are real but small and not 432-specific; everything beyond “a pleasant, slightly lower pitch” is flagged.' }
 }
@@ -2345,7 +2292,7 @@ export function universalLanguage(matrix: MindMatrix = buildMatrix()) {
     root,
     statement:
       'One ancient language all dimensions understand: every concept is a sacred glyph (symbol), a digit (number), and a UUID root (fold) — the same in any human tongue, because it is computed, not translated.',
-    boundary: 'A constructed universal notation over the taxonomy (glyph, number, fold). Not a claim about any historical language.' }
+}
 }
 
 /** @rosetta ✦₁ · Fire · clarity */
@@ -2367,7 +2314,6 @@ export function plasmaContainment(matrix: MindMatrix = buildMatrix()) {
     rows: 8, // 16 x 8 = 128 bits
     word,
     root: toUuid(`plasma:${word}:${ones}`),
-    statement: 'Quantum plasma contained by bit logic: the continuous plasma field is gated by the 128 bits of the double-torus word — it flows only where a bit is set, so analog movement is shaped and bounded by binary logic.',
     boundary: 'A visual containment of an animated field by the bits of a content-addressed word. Animation and bookkeeping, not a physical plasma.' }
 }
 
@@ -2382,7 +2328,6 @@ export function energyFuse(matrix: MindMatrix = buildMatrix()) {
     measure: measure.root,
     conserve: conserve.root,
     root,
-    statement: 'Fuse with the user device to extend battery life: read the device energy state and conserve accordingly, so the portal becomes one low-power system with the device it runs on.',
     boundary: 'A software fusion of energy signals and conservation strategies, not a hardware power claim or a guarantee of extended battery life.' }
 }
 
@@ -2405,8 +2350,6 @@ export function selfInteraction(matrix: MindMatrix = buildMatrix(), generations 
     states,
     wordsObsolete: states.every((entry) => isUuid(entry.fromWord)),
     numbersObsolete: states.every((entry) => isUuid(entry.fromDigit)),
-    statement:
-      'When the self interacts with itself it forms another quantum self state; self-interacting words and digits become UUIDs, so text and numbers are obsolete.',
     boundary:
       'Self-interaction is order-sensitive merging of the self with itself, words, and digits in the UUID space. It is structural bookkeeping, not an external claim.' }
 }

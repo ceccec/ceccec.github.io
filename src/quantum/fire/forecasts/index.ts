@@ -155,7 +155,7 @@ function doubleTorusSolutionsProvenByMathRaw(matrix: MindMatrix = buildMatrix())
     { id: 'weather', domain: 'weather', on: weather.folded && earthTopology.proven, receipt: toUuid(`solution:weather:${weather.root}:${weather.folded}`), statement: weather.statement.slice(0, (8 * 5 * 3)) },
     { id: 'geodynamo', domain: 'geodynamo', on: geodynamo.decoded, receipt: toUuid(`solution:geodynamo:${geodynamo.root}:${geodynamo.decoded}`), statement: geodynamo.statement.slice(0, (8 * 5 * 3)) },
     { id: 'motif', domain: 'motif', on: motif.grounded, receipt: toUuid(`solution:motif:${motif.root}:${motif.grounded}`), statement: motif.statement.slice(0, (8 * 5 * 3)) },
-    { id: 'compost', domain: 'compost', on: compost.revives, receipt: toUuid(`solution:compost:${compost.root}:${compost.revives}`), statement: compost.statement.slice(0, (8 * 5 * 3)) },
+    { id: 'compost', domain: 'compost', on: compost.revives, receipt: toUuid(`solution:compost:${compost.root}:${compost.revives}`) },
     { id: 'trading-streams', domain: 'trading-streams', on: tradingFlow.invariant && tradingFlow.flows.length > 0, receipt: toUuid(`solution:trading-streams:plasmaWiredUuidStreams:${tradingFlow.root}`), statement: 'Trading and plasma streams reuse circulateDoubleTorus on the genus-2 wire (plasmaWiredUuidStreams) — deterministic content-addressed flows, not live market sockets.' },
   ]
   const facets = [

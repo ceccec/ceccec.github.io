@@ -7,7 +7,7 @@
   "canon.self-comparison": 1,
   "canon.silent-math-fallback": 149,
   "caps.in-facet-folds": 978,
-  "claims.untried-published": 331,
+  "claims.untried-published": 292,
   "clay.formulas-without-dataset": 0,
   "cross.parked-theorems": 5,
   "decisions.unsealed": 8,
@@ -31,7 +31,7 @@
   "referrers.unreferred-logic": 2,
   "release.incomplete-live": 0,
   "release.open-leads": 1,
-  "scope.boundaries": 2570,
+  "scope.boundaries": 2566,
   "scope.narrated": 506,
   "sources.theorems-without-dataset": 581,
   "theorems.without-algebraic-statement": 521

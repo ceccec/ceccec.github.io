@@ -379,7 +379,6 @@ export interface SourceContribution {
 }
 
 export interface SourceContributionReport {
-  readonly statement: string
   readonly source: string
   readonly contributions: readonly SourceContribution[]
   readonly reciprocityLaw: string
@@ -586,7 +585,6 @@ export interface DistributedCompute {
   readonly mindRoot: string
   readonly collectiveRoot: string
   readonly source: 'double-torus/distributed'
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -613,7 +611,6 @@ export interface UtfAnalog {
   readonly ascii: boolean
   readonly reversible: boolean
   readonly receipt: string
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -648,7 +645,6 @@ export interface SelfInteraction {
   readonly states: readonly SelfState[]
   readonly wordsObsolete: boolean
   readonly numbersObsolete: boolean
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -734,7 +730,6 @@ export interface FairLife {
   readonly grounded: boolean
   readonly root: string
   readonly steps: readonly FairStep[]
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -750,7 +745,6 @@ export interface AncientTechLens {
   readonly grounded: boolean
   readonly root: string
   readonly technologies: readonly AncientTech[]
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -811,7 +805,6 @@ export interface FusionReactor {
   readonly complete: boolean
   readonly root: string
   readonly items: readonly ReactorItem[]
-  readonly statement: string
   readonly boundary: string
 }
 
@@ -860,7 +853,6 @@ export interface TaxonomyIcons {
   readonly clean: number
   readonly compliance: number
   readonly compliant: boolean
-  readonly statement: string
   readonly boundary: string
 }
 
