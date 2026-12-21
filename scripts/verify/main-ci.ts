@@ -34,7 +34,9 @@ import { dirname, join, relative } from 'node:path'
 /** A command that changes what is served: a deploy, a publish, or a write to the remote production store. */
 const DEPLOYS = [
   /\bwrangler\s+(?:deploy|publish|versions\s+deploy|pages\s+deploy|secret\s+put|secret\s+bulk)\b/,
-  /\bwrangler\s+d1\s+(?:execute|migrations\s+apply)\b[^\n&|;]*--remote\b/,
+  /\bwrangler\s+d1\s+migrations\s+apply\b[^\n&|;]*--remote\b/,
+  // a remote D1 statement is a deploy when it writes: a file of statements, or a write verb (a SELECT only reads)
+  /\bwrangler\s+d1\s+execute\b(?=[^\n&|;]*--remote\b)(?=[^\n&|;]*(?:--file\b|\b(?:INSERT|UPDATE|DELETE|REPLACE|CREATE|DROP|ALTER|PRAGMA\s+optimize)\b))/i,
   /\bopennextjs-cloudflare\s+deploy\b/,
   /\b(?:npm|pnpm|yarn)\s+publish\b/,
   /\bvercel\b[^\n&|;]*--prod\b/,
@@ -277,6 +279,17 @@ export function scan(root = process.cwd()): Finding[] {
       const have = map?.scripts[n]
       if (!have || have.workflow !== want.workflow || have.onPush !== want.onPush) out.push({ file: MAP, line: 1, kind: 'map', detail: `"${n}" is mapped to ${have?.workflow ?? 'nothing'}; the workflow that runs it is ${want.workflow ?? 'none'}`, fixable: true })
       if (!want.workflow) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" has no CI workflow that runs it on ${branch}: add one (workflow_dispatch or push to ${branch}) that runs it`, fixable: false })
+    }
+  }
+
+  // Remote D1 statements whose SQL is a variable: the text cannot say whether they write, so the repository's own session decides.
+  for (const dir of ['scripts', 'bin', 'deploy']) {
+    for (const p of files(join(root, dir), (f) => /\.(?:m?[jt]s|sh)$/.test(f))) {
+      const rel = relative(root, p)
+      if (sources.has(rel)) continue
+      const lines = readFileSync(p, 'utf8').split('\n')
+      const at = lines.findIndex((l) => !/main-ci: reads only/.test(l) && /\bd1\b/.test(l) && /--remote\b/.test(l) && /--command['"`]?\s*,?\s*(?:\$\{|[A-Za-z_$][\w.$]*\s*[,\])])/.test(l) && !/\bSELECT\b/i.test(l))
+      if (at >= 0 && !readFileSync(p, 'utf8').includes('main-ci-only.mjs')) out.push({ file: rel, line: at + 1, kind: 'source', detail: 'runs variable SQL on the remote D1: if it can write, import the guard first; if it only reads, end that line with the comment `main-ci: reads only`', fixable: false })
     }
   }
 
