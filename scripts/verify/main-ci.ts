@@ -57,7 +57,21 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const invokes = (text: string, name: string) => new RegExp(`\\b(?:npm|pnpm|yarn)\\s+(?:run\\s+)?${esc(name)}(?![\\w:-])`).test(text)
 
 export type Finding = { file: string; line: number; kind: 'script' | 'source' | 'step' | 'hook' | 'guard' | 'map'; detail: string; fixable: boolean }
-type Entry = { command: string; workflow: string | null; onPush: boolean }
+type Entry = { command?: string; workflow: string | null; onPush: boolean }
+
+/**
+ * A guarded script keeps its command in sight, single-quoted after its name, so every reader of package.json — a
+ * reachability gate, a person — still sees what it runs: `node .github/main-ci-only.mjs deploy 'node scripts/deploy.ts'`.
+ * The quotes keep `&&` and `"` inside the one argument the guard runs; the older form without it reads the map.
+ */
+const shq = (cmd: string) => `'${cmd.replace(/'/g, `'\\''`)}'`
+export const guarded = (name: string, command: string) => `${GUARD_CALL} ${name} ${shq(command)}`
+function guardedCommand(name: string, script: string): string | null {
+  const head = `${GUARD_CALL} ${name} '`
+  if (!script.startsWith(head) || !script.endsWith("'")) return null
+  return script.slice(head.length, -1).replace(/'\\''/g, "'")
+}
+const isGuarded = (name: string, script: string) => script === `${GUARD_CALL} ${name}` || guardedCommand(name, script) !== null
 type Sidecar = { branch: string; scripts: Record<string, Entry>; sources: Record<string, Omit<Entry, 'command'>> }
 
 export function defaultBranch(root: string): string {
@@ -130,7 +144,8 @@ function handToCi() {
 }
 function MAP_PATH() { return '.github/main-ci-only.json' }
 if (!landedHere()) handToCi()
-if (self && entry) { const r = spawnSync(entry.command, { cwd: ROOT, stdio: 'inherit', shell: true }); process.exit(r.status ?? 1) }
+const command = self ? (process.argv[3] ?? entry?.command) : undefined
+if (self && command) { const r = spawnSync(command, { cwd: ROOT, stdio: 'inherit', shell: true }); process.exit(r.status ?? 1) }
 `
 
 function files(dir: string, keep: (p: string) => boolean, out: string[] = []): string[] {
@@ -187,7 +202,7 @@ function realScripts(root: string): Record<string, string> {
   const scripts = (JSON.parse(readFileSync(pkg, 'utf8')).scripts ?? {}) as Record<string, string>
   // the map as it stands, else as the last commit holds it: a deleted map loses no command the codemod can recover
   const map = readMap(root) ?? committedMap(root)
-  return Object.fromEntries(Object.entries(scripts).map(([n, c]) => [n, c === `${GUARD_CALL} ${n}` && map?.scripts[n] ? map.scripts[n]!.command : c]))
+  return Object.fromEntries(Object.entries(scripts).map(([n, c]) => [n, guardedCommand(n, c) ?? (c === `${GUARD_CALL} ${n}` && map?.scripts[n]?.command ? map.scripts[n]!.command! : c)]))
 }
 
 function scriptDeploys(command: string, sources: Map<string, number>): boolean {
@@ -297,9 +312,10 @@ export function scan(root = process.cwd()): Finding[] {
 
   for (const n of deployNames) {
     const line = pkgText.split('\n').findIndex((l) => l.includes(JSON.stringify(n) + ':')) + 1
-    if (raw[n] !== `${GUARD_CALL} ${n}`) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" deploys from wherever it is run: ${scripts[n]!.slice(0, 110)}`, fixable: true })
+    if (!isGuarded(n, raw[n]!)) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" deploys from wherever it is run: ${scripts[n]!.slice(0, 110)}`, fixable: true })
+    else if (raw[n] !== guarded(n, scripts[n]!)) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" runs through the guard but hides its command in the map: write it in place, where every reader of package.json sees it`, fixable: true })
     else {
-      const want = { command: scripts[n]!, ...workflowFor(n, scripts, flows, sources) }
+      const want = workflowFor(n, scripts, flows, sources)
       const have = map?.scripts[n]
       if (!have || have.workflow !== want.workflow || have.onPush !== want.onPush) out.push({ file: MAP, line: 1, kind: 'map', detail: `"${n}" is mapped to ${have?.workflow ?? 'nothing'}; the workflow that runs it is ${want.workflow ?? 'none'}`, fixable: true })
       if (!want.workflow) out.push({ file: 'package.json', line, kind: 'script', detail: `"${n}" has no CI workflow that runs it on ${branch}: add one (workflow_dispatch or push to ${branch}) that runs it`, fixable: false })
@@ -392,7 +408,7 @@ export function codemod(root = process.cwd()): { changed: string[]; left: Findin
   const scripts = realScripts(root)
   const deployNames = Object.keys(scripts).filter((n) => scriptDeploys(scripts[n]!, sources))
   const map: Sidecar = { branch, scripts: {}, sources: {} }
-  for (const n of deployNames) map.scripts[n] = { command: scripts[n]!, ...workflowFor(n, scripts, flows, sources) }
+  for (const n of deployNames) map.scripts[n] = workflowFor(n, scripts, flows, sources)
   for (const src of sources.keys()) {
     const caller = deployNames.find((n) => scripts[n]!.includes(src))
     map.sources[src] = caller ? { workflow: map.scripts[caller]!.workflow, onPush: map.scripts[caller]!.onPush } : { workflow: null, onPush: false }
@@ -403,9 +419,9 @@ export function codemod(root = process.cwd()): { changed: string[]; left: Findin
     for (const n of deployNames) {
       const pkgNow = (JSON.parse(text).scripts ?? {}) as Record<string, string>
       const cur = pkgNow[n]!
-      if (cur === `${GUARD_CALL} ${n}`) continue
+      if (cur === guarded(n, scripts[n]!)) continue
       const re = new RegExp(`(${esc(JSON.stringify(n))}\\s*:\\s*)${esc(JSON.stringify(cur))}`)
-      text = text.replace(re, `$1${JSON.stringify(`${GUARD_CALL} ${n}`)}`)
+      text = text.replace(re, () => `${re.exec(text)![1]}${JSON.stringify(guarded(n, scripts[n]!))}`)
     }
     writeFileSync(pkgPath, text)
     changed.add('package.json')
