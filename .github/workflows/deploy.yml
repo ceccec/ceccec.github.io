@@ -106,9 +106,10 @@ jobs:
           import { readFileSync } from 'node:fs'
           const URL = 'https://qpu.uuidna.com/api/mcp'
           let seq = 0
-          // qpu refuses some doors to a caller without a team (JSON-RPC -32003, HTTP 403). Such a door is reported
-          // with qpu's own refusal; every other error still fails the step.
-          async function call(name, args, { refusable = false } = {}) {
+          // A refusal qpu's own deploy judge accepts as verified (uuidna/qpu#616) is the answer, not a failure: the
+          // 1000-bit test integer is team-gated, so an unauthenticated releasable call is refused by name. Any
+          // other refusal, status or error still fails the step.
+          async function call(name, args, refusals = []) {
             const res = await fetch(URL, {
               method: 'POST', signal: AbortSignal.timeout(30_000),
               headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
@@ -118,7 +119,7 @@ jobs:
             const line = res.headers.get('content-type')?.includes('text/event-stream')
               ? raw.split('\n').filter((l) => l.startsWith('data:')).pop()?.slice(5) ?? '' : raw
             const msg = res.status === 403 ? JSON.parse(raw) : (assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`), JSON.parse(line))
-            if (refusable && res.status === 403 && msg.error?.code === -32003) return { refused: `${msg.error.code} ${msg.error.message}` }
+            if (!res.ok && refusals.includes(msg.error?.message)) return { refused: msg.error.message }
             assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`)
             assert.equal(Boolean(msg.error), false, `QPU ${name}: ${msg.error?.message ?? 'rpc error'}`)
             const txt = msg.result?.content?.find((c) => c.type === 'text')?.text
@@ -136,7 +137,7 @@ jobs:
           assert.equal(leaks.total, 0)
           const prose = await call('prose', { tool: 'metrics', locale: 'en' })
           assert.equal(prose.untranslated, 0)
-          const rel = await call('repository', { releasable: true }, { refusable: true })
+          const rel = await call('repository', { releasable: true }, ['team-required-for-test-integer'])
           console.log('## QPU MCP Compliance Audit (live)')
           console.log('')
           console.log('```text')
