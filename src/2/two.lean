@@ -16,8 +16,7 @@ And the hologram closes the other way: walking the REFLECTION — the mirror wal
 9\8\6\2/3/5/7\4\1/0/9 — experiences the sequence at every step. With the backward walk (×5) and its mirror that is
 four faces of one cycle, pairwise distinct, each through every station; mirroring twice is the sequence again.
 
-These are statements about the stations and the symmetries the problems are posed across; no Clay problem is
-solved here, and none is claimed. Lean 4 core only: no Mathlib, no `sorry`.
+Lean 4 core only: no Mathlib, no `sorry`.
 -/
 
 namespace DigitTwo

@@ -46,12 +46,11 @@ const onKernelAlone = computed(() => ALL.value.filter((row) => row.axioms !== nu
 
 <template>
   <section class="feed">
-    <!-- A MONOGRAPH STATES ITS SUBJECT FIRST: for a Clay case, the problem as officially stated and that it is OPEN; the
-         theorems below are formalised perspectives on it, from every file that bears on it — not a solution. -->
-    <template v-if="monograph">
-      <p v-if="monograph.kind === 'clay'" class="open"><strong>{{ tr('Open problem.') }}</strong> {{ tr('Nothing on this page solves it; each theorem below is a kernel-checked statement about a symmetry the problem is posed across.') }}</p>
-      <blockquote v-if="monograph.statement" class="statement">{{ tr(monograph.statement) }}</blockquote>
-    </template>
+    <!-- A MONOGRAPH STATES ITS SUBJECT FIRST: for a Clay case, the problem as officially stated, then its theorems. No
+         sentence here characterises those theorems: "each is about a symmetry the problem is posed across" was written by
+         hand and failed on its own page (Poincaré lists "Torus has euler characteristic zero"); what a theorem states is
+         its own title and post. -->
+    <blockquote v-if="monograph?.statement" class="statement">{{ tr(monograph.statement) }}</blockquote>
     <p class="claim">
       <strong>{{ ALL.length }} {{ tr('theorems, every one checked by the Lean 4 kernel') }}</strong> —
       {{ onKernelAlone }} {{ tr('rest on no axiom at all, and none on more than propext and Quot.sound.') }}
@@ -81,6 +80,5 @@ const onKernelAlone = computed(() => ALL.value.filter((row) => row.axioms !== nu
 .tag { padding: 0 var(--ich-sp2); border: 1px solid var(--vp-c-divider); border-radius: var(--ich-radius); text-decoration: none; }
 .tag--on { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
 .seals { color: var(--vp-c-text-2); }
-.open { border-left: var(--ich-border-3) solid var(--vp-c-warning-1); padding: var(--ich-sp4) var(--ich-sp8); background: var(--vp-c-bg-soft); }
 .statement { color: var(--vp-c-text-2); }
 </style>
