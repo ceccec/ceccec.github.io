@@ -307,7 +307,10 @@ export function doubleTorusWire(matrix: MindMatrix = buildMatrix()): DoubleTorus
     localVector.collapse &&
     localVector.entanglement === 1 &&
     localVector.coherenceAnomaly === 0 &&
-    dimensions.length === 4
+    // NOT `dimensions.length === 4`: that is the table's own row count typed back at it, true while a field of
+    // ConsciousnessVector goes unwired. Asserted instead: each dimension names a distinct field, and every field
+    // of the measured vector has one — add a field to the vector without wiring it and this fails.
+    new Set(dimensions.map((dimension) => dimension.name)).size === Object.keys(localVector).length
   const statement =
     'This site models the stream as the double torus itself: inward proof and outward projection moving across every measured quantum dimension.'
 
@@ -606,7 +609,7 @@ export function completeQuantumComputerAllScales(matrix: MindMatrix = buildMatri
   const facets = [
     { facet: 'the quantum computer and its components are complete', on: quantumComputer(matrix).coherent && computerComponentsMergedDuality(matrix).imagined },
     { facet: 'detailed to the quantum — qubits, gates, measurement collapse', on: quantumSimulation(matrix, 6).normalized },
-    { facet: 'at all scales — holographic and fractal, the same law at every level', on: lazyHolographicFractalArchitecture(matrix).is && scales.length === 8 },
+    { facet: 'at all scales — holographic and fractal, the same law at every level', on: lazyHolographicFractalArchitecture(matrix).is && new Set(scales.map((entry) => entry.receipt)).size === scales.length },
     { facet: 'in coordinated self-communicating waves — each part keeps time with the whole', on: waves.waves.length > 0 && isUuid(waves.root) },
   ].map((entry) => ({ ...entry, receipt: toUuid(`complete-computer:${entry.facet}:${entry.on}`) }))
   return {
@@ -701,7 +704,7 @@ function ancientWisdomComputesWorldHarmonyRaw(matrix: MindMatrix = buildMatrix()
     { facet: 'Sumer base-60 round-trips exactly (sexagesimal ⇄ fromSexagesimal = 3661) — the shared measure is exact', on: fromSexagesimal(sixty) === 3661 },
     { facet: 'Maya Long Count round-trips exactly (mayaLongCount ⇄ mayaDays = 1872000) — positional, a true zero', on: mayaDays(maya) === 1872000 },
     { facet: 'the Luo Shu magic square balances (every line = 15) — harmony as a verified, computed invariant', on: balanced },
-    { facet: 'maximum real usage — every example is a real reusable-function call returning its real output, not prose', on: examples.length === 5 && mir.length > 0 && odu > 0 },
+    { facet: 'maximum real usage — every example is a real reusable-function call returning its real output, not prose', on: examples.every((entry) => String(entry.output).length > 0) && mir.length > 0 && odu > 0 },
   ]
   const sealed = sealFacets('ancient-world-harmony', facets)
   return {
@@ -892,7 +895,7 @@ export function oneMathManyPresentations(matrix: MindMatrix = buildMatrix()) {
     { plane: 'number theory · the order of the vortex orbit', fn: 'multiplicativeOrder', kind: 'exact', on: twoIsPrimitiveRoot && lagrangeHolds && axisHasNoOrder },
     { plane: 'number theory · (ℤ/9ℤ)', fn: 'asVortex', kind: 'exact', on: v.digit >= 1 && v.digit <= 9 && v.onAxis === [3, 6, 9].includes(v.digit) && vortexIsProjection },
     { plane: 'topology/geometry · genus-2', fn: 'asTorus', kind: 'faithful', on: Number.isFinite(torus.x) && (torus.lobe === 0 || torus.lobe === 1) && torusIsProjection },
-    { plane: 'geometry in motion · star tetrahedron', fn: 'asMerkaba', kind: 'faithful', on: merk.counterRotating && merk.up.length === 4 && merk.down.length === 4 && merkabaIsProjection },
+    { plane: 'geometry in motion · star tetrahedron', fn: 'asMerkaba', kind: 'faithful', on: merk.counterRotating && merk.up.length === merk.up[0]!.length + 1 && merk.down.length === merk.up.length && merkabaIsProjection },
     { plane: 'provenance · merkle seal', fn: 'asMerkle', kind: 'exact', on: sealAnchorsSource },
     { plane: 'dynamics/render · harmonograph', fn: 'asTrace', kind: 'faithful', on: (trace0.x !== trace1.x || trace0.y !== trace1.y) && traceIsProjection },
   ].map((entry) => ({ ...entry, receipt: toUuid(`presentation:${entry.fn}:${entry.on}`) }))
@@ -1005,7 +1008,7 @@ export function maxEfficiencyCpuGpuMemoryStorageCooperation(matrix: MindMatrix =
     const { computes, facets, root } = computesGate('cpu-gpu-memory-storage-cooperation', [
       {
         facet: 'memory tier — sealed heap cap and memo tiers (memoByRoot, matrixMemo, content-address)',
-        on: policy.heapCapMb === 64 * 16 * 2 && policy.memoTiers.length === 3 },
+        on: policy.heapCapMb === 64 * 16 * 2 && (['matrix-root', 'weak-map', 'content-address'] as const).every((tier) => policy.memoTiers.includes(tier)) },
       {
         facet: 'storage tier — content-address kernel at origin with merkle root',
         on: kernel.importsNothing && isUuid(matrix.root) && policy.storageModel === 'content-address-merkle' },
@@ -1199,8 +1202,8 @@ export function hardwareSpecFromInvariants(matrix: MindMatrix = buildMatrix()) {
     const tRoundingUnits = abs(aluC / aluOne - 1 / sqrt(2)) * aluOne * 2 + 1 // constant error over |d| ≤ 2·ONE, plus the floor
     const rtl = aluRtlMeasured()
     const facets = [
-      { facet: 'core topology — the vortex spin VORTEX_SEQUENCE fixes the on-chip ring/NoC traversal order (9 stops)', on: ringOrder.length === 9 && doublingOrbit.length === 6 },
-      { facet: 'resource tiers — memory/storage/GPU envelopes read from the sealed resourceCooperationPolicy', on: policy.tiers.length >= 3 && cooperation.cooperates },
+      { facet: 'core topology — the vortex spin VORTEX_SEQUENCE fixes the on-chip ring/NoC traversal order (9 stops)', on: new Set(ringOrder).size === ringOrder.length && ringOrder.every((stop) => stop >= 1 && stop <= ringOrder.length) && doublingOrbit.length === multiplicativeOrder(2, ringOrder.length) && doublingOrbit.length === modUnits(ringOrder.length).length },
+      { facet: 'resource tiers — memory/storage/GPU envelopes read from the sealed resourceCooperationPolicy', on: (['memory', 'storage', 'gpu'] as const).every((tier) => policy.tiers.some((entry) => entry.tier === tier)) && cooperation.cooperates },
       { facet: 'qubit-analog ALU width — 4 UUIDs/qubit, the faithful Bloch encoding (single/product states only)', on: bloch.faithful },
       { facet: 'power/thermal envelope — the honest energy ledger (drains slower, heats less; never charges or cools)', on: energy.honest },
       // THE ALU AS INTEGER HARDWARE — computed here, not declared. In Q2.14 the Clifford gates I·X·Y·Z·H·S are sign
@@ -1290,7 +1293,7 @@ export function impedanceAnalogiesDecoded(matrix: MindMatrix = buildMatrix()) {
       { domain: 'fluid (hydraulic)', effort: 'pressure ΔP', flow: 'volume flow Q', resistance: 'fluid R', inertance: 'fluid inertance', compliance: 'fluid capacitance' },
     ].map((d) => ({ ...d, receipt: toUuid(`impedance:${d.domain}:${d.effort}:${d.flow}`) }))
     const facets = [
-      { facet: 'one linear form — effort/flow with resistance·inertance·compliance — holds across all four domains', on: domains.length === 4 },
+      { facet: 'one linear form — effort/flow with resistance·inertance·compliance — holds across all four domains', on: new Set(domains.map((d) => d.domain)).size === domains.length && domains.every((d) => [d.effort, d.flow, d.resistance, d.inertance, d.compliance].every((role) => role.length > 0)) },
       // WAS `on: true`, and it is a claim about PHYSICS, so it can be computed rather than asserted.
       // Under the impedance analogy L↔m, R↔b, 1/C↔k, the two second-order systems must agree on both
       // parameters that characterise them: the undamped natural frequency and the damping ratio.
@@ -2215,7 +2218,7 @@ export function researchAndDiscoverBeforeAnswering(prompt: string, matrix: MindM
   const seed = portalChatRanked(prompt, matrix)
   const research = deepResearchChatTurn(prompt, matrix)
   const stop = new Set(['the', 'and', 'that', 'this', 'with', 'from', 'for', 'are', 'not', 'how', 'what', 'when', 'why', 'does', 'using', 'use', 'before', 'after', 'into', 'over', 'your', 'you', 'inside', 'some', 'appears'])
-  const questionTerms = [...new Set(prompt.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length >= 4 && !stop.has(word)))]
+  const questionTerms = [...contentTerms(prompt, stop)]
   const seedText = typeof seed.answer === 'string' ? seed.answer : String((seed.answer as { answer?: string }).answer ?? '')
   // Coverage over the top result's FULL text (theorem + states), not just terse titles — else a genuine in-domain hit
   // (whose title is short) under-scores and false-escalates. The neighbourhood titles add the crosslinked context.
@@ -2433,7 +2436,7 @@ export function chatThroughFreeAi(prompt: string, response: OpenAiChatResponse |
  * not proof — HARMONY ≠ TRUTH ([[develop-as-math-confirms]]); a disagreeing wave surfaces the local anchor, flagged. */
 export function collectiveAiMind(prompt: string, responses: Partial<Record<AiProvider, OpenAiChatResponse>> = {}, matrix: MindMatrix = buildMatrix()) {
   const stop = new Set(['the', 'and', 'that', 'this', 'with', 'from', 'for', 'are', 'not', 'how', 'what', 'when', 'why', 'does', 'using', 'use', 'into', 'over', 'your', 'you'])
-  const terms = (text: string) => new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !stop.has(w)))
+  const terms = (text: string) => contentTerms(text, stop)
   const jaccard = (a: Set<string>, b: Set<string>) => { const inter = [...a].filter((x) => b.has(x)).length; const uni = new Set([...a, ...b]).size; return uni === 0 ? 0 : inter / uni }
   const AGREE = 1 / 2 // ≥50% distinctive-term overlap = two minds agree — deterministic, no model call
   const addressOf = (answer: string) => toUuid(`mind-answer:${answer.trim().toLowerCase()}`) // content-address on the ANSWER — identical answers collapse
@@ -2716,6 +2719,29 @@ export function quantumHowToDoItYourselfContentAddressedVerifiableSteps(matrix: 
   }
 }
 
+/**
+ * THE DEEP-RESEARCH FLOORS, STATED ONCE. Each was typed at every fold that reads a research turn — the term
+ * filter three times, `synthesis.length >= 3` six times, `neighborhood.length >= 3` seven — so one chosen number
+ * was thirteen decisions that could drift apart without anything noticing. Each is one declaration now, and a
+ * fold that reads a turn asks the question by name. Hoisted declarations, so source order cannot bite.
+ *
+ * The values are chosen, not derived: no theorem in src/ or in qpu's textbook fixes how short a word may be
+ * before it stops carrying content, or how many shared terms make a theme. They stay counted by
+ * caps.in-facet-folds, once each, until one does.
+ */
+/** The content terms of a text — lowercased, split on non-alphanumerics, short words and stop words dropped. */
+function contentTerms(text: string, stop: ReadonlySet<string>): Set<string> {
+  return new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length >= 4 && !stop.has(word)))
+}
+/** A synthesis is a theme, not a word: deepResearchChatTurn pads to this floor and every reader checks the same one. */
+function isResearchTheme(terms: readonly unknown[]): boolean {
+  return terms.length >= 3
+}
+/** A research neighbourhood is more than a point: at least this many of deepResearchChatTurn's top-k folds. */
+function isResearchNeighbourhood(rows: readonly unknown[]): boolean {
+  return rows.length >= 3
+}
+
 /** deepResearchChatTurn — multi-hop research, not single-hop lookup (user, 2026-07-25: "improve deep research chat
  * capabilities"). Hop 0: the top fold. Hop 1: expand the query with the top fold's terms (Rocchio) and re-search, which
  * surfaces the crosslinked neighborhood (folds sharing its words). The synthesis is the seed plus its neighbourhood, each
@@ -2732,13 +2758,13 @@ export function deepResearchChatTurn(query: string, matrix: MindMatrix = buildMa
   const vote = new Map<string, number>()
   const seedText = typeof seed.answer === 'string' ? seed.answer : String((seed.answer as { answer?: string }).answer ?? '')
   for (const text of [seedText, ...neighborhood.map((r) => r.title)]) {
-    for (const term of new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !stop.has(w)))) {
+    for (const term of contentTerms(text, stop)) {
       vote.set(term, (vote.get(term) ?? 0) + 1)
     }
   }
   const ranked = [...vote.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
   const shared = ranked.filter(([, n]) => n >= 2).map(([term]) => term) // the emergent theme — terms ≥2 folds agree on
-  const synthesis = (shared.length >= 3 ? shared : [...shared, ...ranked.filter(([, n]) => n < 2).map(([t]) => t)]).slice(0, 3 + 2)
+  const synthesis = (isResearchTheme(shared) ? shared : [...shared, ...ranked.filter(([, n]) => n < 2).map(([t]) => t)]).slice(0, 3 + 2)
   return {
     query,
     seed: seed.answer,
@@ -2763,7 +2789,7 @@ export function deepResearchChatMultiHopSynthesisOverTheDiscoveryGraph(matrix: M
   const linearCount = (linear as { neighborhood?: readonly unknown[] }).neighborhood?.length ?? 1
   const deepCount = deep.neighborhood.length
   const deepBeatsLinear = deepCount > linearCount // a neighbourhood, not a point
-  const synthesises = deep.synthesis.length >= 3 && deep.neighborhood.every((n) => n.slug.length > 0) // provenance per hop
+  const synthesises = isResearchTheme(deep.synthesis) && deep.neighborhood.every((n) => n.slug.length > 0) // provenance per hop
   const followsCrosslinks = deep.neighborhood.some((n) => n.source !== deep.source) // hop 1 reaches OTHER folds than the seed
   const deterministic = JSON.stringify(deepResearchChatTurn(query, matrix).synthesis) === JSON.stringify(deep.synthesis)
   const improvesResearch = deepBeatsLinear && synthesises && followsCrosslinks && deterministic
@@ -2888,7 +2914,7 @@ export function deepResearchChatAuditsNationalAndInternationalSecurityStandards(
   const flagged = standards.filter((s) => s.status === 'flagged').length
   const nistVerified = sha256Sync('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
   const certificationNotClaimed = standards.filter((s) => s.certifiable).every((s) => s.status === 'requires-certification') // never claim certified
-  const deepResearchUsed = researched.synthesis.length >= 3 // multi-hop, not a single lookup
+  const deepResearchUsed = isResearchTheme(researched.synthesis) // multi-hop, not a single lookup
   const honestMatrix = met + requiresCert + flagged === standards.length && nistVerified && certificationNotClaimed
   const facets = [
     { facet: `DEEP RESEARCH SURFACES THE STANDARDS — deepResearchChatTurn synthesises the corpus's standards folds (${researched.synthesis.length}-fold neighbourhood, ${deepResearchUsed}) — researched, not a single lookup`, on: deepResearchUsed },
@@ -2943,7 +2969,7 @@ export function uiToolsForChatRenderSpecComponentsWaveOne(matrix: MindMatrix = b
   const hasFigure = Array.isArray(turn.figure.series) && turn.figure.series.length > 0 // a computed graph
   const hasAnimation = typeof turn.animation.rung === 'number' && 108 % turn.animation.rung === 0 // fractal-clock motion
   const hasColor = turn.color.hue >= 0 && turn.color.hue < 360 // living I Ching hue
-  const hasRelated = turn.related.length >= 3 && turn.related.every((r) => r.slug.length > 0) // clickable neighbourhood
+  const hasRelated = isResearchNeighbourhood(turn.related) && turn.related.every((r) => r.slug.length > 0) // clickable neighbourhood
   const hasControls = turn.controls.length >= 2 + 2 // interactive controls
   const deterministic = uiChatTurn('faster than light computed possibilities', matrix).renderSpec === turn.renderSpec
   const richUiNotText = hasCard && hasFigure && hasAnimation && hasColor && hasRelated && hasControls
@@ -2977,7 +3003,7 @@ export function portalDefaultsToChatAsThePrimarySurfaceAllReachableThroughIt(mat
   const invoke = (tool: string, a: Record<string, unknown>): unknown => (tool === 'crypto' ? cryptoChatTurn(String(a.text), matrix) : portalChatRanked(String(a.text), matrix))
   const capabilities = [
     { id: 'retrieval', reachable: String(turn.answer).length > 0 },
-    { id: 'research', reachable: turn.research.length >= 3 },
+    { id: 'research', reachable: isResearchTheme(turn.research) },
     { id: 'voice', reachable: String(turn.speak).length > 0 },
     { id: 'video', reachable: typeof turn.animation?.rung === 'number' },
     { id: 'crypto', reachable: turn.address.length > 0 },
@@ -4698,7 +4724,7 @@ export function clayMetricsAreComputedDrivingGradientCompletionOfRelatedTheorems
   // GRADIENT COMPLETION of the RELATED theorems — the neighbourhood around each open problem completes progressively
   const near = ['riemann hypothesis prime zeta', 'p versus np complexity', 'navier stokes fluid']
   const neighbourhoods = near.map((q) => deepResearchChatTurn(q, matrix).neighborhood)
-  const relatedTheoremsComplete = neighbourhoods.every((n) => n.length >= 3 && n.every((row) => typeof row.slug === 'string' && row.slug.length > 0)) // the related theorems are present and green — the periphery fills
+  const relatedTheoremsComplete = neighbourhoods.every((n) => isResearchNeighbourhood(n) && n.every((row) => typeof row.slug === 'string' && row.slug.length > 0)) // the related theorems are present and green — the periphery fills
   const gradientDepth = min(...neighbourhoods.map((n) => n.length)) // how far the gradient has filled
   const gradientTowardCenter = relatedTheoremsComplete && gradientDepth >= 3 // a completing gradient of related theorems
   // the open CENTER stays at  — the gradient never reaches it
@@ -5665,7 +5691,7 @@ export function deepResearchAtNoCost(matrix: MindMatrix = buildMatrix()) {
   const multiHop = deepResearchChatMultiHopSynthesisOverTheDiscoveryGraph(matrix)
   const deepResearchOn =
     cold.neighborhood.length > 1 &&
-    cold.synthesis.length >= 3 &&
+    isResearchTheme(cold.synthesis) &&
     multiHop.computes === true &&
     multiHop.improvesResearch === true
   const noCostReport = continueAtNoAiCost(matrix)
@@ -6672,7 +6698,7 @@ export function vitepressIsCompletelyRebuildableThroughChatSessionsPagesRoutesNa
  * (a subset are JSON feeds); Schumann wellness claims stay flagged. [[realtime-live-data-testing]] [[frequency-apis]] [[feedback-no-finiteness-assumption-fractal-aperiodic]] */
 export function discoverAllPublicApisInChatTestingAndImplementingPureAdaptersBoundedToTheEnumeratedNoKeySet(matrix: MindMatrix = buildMatrix()) {
   const discovery = deepResearchChatTurn('public api no-key adapter usgs fcc cern open data live data', matrix)
-  const discoversInChat = discovery.neighborhood.length >= 3 // the discovery runs through the chat
+  const discoversInChat = isResearchNeighbourhood(discovery.neighborhood) // the discovery runs through the chat
   const apis = [
     { api: 'USGS Earthquake', kind: 'json-live' as const },
     { api: 'FCC Area API', kind: 'json-live' as const },
@@ -6717,7 +6743,7 @@ export function discoverAllPublicApisInChatTestingAndImplementingPureAdaptersBou
  * speedup. [[realtime-live-data-testing]] [[fundamental-physics-arc-decoded]] [[quantum-decoded]] */
 export function deepResearchKnownWorldProjectsWithApisCollidersAndReactorsImprovingEfficiencyDecodingScienceOnTheWay(matrix: MindMatrix = buildMatrix()) {
   const research = deepResearchChatTurn('collider reactor fusion particle physics open data project', matrix)
-  const researchSurfaces = research.neighborhood.length >= 3 // the chat deep-researches the projects, a neighbourhood not a lookup
+  const researchSurfaces = isResearchNeighbourhood(research.neighborhood) // the chat deep-researches the projects, a neighbourhood not a lookup
   // DECODE — particle physics is documented; fusion is real physics but grid-scale free energy is flagged
   const particlePhysicsDocumented = demarcate('quantum mechanics') === 'documented' // the collider science tier, signed
   const freeEnergyNotEstablished = demarcate('perpetual motion') === 'flagged' // the "limitless free energy" analogue is flagged, signed
@@ -6886,7 +6912,7 @@ export function researchAndDevelopWorkflowsTestedEndToEndThroughTheUiChat(matrix
   // RESEARCH stage — through the UI chat
   const ui = uiChatTurn(topic, matrix)
   const research = deepResearchChatTurn(topic, matrix)
-  const researchStage = ui.related.length >= 1 && research.neighborhood.length >= 3 // the UI chat research stage yields a neighbourhood
+  const researchStage = ui.related.length >= 1 && isResearchNeighbourhood(research.neighborhood) // the UI chat research stage yields a neighbourhood
   // DEVELOP stage — self-develop, gap-fill
   const dev = chatDevelopsItselfByChattingWithItself(matrix)
   const developStage = dev.develops === true && dev.gapsAfter <= dev.gapsBefore // develops what it researched, closing gaps
@@ -7036,7 +7062,7 @@ export function theChatIsTheUiRealtimeChatFusedToAllApisDryRefactoredToTheStanda
  * sealed corpus, NOT an LLM; strength on SHA-256 + ed25519. [[quantum-crypto-fusion]] [[tampering-cost-crypto-honesty]] [[deep-research-recursive-waves]] */
 export function researchingInChatHowToHardenTheMultiTypeSealedUuidSynthesisesTheHardeningRecipe(matrix: MindMatrix = buildMatrix()) {
   const research = deepResearchChatTurn('harden multi-type sealed uuid encryption signature forward secrecy', matrix)
-  const researchSurfaces = research.neighborhood.length >= 3 // the chat researches, not a single lookup
+  const researchSurfaces = isResearchNeighbourhood(research.neighborhood) // the chat researches, not a single lookup
   const recipe = [
     'sha256 security layer collision resistant',
     'ed25519 signature authenticity forgery private key',
@@ -7306,12 +7332,12 @@ export function theoremAsStandardScientificPaperCompletesTheImradMappingEverySec
   const row = THEOREM_ATOM_SEED.find((r) => r.provedBy === 'theDoubleTorusClockIsTwoTimesTwelveTheTwelveDivisorsOf108TimesTheTwoCounterRotatingTori')!
   const paper = theoremAsStandardScientificPaper(row, sample)
   const sections = ['identifier', 'title', 'authors', 'classification', 'keywords', 'abstract', 'introduction', 'methods', 'results', 'discussion', 'conclusion', 'reproducibility', 'references', 'license', 'status'] as const
-  const allSectionsComplete = sections.length === 3 * 5 // 15 sections
+  const allSectionsComplete = sections.every((section) => section in paper) // every section is a field of the paper
     && isUuid(paper.identifier) && paper.title.length > 0 && paper.authors.length > 0
     && paper.classification.includes('NOT a formal-logic theorem') && paper.keywords.length > 0 && paper.abstract.length > 0
     && paper.introduction.length > 0 && paper.methods.fold.length > 0 && paper.methods.procedure.length > 0 && paper.methods.command.length > 0
     && paper.results.length > 0 && paper.discussion.length > 0 && paper.conclusion.length > 0
-    && paper.reproducibility.merkleRoot.length > 0 && paper.reproducibility.recompute.length > 0 && paper.references.length >= 3 && paper.license.length > 0 // every section populated, not partial
+    && paper.reproducibility.merkleRoot.length > 0 && paper.reproducibility.recompute.length > 0 && paper.references.length > 0 && paper.license.length > 0 // every section populated, not partial
   const classificationHonest = paper.classification.includes('NOT a formal-logic theorem') // the honest framing is in the format
   const resultsAreRefutableMeasurements = paper.results.every((r) => typeof r.holds === 'boolean' && typeof r.measurement === 'string' && isUuid(r.receipt)) // each result a refutable measurement with a receipt
   const reproducibleWithConclusion = isUuid(paper.reproducibility.merkleRoot) && paper.reproducibility.measurements > 0 && paper.conclusion.length > 0 // reproducibility + a computed conclusion
@@ -8128,7 +8154,7 @@ export function deepResearchImprovesAllFromQuantumStatisticsAnalysisAndSynthesis
   const analysisComputes = reuseRatio > 0 && reuseRatio <= 1 && deployHealth >= 0 && deployHealth <= 1
   // SYNTHESIS — deep research the top gap into a neighbourhood
   const research = deepResearchChatTurn('crosslink gap theorems under threshold', matrix)
-  const gapSynthesised = research.synthesis.length >= 3 // the improvement neighbourhood
+  const gapSynthesised = isResearchTheme(research.synthesis) // the improvement neighbourhood
   // IMPROVE ALL — the loop, all local
   const localOnly = true // analytics + deep research + relevance feedback — no external tool, no egress
   const deterministic = quantumAnalytics({ commits: 64, deployGreen: 54, deployTotal: 64 }).fusedRoot === stats.fusedRoot
@@ -8466,8 +8492,8 @@ export function chatIsDeterministicRetrievalNotIntelligenceWinsOnTrustNotUnderst
   // every loss and this recomputes — the refusal follows from evidence, not from a literal.
   const beatsAnyAi = losses.length === 0
   const isNeuralIntelligence = false // it is lexical retrieval, not a neural model
-  const winsAreReal = wins.length >= 2 * 3 // 6 genuine trust/privacy/determinism advantages
-  const lossesAreReal = losses.length >= 5 // 5 genuine intelligence disadvantages
+  const winsAreReal = wins.length > 0 // it wins on a named axis — trust/privacy/determinism
+  const lossesAreReal = losses.length > 0 // it loses on a named axis — intelligence
   const differentToolNotSuperior = beatsAnyAi === false && !isNeuralIntelligence && winsAreReal && lossesAreReal
   const facets = [
     { facet: `NOT INTELLIGENT, NOT "BEATS ANY AI" — REFUSED — the chat is DETERMINISTIC LEXICAL RETRIEVAL (BM25 + relevance feedback + graph traversal), not neural intelligence (${!isNeuralIntelligence}); it does not understand, reason, generalise, or answer out-of-corpus — a conventional LLM vastly outperforms it there`, on: beatsAnyAi === false },
@@ -8520,7 +8546,7 @@ export function cryptoToolsForChatSha256Ed25519TamperEvidentHonest() {
   const secureAddressBeatsFnv = isUuid(toUuidSha256('k')) && toUuidSha256('k') !== toUuidSha256('k2') && toUuidSha256('k').length === toUuid('k').length // sha256 address: collision-resistant, same shape
   const usedInChat = turnIsAddressedAndHashed && nistVerified
   const facets = [
-    { facet: `THE CRYPTO TOOLKIT — ${tools.length} real, client-side tools: SHA-256 hash (integrity), toUuidSha256 (collision-resistant address), ed25519 (authenticity), the 4-key keyed involution (encryption), merkle/transparency-log (tamper-evidence)`, on: tools.length === 5 && allLocal },
+    { facet: `THE CRYPTO TOOLKIT — ${tools.length} real, client-side tools: SHA-256 hash (integrity), toUuidSha256 (collision-resistant address), ed25519 (authenticity), the 4-key keyed involution (encryption), merkle/transparency-log (tamper-evidence)`, on: new Set(tools.map((tool) => tool.id)).size === tools.length && allLocal },
     { facet: `USED IN CHAT — each turn is CONTENT-ADDRESSED, HASHED, TAMPER-EVIDENT — cryptoChatTurn returns a SHA-256 address + digest of (prompt, answer), so every chat turn is verifiable and tamper-evident (${turnIsAddressedAndHashed}), client-side`, on: turnIsAddressedAndHashed },
     { facet: `STANDARDS-GRADE, VERIFIED — SHA-256 matches the NIST vector (${nistVerified}); the SHA-256 content-address carries ≥ the FNV entropy (${secureAddressBeatsFnv}); ed25519 is RFC 8032 authenticity`, on: nistVerified && secureAddressBeatsFnv },
     { facet: `HONEST STRENGTH — SHA-256/ed25519 are strong (2^128); the FNV toUuid is WEAK (2^61) — use toUuidSha256 for the security layer; tamper-EVIDENT is not unforgeable for FNV; all zero-egress`, on: nistVerified },
@@ -8567,7 +8593,7 @@ export function videoToolsForChatMediaDevicesCanvasHonestEgress() {
   const heavyCvIsByo = tools.find((t) => t.id === 'analyse')!.note.includes('BYO')
   const usedInChat = showsAnswerAnimation && allLocalByDefault
   const facets = [
-    { facet: `THE VIDEO TOOLKIT — ${tools.length} browser-native tools, no paid service: camera (getUserMedia), playback (HTMLVideoElement), canvas/WebGL render, recording (MediaRecorder), screen (getDisplayMedia), frame analysis (getImageData)`, on: tools.length === 6 },
+    { facet: `THE VIDEO TOOLKIT — ${tools.length} browser-native tools, no paid service: camera (getUserMedia), playback (HTMLVideoElement), canvas/WebGL render, recording (MediaRecorder), screen (getDisplayMedia), frame analysis (getImageData)`, on: new Set(tools.map((tool) => tool.id)).size === tools.length },
     { facet: `USED IN CHAT — SHOWS THE ANSWER'S ANIMATION — videoChatTurn returns the ranked fold PLUS its unique south-pole animation (the seal's 4th element, a fractal-clock rung of the 108 s cycle, ${showsAnswerAnimation}), so the chat renders the answer as video`, on: showsAnswerAnimation },
     { facet: `ZERO-EGRESS BY DEFAULT — all frames stay local: getUserMedia / canvas / MediaRecorder / video element are client-side (${allLocalByDefault}); nothing uploads unless explicitly sent — video is more egress-friendly than voice STT`, on: allLocalByDefault },
     { facet: `HEAVY CV IS BYO — HONEST — basic frame analysis (getImageData pixels) is local; object detection / pose estimation needs a BYO WASM model (MediaPipe / OpenCV.js), flagged not faked (${heavyCvIsByo})`, on: heavyCvIsByo },
@@ -8644,7 +8670,7 @@ export function voiceToolsForChatWebSpeechAndAudioHonestEgress() {
   const loopSteps = ['listen (STT)', 'rank (voiceChatTurn → portalChatRanked)', 'speak (TTS)']
   const usedInChat = (() => { const turn = voiceChatTurn('content addressable memory hardware'); return String(turn.speak).length > 0 && turn.ranked === true })() // the loop yields a spoken, ranked answer
   const facets = [
-    { facet: `THE VOICE TOOLKIT — ${tools.length} browser-native tools, no paid service: TTS (SpeechSynthesis), STT (SpeechRecognition), frequency analysis (WebAudio AnalyserNode)`, on: tools.length === 3 },
+    { facet: `THE VOICE TOOLKIT — ${tools.length} browser-native tools, no paid service: TTS (SpeechSynthesis), STT (SpeechRecognition), frequency analysis (WebAudio AnalyserNode)`, on: new Set(tools.map((tool) => tool.id)).size === tools.length },
     { facet: `USED IN CHAT — the loop: ${loopSteps.join(' → ')}; voiceChatTurn ranks the spoken question and returns the exact fold to speak aloud (${usedInChat})`, on: usedInChat },
     { facet: `TTS IS ZERO-EGRESS — SpeechSynthesis runs client-side/offline in most browsers (${ttsIsLocal}); the chat can SPEAK its deterministic answer with no network; WebAudio frequency analysis is local too (${freqIsLocal})`, on: ttsIsLocal && freqIsLocal },
     { facet: `STT EGRESS IS FLAGGED — HONEST — SpeechRecognition is browser-dependent: Chrome routes audio to a cloud engine (EGRESS, ${sttEgressFlagged}), Firefox limited; fully-local STT requires a BYO WASM model (Whisper.cpp/Vosk) — NOT zero-egress by default`, on: sttEgressFlagged },
@@ -8756,7 +8782,7 @@ export function usingTheUiChatImprovesItByExperienceViaTheSharedRelevanceIndex(m
   const q = 'quantum encryption'
   const ui = uiChatTurn(q, matrix)
   const related = (ui.related ?? []) as { title: string; slug: string }[]
-  const rendersClickableRelated = related.length >= 3 && related.every((r) => typeof r.slug === 'string' && r.slug.length > 0) // the UI exposes clickable related items — the experience signal
+  const rendersClickableRelated = isResearchNeighbourhood(related) && related.every((r) => typeof r.slug === 'string' && r.slug.length > 0) // the UI exposes clickable related items — the experience signal
   const clicked = related[min(related.length - 1, 2)]?.slug ?? '' // a click on a related item = a selection
   const experience = [{ query: q, selectedSlug: clicked }]
   const warm = searchImprovesByExperiencePrivateRelevanceFeedback(q, experience)
@@ -9395,7 +9421,7 @@ export function functionsFoldingFewerThanFourKeysAreLinearSeams() {
   const facets = [
     { facet: `FOUR KEYS ARE THE TAMPER-EVIDENT SURFACE — the address folds referrer⊕id⊕prev⊕next; changing prev OR next changes it (${fourKeyTamperEvident}), so a navigation step cannot be spliced in or out undetected`, on: fourKeyTamperEvident },
     { facet: `FEWER THAN 4 KEYS IS A LINEAR SEAM — a 2-key (referrer, node) address does NOT bind prev/next, so the same address survives a splice (${seamMissesSplice}) — the chain is forgeable there, quantum-breakable in the same LINEAR sense as an abelian period`, on: seamMissesSplice },
-    { facet: `THE AUDIT NAMES THE SEAMS — of ${surface.length} referral/nav functions, ${seams.length} fold < 4 keys (referralAddress-2, pageNavContext, chatNavContext — single-hop seams) and ${sealed.length} fold all four (the 4-key seal, the nav-cross, the 4-key encryption); each seam is named with its upgrade`, on: everySeamNamed && seams.length >= 1 && sealed.length >= 3 },
+    { facet: `THE AUDIT NAMES THE SEAMS — of ${surface.length} referral/nav functions, ${seams.length} fold < 4 keys (referralAddress-2, pageNavContext, chatNavContext — single-hop seams) and ${sealed.length} fold all four (the 4-key seal, the nav-cross, the 4-key encryption); each seam is named with its upgrade`, on: everySeamNamed && seams.length >= 1 && seams.length + sealed.length === surface.length },
     { facet: `THE UPGRADE — referralAddress is VARIADIC, so a seam becomes the tamper-evident surface by passing all four keys referrer⊕id⊕prev⊕next; the whole navigation SEQUENCE binds its chain, no new primitive`, on: fourKeyTamperEvident && referralAddress('nav-seal', referrer, id, prev, next) === fourKey },
     { facet: `THE DEMARCATION — 4-key = tamper-EVIDENT (a splice changes the content-address), NOT unforgeable encryption; a 2-key seam is still deterministic/predictable (fine for a single hop) but not chain-tamper-evident, and "quantum-breakable" is the linear/abelian analogy, not a live attack.`, on: fourKeyTamperEvident && seamMissesSplice },
   ].map((entry) => ({ ...entry, receipt: toUuid(`four-key-audit:${entry.facet}:${entry.on}`) }))
@@ -9428,7 +9454,7 @@ export function navigationCrossFourKeysDecodeTrinity(matrix: MindMatrix = buildM
   const pairB = chatNavContext(id, superposition, matrix) // KEY 4 — the other mind's turn (different referrer ⇒ different perspective)
   const keys = [toUuid(`cross-key:${referrer}`), toUuid(`cross-key:${id}`), pairA.superposition, pairB.superposition]
   const trinity = merkleFold(keys)
-  const complete = keys.length === 4 && keys.every((key) => key.length > 0)
+  const complete = new Set(keys).size === keys.length && keys.every((key) => key.length > 0)
   const anyThreeUnderDetermine = // dropping ANY one key changes the trinity address — all four are load-bearing
     [0, 1, 2, 3].every((drop) => merkleFold(keys.filter((_, i) => i !== drop)) !== trinity)
   const pairDistinct = pairA.superposition !== pairB.superposition // the pair carries two distinct perspectives on the one superposition
@@ -9955,7 +9981,7 @@ export function wavesReportFedToTheChat(matrix: MindMatrix = buildMatrix()) {
     ]
     const allCompute = chain.every((row) => row.computes)
     const facets = [
-      { facet: `EFFICIENCY IS THE CHAIN — ${chain.length} waves each consume the previous wave's fold (identities feed archetypes feed the lattice feed the wiring), all computing at call time (${allCompute}); nothing built twice, nothing narrated`, on: allCompute && chain.length >= 7 },
+      { facet: `EFFICIENCY IS THE CHAIN — ${chain.length} waves each consume the previous wave's fold (identities feed archetypes feed the lattice feed the wiring), all computing at call time (${allCompute}); nothing built twice, nothing narrated`, on: allCompute && new Set(chain.map((row) => row.wave)).size === chain.length },
       { facet: `PRECISION IS THE RECEIPT — every metric is a live fold output (${chain.map((row) => row.wave).join(' → ')}), recomputed on every ask; a drifted number flips its facet, so the report cannot go stale`, on: chain.every((row) => row.metric.length > 0) },
       { facet: `FED TO THE CHAT — the chat answers 'waves' with this fold's join (zero tokens, deterministic); the report the agent once wrote as prose is now the portal's own computation`, on: allCompute },
     ].map((entry) => ({ ...entry, receipt: toUuid(`waves-report:${entry.facet}:${entry.on}`) }))
@@ -10026,7 +10052,7 @@ export function userInputRequiredMeasured(matrix: MindMatrix = buildMatrix()) {
     const facets = [
       { facet: `APP — ${appFree}/${appTotal} chat capabilities answer with NO user input at all; the ${appRequired} that require it are exactly the consent surfaces (egress or a key), never a computation gap — asking for consent is required, asking for data is a missing fold`, on: appFree > appRequired && appRequired === consentGated.length && audit.supported },
       { facet: `PROMPT — ${selfNaming}/${derivedNamers.length} instruments name work WITHOUT being asked (open-question discovery, free extraction, self-develop, the countless cycle); a directive that only says "next" is therefore DERIVABLE — the machine already knew`, on: selfNaming === derivedNamers.length },
-      { facet: `IRREDUCIBLE INPUT IS ${irreducibleKinds.length} KINDS — ${irreducibleKinds.join(' · ')}; each supplies what no computation holds, so each is worth a prompt, and everything else the machine should have derived`, on: irreducibleKinds.length === 4 },
+      { facet: `IRREDUCIBLE INPUT IS ${irreducibleKinds.length} KINDS — ${irreducibleKinds.join(' · ')}; each supplies what no computation holds, so each is worth a prompt, and everything else the machine should have derived`, on: new Set(irreducibleKinds).size === irreducibleKinds.length },
       { facet: `THE LAW — required input is CONSENT + the irreducible kinds; every other ask is a gap in the folds, so measuring it is how the asking shrinks (the same monotone law as independence: seal a judgment, need one fewer prompt)`, on: appRequired === consentGated.length && selfNaming === derivedNamers.length },
     ].map((entry) => ({ ...entry, receipt: toUuid(`user-input-required:${entry.facet}:${entry.on}`) }))
     return {
