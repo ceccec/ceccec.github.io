@@ -27,7 +27,7 @@ const TOOL_DEF_LIST = [
     // measures each from package.json); this serves it, so asking and acting are the same surface.
     name: 'next_leads',
     description:
-      'Every open lead: the recorded ratchet floors above zero, grouped by family, each with the gate that measures it. Sizes are measured; which lead blocks another is not known and is not claimed.',
+      'Every open lead: the recorded ratchet floors above zero, placed first in the cell of the gate that measures it — one run of that gate answers the whole cell — and ranked by cell. Sizes are measured; which lead blocks another is not known and is not claimed.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {

@@ -24,7 +24,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { readRatchetLedger } from '../../src/pair/formal/proofs/index.ts'
 
-type Lead = { readonly family: string; readonly ratchet: string; readonly open: number; readonly gate: string; readonly kind: 'floor' | 'ceiling' }
+export type Lead = { readonly family: string; readonly ratchet: string; readonly open: number; readonly gate: string; readonly kind: 'floor' | 'ceiling' }
 
 /** Which gate measures a ratchet, derived from package.json rather than listed here: a gate is the script
  * whose own source names the ratchet. A ratchet no script names is itself the finding. */
@@ -146,78 +146,88 @@ export function openLeads(root: string = process.cwd()): Lead[] {
     })
 }
 
-/** runNextJsonExit — the same union, as one line of JSON, for a caller that is not a person.
+/** THE COMBINATION FIRST, THE NAME AFTER — FOR THE RANK AS WELL AS THE RUN. The book resolves each lead's program
+ *  product combinations first; the rank grouped by the ratchet's name prefix, which put movie first at 1001 while no
+ *  single run covers it (verify:power 530, verify:movie 471), and filed theorems.without-algebraic-statement and
+ *  ratchets.mute under families whose gates never measure them. A lead is placed first in its cell: the gate that
+ *  measures it and whether that gate calls it a floor or a cap. One run of the gate answers every lead in its cell
+ *  (qpu's leads door: a gate answers the leads that pass through it), so the cell is the unit of work and the rank.
+ *  The family stays as a label inside the cell.
  *
- * The human report and this share openLeads(): two renderings of one measurement, never two measurements.
- * An agent asking what to do next reads this; the leads it returns are the recorded floors above zero and the
- * gate that measures each, so acting on one means running that gate and watching its number fall. */
+ *  ONE RANKING, THREE RENDERINGS. The report, the JSON and the one-line next each grouped and sorted on their own,
+ *  the one-liner read openLeads instead of the book and broke ties differently from the report it claimed to follow.
+ *  All three read rankedLeads(). */
+export interface LeadCell<L extends Lead = Lead> { readonly gate: string; readonly kind: 'floor' | 'ceiling'; readonly open: number; readonly families: readonly string[]; readonly leads: readonly L[] }
+export function leadCells<L extends Lead>(leads: readonly L[]): LeadCell<L>[] {
+  const cells = new Map<string, L[]>()
+  for (const lead of leads) {
+    const key = `${lead.gate}\u0000${lead.kind}`
+    cells.set(key, [...(cells.get(key) ?? []), lead])
+  }
+  return [...cells.values()]
+    .map((own) => {
+      const sorted = [...own].sort((a, b) => b.open - a.open || a.ratchet.localeCompare(b.ratchet))
+      return { gate: own[0]!.gate, kind: own[0]!.kind, open: own.reduce((sum, l) => sum + l.open, 0), families: [...new Set(sorted.map((l) => l.family))], leads: sorted }
+    })
+    .sort((a, b) => b.open - a.open || a.gate.localeCompare(b.gate))
+}
+export function rankedLeads(root: string = process.cwd()) {
+  const book = leadBook(root)
+  const cells = leadCells(book.ratchets)
+  return { book, floors: cells.filter((c) => c.kind === 'floor'), ceilings: cells.filter((c) => c.kind === 'ceiling') }
+}
+const ratchetsIn = (cells: readonly LeadCell[]) => cells.reduce((n, c) => n + c.leads.length, 0)
+const unitsIn = (cells: readonly LeadCell[]) => cells.reduce((sum, c) => sum + c.open, 0)
+
+/** runNextJsonExit — the same ranking, as one line of JSON, for a caller that is not a person (next_leads). */
 export function runNextJsonExit(root: string = process.cwd()): number {
-  // ONE MEASUREMENT, AND THE TWO RENDERINGS MUST AGREE. The human report learned to split floors from
-  // ceilings and this did not, for one commit — so `npm run next` put movie at the top and next_leads still
-  // put scope there. Two renderings of one measurement is only true while both read the same fields; caught
-  // by calling the MCP tool after changing the report, which is the only reason it did not ship.
-  const book = leadBook(root), leads = book.ratchets
-  const floors = leads.filter((l) => l.kind === 'floor')
-  const ceilings = leads.filter((l) => l.kind === 'ceiling')
-  const families = [...new Set(floors.map((l) => l.family))].map((family) => {
-    const own = floors.filter((l) => l.family === family)
-    return { family, open: own.reduce((sum, l) => sum + l.open, 0), leads: own.sort((a, b) => b.open - a.open) }
-  }).sort((a, b) => b.open - a.open)
+  const { book, floors, ceilings } = rankedLeads(root), leads = book.ratchets
   process.stdout.write(`${JSON.stringify({
     ok: true,
     ratchetsOpen: leads.length,
-    floorsOpen: floors.length,
-    ceilings: ceilings.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, address: l.address, program: l.program, note: 'its own gate calls this a cap, not a target' })),
+    floorsOpen: ratchetsIn(floors),
+    ceilings: ceilings.flatMap((c) => c.leads.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, address: l.address, program: l.program, note: 'its own gate calls this a cap, not a target' }))),
     sealedRoot: book.root,
     unsealed: leads.filter((l) => l.address === null).length,
     unrouted: leads.filter((l) => l.program.from === 'unrouted').length,
     products: book.products.map((p) => ({ family: p.family, key: p.key, program: p.program })),
-    unitsAreNotComparable: 'the total sums kilobytes, counts, densities and draw calls — family totals compare, the sum does not',
-    families: families.length,
-    unitsOfWork: floors.reduce((sum, l) => sum + l.open, 0),
+    unitsAreNotComparable: 'the total sums kilobytes, counts, densities and draw calls — cell totals compare, the sum does not',
+    cells: floors.length,
+    unitsOfWork: unitsIn(floors),
     evidenceHint: 'run_gate {name: <gate>, evidence: true} — or VERIFY_EVIDENCE=1 npm run <gate>',
     externalRecordsNotRead: 'npm run verify:release-live',
     blockingOrderNotKnown: 'sizes are measured; which lead blocks another is only found by trying',
-    byFamily: families,
+    byGate: floors,
   })}\n`)
   return 0
 }
 
-/** runNextLeadExit — THE ONE NEXT LEAD, printed by `npm run land` on a green land: the largest open floor of the largest family
- *  (the order runNextExit prints, ties by name), the gate that measures it, and the command that lists its evidence. */
+/** runNextLeadExit — THE ONE NEXT LEAD, printed by `npm run land` on a green land: the largest open floor of the largest
+ *  cell, in the order runNextExit prints, with the gate whose one run answers its whole cell and the lead's program. */
 export function runNextLeadExit(root: string = process.cwd()): number {
-  const floors = openLeads(root).filter((l) => l.kind === 'floor')
-  if (floors.length === 0) { console.log('next: no open floor — every ratchet in the ledger is at zero'); return 0 }
-  const totals = new Map<string, number>()
-  for (const l of floors) totals.set(l.family, (totals.get(l.family) ?? 0) + l.open)
-  const top = [...floors].sort((a, b) => totals.get(b.family)! - totals.get(a.family)! || a.family.localeCompare(b.family) || b.open - a.open || a.ratchet.localeCompare(b.ratchet))[0]!
-  console.log(`next: ${top.ratchet} — ${top.open} open (family ${top.family}, ${totals.get(top.family)} in all) · measured by ${top.gate} · evidence: VERIFY_EVIDENCE=1 npm run ${top.gate}`)
+  const top = rankedLeads(root).floors[0]
+  if (!top) { console.log('next: no open floor — every ratchet in the ledger is at zero'); return 0 }
+  const lead = top.leads[0]!
+  console.log(`next: ${lead.ratchet} — ${lead.open} open (${top.open} in all through ${top.gate}, ${top.leads.length} ratchet(s)) · ${programLine(lead.program)} · evidence: VERIFY_EVIDENCE=1 npm run ${top.gate}`)
   return 0
 }
 
 export function runNextExit(root: string = process.cwd()): number {
-  const book = leadBook(root), leads = book.ratchets
-  const floors = leads.filter((l) => l.kind === 'floor')
-  const ceilings = leads.filter((l) => l.kind === 'ceiling')
-  const families = [...new Set(floors.map((l) => l.family))]
-    .map((family) => ({ family, leads: floors.filter((l) => l.family === family).sort((a, b) => b.open - a.open) }))
-    .map((group) => ({ ...group, total: group.leads.reduce((sum, l) => sum + l.open, 0) }))
-    .sort((a, b) => b.total - a.total)
-  const total = floors.reduce((sum, l) => sum + l.open, 0)
-  console.log(`  ${floors.length} open floor(s) across ${families.length} families · ${total} units`)
-  console.log('  the total sums UNLIKE units — kilobytes, counts, densities, draw calls; family totals compare, the sum does not')
+  const { book, floors, ceilings } = rankedLeads(root), leads = book.ratchets
+  console.log(`  ${ratchetsIn(floors)} open floor(s) in ${floors.length} gate cell(s) · ${unitsIn(floors)} units`)
+  console.log('  the total sums UNLIKE units — kilobytes, counts, densities, draw calls; cell totals compare, the sum does not')
   const unsealed = leads.filter((l) => l.address === null).length
   console.log(book.root
     ? `  folded: every lead a hex product sealed by qpu, the ledger's root ${book.root}${unsealed ? ` — ${unsealed} moved since the pin (npm run catalog seals them again)` : ''}`
     : `  folded: no lead sealed yet — npm run catalog seals each one into a hex product`)
   const count = (from: LeadProgram['from']) => [...leads, ...book.products].filter((l) => l.program.from === from).length
   console.log(`  run: product combinations first — ${count('combination')} run as a product's own door, ${count('routed')} as qpu's leads door routed, ${count('open')} open${count('unrouted') ? `, ${count('unrouted')} unrouted (npm run catalog)` : ''}`)
-  for (const c of ceilings) console.log(`  CEILING, not a target: ${c.ratchet} (${c.open}) via ${c.gate} — its own gate says so`)
-  console.log(`  every number below is a floor that may only fall, and the gate that measures it\n`)
-  for (const group of families) {
-    console.log(`  ${group.family} — ${group.total}`)
-    for (const lead of group.leads) {
-      console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(38)} ${lead.gate.padEnd(22)} ${lead.address ?? 'unsealed'}`)
+  for (const c of ceilings) for (const l of c.leads) console.log(`  CEILING, not a target: ${l.ratchet} (${l.open}) via ${l.gate} — its own gate says so`)
+  console.log(`  every number below is a floor that may only fall; one run of the gate answers its whole cell\n`)
+  for (const cell of floors) {
+    console.log(`  ${cell.gate} — ${cell.open}`)
+    for (const lead of cell.leads) {
+      console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(42)} ${lead.address ?? 'unsealed'}`)
       console.log(`             ${programLine(lead.program)}`)
     }
   }
