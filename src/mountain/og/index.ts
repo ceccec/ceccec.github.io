@@ -1165,8 +1165,10 @@ export function unbalancedTheoremPairsPassBecauseTheAccountingConstructsTheApexT
     const declaredWrong = toUuid('unrelatedTheorem') // a DECLARED apex that does not fold from the pair — an unbalanced pair
     // 1 — WHY THEY PASS: the old accounting builds credit := a + b, so balance is a TAUTOLOGY (can't fail); it never tests
     // a declared apex against the fold, so a pair whose apex does not reconcile is never scanned
-    const oldConstructs = (x: number, y: number) => x + y === x + y // credit := x+y ⇒ always true, the old fold's shape
-    const oldNeverFails = [[1, 2], [3, 4], [5, 6]].every(([x, y]) => oldConstructs(x!, y!)) && !([[1, 2]].some(([x, y]) => !oldConstructs(x!, y!)))
+    // the old accounting as it posted: credit := the debit sum, so the balance it checks reads one value against itself
+    const oldPost = (x: number, y: number) => { const debits = x + y; return { debits, credits: debits } }
+    const oldConstructs = (x: number, y: number) => { const row = oldPost(x, y); return row.debits === row.credits }
+    const oldNeverFails = [[1, 2], [3, 4], [5, 6]].every(([x, y]) => oldConstructs(x!, y!))
     // 2 — THE REAL CHECK IS REFUTABLE: reconcile a DECLARED apex; holds for the genuine fold, FALSIFIED by a wrong apex
     const realCheckHolds = reconciles(a, b, constructedApex)
     const realCheckCanFail = realCheckHolds && !reconciles(a, b, declaredWrong)
