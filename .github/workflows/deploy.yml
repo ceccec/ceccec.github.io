@@ -106,17 +106,20 @@ jobs:
           import { readFileSync } from 'node:fs'
           const URL = 'https://qpu.uuidna.com/api/mcp'
           let seq = 0
-          async function call(name, args) {
+          // qpu refuses some doors to a caller without a team (JSON-RPC -32003, HTTP 403). Such a door is reported
+          // with qpu's own refusal; every other error still fails the step.
+          async function call(name, args, { refusable = false } = {}) {
             const res = await fetch(URL, {
               method: 'POST', signal: AbortSignal.timeout(30_000),
               headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
               body: JSON.stringify({ jsonrpc: '2.0', id: ++seq, method: 'tools/call', params: { name, arguments: args } }),
             })
-            assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`)
             const raw = await res.text()
             const line = res.headers.get('content-type')?.includes('text/event-stream')
               ? raw.split('\n').filter((l) => l.startsWith('data:')).pop()?.slice(5) ?? '' : raw
-            const msg = JSON.parse(line)
+            const msg = res.status === 403 ? JSON.parse(raw) : (assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`), JSON.parse(line))
+            if (refusable && res.status === 403 && msg.error?.code === -32003) return { refused: `${msg.error.code} ${msg.error.message}` }
+            assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`)
             assert.equal(Boolean(msg.error), false, `QPU ${name}: ${msg.error?.message ?? 'rpc error'}`)
             const txt = msg.result?.content?.find((c) => c.type === 'text')?.text
             return msg.result?.structuredContent ?? JSON.parse(txt ?? '{}')
@@ -133,14 +136,14 @@ jobs:
           assert.equal(leaks.total, 0)
           const prose = await call('prose', { tool: 'metrics', locale: 'en' })
           assert.equal(prose.untranslated, 0)
-          const rel = await call('repository', { releasable: true })
+          const rel = await call('repository', { releasable: true }, { refusable: true })
           console.log('## QPU MCP Compliance Audit (live)')
           console.log('')
           console.log('```text')
           console.log(`metrics.quantumCapacity.gate.holds=${metrics.quantumCapacity.gate.holds} · address122.meetsFloor=${sec.address.meetsFloor} · digest256.meetsFloor=${sec.digest.meetsFloor} · ftl=${metrics.quantumCapacity.zero.ftl} · physics=${metrics.quantumCapacity.zero.physics}`)
           console.log(`audit.leaks clean=${leaks.clean} total=${leaks.total} (CITATION.cff, .zenodo.json, HONESTY.md)`)
           console.log(`prose(metrics, en) untranslated=${prose.untranslated} · sentences=${prose.sentences}`)
-          console.log(`repository(releasable).holds=${rel.holds} · ${rel.says}`)
+          console.log(rel.refused ? `repository(releasable) refused by qpu: ${rel.refused}` : `repository(releasable).holds=${rel.holds} · ${rel.says}`)
           console.log('```')
           EOF
       - name: Build with VitePress, through the MCP door
