@@ -896,6 +896,7 @@
    "Quot.sound",
    "propext"
   ],
+  "gauss_divisor_sum_to_100": [],
   "graeco_latin_none_of_order_two": [],
   "graeco_latin_order_five": [],
   "graeco_latin_order_four": [],
@@ -931,6 +932,7 @@
    "Quot.sound",
    "propext"
   ],
+  "rsa_textbook_key_breaks": [],
   "schur_two_is_four": [],
   "sothic_cycle_days": [],
   "sothic_cycle_meshes": [],

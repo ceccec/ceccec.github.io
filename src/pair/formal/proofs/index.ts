@@ -2299,6 +2299,8 @@ export const LEAN_SEALED_REGISTRY: readonly { readonly theorem: string; readonly
   { theorem: "collective transitivity fails (social choice)", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["condorcet_profiles_are_216", "condorcet_six_cycle"], scope: 'exact' },
   { theorem: "van der Waerden W(2,3) = 9", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["vdw_nine_forces", "vdw_eight_escapes"], scope: 'exact' },
   { theorem: "Kummer carry theorem", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["kummer_instances"], scope: 'instances' },
+  { theorem: "Gauss divisor sum Σ_{d|n} φ(d) = n", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["gauss_divisor_sum_to_100"], scope: 'instances' },
+  { theorem: "The time to break RSA is the security", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["rsa_textbook_key_breaks"], scope: 'instances' },
   // the lattice directions — one kernel-decided row in each of the 9 that held none (2026-09-14)
   { theorem: "τ(6) = τ(2)·τ(3)", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["tau_six_is_product"], scope: 'instances' },
   { theorem: "K₅ and K₃,₃ non-planar", leanFile: "src/pair/lean/proofs/registry.lean", theorems: ["k5_k33_break_planar_bounds"], scope: 'exact' },

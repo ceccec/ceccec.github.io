@@ -395,4 +395,17 @@ theorem z_nine_orbit_is_the_vortex_sequence : zOrbit 9 9 1 = [1, 2, 4, 8, 7, 5] 
 theorem circle_of_fifths_does_not_close :
     3 ^ 12 = 531441 ∧ 2 ^ 19 = 524288 ∧ 2 ^ 19 < 3 ^ 12 ∧ 3 ^ 12 < 2 ^ 20 := by decide +kernel
 
+/-! Gauss divisor sum Σ_{d|n} φ(d) = n — decided for every n ≤ 100, the range the row states. Instances, not the
+  general law (id = φ ∗ 1). φ counts the residues coprime to n; the sum runs over the divisors of n. -/
+def totientCount (n : Nat) : Nat := ((List.range n).filter (fun k => Nat.gcd (k + 1) n == 1)).length
+def divisorTotientSum (n : Nat) : Nat :=
+  ((List.range n).filter (fun d => n % (d + 1) == 0)).foldl (fun s d => s + totientCount (d + 1)) 0
+set_option maxRecDepth 100000 in
+theorem gauss_divisor_sum_to_100 :
+    (List.range 100).all (fun i => divisorTotientSum (i + 1) == i + 1) = true := by decide +kernel
+
+/-! The time to break RSA is the security — the textbook key the row breaks: n = 3233 = 61 × 53, so φ = 60 × 52 = 3120,
+  and the private exponent d = 2753 is e⁻¹ mod φ for e = 17. The finite instance; the wall-clock is not a kernel fact. -/
+theorem rsa_textbook_key_breaks : 61 * 53 = 3233 ∧ 60 * 52 = 3120 ∧ (17 * 2753) % 3120 = 1 := by decide
+
 end Registry
