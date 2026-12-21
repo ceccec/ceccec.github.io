@@ -16,6 +16,9 @@ import { join } from 'node:path'
 import { computedWebManifest } from '../../src/wind/site/index.ts'
 import { readmeMarkdown } from '../../src/quantum/dist/index.ts'
 import { PUBLICATION_CREDIT } from '../../src/research/index.ts'
+import { THEOREM_ATOM_SEED } from '../../src/4/6/index.ts'
+import { leanInvolutionCorpus } from '../../src/pair/formal/proofs/index.ts'
+import { theoremPagePaths } from '../../src/wind/routes/corpus/index.ts'
 import { toUuid } from '../../src/0'
 import { quantumTestFramework, quantumAlgorithmBenchmarks } from '../../src/quantum/testing'
 import { quantumTestCoverageReport } from '../../src/quantum'
@@ -219,6 +222,24 @@ export function readmeDrift(): void {
   const thousand = /^\*\*Clay 1000-bit register\*\* — .*\(holds\)\.$/m.test(committed)
   console.log(`README.md: Clay 1000-bit register ${thousand ? 'documented and holding' : 'MISSING OR REFUTED'}`)
   if (!thousand) throw new Error('README.md must document the Clay 1000-bit register, decided (holds)')
+  assertReadmeCountsStatedOnce(committed)
+}
+
+/** ONE COUNT, ONE PLACE. The abstract is spliced whole into other surfaces (publicationAbstract), so it stands alone;
+ *  below it, each count the README reports has one home and is referred to, never retyped. This reads the counts
+ *  from their sources and refuses a body (prose, not tables) that states one of them more than once. */
+export function assertReadmeCountsStatedOnce(committed: string): void {
+  const counts = [
+    { name: 'registered theorems', value: THEOREM_ATOM_SEED.length },
+    { name: 'theorems with an executable proof', value: THEOREM_ATOM_SEED.filter((atom) => atom.proofPending !== true).length },
+    { name: 'Clay-domain kernel theorems', value: leanInvolutionCorpus().involutionTheorems },
+    { name: 'Lean files', value: leanInvolutionCorpus().files },
+    { name: 'theorem papers', value: theoremPagePaths().length },
+  ]
+  const body = committed.split('\n').slice(1).filter((line) => !line.startsWith('>') && !line.startsWith('|')).join('\n')
+  const repeated = counts.map((c) => ({ ...c, times: [...body.matchAll(new RegExp(`(?<![0-9.,#/\\w-])${c.value}(?![0-9.,%\\w-])`, 'g'))].length })).filter((c) => c.times > 1)
+  console.log(`README.md: ${counts.length} counts, ${repeated.length} stated more than once`)
+  if (repeated.length) throw new Error(`README.md states a count more than once:\n  - ${repeated.map((c) => `${c.name} (${c.value}) × ${c.times}`).join('\n  - ')}`)
 }
 
 /** THE README'S LICENCE IS THE LICENSE FILE'S. The SPDX id is read back into the title Creative Commons gives the
