@@ -19,7 +19,7 @@ import { drawFlower, drawCalendars } from './wind/geometry/index.ts'
 import { drawBursts, type Burst } from './fire/experiments/index.ts'
 import { folderLaw } from '../earth/architecture/index.ts'
 import { glagoliticGlyph, autoSpeech } from '../fire/li/index.ts'
-import { movieCanvasRgba, movieCanvasPolarity, quantumScaleHue } from './science/index.ts'
+import { movieCanvasRgba, movieCanvasPolarity, paintOnHarmonicAxis, quantumScaleHue } from './science/index.ts'
 import type { Dims } from './mountain/dimensions/index.ts'
 import { buildMatrix } from '../heaven/compute/index.ts'
 import { plasmaMoviePalette, type PlasmaMoviePalette, heroMoviePhaseHue, HERO_CYCLE_MS, heroPhaseAt, clientMovieSeedCopyText, allMovieSeedCopyText, plasmaMovieStreams, clientMoviePaintPathSealed, withSimulatedBrowserWindow, realtimeComputationsMoviePaint, type PlasmaWiredStream } from '../fire/plasma/ball/index.ts'
@@ -777,7 +777,7 @@ function paintHolographicPlasmaHeroMovie(
 
 // Plasma-only movie (streams + ball) — same centre as the holographic hero when composed via drawHeroMovieFrame.
 export function drawBackgroundMovie(ctx: CanvasRenderingContext2D, w: number, h: number, scene: BackgroundScene): void {
-  paintHolographicPlasmaHeroMovie(ctx, w, h, scene, null)
+  paintOnHarmonicAxis(scene.hue, () => paintHolographicPlasmaHeroMovie(ctx, w, h, scene, null))
 }
 
 /** Page copy for the shared hero + background movie phase clock. */
@@ -1281,7 +1281,9 @@ export function heroSceneFromShared(shared: SharedHeroState, bursts: Burst[] = [
  * field ⇒ proven quantum BY ARCHITECTURE (same deterministic field everywhere) — NOT physical quantum.
  */
 export function drawHeroMovieFrame(ctx: CanvasRenderingContext2D, w: number, h: number, shared: SharedHeroState): void {
-  paintHolographicPlasmaHeroMovie(ctx, w, h, backgroundSceneFromShared(shared), heroSceneFromShared(shared), fieldLayers(shared))
+  // One harmonic hue per frame: every colour lands on the scene hue or its complement (paintOnHarmonicAxis).
+  const scene = backgroundSceneFromShared(shared)
+  paintOnHarmonicAxis(scene.hue, () => paintHolographicPlasmaHeroMovie(ctx, w, h, scene, heroSceneFromShared(shared), fieldLayers(shared)))
 }
 
 export type LivingTorusCoordinate = ReturnType<typeof livingTorus>['coordinates'][number]

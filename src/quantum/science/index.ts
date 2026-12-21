@@ -310,6 +310,27 @@ function oklchToRgb(L: number, C: number, H: number): [number, number, number] {
   ]
 }
 
+/** ONE HARMONIC HUE PER FRAME (owner, 2026-12-21: "see where animations are not fused in one harmonic
+ *  hue"). Measured on the tree where every stream hue already turns from A432 by the golden step: of the
+ *  801 colours a hero frame paints, 758 still sat off the frame hue, evenly round the whole wheel. The
+ *  movie already holds the pair that fuses them — it leaves two bits at the void, life at the frame hue H
+ *  and death at its complement H+180° (theMovieLeavesTwoBitsAtTheVoid). So while a movie frame is
+ *  painted, an element's own hue h lands on the side of that pair it is nearer: cos²((h−H)/2) ≥ ½ is
+ *  life. How brightly it paints stays its stream's concurrence (the per-pixel entanglement, src/9/1).
+ *  The negative law holds: h + 180° lands on the other side. Outside a movie frame nothing changes. */
+let harmonicFrameHue: number | null = null
+const turnOf = (h: number) => (((h % 360) + 360) % 360)
+function fuseOnHarmonicAxis(frameHue: number, ownHue: number): number {
+  const life = cos(((turnOf(ownHue - frameHue) * TAU) / 360) / 2) ** 2
+  return turnOf(life >= 1 / 2 ? frameHue : frameHue + 360 / 2)
+}
+/** Paint `draw` with every colour fused onto the frame's harmonic pair. Synchronous; nests and restores. */
+export function paintOnHarmonicAxis<T>(frameHue: number, draw: () => T): T {
+  const outer = harmonicFrameHue
+  harmonicFrameHue = turnOf(frameHue)
+  try { return draw() } finally { harmonicFrameHue = outer }
+}
+
 /** Canvas-safe rgba — Canvas2D rejects oklch() in fillStyle; same OKLCH math as scaleColor. */
 export function scaleColorRgba(
   n: number,
@@ -319,7 +340,8 @@ export function scaleColorRgba(
   const seedHue = opts.seedHue ?? A432_HUE
   const L = opts.L ?? (opts.dark ? 54 / 64 : 9 / 16)
   const C = opts.C ?? 9 / 64
-  const H = quantumScaleHue(n, seedHue)
+  const own = quantumScaleHue(n, seedHue)
+  const H = harmonicFrameHue === null ? own : fuseOnHarmonicAxis(harmonicFrameHue, own)
   const [r, g, b] = oklchToRgb(L, C, H)
   const a = max(0, min(1, alpha))
   return `rgba(${r},${g},${b},${round(a * 100) / 100})`
