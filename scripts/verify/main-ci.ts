@@ -104,6 +104,12 @@ const what = name ?? source ?? 'this deploy'
 const sh = (c) => execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim()
 const refuse = (why, proof) => { console.error(\`refused, proven impossible: \${why}\\n  proof: \${proof}\`); process.exit(1) }
 function landedHere() {
+  // Cloudflare Workers Builds is CI too: it builds a branch of the connected repository, and on the default branch it is the
+  // deploy this rule asks for (WORKERS_CI and WORKERS_CI_BRANCH are set by that build environment)
+  if (env.WORKERS_CI === '1') {
+    if (env.WORKERS_CI_BRANCH === B) return true
+    refuse(\`Workers Builds is building \${env.WORKERS_CI_BRANCH || '(no branch)'}, not \${B}\`, \`WORKERS_CI_BRANCH=\${env.WORKERS_CI_BRANCH ?? ''}\`)
+  }
   if (env.GITHUB_ACTIONS !== 'true') return false
   if (/^pull_request/.test(env.GITHUB_EVENT_NAME ?? '')) refuse('a pull request is not the default branch, and a run on it cannot land', \`event \${env.GITHUB_EVENT_NAME}\`)
   const ref = env.GITHUB_REF ?? ''
