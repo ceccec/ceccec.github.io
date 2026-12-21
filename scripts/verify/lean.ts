@@ -79,16 +79,32 @@ export function leanToolchainMissing(): string[] {
   })
 }
 
-function leanCommand(file: string, root: string): { readonly cmd: string; readonly args: (extra: string) => string[]; readonly cwd: string } {
+/**
+ * A GIT HOOK EXPORTS GIT_DIR. pre-push run from a worktree handed lake this repository's GIT_DIR; lake's own
+ * `git` calls in .lake/packages/sparkle then read THIS repository's remote, printed "sparkle: URL has changed",
+ * deleted the package and died, so verify:lean was red in the hook and green by hand. Lake keeps its packages'
+ * repositories itself, so it runs without the variables git names as repository-local (`--local-env-vars`).
+ */
+let lakeEnvHeld: NodeJS.ProcessEnv | undefined
+function lakeEnv(): NodeJS.ProcessEnv {
+  if (lakeEnvHeld) return lakeEnvHeld
+  let local: string[] = []
+  try { local = execFileSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8', stdio: 'pipe' }).split('\n').filter(Boolean) } catch { local = [] }
+  const env = { ...process.env }
+  for (const name of local) delete env[name]
+  return (lakeEnvHeld = env)
+}
+
+function leanCommand(file: string, root: string): { readonly cmd: string; readonly args: (extra: string) => string[]; readonly cwd: string; readonly env: NodeJS.ProcessEnv } {
   const pkg = lakePackageOf(file, join(root, 'src'))
-  if (!pkg) return { cmd: 'lean', args: (f) => [f], cwd: root }
+  if (!pkg) return { cmd: 'lean', args: (f) => [f], cwd: root, env: process.env }
   const missing = leanToolchainMissing()
   if (missing.length > 0) throw new Error(`lean-toolchain-missing: ${missing.join(' and ')}`)
   if (!builtPackages.has(pkg)) {
-    execFileSync('lake', ['build'], { cwd: pkg, stdio: 'pipe', timeout: 900_000 })
+    execFileSync('lake', ['build'], { cwd: pkg, env: lakeEnv(), stdio: 'pipe', timeout: 900_000 })
     builtPackages.add(pkg)
   }
-  return { cmd: 'lake', args: (f) => ['env', 'lean', f], cwd: pkg }
+  return { cmd: 'lake', args: (f) => ['env', 'lean', f], cwd: pkg, env: lakeEnv() }
 }
 
 function leanFiles(root: string): string[] {
@@ -152,7 +168,7 @@ export function axiomFreedom(file: string, root: string = process.cwd()): { tota
   writeFileSync(tmp, probe)
   let out = ''
   try {
-    out = execFileSync(via.cmd, via.args(tmp), { cwd: via.cwd, stdio: 'pipe', timeout: 300_000 }).toString()
+    out = execFileSync(via.cmd, via.args(tmp), { cwd: via.cwd, env: via.env, stdio: 'pipe', timeout: 300_000 }).toString()
   } catch (e) {
     out = `${(e as { stdout?: Buffer }).stdout?.toString() ?? ''}`
   } finally {
@@ -272,7 +288,7 @@ function compileOne(file: string, rel: string, root: string): LeanResult {
     const started = Date.now()
     try {
       const via = leanCommand(file, root)
-      execFileSync(via.cmd, via.args(file), { cwd: via.cwd, stdio: 'pipe', timeout: 300_000 })
+      execFileSync(via.cmd, via.args(file), { cwd: via.cwd, env: via.env, stdio: 'pipe', timeout: 300_000 })
       return { file: rel, ok: sorries === 0, sorries, ms: Date.now() - started, error: '', timedOut: false }
     } catch (e) {
       const err = e as { stdout?: Buffer; stderr?: Buffer; message?: string; code?: string; signal?: string }
