@@ -216,5 +216,6 @@ jobs:
               core.info(`Deleted duplicate artifact ${artifact.id}`);
             }
       - name: Deploy to GitHub Pages
+        if: ${{ github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request') }}
         id: deployment
         uses: actions/deploy-pages@v5

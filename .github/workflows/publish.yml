@@ -474,7 +474,9 @@ jobs:
       # publish below still refuses a tag that disagrees with package.json, which is this job's own concern.
 
       - name: Publish to GitHub Packages (idempotent · dist-tag derived from the registry)
+        if: ${{ (github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request')) || startsWith(github.ref, 'refs/tags/') }}
         run: |
+          node .github/main-ci-only.mjs
           set -euo pipefail
           NAME="$(node -p "require('./package.json').name")"
           VERSION="$(node -p "require('./package.json').version")"
@@ -597,7 +599,9 @@ jobs:
           echo "ok — publishing @ceccec/double-torus ${VERSION} to registry.npmjs.org"
 
       - name: Publish to npmjs (idempotent · provenance from the runner identity)
+        if: ${{ (github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request')) || startsWith(github.ref, 'refs/tags/') }}
         run: |
+          node .github/main-ci-only.mjs
           set -euo pipefail
           cd packages/double-torus
           NAME="$(node -p "require('./package.json').name")"
