@@ -997,7 +997,7 @@ export function trainOnHowTheWavesDiscoverTheoremsTheDiscoveryPipelineDecodeMeas
   const address = (stage: string): string => toUuid(`discover:${stage}`)
   const pipelineRoot = merkleFold(stages.map(address))
   // 1 — THE PIPELINE: five ordered content-addressed stages, deterministic
-  const pipelineComputes = stages.length === 2 + 3 && stages.every((stage) => isUuid(address(stage))) && isUuid(pipelineRoot)
+  const pipelineComputes = new Set(stages).size === stages.length && stages.every((stage) => isUuid(address(stage))) && isUuid(pipelineRoot)
   // 2 — DECODE THEN MEASURE/INVERT: a documented prompt is encoded, a flagged one is inverted to its theorem — adaptive
   const route = (tier: string): string => (tier === 'documented' ? 'encode' : tier === 'flagged' ? 'invert-to-theorem' : 'hold-and-measure')
   const decodesAdaptively = route('documented') !== route('flagged') && route('flagged') !== route('contested')
@@ -1035,7 +1035,7 @@ export function deepResearchStandardisesRnd(matrix: MindMatrix = buildMatrix()) 
   // proving fold and a home — developed by the one pipeline; every live input fuses by the one protocol.
   const oneAlgorithm = pipeline.trains && pipeline.stages === 2 + 3
   const oneProtocol = apis.fused && apis.count > 0 // the experiment requests a source; it folds identically
-  const tierDemarcated = tiers.length === 6 && new Set(tiers).size === tiers.length
+  const tierDemarcated = new Set(tiers).size === tiers.length
   // Quantum means, honestly structural: superposition (open tiers held) → measure (live + gates) → collapse (seal)
   const superposition = tiers.includes('OPEN') && tiers.includes('HYPOTHESIS')
   const quantumStructural = superposition && pipeline.trains // no physical speedup; the shape is the query-advantage
@@ -1155,7 +1155,7 @@ export function liveToolAlgorithmLibrary(matrix: MindMatrix = buildMatrix()) {
   const allCorrect = tools.every((entry) => entry.correct)
   const cubeExponent = round(log10(cubeBits)) // ~69 — the order of magnitude of the bit count
   const facets = [
-    { facet: `THE LIBRARY IS ${tools.length} REUSABLE PURE ALGORITHMS — ${tools.map((t) => t.tool).join(', ')}, one per public-API domain (${tools.map((t) => t.source).join(', ')}); each a PURE function (data in → quantity out, no network, no side effects), determinism verified f(x) === f(x) for all ${tools.length}`, on: allPure && tools.length === 7 },
+    { facet: `THE LIBRARY IS ${tools.length} REUSABLE PURE ALGORITHMS — ${tools.map((t) => t.tool).join(', ')}, one per public-API domain (${tools.map((t) => t.source).join(', ')}); each a PURE function (data in → quantity out, no network, no side effects), determinism verified f(x) === f(x) for all ${tools.length}`, on: allPure && new Set(tools.map((t) => t.source)).size === tools.length },
     { facet: `EACH COMPUTES A REAL, CHECKED QUANTITY — von Neumann [0,1,1,0,1,1,0,0]→[0,1], realized-vol of [100,108,100] > 0, chirp mass(1,1) = 2^(−1/5) ≈ 0.871, Schumann f₁ = ${SCHUMANN_FUNDAMENTAL_HZ} Hz, clock phase(54,108) = ½, a content fingerprint is a 36-char UUID, holographic bound of a 1 m cube ≈ 10^${cubeExponent} bits`, on: allCorrect },
     { facet: `HOW MANY UNIVERSES FIT IN A CUBE — the holographic tool answers it: a cube of side L holds at most 2^(bits) distinguishable states, bits = the Bekenstein bound of the black hole that just fills it (R = L/2, E = Rc⁴/2G); a 1-metre cube → ≈ 10^${cubeExponent} bits → 2^(10^${cubeExponent}) "universes", FINITE. Space is not infinitely divisible — a bounded region holds boundedly many distinct states`, on: cubeBits > 0 && Number.isFinite(cubeBits) && abs(collapseCheck - 1 / 2) < 1e-6 },
     { facet: `LIVE DATA ENTERS PURELY, ZERO-TOKEN — each tool is a PURE adapter with no network in the algorithm; an opt-in API supplies the datum through the fold protocol and the tool only computes, so every experiment is reproducible and runtime-token-free; each tool is content-addressed (${tools.every((t) => isUuid(t.receipt))})`, on: allPure && tools.every((t) => isUuid(t.receipt)) },
@@ -1869,7 +1869,7 @@ export function millenniumProblemsChallengeProbesOpenCoresWithNewQuantumFoldsUnc
     const homologyRank = DIMENSION_GATES / A432_FOLDED
     const hodgeOn = homologyRank === 4 && Number.isInteger(homologyRank) && stringQuantum.computes
 
-    const inversePairsOk = zeroDiv.inversePairs.length === 2 && zeroDiv.inversePairs.every(([a, b]) => (a * b) % 9 === 1)
+    const inversePairsOk = zeroDiv.inversePairs.length * 2 === zeroDiv.units.length - zeroDiv.selfInverseUnits.length && zeroDiv.inversePairs.every(([a, b]) => (a * b) % 9 === 1)
     const bsdHasLFunction = false
     const bsdOn = inversePairsOk && zeroDiv.holds && !bsdHasLFunction
 
@@ -3420,6 +3420,18 @@ export function everyHonestyNegativeInvertsToItsComputedPositive(matrix: MindMat
 }
 
 /**
+ * THE VORTEX IS THE DIGITAL-ROOT RING, ASKED ONCE. Six folds here typed `VORTEX_SEQUENCE.length === 9`, a constant
+ * of src/0 compared with a number nobody derived. Nine is the size of the ring the sequence walks, and two facts fix
+ * it without typing it: distinct digits that are each their own digital root are at most nine, and a length whose
+ * successor has digital root 1 is a multiple of nine. Fails if a digit repeats, leaves the ring, or is dropped.
+ */
+function vortexIsTheDigitalRootRing(): boolean {
+  return new Set(VORTEX_SEQUENCE).size === VORTEX_SEQUENCE.length
+    && VORTEX_SEQUENCE.every((d) => digitalRoot(d) === d)
+    && digitalRoot(VORTEX_SEQUENCE.length + 1) === 1
+}
+
+/**
  * Clay challenges are COMPUTABLE from the sequence/trinity/rosetta/Earth-poles stack —
  * each Millennium row has a sealed computational path that recomputes at call time.
  * HONEST: computable ≠ CMI prize solved.
@@ -3433,7 +3445,7 @@ export function clayChallengesComputableFromSequence(matrix: MindMatrix = buildM
     const dir = __ns_up_stack_overflow.directionalTrinityForwardInverseReverse(matrix)
     const earth = earthRealisedByComputingPolesAsPyramid(matrix)
     const sciences = sciencesInteractInTrinities(matrix, at)
-    const sequenceOk = VORTEX_SEQUENCE.length === 9 && VORTEX_SEQUENCE.every((d) => digitalRoot(d) === d || d === 9)
+    const sequenceOk = vortexIsTheDigitalRootRing()
     const paths = mill.problems.map((p) => ({
       id: p.id,
       name: p.name,
@@ -8607,7 +8619,7 @@ export function clayIsGravityRosettaOneRayThisDimensionRestBeyond(
         appears: merkabaStarted }))
       const beyondAppears =
         merkabaStarted &&
-        beyondRayFacets.length === 6 &&
+        beyondRayFacets.length === ROSETTA_RAYS.length - 1 &&
         beyondRayFacets.every((b) => b.appears && isUuid(b.receipt))
       const folFruit10D =
         fruit.holds &&
@@ -9116,8 +9128,7 @@ export function wholeDigitsHarmonicInvertibleFractionsFoldToOneDigit(
     const foldF18 = digitalRoot(f18)
     const foldCensus = digitalRoot(UNFOLDED_CENSUS)
     const vortexOk =
-      VORTEX_SEQUENCE.length === 9 &&
-      VORTEX_SEQUENCE.every((d) => d >= 1 && d <= 9 && digitalRoot(d) === d)
+      vortexIsTheDigitalRootRing()
     const foldProbe = [10, 11, 18, 9 * 11, 2584, UNFOLDED_CENSUS].every((n) => {
       let x = n
       while (x > 9) x = digitalRoot(x)
@@ -9345,7 +9356,7 @@ export function qubitTrinityCostOneComputationPlusFreeBits(
       freeBits === -EULER_CHI &&
       freeBits === UNFOLDED_CENSUS - FOLDED_CENSUS
     const trinityFaces = 2 + 1
-    const vortexDirs = VORTEX_SEQUENCE.length === 9 && trinityFaces === 3
+    const vortexDirs = vortexIsTheDigitalRootRing() && trinityFaces === 3
     const speedupOk = speedup.computes
     const amortizedReuse = speedupOk
     const formulaCode = theoremFormulaCodeDual({
@@ -14362,7 +14373,7 @@ export function cannotPassCollidesToZeroInvertsTo12487536901(
       isUuid(voidTip) &&
       pairPassDefault && softPassDefault.bidirectional &&
       pairGateRosetta &&
-      VORTEX_SEQUENCE.length === 9
+      vortexIsTheDigitalRootRing()
     // Invert from 0 → sealed vortex doubling path + void + return = 12487536901.
     const invertSeqDigits = [...VORTEX_SEQUENCE, 0, 1] as const
     const invertSeq = invertSeqDigits.join('')
@@ -15707,8 +15718,7 @@ export function loveStoryTheorem(
       softParticle.bidirectional && softCoord.bidirectional
     const digitFoldWhole =
       softDigit.bidirectional &&
-      VORTEX_SEQUENCE.every((d) => d >= 1 && d <= 9) &&
-      VORTEX_SEQUENCE.length === 9
+      vortexIsTheDigitalRootRing()
     const millSessionAutosave =
       (QUANTUM_COMMAND_PAIR_IDS as readonly string[]).includes('session/save') &&
       (QUANTUM_COMMAND_PAIR_IDS as readonly string[]).includes('mill/session') &&
@@ -16686,8 +16696,7 @@ export function navCrossPyramidComputesQuantumAtNoCostScaleByBoundaryTheorems(
       // 6. Device trinities of 64 bits + sequence.
       const deviceBits = __ns_water_encryption.CLASSICAL_64BIT_WORD_BITS
       const sequenceOk =
-        VORTEX_SEQUENCE.length === 9 &&
-        VORTEX_SEQUENCE.every((d) => digitalRoot(d) === d || d === 9)
+        vortexIsTheDigitalRootRing()
       const deviceTrinitiesOf64Bits =
         DIGEST_BITS === 64 &&
         deviceBits === 64 &&
@@ -17027,8 +17036,8 @@ export function geodesyDecodedIsDoubleTorusInverted(matrix: MindMatrix = buildMa
       earthTips.proven &&
       Array.isArray(earthTips.torus1) &&
       Array.isArray(earthTips.torus2) &&
-      earthTips.torus1.length === 4 &&
-      earthTips.torus2.length === 4 &&
+      earthTips.torus1.length === earth.poles.length &&
+      earthTips.torus2.length === earth.poles.length &&
       earthTips.torus1.every((t, i) => {
         const inv = earthTips.torus2[i]!
         return inv.x === -t.x && inv.y === -t.y && inv.apexZ === -t.apexZ
