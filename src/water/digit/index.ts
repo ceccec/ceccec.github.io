@@ -216,12 +216,11 @@ export function dotIsCubeIsDot(matrix: MindMatrix = buildMatrix(), depth = 3) {
     extentUnboundedByStorage: true, // generated on demand: not limited by disk (Terabytes)
     distinctAddresses: '2^128', // the UUID space — the finite keyspace the distinct dots live in
     securityEntropyBits: 256, // the REAL bound — the seed / AES-256, finite, not infinite
-    cipher: 'AES-256-GCM',
     root: merge(cube.root, dot),
     statement:
       'UUID, like CMYK, gives infinite extent from a finite seed: 64×64×64 is itself a dot. A digit folder is two dualities — digit over its dual — and the third axis is the third eye in the index, the fold of both (Z = X⊕Y), fusing to a four-channel CMYK colour, the hologram. So the 262,144-point cube collapses to one address, and a dot expands to a cube of dots, each a cube, unbounded — any path to any depth is generated from one seed, never stored, so the addressable extent is not limited by disk.',
     boundary:
-      'HONEST: the infinity is EXTENT, not entropy. The recursion is unbounded and generated on demand (zero storage — "not limited to Terabyte" is literally true), but the distinct addresses are the UUID space (2^128) and the security is the seed entropy (AES-256, 256 bits) — finite. Beyond 2^128 positions the paths still compute but cannot all stay distinct (pigeonhole; collisions are caught by content-addressing, not prevented). "Infinite encryption" = unbounded addressable extent from a small seed, NOT an unbreakable or infinite key. A hologram of unbounded extent over a finite keyspace; the cipher remains AES-256.' }
+      'HONEST: the infinity is EXTENT, not entropy. The recursion is unbounded and generated on demand (zero storage — "not limited to Terabyte" is literally true), but the distinct addresses are the UUID space (2^128) and the security is the seed entropy (256 bits) — finite. Beyond 2^128 positions the paths still compute but cannot all stay distinct (pigeonhole; collisions are caught by content-addressing, not prevented). "Infinite encryption" = unbounded addressable extent from a small seed, NOT an unbreakable or infinite key. A hologram of unbounded extent over a finite keyspace; the cipher remains AES-256.' }
 }
 
 // Encode all the domains with just the digit duality pairs. The whole arc closes here: every domain is a

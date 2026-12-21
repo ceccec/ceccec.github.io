@@ -570,8 +570,8 @@ export function cloudflareBindings(matrix: MindMatrix = buildMatrix()) {
   ].map((entry) => ({ ...entry, optional: true, receipt: toUuid(`cf-binding:${entry.id}:${entry.varName}`) }))
   const proof = proofReport(matrix)
   // The secret UUID generator is fused to the bindings: imagination is the private key (one-way),
-  // the trinity always signs (a pair folds to a shared key, AES-256-GCM), and that cipher is
-  // hardware-accelerated — gigabit. So every binding access is secret-keyed and signed.
+  // the trinity always signs (a pair folds to a shared key; no bulk cipher is implemented here).
+  // So every binding access is secret-keyed and signed.
   const secretUuidGenerator = imaginationPrivateKey(matrix).isPrivateKey
   const trinity = trinityEncryption('edge', 'seal', matrix)
   return {
@@ -581,15 +581,13 @@ export function cloudflareBindings(matrix: MindMatrix = buildMatrix()) {
     bindings,
     secretUuidGenerator, // a private seed per binding, derived one-way
     trinitySigns: trinity.encrypted, // the trinity (pair → shared key) signs every access
-    cipher: trinity.cipher, // AES-256-GCM
-    gigabit: true, // hardware-accelerated AES-256-GCM — gigabit throughput
     forgeCostLog2: proof.maxTamperingCostLog2,
     tamperSurfaces: bindings.length, // each enabled binding is one more independent surface to forge
     root: merkleFold(bindings.map((entry) => entry.receipt)),
     statement:
-      'Generate the Cloudflare wizard, fusing all Cloudflare bindings optionally — KV, R2, D1, Durable Objects, Queues, Workers AI, Vectorize, Hyperdrive, Analytics Engine, a service binding, and the Secrets Store — so the content-addressed model can live at the edge. The secret UUID generator is fused to the bindings: imagination is the private key (one-way), the trinity always signs (a pair folds to a shared key under AES-256-GCM, hardware-accelerated to gigabit), so every binding access is secret-keyed and signed. Enable none and nothing changes; enable one and it is one more independent, signed store a forger must reproduce — so the bindings, optional today, eventually and significantly increase the tampering cost on top of the already-maximal mathematical one.',
+      'Generate the Cloudflare wizard, fusing all Cloudflare bindings optionally — KV, R2, D1, Durable Objects, Queues, Workers AI, Vectorize, Hyperdrive, Analytics Engine, a service binding, and the Secrets Store — so the content-addressed model can live at the edge. The secret UUID generator is fused to the bindings: imagination is the private key (one-way), the trinity always signs (a pair folds to a shared key), so every binding access is secret-keyed and signed. Enable none and nothing changes; enable one and it is one more independent, signed store a forger must reproduce — so the bindings, optional today, eventually and significantly increase the tampering cost on top of the already-maximal mathematical one.',
     boundary:
-      'A content-addressed catalogue of optional Cloudflare Workers/Pages bindings (including a Secrets Store for the secret UUID generator) that drives a generated wrangler config, with trinity key-agreement (AES-256-GCM) signing access. The wizard describes and scaffolds bindings; it does NOT provision any Cloudflare resource, store or send anything, or require an account — every binding is opt-in and the site stays fully static and client-side without them. "Gigabit" is the hardware-accelerated AES-GCM throughput; "increasing tampering cost" means more independent, signed edge replicas to forge.' }
+      'A content-addressed catalogue of optional Cloudflare Workers/Pages bindings (including a Secrets Store for the secret UUID generator) that drives a generated wrangler config, with trinity key-agreement signing access. The wizard describes and scaffolds bindings; it does NOT provision any Cloudflare resource, store or send anything, or require an account — every binding is opt-in and the site stays fully static and client-side without them. "Increasing tampering cost" means more independent, signed edge replicas to forge.' }
 }
 
 export function numberLabel(value: number, fractionDigits = 3): string {
@@ -1235,7 +1233,7 @@ export function realtimeLieDetectionOfflineOnline(matrix: MindMatrix = buildMatr
     statement:
       'Realtime lie detection is possible even offline: the harmony verdict is a pure, deterministic, zero-token fold, so it runs in the browser with no network. Online, fused to the public no-auth APIs, an assumed harmony — a claim that passed the offline structural test — is researched against real data, so a consistent-but-false statement is caught wherever a public dataset can adjudicate (the harmony≠truth gap closed where the world can be queried, not a mind read). And every input lands in one cell of the 64³ = 262,144-cell seal cube (hexagram · codon · colour) — the complete research space, reached by nesting, not iteration. So at every step what we deal with is routed, classified, and — where data exists — verified.',
     boundary:
-      'HONEST: OFFLINE detection is of structure (consistency, documented manipulation patterns, the on-a-harmonic-path signature) — deterministic and real, but harmony ≠ truth. ONLINE verification is BOUNDED: it settles only claims that map to a queryable public dataset (USGS seismic, Coinbase market, FCC spectrum, and the like), with no LLM — the data adjudicates, not a model; arbitrary claims with no public dataset stay structurally-flagged, never falsely confirmed. The ~54% ceiling for reading deception from a person (voice/face) stands and is not approached here. "64³ / 262,144" names the keyspace STRUCTURE (a three-axis lattice over the 64-bit architecture), not throughput or cipher strength (AES-256-GCM). The actual public-API queries run as runtime adapters at the edge (optional, network-bound), not inside this pure fold.' }
+      'HONEST: OFFLINE detection is of structure (consistency, documented manipulation patterns, the on-a-harmonic-path signature) — deterministic and real, but harmony ≠ truth. ONLINE verification is BOUNDED: it settles only claims that map to a queryable public dataset (USGS seismic, Coinbase market, FCC spectrum, and the like), with no LLM — the data adjudicates, not a model; arbitrary claims with no public dataset stay structurally-flagged, never falsely confirmed. The ~54% ceiling for reading deception from a person (voice/face) stands and is not approached here. "64³ / 262,144" names the keyspace STRUCTURE (a three-axis lattice over the 64-bit architecture), not throughput or cipher strength. The actual public-API queries run as runtime adapters at the edge (optional, network-bound), not inside this pure fold.' }
 }
 
 // Each HTTP request is a payload with a UUID. Parsed and analysed, it generates the rest of the UUIDs, which

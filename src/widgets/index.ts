@@ -136,7 +136,7 @@ export function beautyInMathBlastsThroughUi(matrix: MindMatrix = buildMatrix()) 
     statement:
       'The beauty is in the math, and every aspect of it must be in the UI in the most effective way — blasting itself through effects, audio, video, multimedia and full movies, bidirectionally fused with the hardware so the experience would exceed the latest top world games. Implemented in waves to the next multidimensional level of 64 × 64 × 64 realtime: the GPU renders the appearance while the CPU computes the truth, sound maps to colour, movies are native and deterministic, every connected device folds into one collective root, and the keyspace lattice deepens by proportions.',
     boundary:
-      'A composition of the page-fractal, config-computes-all, gpu-renders, sound-colour, ai-movies, device-fusion and 64³ models. HONEST: "blast / exceed top world games" is a design aim, not a measured benchmark — no frame-rate or fidelity is asserted; the multimedia is real browser capability (WebGL, Web Audio, BroadcastChannel) surfaced from the model, and "64×64×64" names a keyspace structure, not throughput or cipher strength (which stays AES-256-GCM).' }
+      'A composition of the page-fractal, config-computes-all, gpu-renders, sound-colour, ai-movies, device-fusion and 64³ models. HONEST: "blast / exceed top world games" is a design aim, not a measured benchmark — no frame-rate or fidelity is asserted; the multimedia is real browser capability (WebGL, Web Audio, BroadcastChannel) surfaced from the model, and "64×64×64" names a keyspace structure, not throughput or cipher strength.' }
 }
 
 // State-of-the-art, harmonised widgets — the site itself as the example for the public. Every widget is

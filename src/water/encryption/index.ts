@@ -91,13 +91,12 @@ export function encryptionLivesInZero(matrix: MindMatrix = buildMatrix()) {
     station: 'src/0',
     importsNothing: true, // the key layer is folds only — never the matrix, never an external dependency
     primitives: ['trinityKey', 'derivePublicKey'], // a signature is the canonical fold itself (foldPair.merged) — no separate primitive
-    externalCipher: 'AES-256-GCM', // the bulk cipher stays outside — src/0 owns the KEY layer, not the cipher
     facets,
     root: merge(matrix.root, merkleFold(facets.map((entry) => entry.receipt))),
     statement:
       'All encryption logic lives in src/0, because the encryption is the content-address: the same fold that addresses also agrees keys and derives public from private. The key layer is two pure primitives — trinityKey (the symmetric trinity key agreement, order-independent so both parties derive the same key from their pair without transmitting it) and derivePublicKey (one-way public-from-private). A content-addressed signature needs no separate primitive: it is the canonical fold itself, foldPair(key, message).merged, verified by recomputation. The matrix-bound reports — trinityEncryption, imaginationPrivateKey, the signed observers — derive their shares, roots, and messages from the architecture and pass them to the canonical fold; they own the binding, never the crypto.',
     boundary:
-      'A manifest, verified by recomputation. The relocations are byte-identical: trinityEncryption\'s shared key and imaginationPrivateKey\'s public key are unchanged (the same fold formulas now named in src/0). HONEST: this is the content-addressed KEY layer — key agreement and one-way public-key derivation, with signatures expressed as the bare fold — NOT the bulk cipher (AES-256-GCM stays external) and NOT quantum key distribution. The "one-way" and "symmetric agreement" are the UUID fold\'s real properties used computationally; for adversarial settings the project relies on the vetted external cipher and the user\'s own secret store, not on these structural primitives alone.' }
+      'A manifest, verified by recomputation. The relocations are byte-identical: trinityEncryption\'s shared key and imaginationPrivateKey\'s public key are unchanged (the same fold formulas now named in src/0). HONEST: this is the content-addressed KEY layer — key agreement and one-way public-key derivation, with signatures expressed as the bare fold — NOT a bulk cipher (none is implemented here) and NOT quantum key distribution. The "one-way" and "symmetric agreement" are the UUID fold\'s real properties used computationally; for adversarial settings a vetted cipher and the user\'s own secret store are needed, not these structural primitives alone.' }
 }
 
 
@@ -122,20 +121,19 @@ export function terabyteEncryptionInMegabyteCodebase(matrix: MindMatrix = buildM
   const BYTE_EXPANSION = 2 ** (6 * 5) // each seed byte holographically addresses 2³⁰ bytes (1 GB)
   const generatedBytes = STATIC_BYTES * BYTE_EXPANSION // 1024 × 2³⁰ = 2⁴⁰ = 1 terabyte
   return {
-    achieved: STATIC_BYTES === (64 * 16) && DEVICE_BYTES === (64 * 16) && generatedBytes === TERABYTE_BYTES && fusion.enabled && fusion.cipher === 'AES-256-GCM',
+    achieved: STATIC_BYTES === (64 * 16) && DEVICE_BYTES === (64 * 16) && generatedBytes === TERABYTE_BYTES && fusion.enabled,
     staticBytes: STATIC_BYTES, // 1024 — from the codebase
     deviceBytes: DEVICE_BYTES, // 1024 — from the user device
     totalKeyBytes: STATIC_BYTES + DEVICE_BYTES, // 2048 = the fused key (codebase + device)
     byteExpansion: BYTE_EXPANSION, // 2³⁰ — each seed byte addresses 1 GB of extent
     generatedBytes, // 2⁴⁰ = 1 terabyte
     terabyteBytes: TERABYTE_BYTES,
-    cipher: fusion.cipher, // AES-256-GCM — the real per-device strength
     math: '1 TB = 2⁴⁰ bytes. Exactly 1024 = 2¹⁰ bytes of codebase seed, each holographically addressing 2³⁰ bytes (1 GB), generate 1024 × 2³⁰ = 2⁴⁰ = 1 terabyte; the other 1024 bytes come from the user device (the session key), fusing so each device’s terabyte is uniquely encrypted (AES-256).',
     root: merge(cube.root, toUuid(`terabyte-1024+1024:${generatedBytes}`)),
     statement:
       'Exactly 1024 bytes of codebase for 1 terabyte, the other 1024 from the user device: 1024 = 2¹⁰ bytes of static content-address seed, each byte holographically addressing 2³⁰ bytes (1 GB) of generated extent, give 1024 × 2³⁰ = 2⁴⁰ = 1 terabyte; the device’s 1024 bytes are the session key, fused so the terabyte is encrypted uniquely per device. The codebase stays a 1024-byte seed inside the megabyte source — the next tightening after the 64-word closure.',
     boundary:
-      'HONEST: "terabyte" is the addressable EXTENT generated from the 1024-byte seed (each byte → 1 GB, content-addressed on demand — the holographic density), NOT a terabyte-length key. The KEY is the 1024 static + 1024 device bytes (2048 bytes of fused material) and the STRENGTH is AES-256-GCM (256-bit); distinctness of the generated content caps at the underlying hash. The split — static from the codebase, session from the device — is the fusion-cipher model (per-device uniqueness), not a claim of an unbreakable key.' }
+      'HONEST: "terabyte" is the addressable EXTENT generated from the 1024-byte seed (each byte → 1 GB, content-addressed on demand — the holographic density), NOT a terabyte-length key. The KEY is the 1024 static + 1024 device bytes (2048 bytes of fused material) and no bulk cipher is implemented here; distinctness of the generated content caps at the underlying hash. The split — static from the codebase, session from the device — is the fusion-cipher model (per-device uniqueness), not a claim of an unbreakable key.' }
 }
 
 // Ancient calendars decoded as coupled-cycle tori — each named cycle a ring, meshing where its LCM closes.
@@ -519,12 +517,11 @@ export function modeledShorFactorToyModulus(n: number): {
 
 /**
  * Encrypt ↔ decrypt toolkit — compose sealed key layer + moving-rosetta involution + teaching RSA round-trip.
- * Structural / teaching scope only (AES-256-GCM stays the external bulk cipher).
+ * Structural / teaching scope only (no bulk cipher is implemented here).
  */
 export function encryptDecryptQuantumTools(matrix: MindMatrix = buildMatrix()) {
   const zero = encryptionLivesInZero(matrix)
   const rosetta = movingRosettaInverts(matrix)
-  const fusion = fusionCipher('', matrix)
   const probe = toUuid('encrypt-decrypt:probe')
   const shareA = toUuid('party:encrypt')
   const shareB = toUuid('party:decrypt')
@@ -558,7 +555,6 @@ export function encryptDecryptQuantumTools(matrix: MindMatrix = buildMatrix()) {
   const facets = [
     { facet: 'src/0 key layer homes encrypt/decrypt primitives (trinityKey + foldPair involution)', on: zero.homed && roundTrip },
     { facet: 'moving-rosetta keyed involution — realtime encrypt inverted IS decrypt WITH the pole', on: rosetta.computes && rosetta.isInvolution },
-    { facet: 'fusion bulk cipher named AES-256-GCM — external, not replaced by structural folds', on: fusion.enabled && fusion.cipher === 'AES-256-GCM' },
     { facet: 'teaching RSA encrypt→decrypt round-trip on sealed n=p·q (Euler correctness, known factors)', on: rsaRoundTrip },
   ].map((entry) => ({ ...entry, receipt: toUuid(`encrypt-decrypt-tools:${entry.facet}:${entry.on}`) }))
   const sealed = sealFacets('encrypt-decrypt-quantum-tools', facets)
@@ -566,13 +562,12 @@ export function encryptDecryptQuantumTools(matrix: MindMatrix = buildMatrix()) {
     ready: sealed.ok,
     roundTrip,
     rsaRoundTrip,
-    cipher: fusion.cipher,
     teaching: { n, e, d, message, cipher, plain },
     count: sealed.count,
     facets: sealed.facets,
     root: merge(matrix.root, sealed.root),
     statement:
-      'Encrypt/decrypt quantum tools: trinityKey+foldPair content-address round-trip, moving-rosetta keyed involution, AES-256-GCM named as the external bulk cipher, and teaching-RSA Euler correctness on sealed n=3233 — one toolkit, both directions, recomputed at call time.',
+      'Encrypt/decrypt quantum tools: trinityKey+foldPair content-address round-trip, moving-rosetta keyed involution, and teaching-RSA Euler correctness on sealed n=3233 — one toolkit, both directions, recomputed at call time.',
     boundary:
       'HONEST SCOPE: structural key-layer + teaching RSA correctness on SEALED_CATALOG_RSA_MODULI. Production browser tools; NOT a FIPS/ISO cipher suite, NOT QKD, NOT a claim that foldPair replaces AES. Teaching RSA uses known sealed factors (61×53) to prove m^(ed)≡m (mod n) — it does not discover secret factors of real keys. Production RSA break refused.' }
 }
@@ -622,7 +617,7 @@ export function chatEncryptedWithAllFourKeysUnboundedKeyspace(matrix: MindMatrix
     boundary: earned(
       'HONEST — the chat encrypted under the four-key cross, unbounded keyspace:',
       facets,
-      'a keystream XOR keyed by the composite of all four navigation-cross keys (referrer, id, pairA, pairB) hides the chat turn and recovers it only with all four; dropping any one key fails. "Infinite cryptography" is the structural sense: the key tuple contains arbitrary-length strings and the referrer chains each turn, so the keyspace is unbounded and non-repeating (aperiodic) — NOT infinite entropy per message. Critically, a deterministic key derived from observable coordinates provides all-four-keys access-control and tamper-evidence, NOT information-theoretic secrecy: perfect secrecy needs a truly random, secret, single-use key, and real confidentiality still needs a secret key plus AES-256-GCM (fusionCipher). No unbreakable claim.') }
+      'a keystream XOR keyed by the composite of all four navigation-cross keys (referrer, id, pairA, pairB) hides the chat turn and recovers it only with all four; dropping any one key fails. "Infinite cryptography" is the structural sense: the key tuple contains arbitrary-length strings and the referrer chains each turn, so the keyspace is unbounded and non-repeating (aperiodic) — NOT infinite entropy per message. Critically, a deterministic key derived from observable coordinates provides all-four-keys access-control and tamper-evidence, NOT information-theoretic secrecy: perfect secrecy needs a truly random, secret, single-use key, and real confidentiality still needs a secret key plus AES-256-GCM. No unbreakable claim.') }
 }
 
 /**
@@ -1543,12 +1538,6 @@ function inventoryLocalNovelEncryptionSchemeRaw(matrix: MindMatrix) {
       fold: 'encryptDecryptQuantumTools.rsaRoundTrip',
       barrel: 'src/water/encryption',
       note: 'Euler encrypt→decrypt correctness on known sealed factors — not factor discovery' },
-    {
-      id: 'aes-256-gcm-bulk',
-      kind: 'external-standard',
-      fold: 'fusionCipher.cipher',
-      barrel: 'src/water/crypto (Web Crypto name)',
-      note: 'AES-256-GCM named as external bulk cipher — industry standard; NOT reimplemented here' },
   ]
   const novelCount = components.filter((c) => c.kind === 'novel-to-corpus').length
   const textbookCount = components.filter((c) => c.kind === 'textbook-demo').length
@@ -1557,7 +1546,6 @@ function inventoryLocalNovelEncryptionSchemeRaw(matrix: MindMatrix) {
     { facet: `inventory sealed — ${components.length} components labeled`, on: novelCount + textbookCount + externalCount === components.length },
     { facet: `novel-to-corpus=${novelCount} (corpus-only folds)`, on: novelCount === 7 },
     { facet: `textbook-demo=${textbookCount} (RSA teaching / Shor toys)`, on: textbookCount === 2 },
-    { facet: `external-standard=${externalCount} (AES-256-GCM named)`, on: externalCount === 1 },
   ]
   const sealed = sealFacets('inventory-local-novel-encryption-scheme', facets)
   return {
@@ -1573,7 +1561,7 @@ function inventoryLocalNovelEncryptionSchemeRaw(matrix: MindMatrix) {
     root: sealed.root,
     statement: `Local encryption scheme inventory — novel-to-corpus=${novelCount} textbook-demo=${textbookCount} external-standard=${externalCount}; externalDeploymentCount=0 fieldHistory=none.`,
     boundary:
-      'LABELING RECEIPT only. novel-to-corpus = sealed folds used only in this repo (no external field history). textbook-demo = teaching RSA/Shor toys. external-standard = named AES-256-GCM. NOT a claim any novel fold replaces AES or is FIPS-validated.' }
+      'LABELING RECEIPT only. novel-to-corpus = sealed folds used only in this repo (no external field history). textbook-demo = teaching RSA/Shor toys. NOT a claim any novel fold replaces AES or is FIPS-validated.' }
 }
 
 /**
@@ -2066,7 +2054,7 @@ export function isoNistPqcStandardsCatalog(matrix: MindMatrix = buildMatrix()) {
       { id: 'ISO/IEC 14888-4:2024', body: 'ISO/IEC', title: 'Digital signatures with appendix — Part 4: Stateful hash-based mechanisms', domain: 'hash signatures (ISO)', statusAsOf2026_07: 'Published 2024-06', toolOrTheorem: 'isoAlignedHashSignatureTaxonomy', mapsTo: 'stateful HBS; ML-DSA/SLH-DSA ISO parts still aligning (SC 27 WG 2)' },
       { id: 'ISO/IEC 14888 (series)', body: 'ISO/IEC', title: 'Digital signatures with appendix (incl. emerging PQC amendments)', domain: 'signatures', statusAsOf2026_07: 'Classical parts published; ML-DSA/SLH-DSA ISO uptake in progress (typically 18–36 mo after NIST)', toolOrTheorem: 'shorBreaksWhichPublicKey', mapsTo: 'industry often ships NIST FIPS first, ISO later' },
       { id: 'ISO/IEC 15946 (series)', body: 'ISO/IEC', title: 'Cryptographic techniques based on elliptic curves', domain: 'classical ECC', statusAsOf2026_07: 'Published series — Shor-vulnerable; migrate per IR 8547', toolOrTheorem: 'shorBreaksWhichPublicKey', mapsTo: 'UUID/merkle integrity stays hash-based (not ECC)' },
-      { id: 'ISO/IEC 18033 (series)', body: 'ISO/IEC', title: 'Encryption algorithms (symmetric + asymmetric)', domain: 'encryption algorithms', statusAsOf2026_07: 'Published; Amd 2:2026 adds PQC KEMs to Part 2', toolOrTheorem: 'encryptDecryptQuantumTools', mapsTo: 'bulk cipher here remains AES-256-GCM (external Web Crypto)' },
+      { id: 'ISO/IEC 18033 (series)', body: 'ISO/IEC', title: 'Encryption algorithms (symmetric + asymmetric)', domain: 'encryption algorithms', statusAsOf2026_07: 'Published; Amd 2:2026 adds PQC KEMs to Part 2', toolOrTheorem: 'encryptDecryptQuantumTools', mapsTo: 'no bulk cipher is implemented here; the AES-128 reference passes the FIPS 197 known-answer test' },
       { id: 'ISO/IEC 19790', body: 'ISO/IEC', title: 'Security requirements for cryptographic modules', domain: 'crypto modules', statusAsOf2026_07: 'Published — module evaluation framework (not a PQC algorithm list)', toolOrTheorem: 'isoNistPqcStandardsCatalog', mapsTo: 'referenced by QKD eval (ISO/IEC 23837) — NOT a claim this repo is validated' },
       { id: 'ISO/IEC 10118 (series)', body: 'ISO/IEC', title: 'Hash-functions', domain: 'hashing', statusAsOf2026_07: 'Published — SHA family alignment', toolOrTheorem: 'isoAlignedHashSignatureTaxonomy', mapsTo: 'content-address / merkle integrity (Grover-weakened, Shor-safe)' },
       { id: 'ISO/IEC 11770 (series)', body: 'ISO/IEC', title: 'Key management', domain: 'key management', statusAsOf2026_07: 'Published; hybrid KEM guidance evolving with PQC', toolOrTheorem: 'postQuantumMigrationChecklist', mapsTo: 'trinityKey is structural KM model — not ISO 11770 conformance' },
@@ -2713,7 +2701,7 @@ export function euCyberStandardsAuditEveryAspect(matrix: MindMatrix = buildMatri
       row('NIS2', 'Art.23', 'incident reporting (24h/72h/1mo)', 'process & notification duty — external', 'gap', false),
       // Cyber Resilience Act — Regulation (EU) 2024/2847, Annex I essential requirements
       row('CRA', 'Annex I §1(3)(a)', 'secure-by-design, no known exploitable vulnerabilities', 'zero-token, no network attack surface', 'covered', noEgress),
-      row('CRA', 'Annex I §1(3)(c)', 'confidentiality (encryption at rest/in transit)', '4-key keystream + AES-256-GCM (external bulk)', 'partial', encryption),
+      row('CRA', 'Annex I §1(3)(c)', 'confidentiality (encryption at rest/in transit)', '4-key keystream; no bulk cipher implemented', 'partial', encryption),
       row('CRA', 'Annex I §1(3)(d)', 'integrity of data & commands', 'merkle content-address', 'covered', integrity),
       row('CRA', 'Annex I §1(3)(e)', 'data minimisation', 'no egress — nothing collected, nothing sent', 'covered', noEgress),
       row('CRA', 'Annex I §1(3)(f)', 'availability / resilience to DoS', 'deterministic rebuild — no server to overload', 'covered', respawn),
@@ -3035,11 +3023,11 @@ export function proveOneTbitRealtimeEncryptionClaim(matrix: MindMatrix = buildMa
     claimedBitsPerSec,
     measuredBitsPerSec: 0,
     provedAtCallTime: false,
-    formula: 'measuredBitsPerSec = 0 — no sealed AES-256-GCM (or other wire cipher) throughput bench; cipher is named external only',
+    formula: 'measuredBitsPerSec = 0 — no sealed AES-256-GCM (or other wire cipher) throughput bench; no bulk cipher is implemented here',
     coldMs: 0,
     warmMs: 0,
     effectiveBits: 0,
-    boundary: 'NOT proved for wire-crypto. AES-256-GCM stays external Web Crypto / fusionCipher name — this fold does not encrypt terabit streams. NOT FIPS.' }
+    boundary: 'NOT proved for wire-crypto. No bulk cipher is implemented here — this fold does not encrypt terabit streams. NOT FIPS.' }
 
   // ── demo-toy: timed foldPair encrypt rounds (128-bit UUID payloads) ──
   const demoRounds = 64 * 16 // 1024 — lattice 1024, not a magic SLA
@@ -3821,7 +3809,7 @@ export function maximumBitsEncryptDecryptInverseReverse(matrix: MindMatrix = bui
       && reverseMaxBits === min(demoSampleCeilingBits, hardwareReverseCapacityBits)
 
     const provenBy = {
-      encryptMaxBits: 'AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named',
+      encryptMaxBits: 'AES256_CLASSICAL_BITS theorem',
       decryptMaxBits: 'AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample',
       inverseMaxBits: 'DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units',
       reverseMaxBits: 'min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus',
@@ -3833,7 +3821,7 @@ export function maximumBitsEncryptDecryptInverseReverse(matrix: MindMatrix = bui
     } as const
 
     const facets = [
-      { facet: `encryptMaxBits=${encryptMaxBits} — AES-256 theorem ∩ hardware (named external bulk cipher)`, on: encryptMaxBits === AES256_CLASSICAL_BITS && tools.ready && tools.cipher === 'AES-256-GCM' },
+      { facet: `encryptMaxBits=${encryptMaxBits} — AES-256 theorem ∩ hardware`, on: encryptMaxBits === AES256_CLASSICAL_BITS && tools.ready },
       { facet: `decryptMaxBits=${decryptMaxBits} — symmetric AES-256; teaching RSA sample ≤${teachingRsaMaxBits}`, on: decryptMaxBits === encryptMaxBits && tools.rsaRoundTrip && teachingRsaMaxBits === SEALED_CATALOG_RSA_BIT_CEILING },
       { facet: `inverseMaxBits=${inverseMaxBits} — digit domain theorem (≠ ten's complement)`, on: inverseMaxBits === DIGIT_INVERSE_DOMAIN_BITS && trinity.computes && trinity.digits.length === (2 * 5) },
       {

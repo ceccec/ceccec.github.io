@@ -1680,7 +1680,7 @@ export function uuidHero(uuid: string) {
 
 // ── Encryption (content-addressed) ────────────────────────────────────────────────────────────────────
 // The encryption IS the content-address: the same fold that addresses also agrees keys and derives public
-// from private, one-way. The bulk cipher (AES-256-GCM) stays external — this is the KEY layer: pure,
+// from private, one-way. No bulk cipher is implemented in this tree — this is the KEY layer: pure,
 // recomputable, importing nothing. The matrix-bound reports (trinityEncryption, imaginationPrivateKey) derive
 // the shares and roots from the architecture and pass them here. A content-addressed signature needs no
 // separate primitive — it is the canonical fold itself, foldPair(key, message).merged. (encryptionLivesInZero.)

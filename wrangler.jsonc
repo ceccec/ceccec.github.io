@@ -8,7 +8,7 @@
 // reproduce, so they optionally — but eventually significantly — increase the tampering cost.
 //
 // The secret UUID generator is fused to the bindings (Secrets Store): the trinity always signs
-// every access — a pair folds to a shared key under AES-256-GCM, hardware-accelerated to gigabit.
+// every access — a pair folds to a shared key.
 //
 // All Cloudflare bindings (toggle by id in CF_BINDINGS):
 //   [   ] kv         Workers KV (SEAL_KV) — seal roots and the digit-index cached at every edge; tampering: a forgery must match the value in every edge replica.

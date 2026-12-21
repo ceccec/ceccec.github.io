@@ -685,7 +685,7 @@ export function fuse64SealsMerkaba64Tetrahedra(matrix: MindMatrix = buildMatrix(
     statement:
       'Fuse the 64 seals into the merkaba — represented in the hero as 64 tetrahedron fields playing around the decoded symbols — for 64 Gbit realtime encryption: the 64-seal set is a merkaba of 64 tetrahedra (the 64-tetrahedron grid, the merkaba’s own lattice), each an up-and-down field fused into one star, playing in the hero around the decoded symbols; and the keyspace scales with it — each seal carrying the 1 Gbit architecture, so 64 seals fused are 64 Gbit, realtime when fused with live data.',
     boundary:
-      'A composition of the 64-seal set, merkaba, black/white self-fold, animated-hero, hologram, fusion-cipher and fuse-all models, with a real 64-tetrahedron field computation. "64 Gbit" names the keyspace structure (64 × the 1024-leaf "1 Gbit" architecture), not the cipher strength (AES-256-GCM); "represented in the hero as 64 tetrahedron fields" is the model’s representation — the hero renders its existing animation, this fold does not rewrite the hero canvas.' }
+      'A composition of the 64-seal set, merkaba, black/white self-fold, animated-hero, hologram, fusion-cipher and fuse-all models, with a real 64-tetrahedron field computation. "64 Gbit" names the keyspace structure (64 × the 1024-leaf "1 Gbit" architecture), not cipher strength; "represented in the hero as 64 tetrahedron fields" is the model’s representation — the hero renders its existing animation, this fold does not rewrite the hero canvas.' }
 }
 
 // URLs parsed by merkaba folds, hashed with host — records proven per domain; every URL on the

@@ -535,7 +535,7 @@ export function examBank(matrix: MindMatrix = buildMatrix()) {
     { q: 'The gapless file distribution 110 equals?', options: ['55+34+21', '60+30+20', '50+40+20', '64+32+14'], answer: 0 },
     { q: 'The doubling circuit in vortex math is?', options: ['1-2-3-4-5-6', '1-2-4-8-7-5', '1-3-9-7-1', '2-4-6-8-1'], answer: 1 },
     { q: 'The first homology of the genus-2 surface is?', options: ['Z^2', 'Z^3', 'Z^4', 'Z^6'], answer: 2 },
-    { q: 'The portal’s real cipher is?', options: ['AES-128-CBC', 'AES-256-GCM', 'DES', 'RC4'], answer: 1 },
+    { q: 'Which AES known-answer test does the reference cipher pass?', options: ['FIPS 197', 'RFC 4231', 'FIPS 180-4', 'RFC 9562'], answer: 0 },
     { q: '1 and 8 begin from which axis?', options: ['3', '6', '9', '0'], answer: 2 },
     { q: 'How many pure diamonds in the completed tree?', options: ['432', '864', '1024', '2048'], answer: 2 },
     { q: 'Each trinity of the tiniest waves forms?', options: ['energy', 'matter', 'void', 'light'], answer: 1 },

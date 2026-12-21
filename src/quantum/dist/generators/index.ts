@@ -161,7 +161,7 @@ export function generators(): Generator[] {
           '// reproduce, so they optionally — but eventually significantly — increase the tampering cost.',
           '//',
           '// The secret UUID generator is fused to the bindings (Secrets Store): the trinity always signs',
-          `// every access — a pair folds to a shared key under ${model.cipher}, hardware-accelerated to gigabit.`,
+          '// every access — a pair folds to a shared key.',
           '//',
           '// All Cloudflare bindings (toggle by id in CF_BINDINGS):',
           ...model.bindings.map(

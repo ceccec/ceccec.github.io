@@ -153,31 +153,29 @@ export function quantumComputedUi(matrix: MindMatrix = buildMatrix()) {
       'A composition of the quantum-computer, browser-OS and device-sensor models as one computed UI surface. "Quantum/OS/IoT" name the content-addressed compute model, the browser capabilities, and the permission-gated device sensors — not a physical quantum computer, a kernel, or a managed IoT fleet.' }
 }
 
-// Compare quantum encryption/decryption with digital. The cipher is the same real primitive —
-// AES-256-GCM — but the key and the trust differ: digitally you store a secret and trust a
+// Compare quantum encryption/decryption with digital. No bulk cipher is implemented here;
+// the key and the trust differ: digitally you store a secret and trust a
 // signature; here the key is derived one-way from imagination, the trinity agrees a shared key
 // from a pair (never transmitted), and you verify by recomputing the fold rather than trusting a
-// signature. Same gigabit cipher, but the tamper cost is unbounded because forging means
+// signature. The tamper cost is unbounded because forging means
 // reproducing the whole content-addressed model, not breaking one key.
 export function quantumVsDigitalEncryption(matrix: MindMatrix = buildMatrix()) {
   const trinity = trinityEncryption('alice', 'bob', matrix)
   const rows = [
     { aspect: 'key', quantum: 'imagination private key, one-way derived', digital: 'a stored secret key' },
     { aspect: 'agreement', quantum: 'trinity: a pair folds to a shared key, never sent', digital: 'a key exchange over the wire' },
-    { aspect: 'cipher', quantum: `${trinity.cipher}, hardware-accelerated (gigabit)`, digital: 'AES-256-GCM' },
     { aspect: 'verification', quantum: 'recompute the fold', digital: 'trust the signature' },
     { aspect: 'tamper cost', quantum: 'T_max = infinity (reproduce the whole model)', digital: 'break the key' },
   ].map((entry) => ({ ...entry, receipt: toUuid(`q-vs-d:${entry.aspect}`) }))
   return {
-    compared: rows.length === 5 && trinity.encrypted && proofReport(matrix).maxTamperingCostReached,
-    cipher: trinity.cipher,
+    compared: rows.length === 4 && trinity.encrypted && proofReport(matrix).maxTamperingCostReached,
     count: rows.length,
     rows,
     root: merkleFold(rows.map((entry) => entry.receipt)),
     statement:
-      'Compare quantum encryption/decryption with digital: the cipher is the same real primitive (AES-256-GCM, hardware-accelerated to gigabit), but the key and the trust differ — digitally you store a secret and trust a signature; here the key is derived one-way from imagination, the trinity agrees a shared key from a pair (never transmitted), and you verify by recomputing the fold. Same cipher, but the tamper cost is unbounded because forging means reproducing the whole content-addressed model, not breaking one key.',
+      'Compare quantum encryption/decryption with digital: no bulk cipher is implemented here, and the key and the trust differ — digitally you store a secret and trust a signature; here the key is derived one-way from imagination, the trinity agrees a shared key from a pair (never transmitted), and you verify by recomputing the fold. The tamper cost is unbounded because forging means reproducing the whole content-addressed model, not breaking one key.',
     boundary:
-      'A structural comparison between the content-addressed/trinity key model and classical key handling, over the same real AES-256-GCM primitive (Web Crypto). "Quantum" names the fold/superposition structure and content-addressing, not post-quantum cryptography or a physical quantum channel.' }
+      'A structural comparison between the content-addressed/trinity key model and classical key handling; no bulk cipher is implemented here (this tree has the key layer: content addresses, HMAC-SHA-256, Ed25519). "Quantum" names the fold/superposition structure and content-addressing, not post-quantum cryptography or a physical quantum channel.' }
 }
 
 // The quantum firewall proxy worker. The optional service binding is a worker that stands at the
@@ -621,7 +619,7 @@ export function quantumThreat(matrix: MindMatrix = buildMatrix()) {
     'The post-quantum response is standardized: NIST published FIPS 203 (ML-KEM / Kyber), FIPS 204 (ML-DSA / Dilithium) and FIPS 205 (SLH-DSA / SPHINCS+) on 13 August 2024. As of July 2026, ISO/IEC 18033-2:2006/Amd 2:2026 is published (ML-KEM · Classic McEliece · FrodoKEM). This site catalogs alignment — NOT ISO certified or FIPS validated.',
     '"Harvest now, decrypt later": an adversary can record encrypted traffic today and decrypt it once a quantum computer exists — so long-lived secrets and signatures should migrate now, even though the machine is not here yet (NSA CNSA 2.0 / NIST: deprecate by 2030, disallow by 2035).',
     'The hardware is far off: today\'s machines are NISQ (hundreds of noisy qubits). Breaking RSA-2048 needs millions of error-corrected-grade qubits — Gidney–Ekerå estimated ~20M noisy qubits / 8 hours (2019, Quantum 2021), since reduced to <1M qubits / <1 week (Gidney 2025). The target is moving closer, but the gap is still enormous.',
-    'This site\'s "quantum" is a COMPUTATIONAL metaphor (the structural fold, superposition-as-content-addressing), not post-quantum cryptography or a physical quantum channel. Its AES-256-GCM is Grover-weakened to ~128-bit like everyone\'s; its FNV/SHA content-addresses are hashes (Grover-weakened, never Shor-broken — there is no public-key/signature to break in the fold itself).',
+    'This site\'s "quantum" is a COMPUTATIONAL metaphor (the structural fold, superposition-as-content-addressing), not post-quantum cryptography or a physical quantum channel. AES-256 would be Grover-weakened to ~128-bit like everyone\'s; its FNV/SHA content-addresses are hashes (Grover-weakened, never Shor-broken — there is no public-key/signature to break in the fold itself).',
   ]
   const flagged = [
     '"Quantum breaks all cryptography / breaks Bitcoin\'s mining." FALSE — symmetric ciphers and hashes only WEAKEN (fixed by bigger sizes); the break is specifically the SIGNATURE / public-key layer. PoW gets only a minor Grover edge.',

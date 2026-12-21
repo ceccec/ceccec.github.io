@@ -52,7 +52,7 @@ export function quantumHalvesTheHashDoublingRestoresIt(matrix: MindMatrix = buil
   ]
   const facets = [
     { facet: 'EXPONENTIAL, not linear — doubling the digest SQUARES the space: 2^512 = 2^256 · 2^256, so the ratio is 2^256, not 2× ("magnitudes higher" is the true part)', on: magnitudesNotDouble },
-    { facet: 'SHA-256 is a HASH, not a cipher — integrity / content-address; the repo cipher is AES-256-GCM (quantumVsDigitalEncryption); the baseline is 2^128 collision / 2^256 preimage', on: collisionClassical === (64 * 2) },
+    { facet: 'SHA-256 is a HASH, not a cipher — integrity / content-address; no bulk cipher is implemented here; the baseline is 2^128 collision / 2^256 preimage', on: collisionClassical === (64 * 2) },
     { facet: 'quantum WEAKENS hashes — Grover\'s quadratic speedup halves the effective preimage: SHA-256 2^256 → ~2^128 vs a quantum adversary; it does not strengthen them', on: groverPreimage === (64 * 2) },
     { facet: 'DOUBLING is the DEFENCE — SHA-512 restores 2^256 against Grover (512/2 = 256); "at least double" is correct as mitigation (NSA CNSA 2.0 / NIST: SHA-384/512, AES-256)', on: doublingRestores === SHA256 },
     { facet: 'the catastrophic break is SHOR on PUBLIC-KEY (RSA/ECC, polynomial-time), not hashes — answered by post-quantum crypto (NIST FIPS 203/204/205, 2024) + QKD ( already in src/0)', on: pqcStandards.length === 3 },

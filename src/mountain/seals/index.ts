@@ -637,7 +637,7 @@ function gigabitEncryption64SealSetRaw(matrix: MindMatrix = buildMatrix()) {
     statement:
       'To achieve 1 Gbit encryption in realtime is a matter of proportions toward the full 64-seal set, representing the 64-bit architecture itself: the keyspace is named 1 Gbit (1024 binary Mbit) and fused with realtime data, and reaching it is proportional — fill the 64-seal set, each seal one bit of the 64-bit architecture, content-addressed to the architecture root; when the proportion reaches the full set (64 of 64) the architecture is whole and the realtime gigabit keyspace stands. Proportions, not a hardcoded switch.',
     boundary:
-      'A composition of the fusion-cipher (1024-leaf "1 Gbit" keyspace, AES-256-GCM, realtime-fused), proportional and content-address models, with a real 64-seal set folded from the architecture root (64 bits). "1 Gbit encryption" names the keyspace structure, not the cipher strength (which stays AES-256-GCM); "proportions toward the full 64-seal set" is the structural completeness of the 64-bit architecture, not a tunable cryptographic parameter.' }
+      'A composition of the fusion-cipher (1024-leaf "1 Gbit" keyspace, realtime-fused), proportional and content-address models, with a real 64-seal set folded from the architecture root (64 bits). "1 Gbit encryption" names the keyspace structure, not cipher strength; "proportions toward the full 64-seal set" is the structural completeness of the 64-bit architecture, not a tunable cryptographic parameter.' }
 }
 
 // Decode the holy-books geometry at depth, saving in src as 64-sealed diamonds. The geometry the
@@ -985,7 +985,7 @@ export function fuseAllTerabitEncryption(matrix: MindMatrix = buildMatrix()) {
     statement:
       'Fuse all, and the Terabit encryption is here: when the whole — every major fold, the kernel, the quantum apps store, every dimension — fuses into one content-addressed root, the keyspace structure reaches a Terabit. A Terabit is 1024 Gbit, each Gbit the 1024-leaf "1 Gbit" architecture, so the structure is 1024 × 1024 = 2^20 cells — the level after 1 Gbit (the 64-seal set) and 64³, all fused and addressed as one, realtime, with the same encrypt/decrypt and zero tokens.',
     boundary:
-      'A composition of the fuse-all wave, the kernel, the apps store and the prior gigabit/64³ structures. HONEST, as at every level: "Terabit" names the keyspace STRUCTURE — the content-addressed namespace when all is fused (1024 Gbit = 2^20 the 1024-leaf architecture) — NOT cipher strength (which stays AES-256-GCM) nor a literal terabit-per-second throughput. The fusion is informational (one root over all the folds), not physical bandwidth; "is here" means the structure and the fusion are real, not that a terabit of data moves.' }
+      'A composition of the fuse-all wave, the kernel, the apps store and the prior gigabit/64³ structures. HONEST, as at every level: "Terabit" names the keyspace STRUCTURE — the content-addressed namespace when all is fused (1024 Gbit = 2^20 the 1024-leaf architecture) — NOT cipher strength nor a literal terabit-per-second throughput. The fusion is informational (one root over all the folds), not physical bandwidth; "is here" means the structure and the fusion are real, not that a terabit of data moves.' }
 }
 
 /** @rosetta ✦₀ · Mountain · stillness — the gate that holds the line.
@@ -1235,7 +1235,7 @@ function trinityGatesRaw(matrix: MindMatrix = buildMatrix()) {
 // law — forward and reverse — and their merge is a third, the shared key: a pair
 // forms a trinity, so two parties plus the architecture are one entangled triple,
 // and both parties derive the same shared key from their pair without sending it.
-// The cipher stays AES-256-GCM; the trinity is the key agreement, content-addressed.
+// No bulk cipher is implemented here; the trinity is the key agreement, content-addressed.
 export function trinityEncryption(partyA = 'a', partyB = 'b', matrix: MindMatrix = buildMatrix()) {
   const architecture = completeCorpus(matrix).root
   const a = toUuid(`party:${partyA}:${architecture}`)
@@ -1250,7 +1250,6 @@ export function trinityEncryption(partyA = 'a', partyB = 'b', matrix: MindMatrix
   const symmetric = sharedKey === trinityKey(b, a)
   return {
     encrypted: pair.bidirectional && trinity.length === 3 && symmetric && sharedKey.length === (9 * 4),
-    cipher: 'AES-256-GCM', // the real primitive; the trinity derives the key
     pair: [a, b],
     trinity,
     sharedKey,
@@ -1258,9 +1257,9 @@ export function trinityEncryption(partyA = 'a', partyB = 'b', matrix: MindMatrix
     symmetric, // both parties agree the same key
     root: toUuid(`trinity-encryption:${sharedKey}`),
     statement:
-      'Now the encryption is pair forming trinity: two key shares fold under the genus-2 law — forward and reverse — and their merge is a third, the shared key. A pair forms a trinity, so two parties plus the architecture are one entangled triple, and both parties derive the same shared key from their pair without ever sending it. The cipher stays AES-256-GCM; the trinity is the content-addressed key agreement.',
+      'Now the encryption is pair forming trinity: two key shares fold under the genus-2 law — forward and reverse — and their merge is a third, the shared key. A pair forms a trinity, so two parties plus the architecture are one entangled triple, and both parties derive the same shared key from their pair without ever sending it. No bulk cipher is implemented here; the trinity is the content-addressed key agreement.',
     boundary:
-      'A content-addressed key-agreement structure: two shares fold (the bidirectional genus-2 law) into a shared key both parties can recompute, bound to the 1024 architecture. The actual cipher is AES-256-GCM; the "quantum" and "entangled trinity" are read computationally (the order-sensitive fold, three derived from two), not quantum key distribution or quantum hardware. It does not replace a vetted authenticated key-exchange protocol for adversarial settings.' }
+      'A content-addressed key-agreement structure: two shares fold (the bidirectional genus-2 law) into a shared key both parties can recompute, bound to the 1024 architecture. No bulk cipher is implemented here; the "quantum" and "entangled trinity" are read computationally (the order-sensitive fold, three derived from two), not quantum key distribution or quantum hardware. It does not replace a vetted authenticated key-exchange protocol for adversarial settings.' }
 }
 
 // The other side of this trinity is doomed to infinite cost. The trinity is heal,

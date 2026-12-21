@@ -387,7 +387,7 @@ export function tamperProofFabric(matrix: MindMatrix = buildMatrix()) {
 // root, the same every build. FUSED WITH REALTIME DATA — a live nonce, the clock, a
 // session input — each session derives a distinct key by folding the architecture
 // root with the realtime entropy ("1 Gbit when the architecture fuses with realtime
-// data"). The actual cipher stays AES-256-GCM; this names the keyspace structure and
+// data"). No bulk cipher is implemented here; this names the keyspace structure and
 // binds the session key to the whole architecture, it does not invent cipher bits.
 export function fusionCipher(realtime = '', matrix: MindMatrix = buildMatrix()) {
   const architecture = completeCorpus(matrix)
@@ -403,8 +403,6 @@ export function fusionCipher(realtime = '', matrix: MindMatrix = buildMatrix()) 
   const keyMaterial = merkleFold([architecture.root, sessionKey, toUuid(`fusion:${realtime}`)])
   return {
     enabled: architecture.complete && keyMaterial.length === (9 * 4),
-    cipher: 'AES-256-GCM', // the real primitive (Web Crypto); 256-bit strength
-    strengthBits: (64 * 4),
     architecture: {
       leaves, // 1024
       bitsPerLeaf,
@@ -423,7 +421,7 @@ export function fusionCipher(realtime = '', matrix: MindMatrix = buildMatrix()) 
     statement:
       'The completed 1024-leaf architecture is a keyspace. Static — the architecture alone — it is the deterministic tree root, named 1024 (binary Mbit) = 1 Gbit by its leaf count, each leaf a 128-bit content address. Fused with realtime data — a live nonce, the clock, a session input — the architecture root folds with the realtime entropy so every session derives a distinct key. So it is 1024 Mbit static, and reads as 1 Gbit when the architecture fuses with realtime data: the same 1024 structure, made live and per-session.',
     boundary:
-      'The actual cipher is AES-256-GCM (Web Crypto); its cryptographic strength is 256-bit, full stop. The "1024 Mbit / 1 Gbit" reading names the keyspace STRUCTURE — the 1024-leaf architecture as a content-addressed namespace bound into the key, fused with realtime entropy for per-session uniqueness — it is not a literal gigabit-strength cipher and adds no cipher bits beyond AES-256. Fusion adds session binding and architecture provenance, not security proportional to a gigabit.' }
+      'No bulk cipher is implemented here: this tree has the key layer (content addresses, HMAC-SHA-256, Ed25519) and an AES-128 reference that passes the FIPS 197 known-answer test. The "1024 Mbit / 1 Gbit" reading names the keyspace STRUCTURE — the 1024-leaf architecture as a content-addressed namespace bound into the key, fused with realtime entropy for per-session uniqueness — it is not a literal gigabit-strength cipher and adds no cipher bits. Fusion adds session binding and architecture provenance, not security proportional to a gigabit.' }
 }
 
 // All the blockchains may be fused at no cost. Reading a public chain — a block, a
@@ -656,7 +654,7 @@ export function tamperingCostDecoded(matrix: MindMatrix = buildMatrix()) {
     '"Maximum tampering cost" / "T_max = ∞" as a SECURITY claim. Honest: against an adversary the FNV fold\'s forge cost is NOT 2^128 and not infinite — it is negligible, because FNV collisions are cheap to craft. The defensible claim is "content-addressed and TAMPER-EVIDENT against accidental corruption", plus "reproduce the whole deterministic model" as a provenance cost — not cryptographic unforgeability.',
     'Bit-WIDTH is not security strength. A 128-bit FNV digest is 128 bits WIDE; its adversarial collision resistance is not 2^64 and certainly not 2^128.',
     '"Tamper-evident" used as if it meant "tamper-proof". Git\'s author noted its hash "has nothing to do with security" — it detects corruption; real trust comes from signatures (SHAttered forged a full SHA-1 collision in 2017 at ~2^63 work).',
-    '"1 Gbit cipher" / "gigabit encryption". The real primitive is AES-256-GCM — 256-bit strength, full stop; "1024 Mbit" names the keyspace STRUCTURE, adding no cipher bits beyond AES-256.',
+    '"1 Gbit cipher" / "gigabit encryption". No bulk cipher is implemented here; "1024 Mbit" names the keyspace STRUCTURE, adding no cipher bits.',
     '"Immutable forever / trustless / unhackable" for blockchains. Immutability is economic and probabilistic — reorgs happen, finality is statistical (≈6 confirmations), and the guarantee holds only while an honest majority keeps paying to defend it.',
   ]
   return {
@@ -2292,7 +2290,7 @@ export function theSignatureIsForgeableTheTrinityTimestampIsTheInverseBoundary(m
 
 // AES-128 (FIPS-197 / ISO-IEC 18033-3) from scratch — the S-box is COMPUTED (GF(2^8) inverse + affine, no
 // 256 hardcoded bytes, honouring the no-hardcode law), encryption AND its inverse, KAT-verified. A reference
-// implementation in the same key as the from-scratch SHA-256 and Reed-Solomon; real encryption stays Web-Crypto AES-256-GCM.
+// implementation in the same key as the from-scratch SHA-256 and Reed-Solomon; no bulk cipher is implemented here.
 const AES_POLY = 0x11b // AES reduction polynomial x^8+x^4+x^3+x+1 (spec data)
 const AES_AFFINE = 0x63 // S-box affine constant (spec data)
 const AES_EXP = new Uint8Array(256)
@@ -2394,7 +2392,7 @@ export function theAesBlockCipherComputesWithItsInverseIso18033(matrix: MindMatr
       trials,
       facets,
       statement: `AES-128 computes with its inverse (FIPS-197 / ISO-IEC 18033-3) — ${facets.filter((entry) => entry.on).length}/${facets.length}: from scratch with a COMPUTED S-box (GF(2^8) inverse + affine, no hardcoded table), the known-answer test passes to the canonical ciphertext, the inverse is exact (decrypt∘encrypt = identity ${roundTrips}/${trials}), and CTR mode (ISO-IEC 10116) is its own inverse. A KAT-verified reference in the same key as the from-scratch SHA-256 and Reed-Solomon.`,
-      boundary: `DOCUMENTED and refutable by re-running the KAT. This is a SPEC-CORRECT REFERENCE implementation (verified against the FIPS-197 vector), NOT a production cipher: the table-lookup S-box and GF multiply are NOT constant-time, so this code is vulnerable to timing/cache side-channels and must NOT be used for real secrets — real encryption stays on Web-Crypto AES-256-GCM (constant-time, hardware-accelerated), exactly as the crypto roadmap states. COVERAGE: AES-128 block encrypt + decrypt (the inverse) + CTR mode, KAT-verified; AES-192/256, authenticated modes (GCM/CCM — ISO-IEC 19772), and key management (ISO-IEC 11770) are named residuals, not silently claimed.: the KAT passing is real correctness; constant-time hardening is the residual that keeps this a reference, not a product.` }
+      boundary: `DOCUMENTED and refutable by re-running the KAT. This is a SPEC-CORRECT REFERENCE implementation (verified against the FIPS-197 vector), NOT a production cipher: the table-lookup S-box and GF multiply are NOT constant-time, so this code is vulnerable to timing/cache side-channels and must NOT be used for real secrets — no bulk cipher is implemented here. COVERAGE: AES-128 block encrypt + decrypt (the inverse) + CTR mode, KAT-verified; AES-192/256, authenticated modes (GCM/CCM — ISO-IEC 19772), and key management (ISO-IEC 11770) are named residuals, not silently claimed.: the KAT passing is real correctness; constant-time hardening is the residual that keeps this a reference, not a product.` }
   })
 }
 

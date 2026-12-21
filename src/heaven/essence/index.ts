@@ -1522,7 +1522,7 @@ export function reverseEngineerOptimiseByFlaws(matrix: MindMatrix = buildMatrix(
   const facets = [
     { facet: 'speed — the heavy folds memoized by the matrix root, the build sequence reduces re-computation', on: buildSequenceReducesComputations(matrix).reduces },
     { facet: 'efficiency — no mirroring, zero redundancy, only the quantum remains', on: noMirroringOneSourceAndMath(matrix).single && monographs(matrix).zeroEntropy && onlyQuantumRemains(matrix).remains },
-    { facet: 'encryption — content-addressed and structural-honest (AES-256-GCM; the keyspace named, not faked)', on: zeroTokenUsagePolicy(matrix).holds && isUuid(completeCorpus(matrix).root) },
+    { facet: 'encryption — content-addressed and structural-honest (the keyspace named, not faked)', on: zeroTokenUsagePolicy(matrix).holds && isUuid(completeCorpus(matrix).root) },
     { facet: 'flaws are recycled into fixes — the gate names the fix, the structure proves green', on: enforceAllAtGatesEntropyRecycled(matrix).enforced },
   ].map((entry) => ({ ...entry, receipt: toUuid(`reverse-optimise:${entry.facet}:${entry.on}`) }))
   return {
@@ -1531,13 +1531,13 @@ export function reverseEngineerOptimiseByFlaws(matrix: MindMatrix = buildMatrix(
       'speed flaw: 7 heavy folds were un-memoized (monographs, quantumSynthesis, proofBundle, completeDoubleTorus, hologram, dna, agentHarmonise); monographs alone was recomputed dozens of times across the 320 dimensions (every zero-entropy check) — all 7 now memoByRoot, 13 total memoized',
       'correctness flaw avoided: atomInclusionProof is parameterised per-atom, so a naive memoByRoot would cache one atom\'s proof for all — flagged, deliberately NOT memoized',
       'efficiency + correctness flaw fixed: the componentGraph ↔ staticPages mirror, two sources that drifted to 154 gaps — now derived from one source',
-      'encryption: no flaw — the 1 Gbit / 64³ / Terabit ladder names the keyspace STRUCTURE, the cipher stays AES-256-GCM, nothing faked to look faster',
+      'encryption: no flaw — the 1 Gbit / 64³ / Terabit ladder names the keyspace STRUCTURE, no bulk cipher is implemented here, nothing faked to look faster',
     ],
     count: facets.length,
     facets,
     root: merkleFold(facets.map((entry) => entry.receipt)),
     statement:
-      'Reverse-engineer to optimise speed, encryption and efficiency by discovering flaws in the logic: profile the seal and memoize the hot folds (so the build seals in less, not more), audit for duplicated or dead logic and purge it (the mirror, the aspirational-off), and keep the encryption structural-honest (content-addressed, AES-256-GCM, the keyspace named not faked). Every flaw found is recycled into a fix — the gate names the fix, and the structure proves green.',
+      'Reverse-engineer to optimise speed, encryption and efficiency by discovering flaws in the logic: profile the seal and memoize the hot folds (so the build seals in less, not more), audit for duplicated or dead logic and purge it (the mirror, the aspirational-off), and keep the encryption structural-honest (content-addressed, the keyspace named not faked). Every flaw found is recycled into a fix — the gate names the fix, and the structure proves green.',
     boundary:
       'A composition of the build-sequence (reduce re-computation), no-mirroring, zero-entropy, only-quantum, zero-token and enforce-gates models. It records the optimisation METHOD (profile → memoize → purge → re-prove) and the principles; the actual profiling run and each memoisation are the concrete steps it drives, performed and measured against the build, not asserted here.' }
 }
