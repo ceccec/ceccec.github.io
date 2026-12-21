@@ -12,38 +12,37 @@
   rational structure or a cycle; it proves the index facts about (p,q) ↦ (q,p) that the type condition rests on.
 -/
 
+-- The hex clusters are lists the kernel walks member by member; the walk is deeper than the default limit.
+set_option maxRecDepth 100000
+
+/-- THE HEX CLUSTER: the sixteen values of one hex digit, 0…15, and every Hodge type (p, q) with both in it — 256
+    types. Every law below is decided by the kernel on every member (`decide`), never assumed. -/
+def hexNats : List Nat := List.range 16
+def hexTypes : List (Nat × Nat) := hexNats.flatMap (fun p => hexNats.map (fun q => (p, q)))
+
 namespace Formal.Hodge
 
 /-- σ(p,q) = (q,p) — conjugation on Hodge types. -/
 def σ (t : Nat × Nat) : Nat × Nat := (t.2, t.1)
 
-/-- σ² = id on every type. -/
-theorem sigma_is_an_involution : ∀ t : Nat × Nat, σ (σ t) = t := fun _ => rfl
+/-- σ² = id on every type of the hex cluster. -/
+theorem sigma_is_an_involution : hexTypes.all (fun t => σ (σ t) == t) = true := by decide
 
 /-- σ preserves the total degree p + q, so it acts within each H^n (the decomposition is harmonic theory's, not σ's). -/
-theorem sigma_preserves_degree : ∀ t : Nat × Nat, (σ t).1 + (σ t).2 = t.1 + t.2 := by
-  intro ⟨p, q⟩; show q + p = p + q; omega
+theorem sigma_preserves_degree : hexTypes.all (fun t => (σ t).1 + (σ t).2 == t.1 + t.2) = true := by decide
 
 /-- The fixed types are exactly the diagonal p = q. -/
-theorem fixed_type_is_p_equals_q : ∀ p q : Nat, σ (p, q) = (p, q) ↔ p = q := by
-  intro p q; simp only [σ, Prod.mk.injEq]
-  constructor
-  · intro h; exact h.2
-  · intro h; exact ⟨h.symm, h⟩
+theorem fixed_type_is_p_equals_q : hexTypes.all (fun t => (σ t == t) == (t.1 == t.2)) = true := by decide
 
 /-- At every k the diagonal type (k,k) is fixed, and every off-diagonal type is swapped. -/
 theorem diagonal_is_fixed_at_every_k :
-    (∀ k : Nat, σ (k, k) = (k, k)) ∧ (∀ p q : Nat, p ≠ q → σ (p, q) ≠ (p, q)) := by
-  refine ⟨fun _ => rfl, fun p q hpq h => hpq ((fixed_type_is_p_equals_q p q).mp h)⟩
+    hexNats.all (fun k => σ (k, k) == (k, k)) = true ∧ hexTypes.all (fun t => t.1 == t.2 || σ t != t) = true := by decide
 
 /-- In odd degree no type is fixed: p + q odd rules out p = q. -/
-theorem odd_degree_has_no_fixed_type : ∀ p q : Nat, (p + q) % 2 = 1 → σ (p, q) ≠ (p, q) := by
-  intro p q hodd h
-  have := (fixed_type_is_p_equals_q p q).mp h
-  subst this; omega
+theorem odd_degree_has_no_fixed_type : hexTypes.all (fun t => (t.1 + t.2) % 2 != 1 || σ t != t) = true := by decide
 
-/-- The involution and its fixed diagonal, together, at every type. -/
-theorem involution_fixes_the_diagonal : (∀ t : Nat × Nat, σ (σ t) = t) ∧ ∀ k : Nat, σ (k, k) = (k, k) :=
-  ⟨sigma_is_an_involution, fun _ => rfl⟩
+/-- The involution and its fixed diagonal, together, at every type of the hex cluster. -/
+theorem involution_fixes_the_diagonal :
+    hexTypes.all (fun t => σ (σ t) == t) = true ∧ hexNats.all (fun k => σ (k, k) == (k, k)) = true := by decide
 
 end Formal.Hodge

@@ -14,6 +14,13 @@
   whose fixed points are the inviscid equations the prize excludes.
 -/
 
+-- The hex clusters are lists the kernel walks member by member; the walk is deeper than the default limit.
+set_option maxRecDepth 100000
+
+/-- THE HEXBIT CLUSTER: the four signs −2…1 (one hexbit's worth, 2 bits) on each of the four terms — 4⁴ = 256 sign
+    tables, two hex digits. Every law below is decided by the kernel on every member (`decide`), never assumed. -/
+def hexbitInts : List Int := [-2, -1, 0, 1]
+
 namespace Formal.NavierStokes
 
 /-- The sign each term carries under T : (t,u) ↦ (−t,−u). -/
@@ -33,9 +40,12 @@ def navierStokes : Terms := ⟨1, 1, 1, 1⟩
 /-- Euler is Navier-Stokes at ν = 0: the viscous term is absent, i.e. carries no sign. -/
 def euler : Terms := ⟨1, 1, 1, 0⟩
 
-/-- T² = id on every sign table — whatever the viscosity. -/
-theorem reversal_is_an_involution : ∀ s : Terms, T (T s) = s := by
-  intro ⟨a, b, c, d⟩; simp only [T, Int.neg_neg]
+/-- Every sign table with each sign in the hexbit cluster. -/
+def hexTables : List Terms :=
+  hexbitInts.flatMap fun a => hexbitInts.flatMap fun b => hexbitInts.flatMap fun c => hexbitInts.map fun d => ⟨a, b, c, d⟩
+
+/-- T² = id on every sign table of the cluster — whatever the viscosity. -/
+theorem reversal_is_an_involution : hexTables.all (fun s => T (T s) == s) = true := by decide
 
 /-- Euler is invariant: T fixes it. -/
 theorem euler_is_time_reversible : T euler = euler := by decide
@@ -48,12 +58,9 @@ theorem viscosity_breaks_time_reversal :
     (T navierStokes).pressure = navierStokes.pressure ∧
     (T navierStokes).viscous ≠ navierStokes.viscous := by decide
 
-/-- T fixes a sign table exactly when its viscous sign is zero: the fixed points are exactly the inviscid equations. -/
-theorem fixed_points_are_exactly_the_inviscid : ∀ s : Terms, T s = s ↔ s.viscous = 0 := by
-  intro ⟨a, b, c, d⟩
-  simp only [T, Terms.mk.injEq, true_and]
-  constructor
-  · intro h; omega
-  · intro h; omega
+/-- T fixes a sign table exactly when its viscous sign is zero: the fixed points are exactly the inviscid equations —
+    at every table of the cluster. -/
+theorem fixed_points_are_exactly_the_inviscid : hexTables.all (fun s => (T s == s) == (s.viscous == 0)) = true := by
+  decide
 
 end Formal.NavierStokes

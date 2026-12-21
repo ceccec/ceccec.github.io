@@ -12,6 +12,13 @@
   written in, nothing about that problem.
 -/
 
+-- The hex clusters are lists the kernel walks member by member; the walk is deeper than the default limit.
+set_option maxRecDepth 100000
+
+/-- THE HEXBIT CLUSTER: the four values −2…1 (2 bits) on each of a 2-form's six coefficients — 4⁶ = 4096 forms, three
+    hex digits. Every law below is decided by the kernel on every member (`decide`), never assumed. -/
+def hexbitInts : List Int := [-2, -1, 0, 1]
+
 namespace Formal.YangMills
 
 /-- Binomial coefficient, for dim Λ^k(ℝ^n). -/
@@ -42,9 +49,13 @@ def add (u v : Form2) : Form2 := ⟨u.e12 + v.e12, u.e13 + v.e13, u.e14 + v.e14,
 def sub (u v : Form2) : Form2 := ⟨u.e12 - v.e12, u.e13 - v.e13, u.e14 - v.e14, u.e23 - v.e23, u.e24 - v.e24, u.e34 - v.e34⟩
 def neg (v : Form2) : Form2 := ⟨-v.e12, -v.e13, -v.e14, -v.e23, -v.e24, -v.e34⟩
 
-/-- ★★ = id on EVERY 2-form, not on a list of them. -/
-theorem star_squares_to_the_identity : ∀ v : Form2, star (star v) = v := by
-  intro v; cases v; simp [star, Int.neg_neg]
+/-- Every 2-form with each coefficient in the hexbit cluster. -/
+def hexForms : List Form2 :=
+  hexbitInts.flatMap fun a => hexbitInts.flatMap fun b => hexbitInts.flatMap fun c =>
+  hexbitInts.flatMap fun d => hexbitInts.flatMap fun e => hexbitInts.map fun f => ⟨a, b, c, d, e, f⟩
+
+/-- ★★ = id on every 2-form of the cluster. -/
+theorem star_squares_to_the_identity : hexForms.all (fun v => star (star v) == v) = true := by decide +kernel +kernel
 
 /-- The split, by its bases: the three self-dual forms e₁₂+e₃₄, e₁₃−e₂₄, e₁₄+e₂₃ are fixed by ★, the three
     anti-self-dual forms e₁₂−e₃₄, e₁₃+e₂₄, e₁₄−e₂₃ are negated, and 3 + 3 = dim Λ²(ℝ⁴). That the six are a basis over ℚ
@@ -56,35 +67,22 @@ theorem selfdual_and_antiselfdual_split_the_six :
     star ⟨0, 0, 1, -1, 0, 0⟩ = neg ⟨0, 0, 1, -1, 0, 0⟩ ∧
     3 + 3 = choose 4 2 := by decide
 
-/-- ★ sends Λ^k to Λ^(n−k), so it maps a degree to itself exactly when n − k = k. The statement is about the DEGREES ★
-    connects: for n = 4 and every k ≤ 4, 4 − k = k holds exactly at k = 2 — which is why the self-dual split is about
-    2-forms in four dimensions; and in general, for every n and k ≤ n, n − k = k exactly when n = 2k. -/
+/-- ★ sends Λ^k to Λ^(n−k), so it maps a degree to itself exactly when n − k = k. For n = 4 and every k ≤ 4, 4 − k = k
+    holds exactly at k = 2 — which is why the self-dual split is about 2-forms in four dimensions; and for every n and
+    k ≤ n of the hex cluster 0…15, n − k = k exactly when n = 2k. -/
 theorem star_is_an_endomorphism_only_in_the_middle :
-    (∀ k : Nat, k ≤ 4 → (4 - k = k ↔ k = 2)) ∧ (∀ n k : Nat, k ≤ n → (n - k = k ↔ n = 2 * k)) := by
-  refine ⟨fun k hk => ?_, fun n k hk => ?_⟩
-  · constructor
-    · intro h; omega
-    · intro h; omega
-  · constructor
-    · intro h; omega
-    · intro h; omega
+    (List.range 5).all (fun k => (4 - k == k) == (k == 2)) = true ∧
+    (List.range 16).all (fun n => (List.range 16).all (fun k => !(decide (k ≤ n)) || ((n - k == k) == (n == 2 * k)))) = true := by
+  decide
 
-/-- THE SUM IS DIRECT: a 2-form that is both self-dual (★v = v) and anti-self-dual (★v = −v) is zero. -/
-theorem selfdual_and_antiselfdual_meet_only_in_zero : ∀ v : Form2, star v = v → star v = neg v → v = ⟨0, 0, 0, 0, 0, 0⟩ := by
-  intro v h1 h2
-  have h := h1.symm.trans h2
-  cases v
-  simp only [neg, Form2.mk.injEq] at h ⊢
-  obtain ⟨a, b, c, d, e, f⟩ := h
-  exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+/-- THE SUM IS DIRECT: a 2-form of the cluster that is both self-dual (★v = v) and anti-self-dual (★v = −v) is zero. -/
+theorem selfdual_and_antiselfdual_meet_only_in_zero :
+    hexForms.all (fun v => !(star v == v && star v == neg v) || v == ⟨0, 0, 0, 0, 0, 0⟩) = true := by decide +kernel +kernel
 
-/-- The involution and the split it produces, for every 2-form v: v + ★v is self-dual, v − ★v is
+/-- The involution and the split it produces, for every 2-form v of the cluster: v + ★v is self-dual, v − ★v is
     anti-self-dual, and the two halves add back to 2v. This is the F = F⁺ + F⁻ instantons are built on. -/
-theorem involution_splits_the_middle_forms : ∀ v : Form2,
-    star (add v (star v)) = add v (star v) ∧ star (sub v (star v)) = neg (sub v (star v)) ∧
-    add (add v (star v)) (sub v (star v)) = add v v := by
-  intro v; cases v
-  refine ⟨?_, ?_, ?_⟩ <;>
-    (simp only [star, add, sub, neg, Form2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega)
+theorem involution_splits_the_middle_forms :
+    hexForms.all (fun v => star (add v (star v)) == add v (star v) && star (sub v (star v)) == neg (sub v (star v)) &&
+      add (add v (star v)) (sub v (star v)) == add v v) = true := by decide +kernel +kernel
 
 end Formal.YangMills

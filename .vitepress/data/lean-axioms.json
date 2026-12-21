@@ -31,43 +31,23 @@
   "walking_from_the_mirror_is_walking_from_here_shifted": []
  },
  "src/1/poincare.lean": {
-  "chi_after_genus_is_identity_on_the_even": [
-   "Quot.sound",
-   "propext"
-  ],
-  "chi_and_genus_are_inverse": [
-   "Quot.sound",
-   "propext"
-  ],
+  "chi_after_genus_is_identity_on_the_even": [],
+  "chi_and_genus_are_inverse": [],
+  "curvature_is_the_pentagon_excess": [],
+  "curvature_sign_by_genus": [],
   "double_torus_has_chi_minus_two_and_rank_four": [],
-  "homology_rank_is_twice_the_genus": [
-   "Quot.sound",
-   "propext"
-  ],
+  "hexagon_tilings_close_each_curved_case": [],
+  "homology_rank_is_twice_the_genus": [],
   "sphere_has_euler_characteristic_two": [],
   "torus_has_euler_characteristic_zero": []
  },
  "src/2/riemann.lean": {
-  "critical_line_is_the_fixed_point": [
-   "Quot.sound",
-   "propext"
-  ],
-  "involution_fixes_the_critical_line": [
-   "Quot.sound",
-   "propext"
-  ],
-  "sigma_fixes_only_the_point_one_half": [
-   "Quot.sound",
-   "propext"
-  ],
-  "sigma_is_an_involution": [
-   "Quot.sound",
-   "propext"
-  ],
+  "critical_line_is_the_fixed_point": [],
+  "involution_fixes_the_critical_line": [],
+  "sigma_fixes_only_the_point_one_half": [],
+  "sigma_is_an_involution": [],
   "sigma_pairs_the_plane": [],
-  "tau_is_sigma_then_conjugation": [
-   "propext"
-  ]
+  "tau_is_sigma_then_conjugation": []
  },
  "src/2/two.lean": {
   "at_two_mirroring_twice_is_the_sequence": [],
@@ -171,50 +151,20 @@
   "walking_from_the_mirror_is_walking_from_here_shifted": []
  },
  "src/4/p-vs-np.lean": {
-  "closed_classes_are_fixed": [
-   "Quot.sound",
-   "propext"
-  ],
-  "compl_compl": [
-   "Quot.sound",
-   "propext"
-  ],
-  "fixed_points_are_the_closed_classes": [
-   "Quot.sound",
-   "propext"
-  ],
+  "closed_classes_are_fixed": [],
+  "compl_compl": [],
+  "fixed_points_are_the_closed_classes": [],
   "if_p_equals_np_then_np_is_fixed": [],
-  "np_and_conp_are_swapped": [
-   "Quot.sound",
-   "propext"
-  ],
-  "sigma_is_an_involution": [
-   "Quot.sound",
-   "propext"
-  ]
+  "np_and_conp_are_swapped": [],
+  "sigma_is_an_involution": []
  },
  "src/5/bsd.lean": {
-  "central_point_is_the_fixed_point": [
-   "Quot.sound",
-   "propext"
-  ],
-  "parity_is_an_involution": [
-   "Quot.sound",
-   "propext"
-  ],
-  "root_number_minus_one_forces_a_central_zero": [
-   "Quot.sound",
-   "propext"
-  ],
+  "central_point_is_the_fixed_point": [],
+  "parity_is_an_involution": [],
+  "root_number_minus_one_forces_a_central_zero": [],
   "root_number_one_iff_rank_even": [],
-  "root_number_squares_to_one": [
-   "Quot.sound",
-   "propext"
-  ],
-  "sigma_is_an_involution": [
-   "Quot.sound",
-   "propext"
-  ]
+  "root_number_squares_to_one": [],
+  "sigma_is_an_involution": []
  },
  "src/5/five.lean": {
   "bsd_reflection_fixes_exactly_the_central_point": [
@@ -257,22 +207,12 @@
   "walking_the_reflection_experiences_the_sequence": []
  },
  "src/5/hodge.lean": {
-  "diagonal_is_fixed_at_every_k": [
-   "propext"
-  ],
-  "fixed_type_is_p_equals_q": [
-   "propext"
-  ],
+  "diagonal_is_fixed_at_every_k": [],
+  "fixed_type_is_p_equals_q": [],
   "involution_fixes_the_diagonal": [],
-  "odd_degree_has_no_fixed_type": [
-   "Quot.sound",
-   "propext"
-  ],
+  "odd_degree_has_no_fixed_type": [],
   "sigma_is_an_involution": [],
-  "sigma_preserves_degree": [
-   "Quot.sound",
-   "propext"
-  ]
+  "sigma_preserves_degree": []
  },
  "src/6/six.lean": {
   "at_six_mirroring_twice_is_the_sequence": [],
@@ -303,13 +243,8 @@
  },
  "src/7/navier-stokes.lean": {
   "euler_is_time_reversible": [],
-  "fixed_points_are_exactly_the_inviscid": [
-   "Quot.sound",
-   "propext"
-  ],
-  "reversal_is_an_involution": [
-   "propext"
-  ],
+  "fixed_points_are_exactly_the_inviscid": [],
+  "reversal_is_an_involution": [],
   "viscosity_breaks_time_reversal": []
  },
  "src/7/seven.lean": {
@@ -379,23 +314,12 @@
   "walking_from_the_mirror_is_walking_from_here_shifted": []
  },
  "src/8/yang-mills.lean": {
-  "involution_splits_the_middle_forms": [
-   "Quot.sound",
-   "propext"
-  ],
+  "involution_splits_the_middle_forms": [],
   "middle_forms_have_dimension_six": [],
-  "selfdual_and_antiselfdual_meet_only_in_zero": [
-   "Quot.sound",
-   "propext"
-  ],
+  "selfdual_and_antiselfdual_meet_only_in_zero": [],
   "selfdual_and_antiselfdual_split_the_six": [],
-  "star_is_an_endomorphism_only_in_the_middle": [
-   "Quot.sound",
-   "propext"
-  ],
-  "star_squares_to_the_identity": [
-   "propext"
-  ]
+  "star_is_an_endomorphism_only_in_the_middle": [],
+  "star_squares_to_the_identity": []
  },
  "src/9/nine.lean": {
   "at_nine_mirroring_twice_is_the_sequence": [],

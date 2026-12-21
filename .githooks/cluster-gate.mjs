@@ -125,9 +125,36 @@ const inspectUuidSeal = (root) => {
   }
 }
 
-const TREE_DIGEST = computeTreeDigest()
-const GIT_DIR = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { cwd: ROOT, encoding: 'utf8' }).trim()
-const CACHE_DIR = join(GIT_DIR, 'cluster-gate-cache')
+// A clean checkout of tree T digests to sha256(T + '\0'): the same key computeTreeDigest gives when the
+// working diff is empty and nothing is untracked. That is the key pre-push looks up for a pushed commit.
+const cleanTreeDigest = (tree) => createHash('sha256').update(tree).update('\0').digest('hex').slice(0, 16)
+
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
+
+// pre-push gates what is pushed, not the index: git hands the hook one line per ref on stdin,
+// "<local ref> <local sha> <remote ref> <remote sha>". A deleted ref pushes no tree.
+const pushedTrees = () => {
+  let raw = ''
+  try { if (!process.stdin.isTTY) raw = readFileSync(0, 'utf8') } catch { /* no stdin */ }
+  const shas = raw.split('\n').map((l) => l.trim().split(/\s+/)[1]).filter((s) => s && !/^0+$/.test(s))
+  return [...new Set((shas.length ? shas : [git('rev-parse', 'HEAD')]).map((s) => git('rev-parse', `${s}^{tree}`)))]
+}
+
+const workingCopyIsClean = () => git('status', '--porcelain', '--untracked-files=normal') === ''
+
+const PUSH_TREES = PUSH ? pushedTrees() : []
+if (PUSH && PUSH_TREES.length !== 1) {
+  console.log(`✗ cluster-gate (push): ${PUSH_TREES.length} distinct trees pushed at once; push one ref at a time`)
+  process.exit(1)
+}
+const TREE_DIGEST = PUSH ? cleanTreeDigest(PUSH_TREES[0]) : computeTreeDigest()
+// Gates run against the working copy, so a gate that has no verdict for the pushed tree may run here only when
+// the working copy IS that tree; otherwise its verdict would be about other bytes.
+const CAN_RUN = !PUSH || (git('rev-parse', 'HEAD^{tree}') === PUSH_TREES[0] && workingCopyIsClean())
+// One cache for every worktree of the repository (the common dir, not the per-worktree git dir), so a tree
+// gated in a clean worktree is recognised from the main checkout and survives the worktree's removal.
+const GIT_COMMON_DIR = resolve(ROOT, git('rev-parse', '--git-common-dir'))
+const CACHE_DIR = join(GIT_COMMON_DIR, 'cluster-gate-cache')
 
 const sealFileOf = (gate) => join(CACHE_DIR, `${TREE_DIGEST}-${gate.replace(/:/g, '_')}.json`)
 
@@ -153,6 +180,11 @@ const runGate = (gate) =>
           return
         }
       } catch { /* fall through to execution */ }
+    }
+    if (!CAN_RUN) {
+      resolveDone({ gate, ok: false, cached: false, code: 1, ms: 0, leaf: toUuid(`ceccec-gate:${TREE_DIGEST}:${gate}:0`),
+        detail: 'no verdict for the pushed tree, and the working copy is not that tree: gate it from a clean checkout of the commit' })
+      return
     }
 
     const t0 = Date.now()

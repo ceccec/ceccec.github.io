@@ -3102,6 +3102,17 @@ export const theme = {
 
 // CSS-in-JS: σ-involution theme with light/dark duality
 export function generateThemeCss(): string {
+  // σ: the dark palette, with the inverted neutral the light palette's own neutral
+  const darkDeclarations = [
+    `--color-primary: ${paletteDark.primary};`,
+    `--color-secondary: ${paletteDark.secondary};`,
+    `--color-accent: ${paletteDark.accent};`,
+    `--color-success: ${paletteDark.success};`,
+    `--color-warning: ${paletteDark.warning};`,
+    `--color-danger: ${paletteDark.danger};`,
+    `--color-neutral: ${paletteDark.neutral};`,
+    `--color-neutral-inverted: ${paletteLight.neutral};`,
+  ].join(' ')
   return `
     :root {
       /* Light mode (default) — primary state */
@@ -3112,7 +3123,7 @@ export function generateThemeCss(): string {
       --color-warning: ${paletteLight.warning};
       --color-danger: ${paletteLight.danger};
       --color-neutral: ${paletteLight.neutral};
-      --color-neutral-inverted: var(--color-neutral-inverted, oklch(15% 0.05 0));
+      --color-neutral-inverted: ${paletteDark.neutral};
 
       /* Typography */
       --font-family: ${theme.typography.fontFamily};
@@ -3140,17 +3151,10 @@ export function generateThemeCss(): string {
       --transition: ${theme.transitions.default};
     }
 
-    /* Dark mode: σ-involution applied (inverted lightness + rotated hue) */
-    :root[data-theme="dark"],
+    /* Dark mode: σ-involution applied (inverted lightness + rotated hue) — explicit, or by the system */
+    :root[data-theme="dark"] { ${darkDeclarations} }
     @media (prefers-color-scheme: dark) {
-      --color-primary: ${paletteDark.primary};
-      --color-secondary: ${paletteDark.secondary};
-      --color-accent: ${paletteDark.accent};
-      --color-success: ${paletteDark.success};
-      --color-warning: ${paletteDark.warning};
-      --color-danger: ${paletteDark.danger};
-      --color-neutral: ${paletteDark.neutral};
-      --color-neutral-inverted: var(--color-neutral-inverted, oklch(85% 0.05 0));
+      :root:not([data-theme="light"]) { ${darkDeclarations} }
     }
 
     * {

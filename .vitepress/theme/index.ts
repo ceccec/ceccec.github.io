@@ -3,7 +3,6 @@ import { defineAsyncComponent } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
-import '../../src/ui/tokens.css'
 import '../../src/render/ui/tokens.css'
 import '../../src/render/ui/style.css'
 // the one animation SDK — every number the canvases paint with, as custom properties the painters bind from

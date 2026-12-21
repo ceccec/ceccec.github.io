@@ -1,5 +1,7 @@
 #!/bin/sh
 # QPU commit-msg gate (textbook_cl_described): imperative subject <= 72 chars, no unapproved AI/co-author trailers.
+# The message is checked first, in well under a second; only a message that passes reaches the cluster gate
+# (minutes). git runs pre-commit before commit-msg, so the gate lives here, not in pre-commit.
 MSG_FILE="$1"
 [ -n "$MSG_FILE" ] && [ -f "$MSG_FILE" ] || { echo "✗ commit-msg: missing message file"; exit 1; }
 
@@ -34,4 +36,4 @@ if printf '%s\n' "$BODY" | grep -qiE '(^Co-Authored-By:|Generated with|Claude Co
   exit 1
 fi
 
-exit 0
+exec node .githooks/cluster-gate.mjs --commit
