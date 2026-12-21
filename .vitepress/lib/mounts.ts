@@ -1,6 +1,7 @@
 // VitePress mount composables — locale · card movie · immersive · hero copy · speech (one DRY surface).
 import { computed, onMounted, onUnmounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 import { useRoute } from 'vitepress'
+import { createAnimationEngine } from '../../src/0/index.ts'
 import {
   displayText,
   localeFromRoute,
@@ -55,7 +56,7 @@ const savedLocaleRef = ref<LocaleName | null>(null)
 // `hydrated` gates the saved-locale adoption. The FIRST client render must be byte-identical to the SSR HTML
 // (route-derived, en on canonical routes) or Vue reports a hydration mismatch. Per-component onMounted fires child-first
 // DURING the hydration walk, so flipping the locale there desynced later siblings (the site-wide "Hydration mismatch").
-// Instead we read the saved locale and flip `hydrated` together in ONE deferred frame (requestAnimationFrame) AFTER the
+// Instead we read the saved locale and flip `hydrated` together in ONE deferred frame (the kernel engine's tick) AFTER the
 // whole app has hydrated — the en→bg swap then lands as a clean post-hydration reactive patch, not a mismatch.
 const hydrated = ref(false)
 let localeAdoptScheduled = false
@@ -69,7 +70,7 @@ function scheduleLocaleAdopt(): void {
     } catch { /* private mode / storage blocked — stay route-derived */ }
     hydrated.value = true // adopt only now, one frame past the hydration walk
   }
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(adopt)
+  if (typeof requestAnimationFrame === 'function') createAnimationEngine(adopt).tick()
   else setTimeout(adopt, 0)
 }
 

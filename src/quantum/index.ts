@@ -33,7 +33,7 @@ import { type BothEarthsMerkabaRotation } from '../mountain/geometry/index.ts'
 import { quantumProjectionParams, type QuantumProjection } from './apps/index.ts'
 import { FIBONACCI, GOLDEN_ANGLE, GOLDEN_ANGLE_RAD, PHI, ROSETTA_RAYS, ROSETTA_SEVEN, TAU, entangledArmField, type LatticeArm } from '../3/7/index.ts'
 import { FOLDED_CENSUS } from '../pair/enforcement/gates/computational/index.ts'
-import { memoByRoot, gcd } from '../0/index.ts'
+import { memoByRoot, gcd, createAnimationEngine } from '../0/index.ts'
 import { FORGE_FLOOR_BITS, UUID_LAYOUT, addressEntropyBits, addressSearchCostsLog2, isUuid, merge, minimalRegisterWidth, readUuid, sealUuid, uuidOfBytes, uuidRegister, uuidStamp, verifyUuid, type UuidVariant } from '../0/index.ts'
 import { existsSync, rmSync, statSync, readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
@@ -2230,8 +2230,12 @@ export function clientDoubleTorusEarthHingePaintSealed(path = '/', matrix: MindM
       'Simulated typeof window in Node; optional off-DOM canvas when document exists. Paint geometry is the one AnimationField movie, not a second bespoke hinge renderer. Hinge compute (gateways/vortex/layers) remains in water/double/earth for non-paint surfaces.' }
 }
 
-let heroClockRaf = 0
 const heroClockListeners = new Set<(at: number) => void>()
+/** The hero clock runs on the kernel's one animation engine (createAnimationEngine, src/0): its draw dispatches the
+ *  tick to every subscriber, isolated (dispatchHeroClock), so no second requestAnimationFrame driver exists here. */
+const heroClockEngine = createAnimationEngine(() => {
+  dispatchHeroClock(typeof performance !== 'undefined' ? performance.now() : Date.now(), heroClockListeners)
+})
 
 /** One RAF loop for BackgroundMovie — subscribe in Vue onMounted, unsubscribe onUnmounted. */
 export {
@@ -2275,20 +2279,10 @@ export function dispatchHeroClock(at: number, listeners: Set<(at: number) => voi
 
 export function subscribeHeroClock(listener: (at: number) => void): () => void {
   heroClockListeners.add(listener)
-  if (typeof globalThis !== 'undefined' && 'requestAnimationFrame' in globalThis && !heroClockRaf) {
-    const tick = () => {
-      const at = typeof performance !== 'undefined' ? performance.now() : Date.now()
-      dispatchHeroClock(at, heroClockListeners)
-      heroClockRaf = requestAnimationFrame(tick)
-    }
-    heroClockRaf = requestAnimationFrame(tick)
-  }
+  heroClockEngine.start() // idempotent: N subscribers, one loop
   return () => {
     heroClockListeners.delete(listener)
-    if (!heroClockListeners.size && heroClockRaf) {
-      cancelAnimationFrame(heroClockRaf)
-      heroClockRaf = 0
-    }
+    if (!heroClockListeners.size) heroClockEngine.stop() // the last unsubscribe cancels it: zero orphans
   }
 }
 
