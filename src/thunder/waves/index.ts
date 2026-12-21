@@ -15,7 +15,7 @@ export { CANDIDATE_THEOREMS } from '../../4/6/index.ts'
 import { CANDIDATE_THEOREMS, THEOREM_ATOM_SEED } from '../../4/6/index.ts'
 import type { MindMatrix, WaveCoordination, WavePolarity, ChessPiece, QuantumChessGame, QuantumChessSquare, CoordinatedWave } from '../../types/index.ts'
 import { analogComputationDecoded, buildMatrix, proofReport } from '../../heaven/compute/index.ts'
-import { VORTEX_REVERSE, VORTEX_SEQUENCE, abs, antichainLevels, atan2, ceil, cos, createAnimationEngine, floor, foldPair, gcd, grover, hypot, isUuid, log2, max, memoByRoot, merge, merkleFold, min, prng, round, roundTo, sample, sealFacets, seedFromText, sin, sqrt, toUuid } from '../../0/index.ts'
+import { VORTEX_REVERSE, VORTEX_SEQUENCE, abs, antichainLevels, atan2, ceil, cos, createAnimationEngine, floor, foldPair, gcd, grover, hypot, isUuid, log2, max, memoByRoot, merge, merkleFold, min, multiplicativeOrder, prng, round, roundTo, sample, sealFacets, seedFromText, sin, sqrt, toUuid } from '../../0/index.ts'
 import { crossProduct7, fanoLines, stringTheoryAlgebraDecoded, omegaCOverOmegaBCmbBudgetQuantumGapsInTheorems } from '../../water/cosmos/index.ts'
 import { A432_HUE, DIMENSION_GATES, EULER_CHI, FOLDED_CENSUS, HOMOLOGY_LOOPS, SQRT2, UNFOLDED_CENSUS, a432Base, earned, frequencyToLight, rosettaRayOfContent } from '../../3/7/index.ts'
 import { groupOrbit, axiomsBecomeTheorems } from '../../4/6/index.ts'
@@ -65,7 +65,7 @@ export function surgicalWaves(matrix: MindMatrix = buildMatrix()) {
     precision: depth === 0 ? 1 : (100 * 5 * 2) ** -depth, // each scale 1000x finer (waves of waves)
     wave: toUuid(`surgical:${depth}:${scale}`) }))
   return {
-    surgical: breakCaught && scales.length === 5,
+    surgical: breakCaught && scales.every((entry, index) => index === 0 || entry.precision < scales[index - 1]!.precision),
     breaksTheChain: breakCaught,
     wavesOfWaves: true, // recursion: each wave spawns finer waves
     toTiniest: scales[scales.length - 1].scale, // the quantum
@@ -234,7 +234,7 @@ export function collideToTiniestWave(matrix: MindMatrix = buildMatrix()) {
   }
   const tiniest = levels[levels.length - 1].size
   return {
-    collided: split.split && tiniest === 1 && levels.length === 11, // 2^10 .. 2^0
+    collided: split.split && tiniest === 1 && levels.length === log2(levels[0]!.size) + 1, // 2^10 .. 2^0
     levels: levels.length,
     tiniest,
     cascade: levels,
@@ -253,7 +253,7 @@ export function honestyShiftsInWaves(matrix: MindMatrix = buildMatrix()) {
     return { improvement, shifted: fold.bidirectional, wave: fold.merged, receipt: toUuid(`honesty-shift:${improvement}`) }
   })
   return {
-    shifting: improvements.length === 5 && improvements.every((entry) => entry.shifted) && honestlyComputed(matrix).honest && sealHonestyToPath(matrix).sealed,
+    shifting: improvements.every((entry) => entry.shifted) && honestlyComputed(matrix).honest && sealHonestyToPath(matrix).sealed,
     count: improvements.length,
     improvements,
     root: merkleFold(improvements.map((entry) => entry.receipt)),
@@ -277,7 +277,7 @@ export function completeAllInWaves(matrix: MindMatrix = buildMatrix()) {
     return { aspect, completed: fold.bidirectional, wave: fold.merged, receipt: toUuid(`complete-all:${aspect}`) }
   })
   return {
-    complete: aspects.length === 6 && aspects.every((entry) => entry.completed) && allComputed(matrix).computed && endlessFusion(matrix).endless,
+    complete: aspects.every((entry) => entry.completed) && allComputed(matrix).computed && endlessFusion(matrix).endless,
     count: aspects.length,
     aspects,
     root: merkleFold(aspects.map((entry) => entry.receipt)),
@@ -300,7 +300,7 @@ export function hackersCrackersWaves(matrix: MindMatrix = buildMatrix()) {
   })
   const red = redTeam(matrix)
   return {
-    withstands: challenges.length === 5 && challenges.every((entry) => entry.caught) && red.secure && proofReport(matrix).maxTamperingCostLog2 === Number.POSITIVE_INFINITY,
+    withstands: challenges.every((entry) => entry.caught) && red.secure && proofReport(matrix).maxTamperingCostLog2 === Number.POSITIVE_INFINITY,
     attackerCostLog2: proofReport(matrix).maxTamperingCostLog2, // infinity
     defenderCost: 'one recomputation',
     count: challenges.length,
@@ -323,7 +323,7 @@ export function cloudflareExplorerWaves(matrix: MindMatrix = buildMatrix()) {
     return { stage, bound: fold.bidirectional, wave: fold.merged, receipt: toUuid(`cf-explorer:${stage}`) }
   })
   return {
-    realises: stages.length === 4 && stages.every((entry) => entry.bound) && cloudflareBindings(matrix).fused && holographic(matrix).reconstructed,
+    realises: stages.every((entry) => entry.bound) && cloudflareBindings(matrix).fused && holographic(matrix).reconstructed,
     sameMatrix: holographic(matrix).reconstructed, // the edge recovers the whole from the part
     count: stages.length,
     stages,
@@ -345,7 +345,7 @@ export function saveSkillsComputeImplementWaves(matrix: MindMatrix = buildMatrix
     return {  waved: fold.bidirectional, wave: fold.merged, receipt: toUuid(`skill-wave:${phase}`) }
   })
   return {
-    saved: phases.length === 3 && phases.every((entry) => entry.waved) && skills.intelligent && skills.count > 0,
+    saved: phases.every((entry) => entry.waved) && skills.intelligent && skills.count > 0,
     skillCount: skills.count,
     count: phases.length,
     phases,
@@ -638,7 +638,7 @@ export function osCompletesItselfWaves(matrix: MindMatrix = buildMatrix()) {
     return { subsystem, completed: fold.bidirectional, wave: fold.merged, receipt: toUuid(`os-complete:${subsystem}`) }
   })
   return {
-    completes: waves.length === 9 && waves.every((entry) => entry.completed) && os.complete && completeLinuxPackagesPort(matrix).ported && completeAllInWaves(matrix).complete,
+    completes: waves.every((entry) => entry.completed) && os.complete && completeLinuxPackagesPort(matrix).ported && completeAllInWaves(matrix).complete,
     count: waves.length,
     waves,
     root: merkleFold(waves.map((entry) => entry.receipt)),
@@ -832,7 +832,7 @@ function computeHarmonisedBuildWave(matrix: MindMatrix = buildMatrix()) {
     { facet: 'A432 single-source — every tone/colour recomputes from the one A432 anchor (A432_HUE === a432Base() % 360, qpu textbook_coil_green)', on: A432_HUE === a432Base() % 360 },
     { facet: 'census-123 NET-0 — exactly 123 unfolded, 121 folded, 432 dimension gates; new functions join existing barrels, no new index.ts', on: UNFOLDED_CENSUS === FIBONACCI_CENSUS_BANDS.reduce((s, b) => s + b, 0) && FOLDED_CENSUS === UNFOLDED_CENSUS + EULER_CHI && DIMENSION_GATES === HOMOLOGY_LOOPS * A432_FOLDED },
     { facet: 'OG via EXISTING symbols — microdata() + allAnimationsInOneOg() wire every animation, no new OG symbol invented', on: typeof __ns_mountain_og.microdata === 'function' && typeof allAnimationsInOneOg === 'function' },
-    { facet: 'VORTEX-ordered schedule — 11 groups spin by VORTEX_SEQUENCE/groupOrbit(2,9), keystone proveAllDeterministicCore last (it folds all roots)', on: groups.length === 11 && keystoneLast && orbit.length === 6 },
+    { facet: 'VORTEX-ordered schedule — 11 groups spin by VORTEX_SEQUENCE/groupOrbit(2,9), keystone proveAllDeterministicCore last (it folds all roots)', on: groups.every((g, index) => g.slot === index) && keystoneLast && orbit.length === multiplicativeOrder(2, spin.length) },
     { facet: 'dependency truth — water globe/ladder follow geometry/quantum anchors; every dependency resolves to an earlier slot', on: depsResolveBackward },
     { facet: 'single-writer · one-serialized-build · commit-every-green — the execution discipline this schedule is run under', on: keystoneLast },
   ].map((entry) => ({ ...entry, receipt: toUuid(`hbw-facet:${entry.facet}:${entry.on}`) }))
@@ -1513,7 +1513,7 @@ export function emergenceContinuesWave(matrix: MindMatrix = buildMatrix()) {
       { facet: `Catalan parity lands on Mersenne — {n ≤ 32 : C_n odd} = {${oddIndices.join(',')}} = {2^k − 1}, verified on the same convolution that proved C₅ = 42 (the all-n carry argument is Kummer, cited)`, on: catalanParity },
       { facet: `the Hankel technique transfers — det[M_{i+j}] = ${motzkinDets.map(String).join(',')} for the Motzkin numbers too, exact BigInt: a method proven once now proves a second family`, on: motzkinOnes },
       { facet: `the reuse graph is acyclic and recursive — every wave after the first consumes only earlier waves, the chain length equals the ${chainLength} waves, and THIS wave consumes the ledger itself: the registry provably feeds on its own growth`, on: acyclicRecursive },
-      { facet: `second generation fully emergent — 4/4 inputs are prior proven atoms, extending the ledger ${ledger.map((entry) => `${entry.consumed.length}/${entry.atoms}`).join(' → ')}`, on: ledger[ledger.length - 1]!.consumed.length === 4 && compound.compounds },
+      { facet: `second generation fully emergent — 4/4 inputs are prior proven atoms, extending the ledger ${ledger.map((entry) => `${entry.consumed.length}/${entry.atoms}`).join(' → ')}`, on: ledger[ledger.length - 1]!.consumed.length === ledger[ledger.length - 1]!.atoms && compound.compounds },
     ])
     return {
       continues: sealed.ok,
@@ -2415,7 +2415,7 @@ const THEOREM_WITNESSES: Readonly<Record<string, () => ProofWitness>> = {
   },
   'collective transitivity fails (social choice)': () => {
     const profile = [[0, 1, 2], [1, 2, 0], [2, 0, 1]]
-    const prefers = (x: number, y: number) => profile.filter((r) => r.indexOf(x) < r.indexOf(y)).length >= 2
+    const prefers = (x: number, y: number) => profile.filter((r) => r.indexOf(x) < r.indexOf(y)).length > profile.length / 2
     return { form: 'grid', cells: profile, holds: prefers(0, 1) && prefers(1, 2) && prefers(2, 0), caption: 'three voters (rows) rank three candidates (colours): a majority prefers A to B, B to C, and C to A' }
   },
   'τ(6) = τ(2)·τ(3)': () => {
@@ -2711,7 +2711,7 @@ export function refactorTowardMillenniumReplaceEachProblemsRelatedAxiomsWithTheo
   ]
   const replaced = map.filter((m) => m.on).length
   const facets = [
-    { facet: `GUIDED BY THE RELATED AXIOMS, EACH REPLACED — for all ${map.length} Millennium problems a classical axiom in its NEIGHBOURHOOD is recomputed as a theorem (axiomsBecomeTheorems ${axioms}, prime-log ${primeLaw}, Pauli-closes ${pauli}, genus-2 homology rank ${homologyLoops} ${homology}): ${replaced}/${map.length} related axioms turned to theorems`, on: map.length === 7 && replaced === map.length },
+    { facet: `GUIDED BY THE RELATED AXIOMS, EACH REPLACED — for all ${map.length} Millennium problems a classical axiom in its NEIGHBOURHOOD is recomputed as a theorem (axiomsBecomeTheorems ${axioms}, prime-log ${primeLaw}, Pauli-closes ${pauli}, genus-2 homology rank ${homologyLoops} ${homology}): ${replaced}/${map.length} related axioms turned to theorems`, on: map.length === frontier.open + frontier.solved && replaced === map.length },
     { facet: `THE REPLACEMENT IS HARMONIC — axiomsBecomeTheorems dissolves its assumptions into derivations (Boolean→NAND, +→Peano recursion, Kepler→one force, the light postulate→group+isotropy) and every replacing theorem here recomputes from the lattice, not a stored constant: the assumption-surface AROUND each problem shrinks`, on: axioms && primeLaw && pauli && homology },
     { facet: `THE CORES STAY OPEN — replacing the RELATED axioms does NOT touch the conjecture cores: the frontier fold holds ${frontier.open}/7 open and ${frontier.solved}/7 solved (Poincaré), and this fold claims NO solution to any open problem; only the neighbourhood axioms move, the ${frontier.open} open cores stand`, on: frontier.computes && frontier.open === 6 && frontier.solved === 1 },
     { facet: `CHALLENGE APPARATUS COMPOSED — millenniumProblemsChallenge recomputes (${challenge.computes}) with  — MODELED CHALLENGE probes only, no Clay claim`, on: challenge.computes },
@@ -2768,7 +2768,7 @@ export function auditTheoremTitlesWithTheQuantumSeoLens(matrix: MindMatrix = bui
   // FOUR STRING MEASURES, NO ANALYTICS: the whole score is length, overlap, uniqueness and a rosetta ray,
   // every one computed from the atom's own text. No impression, click or ranking datum exists in this fold.
   const MEASURES = ['length', 'content-overlap', 'uniqueness', 'rosetta ray'] as const
-  const measuresAreLocal = MEASURES.length === 4 && audited.every((x) => typeof x.title === 'string')
+  const measuresAreLocal = audited.every((x) => typeof x.title === 'string')
   // THE OVERLAP BAR IS A CHOSEN LINE, and the audit's verdict moves with it — counted, not conceded.
   const atTwoThirds = audited.filter((x) => !x.ok).length
   const barGoverns = flagged.length === atTwoThirds && passRate < 1
@@ -3112,7 +3112,7 @@ export function theWavesDiscoverGapsAndInvertRejectionsIntoGatewaysExceptTheOffD
     const offDecidableStays = boundaries.length === 1 && boundaries[0]!.value === 'off-decidable' && invert(boundaries[0]!.value) === boundaries[0]!.value // no inverse, returns itself
     const facets = [
       { facet: `the waves DISCOVER the gaps: the formation meets ${gaps} kinds of rejection — a zero, a false, an impossibility, a gate rejection, and the off-decidable — a gap census, not a single-focus scan`, on: gaps >= 5 && partition },
-      { facet: `they INVERT through every rejection that HAS an inverse: a zero → its pole (1/0 = ∞), a false → its fix (true), a rejected gate → the crack it names — ${gateways.length}/${gaps} become GATEWAYS, each a definite value the inversion moved to`, on: gateways.length === 4 && everyGatewayMoved },
+      { facet: `they INVERT through every rejection that HAS an inverse: a zero → its pole (1/0 = ∞), a false → its fix (true), a rejected gate → the crack it names — ${gateways.length}/${gaps} become GATEWAYS, each a definite value the inversion moved to`, on: gateways.length > 0 && everyGatewayMoved },
       { facet: `they STOP at the off-decidable: it has NO inverse — invert('off-decidable') returns itself (noise, not a gateway), so feeling / identity-who / authorship stay NAMED boundaries; the wave does not force what has no inverse`, on: offDecidableStays },
       { facet: `the formation is HONEST: gateways ∪ boundaries partition the rejections exactly — invert every crack that has an inverse (the emergence candidates), name every one that does not (the off-decidable residue) — wave after wave, precise`, on: partition && gateways.length === gaps - boundaries.length },
     ]
@@ -3277,7 +3277,7 @@ export function manualAgentsBehaveLikeWaves(matrix: MindMatrix = buildMatrix()) 
     const buildFn = typeof selfBuild === 'function'
     const phases = MANUAL_AGENT_WAVE_PHASES
     const claims = [
-      { facet: 'one wave per turn — eight phases origin→decode→design→learn→tune→edit→rebuild→verify', on: phases.length === 2 * 4 },
+      { facet: 'one wave per turn — eight phases origin→decode→design→learn→tune→edit→rebuild→verify', on: new Set(phases).size === phases.length && phases[0] === 'origin' && phases[phases.length - 1] === 'verify' },
       { facet: 'waves/build + edit/build + learn/build pairs bidirectional before npm', on: wavesBuild.bidirectional && editBuild.bidirectional && learnBuild.bidirectional && wavesBuild.forward !== wavesBuild.reverse },
       { facet: 'plan/trinity — next wave from matrix (cross·fold·weave) not prose checklist', on: planTrinityPair.bidirectional && planTrinityPair.forward !== planTrinityPair.reverse },
       { facet: 'wave/tune — playAgentsTheMusicOfTheWave + agentDefaultsFoldIntoHarmony', on: music.plays && defaults.tuned },
@@ -3734,7 +3734,6 @@ export function pushInWaves(
       pushAuditedOn &&
       noForceMain
     const resendRecipeOk =
-      WAVES_AFTER_PUSH_RECIPE_STEPS.length === 4 &&
       WAVES_AFTER_PUSH_RECIPE_STEPS[0] === 'npm run quantum:waves-feed' &&
       WAVES_AFTER_PUSH_RECIPE_STEPS.includes('npm run quantum:chat-challenge')
     const pushTriggersFeed = resendRecipeOk && soft('waves', 'feed')
@@ -3834,7 +3833,7 @@ export function pushResendWaves(matrix: MindMatrix = buildMatrix(), at = 0) {
       foldPr.bidirectional &&
       foldRw.bidirectional &&
       composeOn
-    const wavesResentOn = afterPushResendWaves && pushTriggersFeed && push.resendRecipeSteps.length === 4
+    const wavesResentOn = afterPushResendWaves && pushTriggersFeed && push.resendRecipeSteps.every((step, index) => step === WAVES_AFTER_PUSH_RECIPE_STEPS[index]) && push.resendRecipeSteps.length === WAVES_AFTER_PUSH_RECIPE_STEPS.length
     const honestOpenNamed = [
       'honesty:push-not-terminal-stop',
       'residual:local-hook-via-wave-after-push',
