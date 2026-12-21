@@ -44,6 +44,7 @@ import { sequenceScientificDescription } from '../../../mountain/vortex/index.ts
 import { proofAnimations, vortexCircuitPiecewiseLaw } from '../../../thunder/waves/index.ts'
 import { theoremPagePaths } from '../../../wind/routes/corpus/index.ts'
 import { counterRotatingRosettaQuantumWaves } from '../../apps/index.ts'
+import { theQuantumUuidIsReadSealedAndCountedByItsTheorems } from '../../index.ts'
 import {
   buildMatrix,
   conceptCommands,
@@ -509,6 +510,13 @@ export function clayChallengesComputableMarkdownSection(
       novelHereCount: c.novelHereCount,
     }),
     '',
+    // THE CLAY 1000-BIT REGISTER STAYS DOCUMENTED. The line is the THOUSAND facet of the fold that holds the
+    // register to thousand.lean, verbatim, with the kernel theorem that decides it — nothing typed here.
+    ...(() => {
+      const uuid = theQuantumUuidIsReadSealedAndCountedByItsTheorems(matrix)
+      const thousand = uuid.facets.find((entry) => entry.facet.startsWith('THOUSAND'))!
+      return [`**Clay 1000-bit register** — ${thousand.facet} · decided by \`${'theorem' in thousand ? thousand.theorem : ''}\` in \`${uuid.theoremFile}\` (${thousand.on ? 'holds' : 'REFUTED'}).`, '']
+    })(),
     '### What IS proved here — the symmetry of every problem (6 involutions + 1 inverse pair), machine-checked',
     '',
     ...(() => {

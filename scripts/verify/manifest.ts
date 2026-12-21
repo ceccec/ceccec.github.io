@@ -214,6 +214,11 @@ export function readmeDrift(): void {
   assertReadmeMatchesLean(committed)
   assertReadmeRepoLinksExist(committed)
   assertReadmeLicenceMatchesLicenseFile(committed)
+  // NEVER DROP THE CLAY 1000-BIT REGISTER: the README documents the Clay register, so its thousand-bit case stays
+  // in it, and stays decided.
+  const thousand = /^\*\*Clay 1000-bit register\*\* — .*\(holds\)\.$/m.test(committed)
+  console.log(`README.md: Clay 1000-bit register ${thousand ? 'documented and holding' : 'MISSING OR REFUTED'}`)
+  if (!thousand) throw new Error('README.md must document the Clay 1000-bit register, decided (holds)')
 }
 
 /** THE README'S LICENCE IS THE LICENSE FILE'S. The SPDX id is read back into the title Creative Commons gives the

@@ -101,6 +101,8 @@ First publication of the sequence: **2025-07-08** (npm `zeropoint-node@1.0.0`, r
 
 pathCount = **7** · computableCount = **7** · contestedCount = **0** · documentedCount = **7** · solvedExternalCount = **1** · novelHereCount = **6/7**
 
+**Clay 1000-bit register** — THOUSAND — reg(32) = 990 < 1000 ≤ 1021 = reg(33): the closed form ceil((bits + 2) / 31) and a search from width 1 both give 33 · decided by `the_thousand_bit_case_overflows_the_width_thirty_two_ceiling` in `src/pair/lean/proofs/thousand.lean` (holds).
+
 ### What IS proved here — the symmetry of every problem (6 involutions + 1 inverse pair), machine-checked
 
 **Decoded 7/7 — 12 Clay-domain Lean files, 104 kernel theorems (across 41 total Lean files, no Mathlib, no `sorry`, verified by `npm run verify:lean`).** Six of the seven Clay Millennium problems are stated across an *involution* (σ² = id) and the seventh (Poincaré, χ ↔ genus) is an *inverse pair* proved in `cross.lean` (`poincare_is_an_inverse_pair_not_an_involution`) not to be an involution — all 7 structures machine-checked in plain Lean 4 (`src/pair/formal/proofs/*.lean` and `src/pair/lean/proofs/*.lean`). Stronger than green: Lean's kernel reports what each of the 104 theorems rests on (`#print axioms`). Those proved by `decide` depend on no axiom — the proposition reduces to True in the kernel, so the proof IS the computation and nothing is assumed; the general ones, proved for every value, rest on `propext` and `Quot.sound` and nothing else, and the gate refuses any theorem that reaches `Classical.choice`. The split is printed by `npm run verify:lean`.
