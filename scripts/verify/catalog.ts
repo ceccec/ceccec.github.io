@@ -15,8 +15,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256Sync } from '../../src/0/index.ts'
 import { decided } from './status.ts'
+import { PRODUCT_CATALOG, productSentence } from '../../src/pair/formal/proofs/index.ts'
 
-export const CATALOG_FILE = '.vitepress/data/catalog.json'
+export const CATALOG_FILE = PRODUCT_CATALOG
 export const QPU_MCP = 'https://qpu.uuidna.com/mcp'
 export const CATALOG_CALL = { name: 'textbook', arguments: { theorems: true } } as const
 
@@ -135,6 +136,14 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   const unsaid = { ...answer, textbook: [{ ...answer.textbook[0], says: '' }] }
   check('a textbook product without says is caught', catalogFindings({ ...whole, answer: unsaid, sha256: catalogDigest(unsaid) }).some((f) => f.includes('says')), true)
   check('a catalogue without its licence is caught', catalogFindings({ ...whole, license: null }).some((f) => f.includes('licence')), true)
+
+  // the reader, over the pinned file itself
+  const pinned = JSON.parse(readFileSync(join(_root, CATALOG_FILE), 'utf8')) as Catalog
+  const book = pinned.answer.textbook[0], kernel = pinned.answer.theorems.find((k) => k.doc && !pinned.answer.textbook.some((b) => b.key === k.key))
+  check('a textbook product reads its says verbatim', productSentence(book.key, _root), { key: book.key, source: 'textbook', module: productSentence(book.key, _root).module, text: book.says })
+  check('a kernel product reads its Lean doc', kernel ? productSentence(kernel.key, _root) : null, kernel ? { key: kernel.key, source: 'kernel', module: kernel.module, text: kernel.doc } : null)
+  check('a key the catalogue does not hold is absent, never empty', productSentence('no_such_product', _root), { key: 'no_such_product', source: 'absent', module: null, text: null })
+  check('no catalogue is absent, never empty', productSentence(book.key, '/nonexistent'), { key: book.key, source: 'absent', module: null, text: null })
 
   console.log(fails === 0 ? '  ALL PASS' : `  ${fails} FAIL`)
   return fails

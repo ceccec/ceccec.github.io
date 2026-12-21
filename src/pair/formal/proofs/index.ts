@@ -1450,6 +1450,44 @@ function leanAxiomsRecorded(root: string): LeanAxiomsRecord {
   if (!fs) return absent
   try { return { source: 'recorded', byFile: JSON.parse(fs.readFileSync(`${root.replace(/\/+$/, '')}/${LEAN_AXIOMS_RECORD}`, 'utf8')) as Record<string, Record<string, string[]>> } } catch { return absent }
 }
+/**
+ * THE PRODUCT SENTENCE — the one reader of a product's text. A product is a theorem qpu's kernel accepts; its text is
+ * the textbook `says` (verbatim) or, for a kernel theorem, its Lean doc. Both come from the pinned answer of
+ * textbook { theorems: true } that `npm run catalog` writes and verify:catalog seals. No fold writes its own sentence:
+ * it names a product key and publishes what this returns. A key the catalogue does not hold, or no catalogue, SAYS
+ * SO — source: 'absent', text: null — never an empty string.
+ */
+export const PRODUCT_CATALOG = '.vitepress/data/catalog.json'
+export type ProductSentence =
+  | { readonly key: string; readonly source: 'textbook' | 'kernel'; readonly module: string | null; readonly text: string }
+  | { readonly key: string; readonly source: 'absent'; readonly module: null; readonly text: null }
+type ProductIndex = ReadonlyMap<string, Exclude<ProductSentence, { source: 'absent' }>>
+const productIndexes = new Map<string, ProductIndex | null>()
+function productIndex(root: string): ProductIndex | null {
+  const cached = productIndexes.get(root)
+  if (cached !== undefined) return cached
+  const fs = typeof process !== 'undefined'
+    ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:fs') }).getBuiltinModule?.('node:fs')
+    : undefined
+  let index: ProductIndex | null = null
+  if (fs) {
+    try {
+      const { answer } = JSON.parse(fs.readFileSync(`${root.replace(/\/+$/, '')}/${PRODUCT_CATALOG}`, 'utf8')) as {
+        answer: { theorems: { key: string; module: string; doc?: string }[]; textbook: { key: string; says: string }[] }
+      }
+      const map = new Map<string, Exclude<ProductSentence, { source: 'absent' }>>()
+      for (const t of answer.theorems) if (t.doc) map.set(t.key, { key: t.key, source: 'kernel', module: t.module, text: t.doc })
+      for (const t of answer.textbook) if (t.says) map.set(t.key, { key: t.key, source: 'textbook', module: map.get(t.key)?.module ?? null, text: t.says })
+      index = map
+    } catch { index = null }
+  }
+  productIndexes.set(root, index)
+  return index
+}
+export function productSentence(key: string, root: string = typeof process !== 'undefined' ? process.cwd() : '.'): ProductSentence {
+  return productIndex(root)?.get(key) ?? { key, source: 'absent', module: null, text: null }
+}
+
 /** One sentence per theorem, in the three states the record has. Plain text; the LaTeX and the page wrap the names. */
 export function leanAxiomSentence(axioms: readonly string[] | null, code: (name: string) => string = (name) => name): string {
   if (axioms === null) return `what it rests on is not recorded here — ${code('npm run verify:lean')} reports it`
