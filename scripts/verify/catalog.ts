@@ -1,17 +1,15 @@
 /**
- * THE MOVIE IS THE PRODUCT CATALOGUE, EXACTLY AS LEAN IS ORGANISED.
+ * THE PRODUCT CATALOGUE, EXACTLY AS LEAN HOLDS IT.
  *
- * qpu holds the one catalogue: each Lean-built product (lake's CATALOGUE, in Lean-module order) with its vector
- * variants, every variant's verdict from a sealed receipt. qpu serves it through the public MCP `catalog` tool —
- * a pure door: it fetches nothing, so it returns only what the tree holds (the Lean catalogue and the receipts),
- * never the NIST files. This generator reads that tool over the MCP (no repo-local reimplementation — the catalogue
- * is qpu's and is reused across repos via MCP), pins the bytes by their SHA-256, and writes .vitepress/data/catalog.json.
- * The movie component imports that file and paints one element per product, IN THE ORDER SERVED, each binding its
- * product's Lean theorem — so the movie IS a projection of the whole catalogue, organised as Lean organises it.
+ * qpu serves everything its kernel accepts as one sealed answer: textbook { theorems: true }. A product is a theorem
+ * (kernel theorems with their module, statement and Lean doc; textbook theorems with their Lean text and `says`); a
+ * variant is a textbook example. This generator reads that answer over the public MCP (no repo-local
+ * reimplementation — the catalogue is qpu's and is reused across repos via MCP) and writes it to
+ * .vitepress/data/catalog.json verbatim, beside qpu's own seal: the answer's address and its SHA-256 over the
+ * key-sorted canonical form. The seal is recomputed here, so a copy that no longer matches is refused.
  *
- * Nothing here is authored: `catalog` regenerates the file from qpu; the content is pinned by SHA-256 so a copy that
- * no longer matches is refused. qpu's content is CC-BY-NC-ND (© Tsvetan Rouschev): the sealed blocks are kept verbatim
- * with their _meta.license, never adapted.
+ * Nothing here is authored: `npm run catalog` regenerates the file from qpu. qpu's content is CC-BY-NC-ND
+ * (© Tsvetan Rouschev): the answer is kept verbatim with its licence, never adapted.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -19,34 +17,38 @@ import { sha256Sync } from '../../src/0/index.ts'
 import { decided } from './status.ts'
 
 export const CATALOG_FILE = '.vitepress/data/catalog.json'
-export const QPU_MCP = 'https://qpu.uuidna.com/api/mcp'
-export const CATALOG_TOOL = 'catalog'
+export const QPU_MCP = 'https://qpu.uuidna.com/mcp'
+export const CATALOG_CALL = { name: 'textbook', arguments: { theorems: true } } as const
 
-export interface CatalogVariant {
-  readonly address: string
-  readonly params: Record<string, unknown>
-  readonly testedBy: string
-  readonly receipt: string
-  readonly verified: boolean
+export interface KernelProduct {
+  readonly key: string
+  readonly module: string
+  readonly handle: string
+  readonly hex: string
+  readonly statement: string
+  readonly axioms: readonly string[]
+  readonly doc?: string
 }
-export interface CatalogProduct {
-  readonly title: string
-  readonly slug: string
-  readonly standard: string
-  readonly tool: string
-  readonly lean: { readonly module: string; readonly theorem: string }
-  readonly variants: readonly CatalogVariant[]
-  readonly address: string
-  readonly sha256: string
-  readonly _meta?: { readonly license?: string }
+export interface TextbookProduct {
+  readonly key: string
+  readonly lean: string
+  readonly says: string
+  readonly examples: readonly unknown[]
+}
+export interface CatalogAnswer {
+  readonly theorems: readonly KernelProduct[]
+  readonly textbook: readonly TextbookProduct[]
+  readonly [field: string]: unknown
 }
 export interface Catalog {
-  readonly pin: string
-  readonly license: string
-  readonly products: readonly CatalogProduct[]
+  readonly address: string
+  readonly sha256: string
+  readonly recompute: typeof CATALOG_CALL
+  readonly license: unknown
+  readonly answer: CatalogAnswer
 }
 
-/** Stable, key-sorted JSON — the one canonical form the pin is taken over, so the same catalogue always pins the same. */
+/** Stable, key-sorted JSON — qpu's `canonicalText`, the one form its seal is taken over. */
 export function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
   if (value && typeof value === 'object') {
@@ -56,111 +58,83 @@ export function canonical(value: unknown): string {
   return JSON.stringify(value ?? null)
 }
 
-/** The content-address of the products — SHA-256 of their canonical form. The pin written beside them. */
-export function catalogDigest(products: readonly CatalogProduct[]): string {
-  return sha256Sync(canonical(products))
+/** The answer's content address as qpu seals it: SHA-256 of its canonical form. */
+export function catalogDigest(answer: unknown): string {
+  return sha256Sync(canonical(answer))
 }
 
-const REQUIRED_PRODUCT: readonly (keyof CatalogProduct)[] = ['title', 'slug', 'standard', 'tool', 'lean', 'variants', 'address', 'sha256']
-const REQUIRED_VARIANT: readonly (keyof CatalogVariant)[] = ['address', 'params', 'testedBy', 'receipt', 'verified']
-
-/** Every way a catalogue departs from the contract or from its own pin. Empty means whole and pinned. */
+/** Every way the pinned file departs from the served answer or from its own seal. Empty means whole and pinned. */
 export function catalogFindings(catalog: Catalog): string[] {
   const f: string[] = []
-  if (!catalog || !Array.isArray(catalog.products)) return [`${CATALOG_FILE}: no products array — the catalogue is not a catalogue`]
-  if (catalog.products.length === 0) f.push(`${CATALOG_FILE}: zero products — an empty catalogue paints nothing and the movie gate cannot hold over it`)
-  catalog.products.forEach((p, i) => {
-    for (const k of REQUIRED_PRODUCT) if (p[k] === undefined || p[k] === null || p[k] === '') f.push(`product ${i} (${p.slug ?? '?'}): missing ${String(k)}`)
-    if (p.lean && (!p.lean.module || !p.lean.theorem)) f.push(`product ${i} (${p.slug}): lean must name both module and theorem`)
-    if (Array.isArray(p.variants)) {
-      if (p.variants.length === 0) f.push(`product ${i} (${p.slug}): no variants — a product with no vector is not tested`)
-      p.variants.forEach((v, j) => {
-        for (const k of REQUIRED_VARIANT) if (v[k] === undefined || v[k] === null) f.push(`product ${i} (${p.slug}) variant ${j}: missing ${String(k)}`)
-        if (typeof v.verified !== 'boolean') f.push(`product ${i} (${p.slug}) variant ${j}: verified is not a boolean`)
-      })
-    }
-  })
-  const digest = catalogDigest(catalog.products)
-  if (catalog.pin !== digest) f.push(`${CATALOG_FILE}: pin ${catalog.pin} does not match the content digest ${digest} — the file is not the catalogue qpu sealed`)
+  const answer = catalog?.answer
+  if (!answer || !Array.isArray(answer.theorems) || !Array.isArray(answer.textbook)) return [`${CATALOG_FILE}: no theorems/textbook arrays — the file is not the served answer`]
+  if (answer.theorems.length === 0) f.push(`${CATALOG_FILE}: zero kernel theorems — an empty catalogue has no products`)
+  answer.theorems.forEach((p, i) => { if (!p.key || !p.module) f.push(`theorem ${i} (${p.key ?? '?'}): missing key or module`) })
+  answer.textbook.forEach((p, i) => { if (!p.key || !p.says) f.push(`textbook ${i} (${p.key ?? '?'}): missing key or says`) })
+  if (!catalog.address) f.push(`${CATALOG_FILE}: no address — the seal names no block`)
+  if (!catalog.license) f.push(`${CATALOG_FILE}: no licence — qpu's content travels with its _meta.license`)
+  const digest = catalogDigest(answer)
+  if (catalog.sha256 !== digest) f.push(`${CATALOG_FILE}: sealed ${catalog.sha256} but the content digests to ${digest} — the file is not the answer qpu sealed`)
   return f
 }
 
-/**
- * verify:catalog (wired only once the file exists — see package.json). Absent file is "pending", not a failure:
- * qpu serves the `catalog` tool after it lands #216 and the Lean vector receipts, so until then there is nothing to pin.
- */
+/** verify:catalog — the pinned catalogue is whole and is exactly the answer qpu sealed. */
 export function assertCatalogPinned(root: string = process.cwd()): void {
   const file = join(root, CATALOG_FILE)
-  if (!existsSync(file)) {
-    console.log(decided('catalog.pinned-and-whole', 0, {
-      law: 'the movie is the product catalogue, pinned by SHA-256 and whole; absent is pending qpu\'s public `catalog` tool (served after #216 + the Lean vector receipts), not a counterexample',
-      evidence: () => [],
-    }))
-    return
-  }
-  const catalog = JSON.parse(readFileSync(file, 'utf8')) as Catalog
-  const findings = catalogFindings(catalog)
-  console.log(`  ${catalog.products?.length ?? 0} product(s) in ${CATALOG_FILE}, pinned ${catalog.pin?.slice(0, 12)}…`)
+  const catalog = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Catalog) : ({} as Catalog)
+  const findings = existsSync(file) ? catalogFindings(catalog) : [`${CATALOG_FILE}: absent — run npm run catalog`]
+  if (catalog.answer) console.log(`  ${catalog.answer.theorems.length} kernel + ${catalog.answer.textbook.length} textbook products in ${CATALOG_FILE}, sealed ${catalog.sha256?.slice(0, 12)}… at ${catalog.address}`)
   console.log(decided('catalog.pinned-and-whole', findings.length, {
-    law: 'THE MOVIE IS THE CATALOGUE: .vitepress/data/catalog.json is exactly what qpu\'s `catalog` tool served — every product carries its Lean module+theorem and its receipt-verified variants, and the content pins by SHA-256. A field missing, a variant untested, or a pin that does not match is a catalogue the movie must not paint. THE WAY: run `npm run catalog` to regenerate it from qpu.',
+    law: 'THE CATALOGUE IS QPU\'S: .vitepress/data/catalog.json is exactly the answer textbook { theorems: true } served — every product named with its module, every textbook product with its says, and the canonical SHA-256 equal to qpu\'s seal',
     evidence: () => findings,
   }))
 }
 
-/** One page of the `catalog` tool over the MCP, using the MCP's own Payload paging (page/limit/where/sort/select). */
-async function fetchCatalogPage(page: number, limit: number): Promise<{ products: CatalogProduct[]; totalPages: number; license: string }> {
+/** npm run catalog — read the whole answer from qpu and write it, sealed, verbatim. Refuses an answer whose seal does not recompute. */
+export async function writeCatalog(root: string = process.cwd()): Promise<void> {
   const res = await fetch(QPU_MCP, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: page, method: 'tools/call', params: { name: CATALOG_TOOL, arguments: { page, limit, sort: 'id' } } }),
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: CATALOG_CALL }),
   })
   const text = await res.text()
   const line = text.split('\n').map((l) => l.replace(/^data:\s?/, '')).filter((l) => l.trim().startsWith('{')).pop()
-  if (!line) throw new Error(`catalog page ${page}: no JSON-RPC payload in response`)
-  const msg = JSON.parse(line) as { error?: { message: string }; result?: unknown }
-  if (msg.error) throw new Error(`catalog page ${page}: ${msg.error.message}`)
-  const r = (msg.result ?? {}) as Record<string, unknown>
-  const products = (r.products ?? (r.result as Record<string, unknown>)?.products ?? []) as CatalogProduct[]
-  const totalPages = Number(r.totalPages ?? (r.result as Record<string, unknown>)?.totalPages ?? 1)
-  const license = String(r.license ?? products[0]?._meta?.license ?? '')
-  return { products, totalPages, license }
-}
-
-/** npm run catalog — read the whole catalogue from qpu's `catalog` tool and write it, pinned, verbatim. */
-export async function writeCatalog(root: string = process.cwd(), limit = 50): Promise<void> {
-  const first = await fetchCatalogPage(1, limit)
-  const products = [...first.products]
-  for (let page = 2; page <= first.totalPages; page++) products.push(...(await fetchCatalogPage(page, limit)).products)
-  const catalog: Catalog = { pin: catalogDigest(products), license: first.license, products }
+  if (!line) throw new Error('catalog: no JSON-RPC payload in response')
+  const msg = JSON.parse(line) as { error?: { message: string }; result?: { structuredContent?: CatalogAnswer; content?: { text: string }[]; _meta?: { license?: unknown; proof?: { answer?: { address?: string; sha256?: string } } } } }
+  if (msg.error) throw new Error(`catalog: ${msg.error.message}`)
+  const r = msg.result ?? {}
+  const answer = r.structuredContent ?? (JSON.parse(r.content?.[0]?.text ?? 'null') as CatalogAnswer)
+  const seal = r._meta?.proof?.answer ?? {}
+  const catalog: Catalog = { address: String(seal.address ?? ''), sha256: String(seal.sha256 ?? ''), recompute: CATALOG_CALL, license: r._meta?.license ?? null, answer }
+  const findings = catalogFindings(catalog)
+  if (findings.length) throw new Error(`catalog: refused — ${findings.join('; ')}`)
   mkdirSync(join(root, '.vitepress/data'), { recursive: true })
   writeFileSync(join(root, CATALOG_FILE), JSON.stringify(catalog) + '\n')
-  console.log(`catalog: ${products.length} products (${products.reduce((n, p) => n + p.variants.length, 0)} variants) → ${CATALOG_FILE}, pinned ${catalog.pin.slice(0, 12)}…`)
+  console.log(`catalog: ${answer.theorems.length} kernel + ${answer.textbook.length} textbook products → ${CATALOG_FILE}, sealed ${catalog.sha256.slice(0, 12)}… at ${catalog.address}`)
 }
 
-/** catalog:spec — the pure core under test (fixtures in qpu's confirmed shape). Not a gate; run by hand. */
+/** catalog:spec — the pure core under test (fixtures in qpu's served shape). Not a gate; run by hand. */
 export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonly string[] = []): number {
   let fails = 0
   const check = (name: string, got: unknown, want: unknown) => {
     const g = JSON.stringify(got), w = JSON.stringify(want)
     if (g !== w) { fails++; console.log(`  FAIL ${name}: got ${g} want ${w}`) } else console.log(`  PASS ${name}`)
   }
-  const variant = (verified: boolean, i: number): CatalogVariant => ({ address: `a${i}`, params: { tcId: i }, testedBy: 'native', receipt: `r${i}`, verified })
-  const product = (slug: string, module: string, theorem: string, vs: CatalogVariant[]): CatalogProduct =>
-    ({ title: slug, slug, standard: 'cnsa-2.0', tool: `ACVP-${slug}`, lean: { module, theorem }, variants: vs, address: `p-${slug}`, sha256: `s-${slug}` })
-  const goods = [
-    product('aes', 'src/pair/lean/proofs/pqc.lean', 'aes_gcm_vectors_hold', [variant(true, 1), variant(true, 2)]),
-    product('sha2', 'src/pair/lean/proofs/roots.lean', 'sha2_256_vectors_hold', [variant(true, 3)]),
-  ]
-  const whole: Catalog = { pin: catalogDigest(goods), license: 'CC-BY-NC-ND-4.0', products: goods }
+  const answer: CatalogAnswer = {
+    whole: true,
+    theorems: [{ key: 'A.a', module: 'Qpu.A', handle: 'h', hex: 'x', statement: '1 = 1', axioms: [], doc: 'one is one' }],
+    textbook: [{ key: 'textbook_a', lean: 'theorem textbook_a : 1 = 1 := by decide', says: 'one equals one', examples: [] }],
+  }
+  const whole: Catalog = { address: 'u', sha256: catalogDigest(answer), recompute: CATALOG_CALL, license: { spdx: 'CC-BY-NC-ND-4.0' }, answer }
 
-  check('a whole, pinned catalogue has no findings', catalogFindings(whole), [])
-  check('digest is deterministic', catalogDigest(goods), catalogDigest(goods.map((p) => ({ ...p }))))
-  check('an empty catalogue is refused', catalogFindings({ ...whole, products: [], pin: catalogDigest([]) }).length > 0, true)
-  check('a wrong pin is caught', catalogFindings({ ...whole, pin: 'deadbeef' }).some((f) => f.includes('pin')), true)
-  const missing = { ...whole, products: [{ ...goods[0], theorem: undefined, lean: { module: 'm', theorem: '' } } as unknown as CatalogProduct], pin: '' }
-  check('a product missing its lean theorem is caught', catalogFindings(missing as Catalog).some((f) => f.includes('lean must name both')), true)
-  const untested = { products: [product('x', 'src/pair/lean/proofs/corpus.lean', 'x_hold', [variant(false, 9)])] } as { products: CatalogProduct[] }
-  check('an unverified variant keeps its product in the catalogue but is still shaped', catalogFindings({ ...untested, pin: catalogDigest(untested.products), license: '' } as Catalog), [])
+  check('a whole, sealed catalogue has no findings', catalogFindings(whole), [])
+  check('the digest ignores key order', catalogDigest({ b: 1, a: [2] }), catalogDigest({ a: [2], b: 1 }))
+  check('the canonical form is key-sorted', canonical({ b: 1, a: { d: 2, c: 3 } }), '{"a":{"c":3,"d":2},"b":1}')
+  check('a wrong seal is caught', catalogFindings({ ...whole, sha256: 'deadbeef' }).some((f) => f.includes('sealed deadbeef')), true)
+  check('an empty catalogue is refused', catalogFindings({ ...whole, answer: { ...answer, theorems: [] }, sha256: catalogDigest({ ...answer, theorems: [] }) }).length > 0, true)
+  const unsaid = { ...answer, textbook: [{ ...answer.textbook[0], says: '' }] }
+  check('a textbook product without says is caught', catalogFindings({ ...whole, answer: unsaid, sha256: catalogDigest(unsaid) }).some((f) => f.includes('says')), true)
+  check('a catalogue without its licence is caught', catalogFindings({ ...whole, license: null }).some((f) => f.includes('licence')), true)
 
   console.log(fails === 0 ? '  ALL PASS' : `  ${fails} FAIL`)
   return fails

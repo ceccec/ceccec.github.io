@@ -975,6 +975,7 @@
     "verify:guards": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/guards.ts assertGuardsAndCaps",
     "catalog": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/catalog.ts writeCatalog",
     "catalog:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/catalog.ts runCatalogSpecExit",
+    "verify:catalog": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/catalog.ts assertCatalogPinned",
     "lean-corpus": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-corpus.ts writeLeanCorpus",
     "lean-axioms": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean.ts writeLeanAxioms",
     "verify:lean-corpus": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-corpus.ts assertLeanCorpusFresh",

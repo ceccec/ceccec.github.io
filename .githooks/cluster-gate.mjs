@@ -17,6 +17,7 @@ const COMMIT_GATES = [
   'manifest:check',
   'verify:canon',
   'verify:claims',
+  'verify:catalog',
   'verify:fabrication',
   'verify:tautology',
   'verify:paths',
