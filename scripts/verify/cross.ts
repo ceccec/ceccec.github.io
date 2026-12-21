@@ -49,6 +49,16 @@ const SELF_CONTAINED: readonly { readonly fold: string; readonly why: string }[]
     why: 'reads the sealed planet table and computes T²/a³ directly; nothing else derives an orbital period' },
   { fold: 'blacksMedianVoterTheoremSinglePeakedPreferencesGiveACondorcetWinnerTheMedianAndKillTheCycles',
     why: 'defines its own single-peaked preferences and pairwise majority, builds 54 odd electorates and checks that the median peak beats every rival and that no 3-cycle forms — both fail if the theorem or the code is wrong; nothing else in src computes a median voter (the Condorcet-paradox fold beside it is its complement, not a copy)' },
+  { fold: 'theQuantumToffoliIsTheClassicalReversibleToffoliEmbeddedTheorem',
+    why: 'runs src/0\'s quantum toffoli on a superposition and src/1/9\'s rtoffoli on the basis labels, for all three placements; the only other rtoffoli use (water/digit) checks one basis value, not the embedding' },
+  { fold: 'theTheoremsTraceToTheInvertedAlgebraEveryNonzeroHasAnExactInverse',
+    why: 'computes the Fermat inverse x^(p−2) over GF(p) itself; the corpus\'s other inverses work in other domains (crypto: units of composite ℤ/n by extended Euclid; water/crypto: RSA\'s d; water/digit: ℤ/9), none over a prime field' },
+  { fold: 'searchKnownTheoremsToDiscoverTheUnknownAxiomsAreTheInDegreeZeroSourcesOfTheDependencyDag',
+    why: 'reuses src/0\'s topologicalOrder and decides every DAG on n ≤ 4 nodes against Robinson\'s count; research only cites the DAG-leaf law in prose and declares its named axioms, and nothing else computes sources' },
+  { fold: 'forecastIsASelfProvingTheoremDeterministicWithAChaosBoundedHorizon',
+    why: 'computes its own horizon t_h = ln(1/e₀)/λ and error growth; no fold in the corpus computes a forecast horizon or a Lyapunov error, the Open-Meteo readers included' },
+  { fold: 'theologySourcesDecodedInTheoremAxiomVortex',
+    why: 'binds the corpus\'s own vocabulary to a theorem, a named axiom or the ℤ/9 vortex by calling each binding; the other decode folds read other symbol systems, and no fold binds this vocabulary' },
 ]
 
 const CLAIMS_A_LAW = /^[a-zA-Z0-9_]*(?:Law|Laws|Theorem|Theorems|Axiom|Axioms)[a-zA-Z0-9_]*$/
