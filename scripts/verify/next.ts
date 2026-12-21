@@ -60,6 +60,25 @@ export function ratchetKind(ratchet: string, gate: string, root: string = proces
   return CEILING_SAID.test(text.slice(Math.max(0, at - 600), at + 600)) ? 'ceiling' : 'floor'
 }
 
+/** EVERY LEAD FOLDED INTO A HEX PRODUCT. A lead is sealed by qpu's seal door as one text — its fields in the
+ * key-sorted canonical form the seal is taken over — and named by the hex address the door gave it; the RFC 6962
+ * Merkle root over all of them is the one address of the whole ledger, so any floor that moves moves the root.
+ * `npm run catalog` asks the door and pins the answer here (scripts/verify/catalog.ts, gated by verify:catalog);
+ * nothing below computes an address, it only reads the ones qpu sealed. */
+export const LEADS_FILE = '.vitepress/data/leads.json'
+/** A lead's sealed text: its five fields, keys in sorted order — catalog.ts's canonical() of the same record. */
+export const leadText = (l: Lead): string => JSON.stringify({ family: l.family, gate: l.gate, kind: l.kind, open: l.open, ratchet: l.ratchet })
+export interface SealedLeads { readonly root: string | null; readonly addressOf: (l: Lead) => string | null; readonly pinnedAt: number }
+/** The hex address qpu sealed each lead under, read from the pin; a lead whose floor moved since is unsealed (null). */
+export function sealedLeads(root: string = process.cwd()): SealedLeads {
+  const file = join(root, LEADS_FILE)
+  if (!existsSync(file)) return { root: null, addressOf: () => null, pinnedAt: 0 }
+  const pinned = JSON.parse(readFileSync(file, 'utf8')) as { recompute?: { arguments?: { texts?: string[] } }; answer?: { items?: { address?: string }[]; root?: { address?: string } } }
+  const texts = pinned.recompute?.arguments?.texts ?? [], items = pinned.answer?.items ?? []
+  const byText = new Map(texts.map((t, i) => [t, items[i]?.address ?? null] as const))
+  return { root: pinned.answer?.root?.address ?? null, addressOf: (l) => byText.get(leadText(l)) ?? null, pinnedAt: texts.length }
+}
+
 export function openLeads(root: string = process.cwd()): Lead[] {
   // ONE READER FOR THE LEDGER (src/pair/enforcement/ops). This parsed the file itself, unguarded: an absent
   // ledger threw where {} is the honest answer, and a damaged one arrived as a bare SyntaxError with no
@@ -83,7 +102,8 @@ export function runNextJsonExit(root: string = process.cwd()): number {
   // ceilings and this did not, for one commit — so `npm run next` put movie at the top and next_leads still
   // put scope there. Two renderings of one measurement is only true while both read the same fields; caught
   // by calling the MCP tool after changing the report, which is the only reason it did not ship.
-  const leads = openLeads(root)
+  const sealed = sealedLeads(root)
+  const leads = openLeads(root).map((l) => ({ ...l, address: sealed.addressOf(l) }))
   const floors = leads.filter((l) => l.kind === 'floor')
   const ceilings = leads.filter((l) => l.kind === 'ceiling')
   const families = [...new Set(floors.map((l) => l.family))].map((family) => {
@@ -94,7 +114,9 @@ export function runNextJsonExit(root: string = process.cwd()): number {
     ok: true,
     ratchetsOpen: leads.length,
     floorsOpen: floors.length,
-    ceilings: ceilings.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, note: 'its own gate calls this a cap, not a target' })),
+    ceilings: ceilings.map((l) => ({ ratchet: l.ratchet, open: l.open, gate: l.gate, address: l.address, note: 'its own gate calls this a cap, not a target' })),
+    sealedRoot: sealed.root,
+    unsealed: leads.filter((l) => l.address === null).length,
     unitsAreNotComparable: 'the total sums kilobytes, counts, densities and draw calls — family totals compare, the sum does not',
     families: families.length,
     unitsOfWork: floors.reduce((sum, l) => sum + l.open, 0),
@@ -119,6 +141,7 @@ export function runNextLeadExit(root: string = process.cwd()): number {
 }
 
 export function runNextExit(root: string = process.cwd()): number {
+  const sealed = sealedLeads(root)
   const leads = openLeads(root)
   const floors = leads.filter((l) => l.kind === 'floor')
   const ceilings = leads.filter((l) => l.kind === 'ceiling')
@@ -129,11 +152,15 @@ export function runNextExit(root: string = process.cwd()): number {
   const total = floors.reduce((sum, l) => sum + l.open, 0)
   console.log(`  ${floors.length} open floor(s) across ${families.length} families · ${total} units`)
   console.log('  the total sums UNLIKE units — kilobytes, counts, densities, draw calls; family totals compare, the sum does not')
+  const unsealed = leads.filter((l) => sealed.addressOf(l) === null).length
+  console.log(sealed.root
+    ? `  folded: every lead a hex product sealed by qpu, the ledger's root ${sealed.root}${unsealed ? ` — ${unsealed} moved since the pin (npm run catalog seals them again)` : ''}`
+    : `  folded: no lead sealed yet — npm run catalog seals each one into a hex product`)
   for (const c of ceilings) console.log(`  CEILING, not a target: ${c.ratchet} (${c.open}) via ${c.gate} — its own gate says so`)
   console.log(`  every number below is a floor that may only fall, and the gate that measures it\n`)
   for (const group of families) {
     console.log(`  ${group.family} — ${group.total}`)
-    for (const lead of group.leads) console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(38)} ${lead.gate}`)
+    for (const lead of group.leads) console.log(`    ${String(lead.open).padStart(7)}  ${lead.ratchet.padEnd(38)} ${lead.gate.padEnd(22)} ${sealed.addressOf(lead) ?? 'unsealed'}`)
   }
   console.log(`\n  evidence for any one of them: run_gate {name: <gate>, evidence: true} — or VERIFY_EVIDENCE=1 npm run <gate>`)
   console.log(`  the external records, which this does not read: npm run verify:release-live`)

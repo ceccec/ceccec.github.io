@@ -4,7 +4,9 @@
  * qpu serves its products as sealed answers: textbook { theorems: true } (everything its kernel accepts: kernel
  * theorems with module, statement and Lean doc; textbook theorems with Lean text and `says`), google { challenges:
  * true } (the 14 Google Quantum AI challenges, each a kernel-accepted theorem with its own address, SHA-256 and the
- * metered `sale` it is billed under) and clay { } (the Clay relations register). This generator reads each answer
+ * metered `sale` it is billed under), clay { } (the Clay relations register) and seal { texts } over the repo's own open
+ * leads, which folds every lead into a hex product: one address per lead and the Merkle root over all of them
+ * (scripts/verify/next.ts reads them back). This generator reads each answer
  * over the public MCP (no repo-local reimplementation — the answers are qpu's and are reused across repos via MCP)
  * and writes it verbatim beside qpu's own seal: the answer's address and its SHA-256 over the key-sorted canonical
  * form. The seal is recomputed here, so a copy that no longer matches is refused; the repo reads the pinned copy
@@ -19,6 +21,7 @@ import { join } from 'node:path'
 import { sha256Sync } from '../../src/0/index.ts'
 import { decided } from './status.ts'
 import { PRODUCT_CATALOG, productSentence } from '../../src/pair/formal/proofs/index.ts'
+import { LEADS_FILE, leadText, openLeads } from './next.ts'
 
 export const QPU_MCP = 'https://qpu.uuidna.com/mcp'
 
@@ -53,6 +56,14 @@ export interface ClayAnswer {
   readonly relations: readonly { readonly name: string; readonly statement: string; readonly holds: boolean }[]
   readonly [field: string]: unknown
 }
+/** qpu's seal door over many texts (seal { texts, brief }): one address per text in the order given, and the RFC
+ *  6962 Merkle root over them with its own address. The texts travel in the pin's recompute call. */
+export interface LeadsAnswer {
+  readonly count: number
+  readonly items: readonly { readonly bytes: number; readonly sha256: string; readonly address: string }[]
+  readonly root: { readonly rfc: number; readonly sha256: string; readonly address: string }
+  readonly [field: string]: unknown
+}
 export interface Pinned<A = unknown> {
   readonly address: string
   readonly sha256: string
@@ -67,7 +78,9 @@ export type Catalog = Pinned<CatalogAnswer>
 export interface PinnedSource {
   readonly file: string
   readonly call: { readonly name: string; readonly arguments: Record<string, unknown> }
-  readonly shape: (answer: never) => string[]
+  /** The call built from the tree, where what is sealed is the repo's own (the leads), not a fixed question. */
+  readonly callFor?: (root: string) => { readonly name: string; readonly arguments: Record<string, unknown> }
+  readonly shape: (answer: never, pinned: Pinned) => string[]
 }
 
 const textbookShape = (answer: CatalogAnswer): string[] => {
@@ -96,10 +109,30 @@ const clayShape = (answer: ClayAnswer): string[] => {
   return f
 }
 
+const leadsShape = (answer: LeadsAnswer, pinned: Pinned): string[] => {
+  if (!Array.isArray(answer?.items)) return ['no items array — not the seal door\'s answer']
+  const texts = (pinned?.recompute?.arguments?.texts ?? []) as string[]
+  const f: string[] = []
+  if (texts.length === 0) f.push('no lead texts in the recompute call — nothing was sealed')
+  if (answer.items.length !== texts.length || answer.count !== texts.length) f.push(`${answer.items.length} addresses (count ${answer.count}) for ${texts.length} leads — one was dropped`)
+  answer.items.forEach((it, i) => {
+    if (!it.address) f.push(`lead ${i}: no address — it is not a product`)
+    if (texts[i] !== undefined && it.sha256 !== sha256Sync(texts[i]!)) f.push(`lead ${i}: sealed ${it.sha256} but its text digests to ${sha256Sync(texts[i]!)}`)
+  })
+  if (!answer.root?.address) f.push('no Merkle root address — the leads are not folded into one')
+  return f
+}
+
 export const PINNED: readonly PinnedSource[] = [
   { file: PRODUCT_CATALOG, call: { name: 'textbook', arguments: { theorems: true } }, shape: textbookShape as PinnedSource['shape'] },
   { file: '.vitepress/data/challenges.json', call: { name: 'google', arguments: { challenges: true } }, shape: challengesShape as PinnedSource['shape'] },
   { file: '.vitepress/data/clay.json', call: { name: 'clay', arguments: {} }, shape: clayShape as PinnedSource['shape'] },
+  {
+    file: LEADS_FILE,
+    call: { name: 'seal', arguments: { brief: true } },
+    callFor: (root) => ({ name: 'seal', arguments: { texts: openLeads(root).map(leadText), brief: true } }),
+    shape: leadsShape as PinnedSource['shape'],
+  },
 ]
 export const CATALOG_FILE = PRODUCT_CATALOG
 export const CATALOG_CALL = PINNED[0]!.call
@@ -122,7 +155,7 @@ export function catalogDigest(answer: unknown): string {
 /** Every way a pinned file departs from its served answer or from its own seal. Empty means whole and pinned. */
 export function pinnedFindings(source: PinnedSource, pinned: Pinned): string[] {
   if (!pinned?.answer) return [`${source.file}: no answer`]
-  const f = (source.shape as (a: unknown) => string[])(pinned.answer).map((x) => `${source.file}: ${x}`)
+  const f = (source.shape as (a: unknown, p: Pinned) => string[])(pinned.answer, pinned).map((x) => `${source.file}: ${x}`)
   if (!pinned.address) f.push(`${source.file}: no address — the seal names no block`)
   if (!pinned.license) f.push(`${source.file}: no licence — qpu's content travels with its _meta.license`)
   const digest = catalogDigest(pinned.answer)
@@ -141,7 +174,7 @@ export function assertCatalogPinned(root: string = process.cwd()): void {
     if (!existsSync(file)) { findings.push(`${source.file}: absent — run npm run catalog`); continue }
     const pinned = JSON.parse(readFileSync(file, 'utf8')) as Pinned
     findings.push(...pinnedFindings(source, pinned))
-    console.log(`  ${source.file}: ${source.call.name} ${JSON.stringify(source.call.arguments)} sealed ${pinned.sha256?.slice(0, 12)}… at ${pinned.address}`)
+    console.log(`  ${source.file}: ${source.call.name} ${source.callFor ? `{ ${((pinned.recompute?.arguments?.texts ?? []) as unknown[]).length} texts }` : JSON.stringify(source.call.arguments)} sealed ${pinned.sha256?.slice(0, 12)}… at ${pinned.address}`)
   }
   console.log(decided('catalog.pinned-and-whole', findings.length, {
     law: 'QPU\'S ANSWERS ARE PINNED WHOLE: every file under PINNED is exactly the answer its call served — its canonical SHA-256 equal to qpu\'s seal, its licence kept, every product named, every challenge with its own theorem, address and sha256 and the sale it is billed under, and no list shorter than the total it states',
@@ -150,11 +183,12 @@ export function assertCatalogPinned(root: string = process.cwd()): void {
 }
 
 /** One sealed answer over the MCP, refused unless its seal recomputes. */
-async function fetchPinned(source: PinnedSource): Promise<Pinned> {
+async function fetchPinned(source: PinnedSource, root: string): Promise<Pinned> {
+  const call = source.callFor ? source.callFor(root) : source.call
   const res = await fetch(QPU_MCP, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: source.call }),
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: call }),
   })
   const text = await res.text()
   const line = text.split('\n').map((l) => l.replace(/^data:\s?/, '')).filter((l) => l.trim().startsWith('{')).pop()
@@ -164,7 +198,7 @@ async function fetchPinned(source: PinnedSource): Promise<Pinned> {
   const r = msg.result ?? {}
   const answer = r.structuredContent ?? JSON.parse(r.content?.[0]?.text ?? 'null')
   const seal = r._meta?.proof?.answer ?? {}
-  const pinned: Pinned = { address: String(seal.address ?? ''), sha256: String(seal.sha256 ?? ''), recompute: source.call, license: r._meta?.license ?? null, answer }
+  const pinned: Pinned = { address: String(seal.address ?? ''), sha256: String(seal.sha256 ?? ''), recompute: call, license: r._meta?.license ?? null, answer }
   const findings = pinnedFindings(source, pinned)
   if (findings.length) throw new Error(`${source.call.name}: refused — ${findings.join('; ')}`)
   return pinned
@@ -174,7 +208,7 @@ async function fetchPinned(source: PinnedSource): Promise<Pinned> {
 export async function writeCatalog(root: string = process.cwd()): Promise<void> {
   mkdirSync(join(root, '.vitepress/data'), { recursive: true })
   for (const source of PINNED) {
-    const pinned = await fetchPinned(source)
+    const pinned = await fetchPinned(source, root)
     writeFileSync(join(root, source.file), JSON.stringify(pinned) + '\n')
     console.log(`catalog: ${source.call.name} → ${source.file}, sealed ${pinned.sha256.slice(0, 12)}… at ${pinned.address}`)
   }
@@ -188,7 +222,7 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
     if (g !== w) { fails++; console.log(`  FAIL ${name}: got ${g} want ${w}`) } else console.log(`  PASS ${name}`)
   }
   const seal = <A,>(answer: A): Pinned<A> => ({ address: 'u', sha256: catalogDigest(answer), recompute: { name: 'x', arguments: {} }, license: { spdx: 'CC-BY-NC-ND-4.0' }, answer })
-  const [textbook, challenges, clay] = PINNED as [PinnedSource, PinnedSource, PinnedSource]
+  const [textbook, challenges, clay, leadsSource] = PINNED as [PinnedSource, PinnedSource, PinnedSource, PinnedSource]
 
   const answer: CatalogAnswer = {
     whole: true,
@@ -213,6 +247,16 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   const cl: ClayAnswer = { total: 1, relations: [{ name: 'relation_8', statement: 'a = a', holds: true }] }
   check('a whole clay register has no findings', pinnedFindings(clay, seal(cl)), [])
   check('a dropped clay relation is caught', pinnedFindings(clay, seal({ ...cl, relations: [] })).some((f) => f.includes('dropped')), true)
+
+  const lead = { ratchet: 'limits.weakest-bar', family: 'limits', open: 3, gate: 'verify:limits', kind: 'floor' as const }
+  check('a lead\'s text is the canonical form of its record', leadText(lead), canonical(lead))
+  const texts = [leadText(lead), leadText({ ...lead, ratchet: 'release.open-leads', family: 'release', open: 1, gate: 'verify:release-live' })]
+  const la: LeadsAnswer = { count: 2, items: texts.map((t, i) => ({ bytes: t.length, sha256: sha256Sync(t), address: `a${i}` })), root: { rfc: 6962, sha256: 'r', address: 'root' } }
+  const sealLeads = (answer: LeadsAnswer, ts: string[] = texts): Pinned<LeadsAnswer> => ({ ...seal(answer), recompute: { name: 'seal', arguments: { texts: ts, brief: true } } })
+  check('every lead sealed into a hex product has no findings', pinnedFindings(leadsSource, sealLeads(la)), [])
+  check('a dropped lead is caught', pinnedFindings(leadsSource, sealLeads({ ...la, count: 1, items: la.items.slice(1) })).some((f) => f.includes('dropped')), true)
+  check('a lead whose text no longer digests to its seal is caught', pinnedFindings(leadsSource, sealLeads(la, [texts[0]!, texts[0]!])).some((f) => f.includes('digests to')), true)
+  check('leads without a root are not folded', pinnedFindings(leadsSource, sealLeads({ ...la, root: { rfc: 6962, sha256: '', address: '' } })).some((f) => f.includes('root')), true)
 
   // the reader, over the pinned textbook file itself
   const pinned = JSON.parse(readFileSync(join(_root, CATALOG_FILE), 'utf8')) as Catalog
