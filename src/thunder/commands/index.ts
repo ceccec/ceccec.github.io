@@ -61,6 +61,14 @@ export function mcpCodebase(matrix: MindMatrix = buildMatrix()) {
   // computed artifact (src/quantum/dist emits sitemap/robots/digit-index/mcp/skills/llms/payload/api)
   // or a served page route (staticPages). /harmonic.json was dropped — it is a weave side-file, not a
   // canonical dist artifact, so it is NOT part of what VitePress serves. mcpExposesOnlyServedSurfaces gates it.
+  //
+  // /quantum-mind WAS LISTED HERE AND 404s. It is one of the 25 static pages the seed holds but the served set
+  // leaves out (55 seeded, 30 served), so no build ever emitted it: measured on the live surface, the published
+  // site answers 404 for it and 200 for /theorems beside it. An agent reading /mcp.json followed that URI to
+  // nothing, which is the one thing this list says cannot happen, and the gate had been reporting it as a
+  // standing false verdict with no theorem naming it. The list stays hand-declared and the gate keeps deciding
+  // it: filtering the list by the served set would make the claim true by construction and stop it being
+  // refutable, which is the opposite of what the law asks for.
   const resources = [
     { uri: '/mcp.json', purpose: 'The MCP tool surface (tools/list) and this codebase map.' },
     { uri: '/llms.txt', purpose: 'The laws and every command, in plain text for LLMs.' },
@@ -71,7 +79,6 @@ export function mcpCodebase(matrix: MindMatrix = buildMatrix()) {
     { uri: '/digit-index.json', purpose: 'The pi-digit coordinate index (the double-torus stream).' },
     { uri: '/sitemap.xml', purpose: 'Every served route, the crawl surface.' },
     { uri: '/api/index.json', purpose: 'The computed API index of recomputable resources.' },
-    { uri: '/quantum-mind', purpose: 'The live double torus, merkaba, rhythm, and proofs.' },
     { uri: '/theorems', purpose: 'The theorem registry — every proven atom as a paper, rosetta-grouped.' },
     { uri: '/papers', purpose: 'The 432 proof papers, the corpus index.' },
   ]
@@ -188,7 +195,10 @@ function runConceptCommand(
     return result(command, true, 'Concept shell mounted.', {
       theme: '.vitepress/theme/index.ts',
       components: ['ConceptCommands', 'QuantumMind'],
-      routes: ['/', '/commands', '/quantum-mind', '/architecture'],
+      // THE SHELL'S ROUTES ARE THE SERVED ONES. /commands, /quantum-mind and /architecture are seeded pages the
+      // served set leaves out, and the live site answers 404 for all three, so a shell that named them sent a
+      // reader to nothing. It names the routes the site serves, computed from the same served set.
+      routes: ['/', ...staticPages().map((page) => (page.slug ? `/${page.slug}` : '/')).filter((route) => route !== '/').slice(0, 3)],
       repositoryApiRoot: api.root })
   }
   if (command === 'concept.self.build') {

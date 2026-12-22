@@ -19,9 +19,10 @@
  * If a fold stops declaring computed limits it leaves this gate silently — which is correct, because it has
  * nothing left to regress — and the scope ratchet is what notices the conversion going backwards.
  */
+import { THEOREM_ATOM_SEED } from '../../src/4/6/index.ts'
 import { corpusFiles } from './corpus.ts'
 import { MODULES } from './module-index.ts'
-import { everyRatchet, decided } from './status.ts'
+import { everyRatchet, decided, ratchet } from './status.ts'
 
 /** Fold names that declare computed limits, read from source. No list is maintained anywhere. */
 export function foldsWithComputedLimits(root: string = process.cwd()): Map<string, string> {
@@ -36,6 +37,75 @@ export function foldsWithComputedLimits(root: string = process.cwd()): Map<strin
     }
   }
   return found
+}
+
+/** A fold's own verdict, whatever it spells it — 21 spellings exist in this corpus — and the limits it declares. */
+function verdictOf(result: Record<string, unknown>): { verdict: boolean | undefined; off: { facet: string; on: boolean }[] } {
+  const limits = (result.limits ?? []) as { facet: string; on: boolean }[]
+  return {
+    verdict: ['computes', 'holds', 'nests', 'researched', 'folds', 'proven'].map((k) => result[k]).find((v) => typeof v === 'boolean') as boolean | undefined,
+    off: limits.filter((l) => !l.on),
+  }
+}
+
+/** EVERY REGISTERED THEOREM'S PROOF IS RUN, NOT ONLY THE FOLDS THAT DECLARE LIMITS.
+ *
+ *  The registry names an executable proof for each of its theorems (`home` · `provedBy`), and the gate above
+ *  runs the 29 folds that declare computed limits. Measured, the two populations barely meet: of the proofs the
+ *  registry names, a dozen report a FALSE verdict when run, and no gate decided that. The movie's witness
+ *  writer skips a proof whose verdict is false (`if (!res.ok) continue`), so the theorem quietly fell back to a
+ *  family template and the picture it drew asserted what its own proof had just denied — the open
+ *  movie.theorems-drawn-from-a-template count absorbed it with no name and no evidence.
+ *
+ *  So the registry's proofs are their own population, with the same two treatments and the same asymmetry as
+ *  above: a LIMIT off is a hard failure, a false verdict is a measured failure that may only fall. A proof that
+ *  takes a required argument cannot be run context-free here and is counted, not guessed at: the registry names
+ *  the fold, never its arguments, and inventing one would be the gate asserting what the registry does not. */
+function theRegistrysProofs(): void {
+  {
+    const byName = new Map<string, () => unknown>()
+    const arity = new Map<string, number>()
+    for (const [, ns] of MODULES) {
+      for (const [name, value] of Object.entries(ns)) {
+        if (typeof value !== 'function') continue
+        if (!byName.has(name)) arity.set(name, (value as { length: number }).length)
+        if ((value as { length: number }).length === 0) byName.set(name, value as () => unknown)
+      }
+    }
+    const proofs = [...new Set(THEOREM_ATOM_SEED.map((row) => row.provedBy))]
+    const theoremsOf = (proof: string) => THEOREM_ATOM_SEED.filter((row) => row.provedBy === proof).map((row) => row.theorem)
+    const limitsOff: string[] = []
+    const falseVerdicts: string[] = []
+    const needArgument: string[] = []
+    const unreachable: string[] = []
+    const threw: string[] = []
+    let ran = 0
+    for (const proof of proofs) {
+      const fn = byName.get(proof)
+      if (!fn) {
+        if ((arity.get(proof) ?? 0) > 0) needArgument.push(`${proof} takes ${arity.get(proof)} required argument(s) — proves ${theoremsOf(proof).length}: ${theoremsOf(proof)[0]}`)
+        else unreachable.push(`${proof} is not reachable through MODULES — proves ${theoremsOf(proof).length}: ${theoremsOf(proof)[0]}`)
+        continue
+      }
+      let result: Record<string, unknown>
+      try { result = fn() as Record<string, unknown> } catch (error) { threw.push(`${proof} threw: ${(error as Error).message.slice(0, 80)}`); continue }
+      if (!result || typeof result !== 'object') continue
+      ran += 1
+      const { verdict, off } = verdictOf(result)
+      if (off.length) limitsOff.push(`${proof}: ${off.length} limit(s) OFF — ${off[0]!.facet.slice(0, 70)}`)
+      else if (verdict === false) for (const theorem of theoremsOf(proof)) falseVerdicts.push(`${theorem} — its proof ${proof} reports a false verdict`)
+    }
+    console.log(`the registry's proofs: ${proofs.length} named, ${ran} run`)
+    for (const b of [...limitsOff, ...threw]) console.log(`  ✗ ${b}`)
+    // THE STANDING FAILURES ARE NAMED ON EVERY RUN, not only when the floor breaks: a count alone sends the
+    // next reader back through 539 proofs to find out which six it is, and the gate already knows.
+    for (const line of [...falseVerdicts, ...needArgument, ...unreachable]) console.log(`  · ${line}`)
+    if (limitsOff.length) throw new Error(`${limitsOff.length} proof(s) with a limit OFF — a fold exceeding its own stated scope is never ratcheted`)
+    if (threw.length) throw new Error(`${threw.length} proof(s) threw when run with no argument`)
+    console.log(`  ${ratchet('theorems.proof-denies-the-theorem', falseVerdicts.length, { evidence: () => falseVerdicts, law: 'a registered theorem whose own proof reports a false verdict is asserted by the registry and denied by its proof, and the movie then draws it from a family template as though it held' })}`)
+    console.log(`  ${ratchet('theorems.proof-needs-an-argument', needArgument.length, { evidence: () => needArgument, law: 'a proof the registry names but cannot be run as named is a proof no gate decides' })}`)
+    console.log(`  ${ratchet('theorems.proof-unreachable', unreachable.length, { evidence: () => unreachable, law: 'a proof the generated module index cannot resolve is a proof no gate reaches' })}`)
+  }
 }
 
 export function assertFolds(): void {
@@ -71,10 +141,7 @@ export function assertFolds(): void {
       let result: Record<string, unknown>
       try { result = fn() as Record<string, unknown> } catch (error) { bad.push(`${name} threw: ${(error as Error).message.slice(0, 80)}`); continue }
       ran += 1
-      const limits = (result.limits ?? []) as { facet: string; on: boolean }[]
-      const off = limits.filter((l) => !l.on)
-      // the fold's own verdict, whatever it spells it — 21 spellings exist in this corpus
-      const verdict = ['computes', 'holds', 'nests', 'researched', 'folds', 'proven'].map((k) => result[k]).find((v) => typeof v === 'boolean')
+      const { verdict, off } = verdictOf(result)
       if (off.length) bad.push(`${name}: ${off.length} limit(s) OFF — ${off[0]!.facet.slice(0, 70)}`)
       else if (verdict === false) falseVerdicts.push(name)
     }
@@ -85,6 +152,7 @@ export function assertFolds(): void {
     if (bad.length) throw new Error(`${bad.length} fold(s) with a limit OFF — a fold exceeding its own stated scope is never ratcheted`)
     if (falseVerdicts.length) console.log(`  standing measured failures (ratcheted, not errors): ${falseVerdicts.join(', ')}`)
     console.log(`  ${decided('folds.false-verdicts', falseVerdicts.length, { evidence: () => falseVerdicts.map((f) => `false verdict: ${f}`) })}`)
+    theRegistrysProofs()
     console.log('ALL LIMITS HOLD')
   })
 }

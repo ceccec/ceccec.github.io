@@ -20,7 +20,7 @@
   "mcp.browser-claim-unverified": 19,
   "movie.animation-clocks": 1,
   "movie.draw-calls-per-frame": 527,
-  "movie.theorems-drawn-from-a-template": 471,
+  "movie.theorems-drawn-from-a-template": 470,
   "pages.unstamped-figures": 0,
   "paths.dead-strings": 23,
   "prior-art.attributed-by-pattern": 260,
@@ -34,5 +34,8 @@
   "scope.boundaries": 2566,
   "scope.narrated": 506,
   "sources.theorems-without-dataset": 581,
+  "theorems.proof-denies-the-theorem": 4,
+  "theorems.proof-needs-an-argument": 19,
+  "theorems.proof-unreachable": 6,
   "theorems.without-algebraic-statement": 521
 }

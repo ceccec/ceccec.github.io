@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18948100,
+   18949100,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   154050,
+   154058,
    123,
-   18948100
+   18949100
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -824,6 +824,15 @@
   ],
   "holds": true,
   "caption": "numbers theSmallestCurvesWitnessBirchSwinnertonDyer computes for this theorem (aps[].p), drawn from its own run — no other proof returns them"
+ },
+ "the MCP exposes only what VitePress serves": {
+  "form": "bars",
+  "values": [
+   11,
+   46
+  ],
+  "holds": true,
+  "caption": "the quantities mcpExposesOnlyServedSurfaces computes for this theorem (resourceCount, servedCount), drawn from its own run — no other proof returns them"
  },
  "the quantum-computing rosetta atlas — tag-cloud sidebar, discovery lens, waves": {
   "form": "bars",
