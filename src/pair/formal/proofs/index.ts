@@ -2395,6 +2395,26 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
       if (name === row.name || name.length < 4 || !carries(text, name)) continue
       relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: name })
     }
+    // TWO THEOREMS THAT DECIDE ONE SEALED STATEMENT ARE RELATED BY IT, and so are two bonded to one Clay
+    // case. Both ties are declared, not inferred: LEAN_SEALED_REGISTRY names which theorems a title rests on
+    // and clayCasesOf which case a theorem is bonded to. Of the 138 pages left with no relation at all, 45
+    // carry a seal and 28 a case; 33 of the 78 registry titles are decided by more than one theorem, and all
+    // seven Clay cases are carried by more than one. A theorem reached by nothing is not thereby unrelated —
+    // it was only that no definition it computes with is shared, which says nothing about what it proves.
+    for (const seal of row.seals) {
+      for (const target of base) {
+        if (target.slug === row.slug || relations.has(target.slug) || !target.seals.includes(seal)) continue
+        relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: seal })
+      }
+    }
+    for (const bonded of row.cases) {
+      const key = typeof bonded === 'string' ? bonded : String((bonded as { slug?: string }).slug ?? bonded)
+      for (const target of base) {
+        if (target.slug === row.slug || relations.has(target.slug)) continue
+        const theirs = target.cases.map((c) => (typeof c === 'string' ? c : String((c as { slug?: string }).slug ?? c)))
+        if (theirs.includes(key)) relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: key })
+      }
+    }
     const mirror = mirrorFile(row.file)
     if (mirror) {
       for (const target of base) {
