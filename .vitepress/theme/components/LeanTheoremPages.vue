@@ -19,12 +19,19 @@ const route = useRoute()
 // Bulgarian posts. The proposition and the tactic stay exactly as the kernel checked them.
 const locale = computed<'en' | 'bg' | 'gla'>(() => (/^\/bg\//.test(route.path) ? 'bg' : /^\/gla\//.test(route.path) ? 'gla' : 'en'))
 const tr = (text: string) => (locale.value === 'gla' ? toGlagolitic(text) : text)
-const { params } = useData()
+const { params, site } = useData()
 const rows = computed<LeanPageRow[]>(() => (params.value?.row ? [params.value.row as LeanPageRow] : []))
 const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug: string; title: string }[]
 // THE STANDARDS THE TREE IS MEASURED AGAINST, served by the qpu `attest` door and sealed under its sha384
 // (standards:fetch). Each link is the door's own address under the door's own name — nothing is worded here.
 const standards = () => (params.value?.standards ?? []) as { id: string; name: string; url: string; measured: string }[]
+// THE SECTION HEADINGS ARE NOT WRITTEN HERE. The author's rule of 2026-12-23: prose comes from its first
+// source with no free variation, and these three headings were mine — 'Computes with', 'Measured against',
+// 'All machine-checked theorems'. No door serves a heading (qpu's prose door answers about params and Hz;
+// attest serves names and addresses only), so none is invented in its place: the relation section is named
+// by the field the data itself carries, the standards section by the door that served them as the seal
+// records it, and the feed link by the site's own title.
+const standardsDoor = () => String(params.value?.standardsDoor ?? '')
 </script>
 
 <template>
@@ -88,7 +95,7 @@ const standards = () => (params.value?.standards ?? []) as { id: string; name: s
          relations as real links, for full SEO coverage). Each one is a theorem this one computes with, named
          by the axiom key both carry, and the link's text is the TARGET'S OWN Lean prose — no wording is
          composed here, because the meaning comes from Lean and takes no free variation. -->
-    <h2 v-if="row.relations.length">{{ tr('Computes with') }}</h2>
+    <h2 v-if="row.relations.length"><code>relations</code></h2>
     <ul v-if="row.relations.length" class="relations">
       <li v-for="rel in row.relations" :key="rel.slug">
         <a :href="withBase(leanPostLink(rel.slug, locale))">{{ tr(rel.title) }}</a>
@@ -96,14 +103,14 @@ const standards = () => (params.value?.standards ?? []) as { id: string; name: s
       </li>
     </ul>
 
-    <h2 v-if="standards().length">{{ tr('Measured against') }}</h2>
+    <h2 v-if="standards().length"><code>{{ standardsDoor() }}</code></h2>
     <ul v-if="standards().length" class="standards">
       <li v-for="s in standards()" :key="s.id">
         <a :href="s.url" rel="noopener nofollow">{{ s.name }}</a>
       </li>
     </ul>
 
-        <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ tr('All machine-checked theorems') }}</a></p>
+        <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ site.value.title }}</a></p>
   </article>
 </template>
 

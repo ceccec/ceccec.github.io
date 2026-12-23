@@ -26,6 +26,10 @@ export type Api = { readonly id: string; readonly name: string; readonly url: st
 export type Sealed = {
   readonly fetchedAt: string
   readonly sha384: string
+  /** The door that served this, and where it was asked — so a page naming the section names the door and
+   *  not a phrase of mine. No door serves a section heading, and none is invented in its place. */
+  readonly door: string
+  readonly endpoint: string
   readonly apis: readonly Api[]
   readonly iso: readonly string[]
   readonly theorems: readonly string[]
@@ -75,6 +79,8 @@ export async function runNistFetch(root: string = process.cwd()): Promise<void> 
   if (!content) throw new Error(`the door answered without structured content (${text.slice(0, 200)})`)
   const sealed: Sealed = {
     fetchedAt: new Date().toISOString(),
+    door: 'attest',
+    endpoint: DOOR,
     sha384: crypto.createHash('sha384').update(JSON.stringify(content)).digest('hex'),
     apis: (content['apis'] as Api[]) ?? [],
     iso: ((content['iso'] as { dimensions?: string[] })?.dimensions ?? []),

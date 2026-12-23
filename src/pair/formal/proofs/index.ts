@@ -2278,6 +2278,16 @@ export function leanFeedMarkdown(heading: string = 'Machine-checked theorems'): 
  *  quantity, so there was nothing to hang a per-theorem link on and nothing is pretended. */
 export type ServedStandard = { readonly id: string; readonly name: string; readonly url: string; readonly open: boolean; readonly measured: string }
 
+/** The door that served the standards, read from the seal — the word a page heads that section with. No door
+ *  serves a heading, so the heading is the door's own name and nothing composed here. */
+export function servedStandardsDoor(root: string): string {
+  const io = ledgerIo()
+  if (!io) return ''
+  const at = io.path.join(root, '.vitepress/data/standards.json')
+  if (!io.fs.existsSync(at)) return ''
+  return String((JSON.parse(io.fs.readFileSync(at, 'utf8') as string) as { door?: string }).door ?? '')
+}
+
 export function servedStandards(root: string): readonly ServedStandard[] {
   const io = ledgerIo()
   if (!io) return []
@@ -2457,7 +2467,9 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
  *  per-page data — so a post page never ships the other 588 rows (it shipped all of them: 311 KB per post). */
 export function leanPagePaths(root?: string): { params: { slug: string; title: string; description: string; row: LeanPageRow; siblings: { slug: string; title: string }[] } }[] {
   const rows = leanPageRows(root)
-  const standards = servedStandards(root ?? (typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'))
+  const at = root ?? (typeof process !== 'undefined' && process.cwd ? process.cwd() : '.')
+  const standards = servedStandards(at)
+  const standardsDoor = servedStandardsDoor(at)
   const describe = (row: (typeof rows)[number]) => row.doc?.trim() || `${row.name}: ${row.proposition}`
   // A name or a doc that more than one file carries (the station files state each law AT their own digit, under one
   // name) is told apart by its file — otherwise two pages would share one title and one description.
@@ -2470,6 +2482,7 @@ export function leanPagePaths(root?: string): { params: { slug: string; title: s
     row,
     siblings: rows.filter((r) => r.file === row.file && r.slug !== row.slug).map((r) => ({ slug: r.slug, title: r.title })),
     standards,
+    standardsDoor,
   } }))
 }
 
