@@ -252,7 +252,14 @@ export function assertReadmeCountsStatedOnce(committed: string): void {
     { name: 'theorem papers', value: theoremPagePaths().length },
   ]
   const body = committed.split('\n').slice(1).filter((line) => !line.startsWith('>') && !line.startsWith('|')).join('\n')
-  const repeated = counts.map((c) => ({ ...c, times: [...body.matchAll(new RegExp(`(?<![0-9.,#/\\w-])${c.value}(?![0-9.,%\\w-])`, 'g'))].length })).filter((c) => c.times > 1)
+  // A COUNT IS A NUMBER WITH A MEANING, AND TWO MEANINGS MAY SHARE A VALUE. This matched the digits alone,
+  // so when the ratchet ledger grew to 41 entries the sentence "41 ratchets" read as the Lean-file count
+  // (41) retyped, and the gate refused a README in which nothing was retyped at all. A collision is luck,
+  // not drift: an occurrence that names a DIFFERENT measured quantity is not this count being restated.
+  // These are the README's own other tallies, each computed by the generator from its own source.
+  const OTHER_TALLIES = ['ratchets', 'gates']
+  const labelled = `(?!\\*{0,2}\\s*(?:${OTHER_TALLIES.join('|')})\\b)`
+  const repeated = counts.map((c) => ({ ...c, times: [...body.matchAll(new RegExp(`(?<![0-9.,#/\\w-])${c.value}(?![0-9.,%\\w-])${labelled}`, 'g'))].length })).filter((c) => c.times > 1)
   console.log(`README.md: ${counts.length} counts, ${repeated.length} stated more than once`)
   if (repeated.length) throw new Error(`README.md states a count more than once:\n  - ${repeated.map((c) => `${c.name} (${c.value}) × ${c.times}`).join('\n  - ')}`)
 }
@@ -286,4 +293,32 @@ export function assertReadmeRepoLinksExist(committed: string): void {
   const missing = [...new Set(paths)].filter((t) => t && !existsSync(join(process.cwd(), t)))
   console.log(`README.md: ${new Set(paths).size} repository link(s), ${missing.length} absent`)
   if (missing.length) throw new Error(`README.md links to files that are not in the tree:\n  - ${missing.join('\n  - ')}`)
+}
+
+/**
+ * THE COUNT RULE, PROVED ON BOTH SIDES. The rule reads digits, and two meanings may share a value: when the
+ * ratchet ledger reached the same number as the Lean-file count, a README in which nothing was retyped was
+ * refused. The label exclusion that fixes that could just as easily blind the rule altogether, so both
+ * directions are measured here — a collision passes, a retype still refuses — and neither is taken on trust.
+ */
+export function runManifestSpecExit(): number {
+  const lean = leanInvolutionCorpus().files
+  const refuses = (body: string): boolean => {
+    try {
+      assertReadmeCountsStatedOnce(`# title\n${body}`)
+      return false
+    } catch {
+      return true
+    }
+  }
+  const cases: { name: string; pass: boolean }[] = [
+    { name: 'a count stated once is accepted', pass: !refuses(`The corpus carries ${lean} Lean files.`) },
+    { name: 'the same count retyped is refused', pass: refuses(`The corpus carries ${lean} Lean files, and ${lean} of them are checked.`) },
+    { name: 'another tally sharing the value is not a retype', pass: !refuses(`The corpus carries ${lean} Lean files, measured by **${lean} ratchets**.`) },
+    { name: 'a retype beside that tally is still refused', pass: refuses(`The corpus carries ${lean} Lean files, measured by **${lean} ratchets**, and ${lean} files are sealed.`) },
+  ]
+  for (const c of cases) console.log(`  ${c.pass ? '✓' : '✗'} ${c.name}`)
+  const failed = cases.filter((c) => !c.pass).length
+  console.log(`${failed ? '✗' : '✓'} manifest:spec — ${cases.length - failed}/${cases.length} case(s) hold`)
+  return failed ? 1 : 0
 }

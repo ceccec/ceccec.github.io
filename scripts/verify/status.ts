@@ -154,9 +154,29 @@ export function floorsWithoutLaw(root: string = process.cwd()): { key: string; f
   const out: { key: string; file: string }[] = []
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts'))) {
     const text = readFileSync(join(dir, file), 'utf8')
-    for (const m of text.matchAll(/ratchet\(\s*'([^']+)'\s*,([\s\S]{0,400}?)\)\s*[,)\n]/g)) {
+    // THE WHOLE CALL, NOT THE FIRST CLOSING BRACKET. This read up to 400 characters and stopped at the
+    // first `)` — which, for every call whose `evidence` thunk contains a parenthesis of its own (a
+    // `.map((t) => …)`, the common shape), falls INSIDE the options object. A `law:` written after such a
+    // thunk sat outside the window, so a floor that states what it defends was counted as mute and the
+    // count measured key order rather than the property. The call's extent is found by balancing its
+    // parentheses, with quoted text skipped so a bracket inside a sentence cannot close it.
+    for (const m of text.matchAll(/ratchet\(\s*'([^']+)'\s*,/g)) {
       const key = m[1] ?? ''
-      const opts = m[2] ?? ''
+      let depth = 1
+      let i = m.index + m[0].length
+      let quote = ''
+      for (; i < text.length && depth > 0; i += 1) {
+        const ch = text[i]!
+        if (quote) {
+          if (ch === '\\') i += 1
+          else if (ch === quote) quote = ''
+          continue
+        }
+        if (ch === '\'' || ch === '"' || ch === '`') quote = ch
+        else if (ch === '(') depth += 1
+        else if (ch === ')') depth -= 1
+      }
+      const opts = text.slice(m.index + m[0].length, i)
       if (!/\blaw\s*:/.test(opts)) out.push({ key, file })
     }
   }

@@ -12,6 +12,7 @@
   "cross.parked-theorems": 0,
   "decisions.unsealed": 2,
   "guards.no-filesystem-empty": 0,
+  "imports.type-as-value": 0,
   "imports.unresolved": 0,
   "independence.cross-checked": -473,
   "independence.gate-exercised": -33,

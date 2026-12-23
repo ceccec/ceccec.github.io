@@ -45,6 +45,7 @@ const COMMIT_GATES = [
   'verify:rules',
   'catalog:spec',
   'verify:cnsa:spec',
+  'manifest:spec',
 ]
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 
