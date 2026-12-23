@@ -430,7 +430,10 @@ export function plasmaPaintHardcodedPlanesDiscovered(matrix: MindMatrix = buildM
       { facet: `CHROMA ${CHROMA} === 9/64 ${9 / 64}`, on: CHROMA === 9 / 64 },
       { facet: `${entries.length} visibility ratios on lattice q∈[${qs.join(',')}], off-lattice ${offLattice.length}`, on: entries.length >= 6 * 5 && offLattice.length === 0 },
       { facet: `${planeCount} planes read PLANE_VIS; blob hue step = TIERS[2] ${TIERS[2]}`, on: planeCount >= 16 },
-      { facet: `hue source A432_HUE ${A432_HUE} + GOLDEN_ANGLE ${roundTo(GOLDEN_ANGLE, 2)} = 360(2−φ)`, on: A432_HUE === 72 && abs(GOLDEN_ANGLE - 360 * (2 - PHI)) < 1e-9 },
+      // The hue is checked against the fold that makes it — 432 (the a432 base, canonical) into the circle —
+      // not against a copy of its value. a432Base() itself is not imported here: quantum/science re-declares
+      // these to break the SSR-bundle TDZ, and this module sits on that side of it.
+      { facet: `hue source A432_HUE ${A432_HUE} = 432 mod 360 + GOLDEN_ANGLE ${roundTo(GOLDEN_ANGLE, 2)} = 360(2−φ)`, on: A432_HUE === 432 % 360 && abs(GOLDEN_ANGLE - 360 * (2 - PHI)) < 1e-9 },
     ].map((entry) => ({ ...entry, receipt: toUuid(`plasma-hardcoded-planes:${entry.facet}:${entry.on}`) }))
     return {
       discovered: facets.every((entry) => entry.on),

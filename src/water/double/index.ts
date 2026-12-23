@@ -23,7 +23,7 @@ import {
   doubleTorusMathAtAllScalesFlowsInMovie } from '../../mountain/geometry/index.ts'
 import { livingTorus } from '../../fire/diamonds/index.ts'
 import { HERO_CYCLE_MS, heroPhaseAt } from '../../fire/plasma/ball/index.ts'
-import { A432_HUE, A432_FOLDED, FOLDED_CENSUS, HOMOLOGY_LOOPS, ICHING_TRIGRAMS, REQUIRED_DIAMOND_KINDS, SCIENCE_DOMAINS, SPEED_OF_LIGHT, TAU, earned, foldVerdict} from '../../3/7/index.ts'
+import { A432_HUE, A432_FOLDED, a432Base, FOLDED_CENSUS, HOMOLOGY_LOOPS, ICHING_TRIGRAMS, REQUIRED_DIAMOND_KINDS, SCIENCE_DOMAINS, SPEED_OF_LIGHT, TAU, earned, foldVerdict} from '../../3/7/index.ts'
 import { MEEUS_J2000_JD, meeusT, sunEclipticLongitudeDeg } from '../../heaven/sky/astronomy/index.ts'
 import { animationsAreGenuinely10DNotFaked, tenDimensionalAnimation } from '../../quantum/mountain/dimensions/index.ts'
 import { quantumDynamicsComputes, quantumChemistryToyComputes } from '../../quantum/dynamics/index.ts'
@@ -2662,7 +2662,10 @@ export function doubleTorusDynamicsGeometryAlignsWithUniverse(
     const phase = doubleTorusUniversePhaseAt(atMs)
     const spinDivisor = 9 * 2 // living-torus fractal-clock rung (matches drawLivingTorusFrame)
     const spinPeriodMs = HERO_CYCLE_MS / spinDivisor
-    const a432Ok = A432_HUE === 72
+    // THE HUE IS DERIVED, NOT COPIED. This read `=== 72`, the value a432Base() % 360 happens to take:
+    // a magnitude asserting a magnitude, which the crack scan counts as a crack because nothing in the
+    // line says where 72 comes from. a432Base() is 3³·2⁴ = 432, and the circle folds it to the brand hue.
+    const a432Ok = A432_HUE === a432Base() % 360
     const heroClockOk = HERO_CYCLE_MS === A432_FOLDED * 1e3
     const facets = [
       { facet: 'geometry radii · H₁ · TAU · c · φ align with sealed universe constants', on: geometry.aligns },
