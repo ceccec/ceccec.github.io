@@ -11,7 +11,7 @@ const root = join(fileURLToPath(new URL('.', import.meta.url)), '../../../../../
 const cliRel = 'src/pair/enforcement/ops/index.ts'
 
 function srcMerkle(): string {
-  const hash = createHash('sha256')
+  const hash = createHash('sha384')
   const walk = (d: string, o: string[] = []): string[] => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.name.startsWith('.') || e.name === 'node_modules') continue
@@ -36,7 +36,7 @@ async function loadCli(): Promise<Record<string, unknown>> {
   const bundle = join(dir, `${safe}.mjs`)
   const keyFile = join(dir, `${safe}.key`)
   const inputsFile = join(dir, `${safe}.inputs.json`) // key = what esbuild built FROM, not only src/**/*.ts (2026-09-14)
-  const inputsDigest = (inputs: readonly string[]): string => inputs.reduce((h, rel) => h.update(rel).update(existsSync(join(root, rel)) ? readFileSync(join(root, rel)) : '\0missing'), createHash('sha256')).digest('hex')
+  const inputsDigest = (inputs: readonly string[]): string => inputs.reduce((h, rel) => h.update(rel).update(existsSync(join(root, rel)) ? readFileSync(join(root, rel)) : '\0missing'), createHash('sha384')).digest('hex')
   if (existsSync(bundle) && existsSync(keyFile) && existsSync(inputsFile) && readFileSync(keyFile, 'utf8') === `${merkle}:${inputsDigest(JSON.parse(readFileSync(inputsFile, 'utf8')) as string[])}`) {
     return (await import(/* @vite-ignore */ pathToFileURL(bundle).href)) as Record<string, unknown>
   }

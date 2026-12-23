@@ -481,7 +481,7 @@ export type Publication = DepositRecord & {
 
 /** The content address of a formal statement: its proposition, whitespace-normalised, hashed. */
 export function contentAddress(proposition: string): string {
-  return createHash('sha256').update(proposition.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 32)
+  return createHash('sha384').update(proposition.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 32)
 }
 
 /**

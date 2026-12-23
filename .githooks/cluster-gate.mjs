@@ -79,7 +79,7 @@ const computeTreeDigest = () => {
   const workDiff = execFileSync('git', ['diff', '--no-ext-diff', '--binary'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
   const untrackedRaw = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' })
   const untracked = untrackedRaw.split('\0').filter(Boolean).sort()
-  const h = createHash('sha256').update(indexTree).update('\0').update(workDiff)
+  const h = createHash('sha384').update(indexTree).update('\0').update(workDiff)
   for (const rel of untracked) {
     h.update('\0').update(rel).update('\0')
     try { h.update(readFileSync(join(ROOT, rel))) } catch { /* deleted between ls and read */ }
@@ -88,7 +88,7 @@ const computeTreeDigest = () => {
 }
 
 const toUuid = (input) => {
-  const b = Buffer.from(createHash('sha256').update(input).digest().subarray(0, 16))
+  const b = Buffer.from(createHash('sha384').update(input).digest().subarray(0, 16))
   b[6] = (b[6] & 0x0f) | 0x80
   b[8] = (b[8] & 0x3f) | 0x80
   const h = b.toString('hex')
@@ -130,7 +130,7 @@ const inspectUuidSeal = (root) => {
 
 // A clean checkout of tree T digests to sha256(T + '\0'): the same key computeTreeDigest gives when the
 // working diff is empty and nothing is untracked. That is the key pre-push looks up for a pushed commit.
-const cleanTreeDigest = (tree) => createHash('sha256').update(tree).update('\0').digest('hex').slice(0, 16)
+const cleanTreeDigest = (tree) => createHash('sha384').update(tree).update('\0').digest('hex').slice(0, 16)
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
 

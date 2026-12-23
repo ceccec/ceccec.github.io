@@ -239,7 +239,7 @@ export function leanKey(file: string, root: string = process.cwd(), seen: Set<st
   if (seen.has(file)) return 'cycle'
   seen.add(file)
   const text = readFileSync(file, 'utf8')
-  const h = createHash('sha256').update(text)
+  const h = createHash('sha384').update(text)
   const pkg = leanCommand(file, root).cwd
   for (const m of text.matchAll(/^import\s+([\w.]+)/gm)) {
     const dep = join(pkg, `${m[1]!.replace(/\./g, '/')}.lean`)

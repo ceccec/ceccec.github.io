@@ -22,6 +22,10 @@
       "rule": "no-door"
     },
     {
+      "subject": "SHA-256 at src/0/index.ts:2162",
+      "rule": "uses-unapproved"
+    },
+    {
       "subject": "SLH-DSA-256",
       "rule": "unpublished"
     },
@@ -90,6 +94,53 @@
     }
   ],
   "unanswered": null,
+  "rows": [
+    {
+      "algorithm": "Advanced Encryption Standard (AES)",
+      "parameters": "Use 256-bit keys for all classification levels.",
+      "section": "General Purpose Algorithms"
+    },
+    {
+      "algorithm": "ML-KEM (previously CRYSTALS-Kyber)",
+      "parameters": "ML-KEM-1024 for all classification levels.",
+      "section": "General Purpose Algorithms"
+    },
+    {
+      "algorithm": "ML-DSA (previously CRYSTALS-Dilithium)",
+      "parameters": "ML-DSA-87 for all classification levels.",
+      "section": "General Purpose Algorithms"
+    },
+    {
+      "algorithm": "Secure Hash Algorithm (SHA)",
+      "parameters": "Use SHA-384 or SHA-512 for all classification levels.",
+      "section": "General Purpose Algorithms"
+    },
+    {
+      "algorithm": "Leighton-Micali Signature (LMS)",
+      "parameters": "All parameters approved for all classification levels. LMS SHA-256/192 is recommended.",
+      "section": "Algorithms Allowed in Specific Applications"
+    },
+    {
+      "algorithm": "Xtended Merkle Signature Scheme (XMSS)",
+      "parameters": "All parameters approved for all classification levels.",
+      "section": "Algorithms Allowed in Specific Applications"
+    },
+    {
+      "algorithm": "Secure Hash Algorithm 3 (SHA3)",
+      "parameters": "SHA3-384 or SHA3-512 allowed for internal hardware functionality only (e.g., boot-up integrity checks)",
+      "section": "Algorithms Allowed in Specific Applications"
+    }
+  ],
+  "uses": 41,
+  "usesUnapproved": 1,
+  "usesByCall": [
+    "SHA-256",
+    "aes-256-gcm",
+    "ml-dsa-87",
+    "ml-kem-1024",
+    "sha384",
+    "sha512"
+  ],
   "receipt": {
     "address": "66ed0961-88c5-6435-b092-3cdeb1ec7551",
     "sha384": "697b22eae9a16eabae8c8cd44cb9646282b65144834bdb942b50c2b0bd4e8c94efa9f20b07efc735bddb0901c30a3a35",

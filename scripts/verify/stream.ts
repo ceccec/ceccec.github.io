@@ -163,7 +163,7 @@ const NOT_INPUTS = /^(node_modules|\.git|\.vitepress\/dist|\.vitepress\/receipts
  *  any of them unseals every gate. A named file that is not there throws: a runner that cannot be read cannot be sealed on. */
 const RUNNER_READS = ['package.json', 'scripts/verify/_reads.ts', 'src/pair/enforcement/script/cli/bootstrap/index.ts', 'src/pair/enforcement/ops/index.ts', 'src/pair/cache/quantum/index.ts'] as const
 for (const r of RUNNER_READS) if (!existsSync(join(ROOT, r))) throw new Error(`the stream seals on its runner's code and ${r} is not there`)
-const hex = (b: Buffer | string) => createHash('sha256').update(b).digest('hex')
+const hex = (b: Buffer | string) => createHash('sha384').update(b).digest('hex')
 /** The hex of one path as the gate saw it: a file's bytes, a directory's listing, or its absence. */
 function pathHex(rel: string): string {
   const p = join(ROOT, rel)
@@ -223,7 +223,7 @@ function binRunsNode(cmd: string): boolean {
   try { return /\bnode\b/.test(readFileSync(bin, 'utf8').slice(0, 2048)) } catch { return false }
 }
 function inputDigest(reads: readonly string[]): string {
-  const h = createHash('sha256')
+  const h = createHash('sha384')
   for (const k of Object.keys(process.env).filter((k) => k.startsWith('VERIFY_')).sort()) h.update(`${k}=${process.env[k]}\n`)
   for (const r of reads) h.update(`${r}:${pathHex(r)}\n`)
   return h.digest('hex').slice(0, 16)
@@ -408,7 +408,7 @@ export async function runVerificationStream(): Promise<void> {
   // cannot be presented for a different tree, and two runs of the same tree that disagree produce
   // two different addresses rather than one story.
   const vector = results.map((r) => `${r.gate}=${r.verdict}`).join(';')
-  const address = createHash('sha256').update(`${before}|${vector}`).digest('hex').slice(0, 16)
+  const address = createHash('sha384').update(`${before}|${vector}`).digest('hex').slice(0, 16)
   const receipt = {
     tree: before,
     treeAfter: after,

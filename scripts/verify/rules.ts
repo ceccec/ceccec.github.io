@@ -3,7 +3,7 @@
  *
  * The owner's order (2026-12-22): make the rules impossible to change. On the owner's machine the rule files carry the
  * macOS user-immutable flag and a Claude Code hook refuses any edit to them. A fresh clone, a cloud session and CI have
- * neither, so this gate carries the lock there: each rule file's SHA-256 (FIPS 180-4) must equal the digest in
+ * neither, so this gate carries the lock there: each rule file's SHA-384 (FIPS 180-4, the CNSA 2.0 parameter) must equal the digest in
  * rules.seal.json, in the working tree and in the index, or the commit and the CI build are refused.
  *
  * There is no re-seal command, on purpose: a command an agent can run is a door an agent can open. Only the owner
@@ -19,9 +19,9 @@ export const RULES_SEAL = 'scripts/verify/rules.seal.json'
 export const RULES_WAY =
   'THE WAY: restore the rule file from origin/main (git checkout origin/main -- <file>). The rules are sealed; only the owner changes them.'
 
-/** SHA-256 of the exact bytes, lowercase hex. */
-export function sha256(bytes: Buffer | string): string {
-  return createHash('sha256').update(bytes).digest('hex')
+/** SHA-384 of the exact bytes, lowercase hex: the suite's own hash, not a shorter one. */
+export function sealDigest(bytes: Buffer | string): string {
+  return createHash('sha384').update(bytes).digest('hex')
 }
 
 /**
@@ -37,10 +37,10 @@ export function rulesFindings(
   const files = Object.keys(seal)
   if (!files.length) out.push(`${RULES_SEAL}: the seal names no rule file`)
   for (const file of files) {
-    if (!/^[0-9a-f]{64}$/.test(seal[file] ?? '')) out.push(`${RULES_SEAL}: ${file} carries no SHA-256 digest`)
+    if (!/^[0-9a-f]{96}$/.test(seal[file] ?? '')) out.push(`${RULES_SEAL}: ${file} carries no SHA-384 digest`)
     const bytes = copies[file]
     if (bytes === undefined || bytes === null) out.push(`${file} (${where}): missing — a sealed rule file was removed`)
-    else if (sha256(bytes) !== seal[file]) out.push(`${file} (${where}): changed — SHA-256 ${sha256(bytes)} is not the sealed ${seal[file]}`)
+    else if (sealDigest(bytes) !== seal[file]) out.push(`${file} (${where}): changed — SHA-384 ${sealDigest(bytes)} is not the sealed ${seal[file]}`)
   }
   return out
 }

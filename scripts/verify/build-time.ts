@@ -370,7 +370,10 @@ export function assertTheShellIsAccountedFor(root: string, shellFiles: readonly 
   const witnessFile = join(dist, 'chunk-witness.json')
   if (!existsSync(witnessFile)) throw new Error('the shell account is NOT MEASURED: .vitepress/dist/chunk-witness.json is absent — this dist was not written by a build that records its witness')
   const witness = JSON.parse(readFileSync(witnessFile, 'utf8')) as Record<string, { modules: string[]; bytes: number; seal: string }>
-  const seal = (bytes: Buffer) => createHash('sha512').update(bytes).digest('hex') + createHash('sha3-512').update(bytes).digest('hex')
+  // SHA-512 beside SHA-384, both of NSA's general-purpose row. The second half was SHA3-512, whose row allows it
+  // for internal hardware functionality alone (boot-up integrity checks), and a build account is not that: the
+  // two constructions become one family, and the seal keeps its width by keeping the suite's own parameters.
+  const seal = (bytes: Buffer) => createHash('sha512').update(bytes).digest('hex') + createHash('sha384').update(bytes).digest('hex')
   const sealBits = 4 * seal(Buffer.alloc(0)).length
 
   // I — the account multiplies back

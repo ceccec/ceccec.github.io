@@ -193,7 +193,7 @@ export function vitepressEditsInvalidateTheSeal(root: string) {
 export function srcContentMerkle(root: string): string {
   const hit = cachedMerkle(root)
   if (hit) return hit
-  const hash = createHash('sha256')
+  const hash = createHash('sha384')
   for (const file of walkSrcFiles(join(root, 'src')).sort()) {
     hash.update(relative(root, file))
     hash.update(readFileSync(file))
@@ -220,7 +220,7 @@ function cachePaths(root: string, entryRel: string) {
  *  printed the pre-fix output three times before anyone noticed (2026-09-14). The documented workaround was to
  *  rm -rf the cache by hand ("stale-bundle-clear"). Hashing the bundle's actual inputs makes the key exact. */
 function bundleInputsDigest(root: string, inputs: readonly string[]): string {
-  const hash = createHash('sha256')
+  const hash = createHash('sha384')
   for (const rel of inputs) {
     const file = join(root, rel)
     hash.update(rel)

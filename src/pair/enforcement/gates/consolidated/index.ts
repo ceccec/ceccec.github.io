@@ -1300,7 +1300,7 @@ const gateCache = new Map<string, GateCache>()
 const config = loadGateConfig()
 
 export function cachedGateVerify(filePath: string, content: string): Violation[] {
-  const hash = createHash('sha256').update(content).digest('hex')
+  const hash = createHash('sha384').update(content).digest('hex')
   const cached = gateCache.get(filePath)
 
   if (cached && cached.fileHash === hash && Date.now() - cached.timestamp < cached.ttl) {
@@ -1330,10 +1330,10 @@ export interface SecurityFingerprint {
 }
 
 function generateSecurityFingerprint(filePath: string, content: string, gateRules: string[]): SecurityFingerprint {
-  const fileHash = createHash('sha256').update(content).digest('hex')
-  const rulesHash = createHash('sha256').update(gateRules.join('|')).digest('hex')
+  const fileHash = createHash('sha384').update(content).digest('hex')
+  const rulesHash = createHash('sha384').update(gateRules.join('|')).digest('hex')
   const combined = fileHash + rulesHash
-  const signature = createHash('sha256').update(combined + 'quantum-gate-key').digest('hex')
+  const signature = createHash('sha384').update(combined + 'quantum-gate-key').digest('hex')
 
   return {
     fileHash,

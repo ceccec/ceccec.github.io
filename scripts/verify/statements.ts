@@ -64,7 +64,7 @@ export function statementAddress(statement: string): string {
   // of a shipped constant tests nothing and stays green, because agreement between copy and original
   // is exactly the state that hides the divergence. The fixture would have gone on passing while the
   // address computed something else.
-  return createHash('sha256').update(normaliseStatement(statement)).digest('hex').slice(0, 32)
+  return createHash('sha384').update(normaliseStatement(statement)).digest('hex').slice(0, 32)
 }
 
 function leanFiles(root: string, out: string[] = [], dir = join(root, 'src')): string[] {
@@ -300,7 +300,7 @@ export const CROSS_REPO_PIN = {
 
 /** The shared key. Same normaliser as statementAddress; RFC 9562 section 5.8 nibbles on top. */
 export function statementUuid(statement: string): string {
-  const b = createHash('sha256').update(normaliseStatement(statement)).digest().subarray(0, 16)
+  const b = createHash('sha384').update(normaliseStatement(statement)).digest().subarray(0, 16)
   const o = Uint8Array.from(b)
   o[6] = (o[6]! & 0x0f) | 0x80
   o[8] = (o[8]! & 0x3f) | 0x80

@@ -80,7 +80,7 @@ import { referrerEdges } from './referrers.ts'
  * is the same failure the 455 was blamed on, arriving by the door nobody watched.
  */
 export function treeDigest(root: string): string {
-  const h = createHash('sha256')
+  const h = createHash('sha384')
   // `.lake` is Lake's build output under src/heaven/compute — 122MB of oleans that verify:lean and
   // verify:sparkle rebuild earlier in the same chain; build products are not the subject any more than dist is.
   //
@@ -166,7 +166,7 @@ function closureDigests(root: string): Map<string, string> {
   for (const e of edges) { if (!out.has(e.ref)) out.set(e.ref, new Set()); out.get(e.ref)!.add(e.to) }
   const fileHex = new Map<string, string>()
   const hexOf = (fold: string) => {
-    if (!fileHex.has(fold)) { try { fileHex.set(fold, createHash('sha256').update(readFileSync(join(root, 'src', fold, 'index.ts'))).digest('hex')) } catch { fileHex.set(fold, 'absent') } }
+    if (!fileHex.has(fold)) { try { fileHex.set(fold, createHash('sha384').update(readFileSync(join(root, 'src', fold, 'index.ts'))).digest('hex')) } catch { fileHex.set(fold, 'absent') } }
     return fileHex.get(fold)!
   }
   const digests = new Map<string, string>()
@@ -175,7 +175,7 @@ function closureDigests(root: string): Map<string, string> {
     const seen = new Set<string>([fold])
     const stack = [fold]
     while (stack.length) { const cur = stack.pop()!; for (const to of out.get(cur) ?? []) if (!seen.has(to)) { seen.add(to); stack.push(to) } }
-    const h = createHash('sha256')
+    const h = createHash('sha384')
     for (const f of [...seen].sort()) h.update(`${f}:${hexOf(f)}\n`)
     digests.set(mod, h.digest('hex').slice(0, 16))
   }

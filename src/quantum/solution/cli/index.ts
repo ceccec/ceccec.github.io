@@ -129,9 +129,9 @@ export async function runSolutionBenchmarkExit(root: string, argv: string[] = []
   console.log(`Signing:          ${bench.signMs}ms`)
   console.log(`Verification:     ${bench.verifyMs}ms`)
   console.log(`Total:            ${bench.totalMs}ms\n`)
-  console.log(bench.rsa.measured
-    ? `RSA-2048 baseline: keygen ${bench.rsa.keyGenMs.toFixed(2)}ms  sign ${bench.rsa.signMs.toFixed(4)}ms  verify ${bench.rsa.verifyMs.toFixed(4)}ms`
-    : 'RSA-2048 baseline: NOT MEASURED in this runtime')
+  console.log(bench.signature.measured
+    ? `ML-DSA-87 baseline: keygen ${bench.signature.keyGenMs.toFixed(2)}ms  sign ${bench.signature.signMs.toFixed(4)}ms  verify ${bench.signature.verifyMs.toFixed(4)}ms`
+    : 'ML-DSA-87 baseline: NOT MEASURED in this runtime')
   console.log(bench.comparison)
   return 0
 }
@@ -379,7 +379,7 @@ export async function benchmarkCrossUuid(iterations = 100): Promise<{
   signMs: number
   verifyMs: number
   totalMs: number
-  rsa: { keyGenMs: number; signMs: number; verifyMs: number; measured: boolean }
+  signature: { keyGenMs: number; signMs: number; verifyMs: number; measured: boolean }
   comparison: string
 }> {
   // performance.now() is sub-millisecond and monotonic; Date.now() is neither.
@@ -403,19 +403,23 @@ export async function benchmarkCrossUuid(iterations = 100): Promise<{
 
   // The baseline, actually run. Unavailable in a browser, and reported as unmeasured
   // rather than as a default -- an unmeasured baseline must never look like a fast one.
-  const rsa = { keyGenMs: 0, signMs: 0, verifyMs: 0, measured: false }
+  // The baseline was RSA-2048 signing over SHA-256, and is ML-DSA-87: NSA's CNSA 2.0 table names ML-DSA-87 for all
+  // classification levels and deprecates RSA, so the deprecated algorithm is not run here even to be timed. The
+  // property compared is unchanged -- a real asymmetric signature beside the cross-UUID tag -- and now the baseline
+  // is the one a national security system is required to use.
+  const signature = { keyGenMs: 0, signMs: 0, verifyMs: 0, measured: false }
   try {
     const nodeCrypto = await import('node:crypto')
     const kt = now()
-    const { privateKey, publicKey } = nodeCrypto.generateKeyPairSync('rsa', { modulusLength: 2048 })
-    rsa.keyGenMs = now() - kt
+    const { privateKey, publicKey } = nodeCrypto.generateKeyPairSync('ml-dsa-87')
+    signature.keyGenMs = now() - kt
     const msg = Buffer.from('test message')
-    rsa.signMs = per(() => { nodeCrypto.sign('sha256', msg, privateKey) })
-    const sig = nodeCrypto.sign('sha256', msg, privateKey)
-    rsa.verifyMs = per(() => { nodeCrypto.verify('sha256', msg, publicKey, sig) })
-    rsa.measured = true
+    signature.signMs = per(() => { nodeCrypto.sign(null, msg, privateKey) })
+    const sig = nodeCrypto.sign(null, msg, privateKey)
+    signature.verifyMs = per(() => { nodeCrypto.verify(null, msg, publicKey, sig) })
+    signature.measured = true
   } catch {
-    rsa.measured = false
+    signature.measured = false
   }
 
   return {
@@ -424,10 +428,10 @@ export async function benchmarkCrossUuid(iterations = 100): Promise<{
     signMs,
     verifyMs,
     totalMs,
-    rsa,
-    comparison: rsa.measured
-      ? `cross-UUID sign ${signMs.toFixed(4)}ms vs RSA-2048 sign ${rsa.signMs.toFixed(4)}ms, over ${iterations} iterations. NOT a like-for-like comparison: RSA verifies from the public key, the cross-UUID tag requires the private key.`
-      : `cross-UUID sign ${signMs.toFixed(4)}ms over ${iterations} iterations. RSA baseline NOT MEASURED in this runtime -- no comparison is claimed.`,
+    signature,
+    comparison: signature.measured
+      ? `cross-UUID sign ${signMs.toFixed(4)}ms vs ML-DSA-87 sign ${signature.signMs.toFixed(4)}ms, over ${iterations} iterations. NOT a like-for-like comparison: ML-DSA-87 verifies from the public key, the cross-UUID tag requires the private key.`
+      : `cross-UUID sign ${signMs.toFixed(4)}ms over ${iterations} iterations. ML-DSA-87 baseline NOT MEASURED in this runtime -- no comparison is claimed.`,
   }
 }
 
@@ -649,8 +653,8 @@ export async function solutionManifest() {
         exchange: ms(bench.exchangeMs),
         sign: ms(bench.signMs),
         verify: ms(bench.verifyMs),
-        rsa2048: bench.rsa.measured
-          ? { keyGen: ms(bench.rsa.keyGenMs), sign: ms(bench.rsa.signMs), verify: ms(bench.rsa.verifyMs) }
+        mlDsa87: bench.signature.measured
+          ? { keyGen: ms(bench.signature.keyGenMs), sign: ms(bench.signature.signMs), verify: ms(bench.signature.verifyMs) }
           : 'NOT MEASURED in this runtime',
         advantage: bench.comparison,
       },
@@ -675,16 +679,17 @@ export async function solutionManifest() {
  *
  * crossUuidIsAnAuthenticationTagNotASignature states the gap honestly: its tag is a fold of the private key, the
  * verifier needs that key, and so non-repudiation fails — a MAC, not a signature. A demarcation is not a fix.
- * This fold closes it with the platform's Ed25519, and the closing property is the one the MAC cannot have:
+ * This fold closes it with the platform's ML-DSA-87, the signature NSA's own CNSA 2.0 table names for all
+ * classification levels, and the closing property is the one the MAC cannot have:
  * VERIFICATION TOUCHES ONLY THE PUBLIC KEY. Holding what verification requires is no longer holding what
  * signing requires, so a tag no longer fails to distinguish Alice from her verifier.
  *
- * Node's node:crypto signs and verifies Ed25519 SYNCHRONOUSLY, which is why this can be a fold at all — the
+ * Node's node:crypto signs and verifies ML-DSA-87 SYNCHRONOUSLY, which is why this can be a fold at all — the
  * WebCrypto route is async and would not fit. Where the module is absent, so is the capability: the fold reports
  * `available: false` and asserts nothing, rather than reporting a signature scheme it did not run. That is the
  * same rule the rest of the corpus follows for a measurement it cannot take.
  */
-export function ed25519SignaturesAreAsymmetric() {
+export function mlDsa87SignaturesAreAsymmetric() {
   const nodeCrypto = typeof process !== 'undefined'
     ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:crypto') }).getBuiltinModule?.('node:crypto')
     : undefined
@@ -694,13 +699,13 @@ export function ed25519SignaturesAreAsymmetric() {
       // READ, NOT TYPED. This was `on: true` — correct inside the branch and therefore incapable of failing,
       // which is the definition of a facet that is not a check. It now reads the same state the branch tested,
       // so if this arm is ever reached with the module present the facet goes red instead of agreeing.
-      facets: [{ facet: 'ED25519 IS NOT AVAILABLE HERE — node:crypto is absent, so no signature was made and none is claimed', on: nodeCrypto === undefined }],
+      facets: [{ facet: 'ML-DSA-87 IS NOT AVAILABLE HERE — node:crypto is absent, so no signature was made and none is claimed', on: nodeCrypto === undefined }],
       boundary: 'Absent, not assumed: a signature scheme that did not run reports nothing.',
-      statement: 'Ed25519 asymmetry is unmeasured in this environment.',
+      statement: 'ML-DSA-87 asymmetry is unmeasured in this environment.',
     }
   }
-  const { publicKey, privateKey } = nodeCrypto.generateKeyPairSync('ed25519')
-  const other = nodeCrypto.generateKeyPairSync('ed25519').publicKey
+  const { publicKey, privateKey } = nodeCrypto.generateKeyPairSync('ml-dsa-87')
+  const other = nodeCrypto.generateKeyPairSync('ml-dsa-87').publicKey
   const message = Buffer.from('the middle of the uuid is the program; the end is the message')
   const signature = nodeCrypto.sign(null, message, privateKey)
   // Every check below hands verify() the PUBLIC key only. The private key never reaches a verification path.
@@ -718,9 +723,9 @@ export function ed25519SignaturesAreAsymmetric() {
     computes: facets.every((entry) => entry.on), available: true, facets,
     signatureBytes: signature.length,
     boundary:
-      'Ed25519 from node:crypto, keys generated in memory for this run — the PRIMITIVE is demonstrated, not a key management scheme, '
+      'ML-DSA-87 from node:crypto, keys generated in memory for this run — the PRIMITIVE is demonstrated, not a key management scheme, '
       + 'not a PKI, and not a claim that this corpus\'s content-addresses became asymmetric: toUuid is still an FNV fold with '
       + 'addressEntropyBits() effective bits and a measured collision in its 32-bit core. Absent in the browser, where it says so.',
-    statement: 'Ed25519 verification touches only the public key, so non-repudiation holds where the cross-uuid MAC fails.',
+    statement: 'ML-DSA-87 verification touches only the public key, so non-repudiation holds where the cross-uuid MAC fails.',
   }
 }

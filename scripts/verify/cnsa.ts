@@ -1,24 +1,27 @@
 /**
- * CNSA 2.0 IS PROCESSED BY QPU, AND THIS GATE ONLY READS ITS RECEIPTS.
+ * CNSA 2.0 IS NSA'S, AND THIS GATE READS NSA'S OWN TABLE.
  *
- * Nothing here computes a digest, a key or a signature, and nothing here names an algorithm. The suite comes from
- * qpu's own crypto door — `seal { cnsa: true, text }` answers the suite under the NSA names, the SHA-384 and SHA-512
- * of the text, and the fold address beside them — and the standard it is judged against comes from the kernel's own
- * list, `Nist.cnsa2ApprovedAlgorithms` in lean/Qpu/General/Nist/cnsa2ApprovedAlgorithms.lean, read from that source.
- * The gate compares the two, member by member, and every difference is named: an algorithm the kernel approves that
- * the door does not serve is owed, and an algorithm the door serves that the kernel does not approve is unapproved.
- * A member the door offers no argument for is owed too. Owed is red: there is no exception list.
+ * Three sides are read and compared, and no list of algorithms is typed here.
  *
- * NSA publishes the suite itself, and its hosts (media.defense.gov, www.nsa.gov) refuse an automated read: measured
- * 2026-12-23, HTTP 403 on CSI_CNSA_2.0_FAQ_.PDF, CSA_CNSA_2.0_ALGORITHMS_.PDF and the Post-Quantum Cryptography page.
- * So the publication is UNREAD here, the gate says so as its own rule, and no list in this file stands in for it: the
- * kernel's list is what the tree asserts, not what NSA states, and the two are not the same claim.
+ *  1. THE STANDARD — NSA's published table, pinned at .vitepress/data/cnsa-2.0.txt and read as a table: every line of
+ *     four cells under the heading above it, from the CNSA 2.0 and Quantum Computing FAQ (U/OO/194427-22, PP-24-4014,
+ *     December 2024 Ver. 2.1) and the advisory announcing the suite (PP-22-1338, SEP 2022 Ver. 1.0). A row names its
+ *     algorithm in capitals, states its parameters, and stands under General Purpose Algorithms or under Algorithms
+ *     Allowed in Specific Applications. The file is the standard: with it absent the gate says so and stays red.
+ *  2. THE SUITE THE TREE APPROVES — Nist.cnsa2ApprovedAlgorithms, read from its Lean source, and the doors qpu serves
+ *     for it, read from the crypto tool's own schema. An approved algorithm NSA does not state is not CNSA 2.0
+ *     (unpublished); one qpu does not serve is owed; one with no door at all is named too.
+ *  3. THE SUITE THE TREE USES — every primitive this tree's own sources call, found by the call and judged by the
+ *     row whose name begins it: sha256 is SHA at 256, which "Use SHA-384 or SHA-512" does not admit, while
+ *     aes-256-gcm is AES at 256, which "Use 256-bit keys" does. A call under no row is unapproved and a call under a
+ *     restricted row is named as that. A suite nobody computes with is a claim, not a compliance.
  *
- * The verdict is written to .vitepress/receipts/cnsa.json, the one piece of metadata the next process reads, and on
- * red it names the next call: the door of the first failing member, run again at qpu once qpu serves it whole.
+ * Every disagreement is named with its subject — an algorithm, or a call with its file and line — and owed is red:
+ * there is no exception list. The verdict is written to .vitepress/receipts/cnsa.json, and where a suite member is
+ * missing it names the next call at qpu; a call of our own names none, being ours to change.
  */
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { type Dirent, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export const QPU_MCP = 'https://qpu.uuidna.com/api/mcp'
@@ -63,6 +66,72 @@ export const doorsOf = (
 
 const hexLen = (h: string | undefined): number => (typeof h === 'string' ? h.replace(/[^0-9a-f]/giu, '').length : 0)
 
+/** A row of NSA's table, as the pinned publication writes it: the four cells, under the heading they stand below. */
+export type Row = { algorithm: string; purpose: string; specification: string; parameters: string; section: string }
+/** One primitive this tree itself calls, where it is called, and what NSA's table says about it. */
+export type Use = { file: string; line: number; call: string; family: string; parameter: string | null; row: string | null; general: boolean }
+
+/** NSA's table read as a table: every line of four cells, carrying the heading above it. Nothing is typed here. */
+export const rowsOf = (publication: string): Row[] => {
+  let section = ''
+  const rows: Row[] = []
+  for (const raw of publication.split('\n')) {
+    const line = raw.trim()
+    const cells = line.split(' | ').map((c) => c.trim())
+    if (cells.length === 4 && /[a-z]/u.test(cells[1]!) && cells[1]!.split(' ').length > 2) {
+      rows.push({ algorithm: cells[0]!, purpose: cells[1]!, specification: cells[2]!, parameters: cells[3]!, section })
+    } else if (/Algorithms$/u.test(line) || /Applications$/u.test(line)) section = line
+  }
+  return rows
+}
+
+/** The names a row calls its algorithm: the short names NSA writes in capitals, such as AES, SHA, SHA3, ML-KEM,
+ *  ML-DSA, LMS, XMSS and the superseded CRYSTALS names. A family is never a substring of prose: Xtended holds "ed",
+ *  and ed25519 is not XMSS. */
+export const namesOf = (row: Row): string[] => [...row.algorithm.matchAll(/\b[A-Z][A-Z0-9]*(?:-[A-Z][A-Za-z0-9]*)*\b/gu)].map((m) => m[0]!)
+
+/** NSA's table judging one call. The row whose own name begins the call names its family, longest name first, and
+ *  what the call has left over is the parameter that row must admit: sha256 is SHA at 256, which "Use SHA-384 or
+ *  SHA-512" does not admit, while aes-256-gcm is AES at 256, which "Use 256-bit keys" does. A call no row names —
+ *  ed25519, rsa — stands under no row at all. */
+export const judgeCall = (call: string, rows: readonly Row[]): { row: Row | null; family: string | null; parameter: string | null } => {
+  const asked = letters(call)
+  const named = rows
+    .flatMap((row) => namesOf(row).map((name) => ({ row, name })))
+    .filter(({ name }) => asked.startsWith(letters(name)))
+    .sort((a, b) => letters(b.name).length - letters(a.name).length)
+  for (const { row, name } of named) {
+    const rest = asked.slice(letters(name).length)
+    const parameter = /^([0-9]+)/u.exec(rest)?.[1] ?? null
+    const cell = letters(`${row.algorithm} ${row.parameters}`)
+    const admits = /all parameters approved/iu.test(row.parameters)
+      || (parameter !== null && (cell.includes(`${letters(name)}${parameter}`) || cell.includes(`${parameter}bit`)))
+    if (admits) return { row, family: name, parameter }
+  }
+  const first = named[0]
+  return { row: null, family: first?.name ?? null, parameter: first ? /^([0-9]+)/u.exec(asked.slice(letters(first.name).length))?.[1] ?? null : null }
+}
+
+/** Every primitive call in the tree's own sources, with the file and line that makes it. Build output is not source. */
+export const CALL_PATTERN = /(?:createHash|createHmac|createCipheriv|createDecipheriv|generateKeyPairSync|createSign|createVerify)\(\s*['"]([A-Za-z][A-Za-z0-9-]{1,24})['"]|subtle\.digest\(\s*['"]([A-Za-z][A-Za-z0-9-]{1,24})['"]/gu
+/** sign and verify are named by code of our own too, so here a primitive is only what carries its parameter: an
+ *  algorithm says 'sha256' or 'ml-dsa-87', while generateKeyPair('Alice') names a person in a worked example. */
+export const LOOSE_PATTERN = /(?:\.sign|\.verify|generateKeyPair)\(\s*['"]([A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9-]*)['"]/gu
+export const usesOf = (files: ReadonlyMap<string, string>, rows: readonly Row[]): Use[] => {
+  const uses: Use[] = []
+  for (const [file, text] of files) {
+    for (const [i, line] of text.split('\n').entries()) {
+      for (const m of [...line.matchAll(CALL_PATTERN), ...line.matchAll(LOOSE_PATTERN)]) {
+        const call = (m[1] ?? m[2])!
+        if (/^(hex|utf8|base64|binary|json|text)$/iu.test(call)) continue
+        const { row, family, parameter } = judgeCall(call, rows)
+        uses.push({ file, line: i + 1, call, family: family ?? '', parameter, row: row?.algorithm ?? null, general: /General/u.test(row?.section ?? '') })
+      }
+    }
+  }
+  return uses
+}
+
 /** Every side judged: what the door served, what the kernel approves, which member has a door, and the publication. */
 export function cnsaVerdict(input: {
   readonly approved: readonly string[]
@@ -70,8 +139,10 @@ export function cnsaVerdict(input: {
   readonly doors: readonly Door[]
   /** NSA's text as a reader pinned it, or null while PUBLICATION_FILE is absent. */
   readonly publication: string | null
+  /** Every primitive the tree's own sources call, judged against the table's rows. */
+  readonly uses?: readonly Use[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication } = input
+  const { approved, receipt, doors, publication, uses = [] } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -95,9 +166,14 @@ export function cnsaVerdict(input: {
     ...(receipt !== null && (receipt.theorems?.length ?? 0) > 0 ? [] : [{ subject: null, rule: 'theorem' }]),
     // read, the publication decides the standard itself: an algorithm the kernel approves and NSA does not state is
     // not CNSA 2.0, whatever this tree holds
+    // what the tree approves is one question; what the tree itself computes with is the other, and a suite nobody
+    // uses is a claim. Every call this tree makes stands under a row of NSA's table or it is named here with its line
+    ...uses.filter((u) => u.row === null).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-unapproved' })),
+    ...uses.filter((u) => u.row !== null && !u.general).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-restricted' })),
     ...(publicationRead ? approved.filter((a) => !statedIn(a)).map((a) => ({ subject: a, rule: 'unpublished' })) : [{ subject: PUBLICATION, rule: 'standard-unread' }]),
   ]
-  const first = failing.find((f) => f.subject !== null && f.rule !== 'standard-unread')
+  // the next call belongs to a member of the suite; a call site of our own is ours to change, not qpu's to serve
+  const first = failing.find((f) => f.subject !== null && ['owed', 'unapproved', 'no-door', 'unpublished'].includes(f.rule))
   const argument = first ? doors.find((d) => same(d.member, first.subject!))?.argument ?? null : null
   return {
     holds: failing.length === 0,
@@ -130,6 +206,24 @@ const receiptOf = (result: Record<string, unknown>): CnsaReceipt => {
   return JSON.parse(text ?? '{}') as CnsaReceipt
 }
 
+/** The tree's own sources: every TypeScript file under src, scripts and the hooks. Build output and the Lean corpus
+ *  are not sources — nothing here is written by hand into them — and node_modules is somebody else's code. */
+export const SOURCE_ROOTS = ['src', 'scripts', '.githooks'] as const
+export const sourcesOf = (root: string): Map<string, string> => {
+  const files = new Map<string, string>()
+  const walk = (rel: string): void => {
+    let entries: Dirent[] = []
+    try { entries = readdirSync(join(root, rel), { withFileTypes: true }) } catch { return }
+    for (const e of entries) {
+      const next = `${rel}/${e.name}`
+      if (e.isDirectory()) { if (!/^(node_modules|dist|\.git)$/u.test(e.name)) walk(next) }
+      else if (/\.(ts|mts|mjs|js)$/u.test(e.name)) { try { files.set(next, readFileSync(join(root, next), 'utf8')) } catch { /* unreadable is not a call */ } }
+    }
+  }
+  for (const r of SOURCE_ROOTS) walk(r)
+  return files
+}
+
 /** The gate: qpu's CNSA receipt read, judged against the kernel's approved list, written as the receipt, exit 1 on red. */
 export async function assertCnsaHold(root: string = process.cwd()): Promise<void> {
   const read = (file: string): string | null => { try { return readFileSync(join(root, file), 'utf8') } catch { return null } }
@@ -148,11 +242,15 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     else receipt = read
   } catch (e) { unanswered = (e as Error).message }
   const doors = doorsOf(approved, properties)
-  const verdict = cnsaVerdict({ approved, receipt, doors, publication })
+  const rows = rowsOf(publication ?? '')
+  const uses = usesOf(sourcesOf(root), rows)
+  const verdict = cnsaVerdict({ approved, receipt, doors, publication, uses })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: QPU_MCP, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
     ...verdict,
     suite: receipt?.suite ?? [], approvedList: approved, doors, unanswered,
+    rows: rows.map((r) => ({ algorithm: r.algorithm, parameters: r.parameters, section: r.section })),
+    uses: uses.length, usesUnapproved: uses.filter((u) => u.row === null).length, usesByCall: [...new Set(uses.map((u) => u.call))].sort(),
     receipt: receipt === null ? null : { address: receipt.address, sha384: receipt.sha384, sha512: receipt.sha512, theorems: receipt.theorems },
   }
   mkdirSync(join(root, '.vitepress/receipts'), { recursive: true })
@@ -228,5 +326,56 @@ export function runCnsaSpecExit(): void {
   assert.deepEqual(unpublished.failing, [{ subject: 'SLH-DSA-256', rule: 'unpublished' }], 'an algorithm NSA does not state is not CNSA 2.0, whatever the kernel holds')
   const everyOneStated = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
   assert.equal(everyOneStated.holds, true, 'the publication stating every approved algorithm is the green path')
-  console.log('cnsa spec: 22 cases hold')
+
+  // NSA's table, read as a table: the rows carry their heading, and the heading is what separates a general-purpose
+  // algorithm from one allowed in a named application only.
+  const TABLE = [
+    'General Purpose Algorithms', '',
+    'Advanced Encryption Standard (AES) | Symmetric block cipher for information protection | FIPS PUB 197 | Use 256-bit keys for all classification levels.',
+    'ML-DSA (previously CRYSTALS-Dilithium) | Asymmetric algorithm for digital signatures in any use case | FIPS PUB 204 | ML-DSA-87 for all classification levels.',
+    'Secure Hash Algorithm (SHA) | Algorithm for computing a condensed representation of information | FIPS PUB 180-4 | Use SHA-384 or SHA-512 for all classification levels.',
+    '', 'Algorithms Allowed in Specific Applications', '',
+    'Xtended Merkle Signature Scheme (XMSS) | Asymmetric algorithm for digitally signing firmware and software | NIST SP 800-208 | All parameters approved for all classification levels.',
+    'Secure Hash Algorithm 3 (SHA3) | Algorithm for computing a condensed representation of information as part of hardware integrity | FIPS PUB 202 | SHA3-384 or SHA3-512 allowed for internal hardware functionality only.',
+  ].join('\n')
+  const rows = rowsOf(TABLE)
+  assert.equal(rows.length, 5, 'five rows read, and no heading or sentence taken for one')
+  assert.deepEqual(rows.map((r) => r.section.startsWith('General')), [true, true, true, false, false], 'each row keeps the heading above it')
+  assert.deepEqual(namesOf(rows[0]!), ['AES'], 'a row names its algorithm in capitals, and Advanced Encryption Standard is not a name')
+  assert.deepEqual(namesOf(rows[1]!), ['ML-DSA', 'CRYSTALS-Dilithium'], 'the superseded name is a name of the same row')
+
+  const judged = (call: string) => { const j = judgeCall(call, rows); return j.row === null ? null : `${j.family}:${j.parameter}:${j.row.section.slice(0, 7)}` }
+  assert.equal(judged('aes-256-gcm'), 'AES:256:General', 'AES at 256 stands on "Use 256-bit keys"')
+  assert.equal(judged('sha384'), 'SHA:384:General', 'SHA at 384 stands on the SHA row')
+  assert.equal(judged('sha512'), 'SHA:512:General', 'and SHA at 512 beside it')
+  assert.equal(judged('sha256'), null, 'SHA at 256 stands on no row: the SHA row admits 384 and 512 alone')
+  assert.equal(judged('ml-dsa-87'), 'ML-DSA:87:General', 'ML-DSA at 87 is the stated parameter')
+  assert.equal(judged('ml-dsa-65'), null, 'ML-DSA at 65 is not: a parameter the row does not state is not approved')
+  assert.equal(judged('sha3-512'), 'SHA3:512:Algorit', 'SHA3 is matched before SHA, and its row is the restricted one')
+  assert.equal(judged('ed25519'), null, 'ed25519 is named by no row — Xtended holds "ed", and a substring is not a name')
+  assert.equal(judged('rsa'), null, 'RSA is named by no row at all')
+  assert.equal(judged('xmss'), 'XMSS:null:Algorit', 'a row approving all parameters admits a call with none')
+
+  // the fixture's names are built, never written: a path literal naming no file is a dead string, and this gate's
+  // own spec is read by the gate that counts them
+  const fixture = (name: string): string => `src/${name}.ts`
+  const files = new Map([
+    [fixture('a'), "const h = createHash('sha256')\nconst k = createHash('sha384')"],
+    [fixture('b'), "generateKeyPair('Alice')\nconst p = generateKeyPairSync('ml-dsa-87')\nsubtle.digest('SHA-256', x)"],
+  ])
+  const uses = usesOf(files, rows)
+  assert.deepEqual(uses.map((u) => `${u.call}@${u.file}:${u.line}`),
+    [`sha256@${fixture('a')}:1`, `sha384@${fixture('a')}:2`, `ml-dsa-87@${fixture('b')}:2`, `SHA-256@${fixture('b')}:3`],
+    'every primitive call is found with its line, and generateKeyPair(\'Alice\') is a person in an example, not a key type')
+  assert.deepEqual(uses.filter((u) => u.row === null).map((u) => u.call), ['sha256', 'SHA-256'], 'only the calls no row names are unapproved')
+
+  const used = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses })
+  assert.equal(used.holds, false, 'a suite nobody uses is a claim: the tree calling SHA-256 is red')
+  assert.deepEqual(used.failing.filter((f) => f.rule === 'uses-unapproved').map((f) => f.subject),
+    [`sha256 at ${fixture('a')}:1`, `SHA-256 at ${fixture('b')}:3`], 'each unapproved call is named with its file and line')
+  assert.equal(used.next?.tool, undefined, 'a call of ours names no call at qpu: it is ours to change')
+  const restricted = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), "createHash('sha3-512')"]]), rows) })
+  assert.deepEqual(restricted.failing, [{ subject: `sha3-512 at ${fixture('c')}:1`, rule: 'uses-restricted' }], 'a row allowing an algorithm in one application only is not a general approval')
+
+  console.log('cnsa spec: 40 cases hold')
 }

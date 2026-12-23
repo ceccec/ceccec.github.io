@@ -112,7 +112,7 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
     console.log(`  ✓ ${param.paramSet.padEnd(20)} ${std} cat.${param.nistCategory} sig=${sig.length}B verify=${ok} forgeriesRefused=3/3`)
   }
 
-  // Hybrid ML-KEM-1024 + HKDF-SHA512 + AES-256-GCM AEAD + ML-DSA-65 dual check
+  // ML-KEM-1024 + HKDF-SHA512 + AES-256-GCM AEAD + dual ML-DSA-87 check, every member of NSA's own table
   const kem1024 = generateKeyPairSync('ml-kem-1024')
   const wrongKem = generateKeyPairSync('ml-kem-1024')
   const iv = randomBytes(12)
@@ -154,14 +154,16 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
     failures.push('ML-KEM-1024 AEAD failed to reject a tampered/wrong-key input')
   }
 
-  // Hybrid Ed25519 + ML-DSA-65 and CNSA 2.0 Category-5 Ed25519 + ML-DSA-87 dual signatures
-  const edKp = generateKeyPairSync('ed25519')
-  const dsaKp = generateKeyPairSync('ml-dsa-65')
+  // Dual ML-DSA-87 signatures, CNSA 2.0 Category 5 on both halves. The pair was Ed25519 + ML-DSA-65 and is not:
+  // NSA's table names ML-DSA-87 for all classification levels, and names no elliptic curve at all, so a hybrid that
+  // leans on Ed25519 leans on a deprecated algorithm. Two independent CNSA keys prove the same dual property.
+  const edKp = generateKeyPairSync('ml-dsa-87')
+  const dsaKp = generateKeyPairSync('ml-dsa-87')
   const edSig = cryptoSign(null, msg, edKp.privateKey)
   const dsaSig = cryptoSign(null, msg, dsaKp.privateKey)
   const hybridOk = cryptoVerify(null, msg, edKp.publicKey, edSig) && cryptoVerify(null, msg, dsaKp.publicKey, dsaSig)
   const hybridRefusesTamper = !(cryptoVerify(null, alteredMsg, edKp.publicKey, edSig) && cryptoVerify(null, alteredMsg, dsaKp.publicKey, dsaSig))
-  if (!hybridOk || !hybridRefusesTamper) failures.push('Hybrid Ed25519 + ML-DSA-65 verification failed')
+  if (!hybridOk || !hybridRefusesTamper) failures.push('Dual ML-DSA-87 verification failed')
 
   const dsa87Kp = generateKeyPairSync('ml-dsa-87')
   const wrongDsa87Kp = generateKeyPairSync('ml-dsa-87')
@@ -171,7 +173,7 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
   const hybrid87Refuses = !cryptoVerify(null, alteredMsg, dsa87Kp.publicKey, dsa87Sig)
     && !cryptoVerify(null, msg, dsa87Kp.publicKey, badDsa87Sig)
     && !cryptoVerify(null, msg, wrongDsa87Kp.publicKey, dsa87Sig)
-  if (!hybrid87Ok || !hybrid87Refuses) failures.push('Hybrid Ed25519 + ML-DSA-87 verification or tamper refusal failed')
+  if (!hybrid87Ok || !hybrid87Refuses) failures.push('Dual ML-DSA-87 verification or tamper refusal failed')
 
   // FIPS 180-4 SHA-384 KATs (CNSA 2.0 minimum hash)
   const sha384Vectors: [string, string][] = [
@@ -216,7 +218,7 @@ export function assertPqcCompliance(root: string = process.cwd()): PqcCompliance
   }
 
   const receipt = toUuid(`pqc:${allParams.length}:${leanMatched}:${failures.length}`)
-  console.log(`  ✓ Hybrid AEAD + Sig  ML-KEM-1024/HKDF-SHA512/AES-256-GCM + Ed25519/ML-DSA-65+87 + SHA-384 + wrangler · lean ${leanMatched}/9 · receipt ${receipt}`)
+  console.log(`  ✓ CNSA AEAD + Sig    ML-KEM-1024/HKDF-SHA512/AES-256-GCM + ML-DSA-87 dual + SHA-384 + wrangler · lean ${leanMatched}/9 · receipt ${receipt}`)
 
   console.log(decided('pqc.fips-compliance-failures', failures.length, {
     law: 'every FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA parameter set in PQC_STANDARD_FAMILIES matches Lean pqc.lean and its published sizes, round-trips cleanly, and refuses all tampered/forged inputs',

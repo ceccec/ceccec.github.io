@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18954000,
+   18954600,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   154098,
+   154103,
    123,
-   18954000
+   18954600
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -3029,7 +3029,7 @@
  "The axioms are the cracks — replace with theorems and all fits and moves": {
   "form": "bars",
   "values": [
-   177,
+   178,
    45,
    50,
    2
@@ -3040,7 +3040,7 @@
  "The gates are refutable theorems that fail closed with a witness": {
   "form": "bars",
   "values": [
-   177,
+   178,
    0,
    45
   ],

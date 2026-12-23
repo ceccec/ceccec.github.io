@@ -16,24 +16,16 @@ Table: Commercial National Security Algorithm Suite 2.0
 
 General Purpose Algorithms
 
-Advanced Encryption Standard (AES) | Symmetric block cipher for information protection | FIPS PUB 197 |
-  Use 256-bit keys for all classification levels.
-ML-KEM (previously CRYSTALS-Kyber) | Asymmetric algorithm for key establishment | FIPS PUB 203 |
-  ML-KEM-1024 for all classification levels.
-ML-DSA (previously CRYSTALS-Dilithium) | Asymmetric algorithm for digital signatures in any use case, including
-  signing firmware and software | FIPS PUB 204 | ML-DSA-87 for all classification levels.
-Secure Hash Algorithm (SHA) | Algorithm for computing a condensed representation of information | FIPS PUB 180-4 |
-  Use SHA-384 or SHA-512 for all classification levels.
+Advanced Encryption Standard (AES) | Symmetric block cipher for information protection | FIPS PUB 197 | Use 256-bit keys for all classification levels.
+ML-KEM (previously CRYSTALS-Kyber) | Asymmetric algorithm for key establishment | FIPS PUB 203 | ML-KEM-1024 for all classification levels.
+ML-DSA (previously CRYSTALS-Dilithium) | Asymmetric algorithm for digital signatures in any use case, including signing firmware and software | FIPS PUB 204 | ML-DSA-87 for all classification levels.
+Secure Hash Algorithm (SHA) | Algorithm for computing a condensed representation of information | FIPS PUB 180-4 | Use SHA-384 or SHA-512 for all classification levels.
 
 Algorithms Allowed in Specific Applications
 
-Leighton-Micali Signature (LMS) | Asymmetric algorithm for digitally signing firmware and software |
-  NIST SP 800-208 | All parameters approved for all classification levels. LMS SHA-256/192 is recommended.
-Xtended Merkle Signature Scheme (XMSS) | Asymmetric algorithm for digitally signing firmware and software |
-  NIST SP 800-208 | All parameters approved for all classification levels.
-Secure Hash Algorithm 3 (SHA3) | Algorithm for computing a condensed representation of information as part of
-  hardware integrity | FIPS PUB 202 | SHA3-384 or SHA3-512 allowed for internal hardware functionality only
-  (e.g., boot-up integrity checks)
+Leighton-Micali Signature (LMS) | Asymmetric algorithm for digitally signing firmware and software | NIST SP 800-208 | All parameters approved for all classification levels. LMS SHA-256/192 is recommended.
+Xtended Merkle Signature Scheme (XMSS) | Asymmetric algorithm for digitally signing firmware and software | NIST SP 800-208 | All parameters approved for all classification levels.
+Secure Hash Algorithm 3 (SHA3) | Algorithm for computing a condensed representation of information as part of hardware integrity | FIPS PUB 202 | SHA3-384 or SHA3-512 allowed for internal hardware functionality only (e.g., boot-up integrity checks)
 
 Also read, in the same suite's announcement — NSA | Cybersecurity Advisory, "Announcing the Commercial National
 Security Algorithm Suite 2.0", PP-22-1338 | SEP 2022 Ver. 1.0, page 3
