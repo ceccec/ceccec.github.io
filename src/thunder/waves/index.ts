@@ -13,6 +13,7 @@ import * as __ns_waves_qsci from '../../quantum/science/index.ts'
 import * as __ns_waves_research from '../../research/index.ts'
 export { CANDIDATE_THEOREMS } from '../../4/6/index.ts'
 import { CANDIDATE_THEOREMS, THEOREM_ATOM_SEED } from '../../4/6/index.ts'
+import { LEAN_SEALED_REGISTRY } from '../../pair/formal/proofs/index.ts'
 import type { MindMatrix, WaveCoordination, WavePolarity, ChessPiece, QuantumChessGame, QuantumChessSquare, CoordinatedWave } from '../../types/index.ts'
 import { analogComputationDecoded, buildMatrix, proofReport } from '../../heaven/compute/index.ts'
 import { VORTEX_REVERSE, VORTEX_SEQUENCE, abs, antichainLevels, atan2, ceil, cos, createAnimationEngine, floor, foldPair, gcd, grover, hypot, isUuid, log2, max, memoByRoot, merge, merkleFold, min, multiplicativeOrder, prng, round, roundTo, sample, sealFacets, seedFromText, sin, sqrt, toUuid } from '../../0/index.ts'
@@ -2212,7 +2213,8 @@ const CONTENT_ANIMATION_FAMILIES: readonly (readonly [readonly string[], ProofAn
 // and graph parts shown in turn. A theorem with no witness still falls back to its family template, and
 // verify:movie ratchets that count down.
 export type ProofWitness = {
-  readonly form: 'bars' | 'walk' | 'grid' | 'graph'
+  readonly form: 'bars' | 'walk' | 'grid' | 'graph' | 'lean'
+  readonly lean?: { readonly file: string; readonly theorems: readonly string[]; readonly scope: 'exact' | 'instances' } // lean: the kernel theorems that decide the row, in the order the registry links them
   readonly caption: string // what the picture shows, in one sentence
   readonly holds: boolean // the theorem's claim, recomputed on this very data
   readonly values?: readonly number[] // bars: signed heights · walk: the residues visited
@@ -2455,7 +2457,18 @@ const THEOREM_WITNESSES: Readonly<Record<string, () => ProofWitness>> = {
     return { form: 'graph', frames: edges.map((e) => [e]), together: true, holds: adj.every((vs) => new Set(vs).size === 3) && wGirth(n, adj) === 6 && n === 2 * (1 + 2 + 4), caption: 'the Heawood graph: 14 vertices, each of degree 3, no cycle shorter than 6 — the fewest vertices the Moore bound allows' }
   },
 }
-const witnessOf = (title: string): ProofWitness | undefined => THEOREM_WITNESSES[title]?.()
+// LEAN NAMES, NOT INTEGERS (owner, 2026-12-22: "lean is referenced so integers are replaced by theorem references
+// and each theorem name is the axiom it represents"). A row the kernel decides is drawn from the names of the Lean
+// theorems that decide it (LEAN_SEALED_REGISTRY), ahead of any integer witness; verify:lean-registry checks that its
+// file declares every name and carries no sorry. The caption is composed of the link's own fields only.
+const LEAN_LINK = new Map(LEAN_SEALED_REGISTRY.map((link) => [link.theorem, link] as const))
+const leanWitnessOf = (title: string): ProofWitness | undefined => {
+  const link = LEAN_LINK.get(title)
+  return link
+    ? { form: 'lean', lean: { file: link.leanFile, theorems: link.theorems, scope: link.scope }, holds: link.theorems.length > 0, caption: `${link.theorems.join(' · ')} — ${link.leanFile} (${link.scope})` }
+    : undefined
+}
+const witnessOf = (title: string): ProofWitness | undefined => leanWitnessOf(title) ?? THEOREM_WITNESSES[title]?.()
 export const THEOREM_WITNESS_NAMES: readonly string[] = Object.keys(THEOREM_WITNESSES)
 
 const contentSpecOf = (theorem: string): Omit<ProofAnimationSpec, 'theorem' | 'hueDigit' | 'seed' | 'coords'> => {

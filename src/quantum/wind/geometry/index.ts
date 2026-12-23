@@ -1013,6 +1013,18 @@ function drawProofWitness(ctx: CanvasRenderingContext2D, s: number, c: number, w
       fill(k < shown ? ANIMATION_DESIGN.drawProofWitness.fillArg0Part3 : ANIMATION_DESIGN.drawProofWitness.fillArg0Part4, (k * MOVIE_ANGLES.turn) / classes)
       ctx.fillRect(x0 + j * size + 1, y0 + i * size + 1, size - 2, size - 2)
     }))
+  } else if (w.form === 'lean') {
+    // the kernel theorems that decide the row, one node each on the walk's ring, chained in registry order and
+    // revealed as the phase turns — each name the axiom it represents, no integer drawn
+    const names = w.lean?.theorems ?? []
+    const n = max(1, names.length)
+    const pts = proofRing(n, c * ANIMATION_DESIGN.drawProofWitness.proofRingArg1Part, c, c, -TAU / ANIMATION_DESIGN.drawProofWitness.proofRingArg4Part)
+    const shown = max(1, floor(f * (n + 1)))
+    names.forEach((_, i) => { fill(i < shown ? 1 : ANIMATION_DESIGN.drawProofWitness.fillArg0, (i * MOVIE_ANGLES.turn) / n); ctx.beginPath(); ctx.arc(...pts[i]!, s / ANIMATION_DESIGN.drawProofWitness.arcArg1Part, 0, TAU); ctx.fill() })
+    stroke(ANIMATION_DESIGN.drawProofWitness.strokeArg02)
+    ctx.beginPath()
+    pts.slice(0, min(shown, n)).forEach((p, i) => { if (i) ctx.lineTo(...p); else ctx.moveTo(...p) })
+    ctx.stroke()
   } else {
     const frames = w.frames ?? []
     if (!frames.length) return

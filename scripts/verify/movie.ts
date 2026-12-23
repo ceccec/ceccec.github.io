@@ -321,7 +321,7 @@ export function assertMovieMeasuresWhatItShows(): void {
     const derivedFile = join(ROOT, '.vitepress/data/proof-witnesses.json')
     const derived = new Set(Object.keys(JSON.parse(readFileSync(derivedFile, 'utf8')) as Record<string, unknown>))
     const templated = anim.drawnFromATemplate.filter((t) => !derived.has(t))
-    console.log(`  theorem animations: ${anim.witnessed} hand-written + ${derived.size} derived from their proof's numbers, ${templated.length} from a template`)
+    console.log(`  theorem animations: ${anim.witnessed} drawn from their own witness + ${derived.size} derived from their proof's numbers, ${templated.length} from a template`)
     // 538 -> 539 ON 2026-09-21, AND THE EXTRA ONE IS AN IMPROVEMENT. The witness writer gained a third,
     // build-free derivation, and it found that "robotics decoded is a feedback control loop — fused: the
     // build reports stats in realtime" had a witness that was a reading of the LAST BUILD rather than of
@@ -336,6 +336,13 @@ export function assertMovieMeasuresWhatItShows(): void {
     // realtime build statistics cannot hold a frozen numeric witness, and pretending otherwise is what
     // the old 538 was recording.
     console.log(ratchet('movie.theorems-drawn-from-a-template', templated.length, { law: 'a theorem whose animation is drawn from a title keyword is not drawn from its proof, so the picture asserts what the proof was never asked', evidence: () => templated.map((t) => `no witness: ${t}`) }))
+    // LEAN NAMES, NOT INTEGERS (owner, 2026-12-22: "integers are replaced by theorem references and each theorem
+    // name is the axiom it represents"). A theorem is drawn from Lean only when its witness is the names of the
+    // kernel theorems that decide it; an integer witness, hand-written or derived, is not a reference, so it counts
+    // here with the templates. The count may only fall: each fall is a Lean theorem written and linked.
+    const withoutLean = anim.specs.filter((spec) => spec.witness?.form !== 'lean').map((spec) => spec.theorem)
+    console.log(`  theorem animations drawn from Lean names: ${anim.specs.length - withoutLean.length} of ${anim.specs.length}`)
+    console.log(ratchet('movie.theorems-without-a-lean-name', withoutLean.length, { law: 'a theorem whose animation is not drawn from the Lean theorems that decide it carries no attestation, only integers or a template', evidence: () => withoutLean.map((t) => `no Lean name: ${t}`) }))
     for (const s of joins) console.log(`  ${s.file}:${s.line}  ${s.text}`)
   })
 }
