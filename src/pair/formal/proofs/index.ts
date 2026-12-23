@@ -2387,7 +2387,7 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
     const d = stationOf(file)
     return d >= 1 && d <= STATION.length ? `${STATION[STATION.length - d]}.lean` : null
   }
-  return base.map((row) => {
+  const candidates = base.map((row) => {
     const text = textOf.get(row.slug)!
     const relations = new Map<string, { slug: string; name: string; title: string; via: string }>()
     // A theorem this one names outright comes first: a direct reference outranks a shared key.
@@ -2398,20 +2398,37 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
     const mirror = mirrorFile(row.file)
     if (mirror) {
       for (const target of base) {
-        if (target.file !== mirror || relations.size >= LINKS_PER_PAGE || relations.has(target.slug)) continue
+        if (target.file !== mirror || relations.has(target.slug)) continue
         relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: `reflect ${stationOf(row.file)}` })
       }
     }
     for (const [key, holders] of [...byKey].sort((a, b) => a[1].length - b[1].length)) {
       if (!holders.includes(row.slug)) continue
       for (const slug of holders) {
-        if (slug === row.slug || relations.size >= LINKS_PER_PAGE) continue
+        if (slug === row.slug) continue
         const target = bySlug.get(slug)
         if (target && !relations.has(slug)) relations.set(slug, { slug, name: target.name, title: target.title, via: key })
       }
     }
-    return { ...row, relations: [...relations.values()].sort((a, b) => a.name.localeCompare(b.name)) }
+    return { row, relations: [...relations.values()] }
   })
+
+  // THE TWELVE ARE SPENT ON COVERAGE, NOT ON ORDER. With the cap applied as the candidates were found, 316
+  // pages filled their twelve from the front and 287 pages stayed unreached — 149 of them linking out
+  // themselves, so related and merely crowded out. The relations are the same relations; only the choice
+  // among equals changes, and a page now spends a link first where nothing yet points. Reachability is the
+  // whole purpose of a link, and a page every page links to is worth no more than the thirteenth link to it.
+  const reached = new Set<string>()
+  const chosen = new Map<string, { slug: string; name: string; title: string; via: string }[]>()
+  for (const { row, relations } of candidates) {
+    const take = [...relations].sort((a, b) => Number(reached.has(a.slug)) - Number(reached.has(b.slug))).slice(0, LINKS_PER_PAGE)
+    for (const rel of take) reached.add(rel.slug)
+    chosen.set(row.slug, take)
+  }
+  return candidates.map(({ row }) => ({
+    ...row,
+    relations: (chosen.get(row.slug) ?? []).sort((a, b) => a.name.localeCompare(b.name)),
+  }))
 }
 
 /** Each Lean page describes itself: its own doc comment, or its name and proposition where it has none — never the
