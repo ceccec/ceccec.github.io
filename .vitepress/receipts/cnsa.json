@@ -2,15 +2,100 @@
   "gate": "verify:cnsa",
   "standard": "CNSA 2.0",
   "processedBy": "https://qpu.uuidna.com/api/mcp",
+  "publication": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+  "publicationRead": true,
+  "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
-  "suites": 0,
+  "approved": 8,
+  "served": 6,
   "failing": [
     {
-      "suite": null,
-      "rule": "no-suite"
+      "subject": "SLH-DSA-256",
+      "rule": "owed"
+    },
+    {
+      "subject": "XMSS",
+      "rule": "owed"
+    },
+    {
+      "subject": "XMSS",
+      "rule": "no-door"
+    },
+    {
+      "subject": "SLH-DSA-256",
+      "rule": "unpublished"
+    },
+    {
+      "subject": "HSS/LMS",
+      "rule": "unpublished"
     }
   ],
-  "next": null,
-  "rows": [],
-  "unanswered": []
+  "next": {
+    "tool": "seal",
+    "arguments": {
+      "slh": true,
+      "text": "SLH-DSA-256"
+    }
+  },
+  "suite": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "HSS/LMS",
+    "SHA-384",
+    "SHA-512",
+    "AES-256-GCM"
+  ],
+  "approvedList": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "SLH-DSA-256",
+    "HSS/LMS",
+    "XMSS",
+    "AES-256",
+    "SHA-384",
+    "SHA-512"
+  ],
+  "doors": [
+    {
+      "member": "ML-KEM-1024",
+      "argument": "pqc"
+    },
+    {
+      "member": "ML-DSA-87",
+      "argument": "cnsa"
+    },
+    {
+      "member": "SLH-DSA-256",
+      "argument": "slh"
+    },
+    {
+      "member": "HSS/LMS",
+      "argument": "cnsa"
+    },
+    {
+      "member": "XMSS",
+      "argument": null
+    },
+    {
+      "member": "AES-256",
+      "argument": "cnsa"
+    },
+    {
+      "member": "SHA-384",
+      "argument": "kernel"
+    },
+    {
+      "member": "SHA-512",
+      "argument": "fips180"
+    }
+  ],
+  "unanswered": null,
+  "receipt": {
+    "address": "66ed0961-88c5-6435-b092-3cdeb1ec7551",
+    "sha384": "697b22eae9a16eabae8c8cd44cb9646282b65144834bdb942b50c2b0bd4e8c94efa9f20b07efc735bddb0901c30a3a35",
+    "sha512": "4b6651c8313964f1f1fa96f9b3eb8713310ce4463d67bc7b7384cfa27c68aeccfdecb638d89bc91902bb25f1cf8d82a8d0ccf2bb9db87bcbc49f15e289f750b9",
+    "theorems": [
+      "textbook_sha256_fips_180_4"
+    ]
+  }
 }

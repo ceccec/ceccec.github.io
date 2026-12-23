@@ -1,0 +1,47 @@
+NSA | Cybersecurity Information Sheet
+The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ
+U/OO/194427-22 | PP-24-4014 | December 2024 Ver. 2.1
+https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf
+
+READ FROM THE PUBLICATION ITSELF, PAGE 3, AND TRANSCRIBED HERE AS ITS TABLE STANDS. The PDF carries no text layer a
+tool here can extract, so the table below was read on the page in a browser on 2026-12-23 and written out row by row.
+Replace this file with the publication's own extracted text whenever a reader can produce it: scripts/verify/cnsa.ts
+reads whatever stands here and judges the suite against it, so this file is the standard, not an illustration of it.
+
+Q: What is the Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)?
+A: CNSA 2.0 is the suite of QR algorithms approved for NSS use. The following table lists the algorithms and their
+functions, specifications, and parameters.
+
+Table: Commercial National Security Algorithm Suite 2.0
+
+General Purpose Algorithms
+
+Advanced Encryption Standard (AES) | Symmetric block cipher for information protection | FIPS PUB 197 |
+  Use 256-bit keys for all classification levels.
+ML-KEM (previously CRYSTALS-Kyber) | Asymmetric algorithm for key establishment | FIPS PUB 203 |
+  ML-KEM-1024 for all classification levels.
+ML-DSA (previously CRYSTALS-Dilithium) | Asymmetric algorithm for digital signatures in any use case, including
+  signing firmware and software | FIPS PUB 204 | ML-DSA-87 for all classification levels.
+Secure Hash Algorithm (SHA) | Algorithm for computing a condensed representation of information | FIPS PUB 180-4 |
+  Use SHA-384 or SHA-512 for all classification levels.
+
+Algorithms Allowed in Specific Applications
+
+Leighton-Micali Signature (LMS) | Asymmetric algorithm for digitally signing firmware and software |
+  NIST SP 800-208 | All parameters approved for all classification levels. LMS SHA-256/192 is recommended.
+Xtended Merkle Signature Scheme (XMSS) | Asymmetric algorithm for digitally signing firmware and software |
+  NIST SP 800-208 | All parameters approved for all classification levels.
+Secure Hash Algorithm 3 (SHA3) | Algorithm for computing a condensed representation of information as part of
+  hardware integrity | FIPS PUB 202 | SHA3-384 or SHA3-512 allowed for internal hardware functionality only
+  (e.g., boot-up integrity checks)
+
+Also read, in the same suite's announcement — NSA | Cybersecurity Advisory, "Announcing the Commercial National
+Security Algorithm Suite 2.0", PP-22-1338 | SEP 2022 Ver. 1.0, page 3
+(https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF): Table I names LMS and XMSS
+for software and firmware updates (NIST SP 800-208), Table II names AES (FIPS PUB 197, 256-bit keys) and SHA
+(FIPS PUB 180-4, SHA-384 or SHA-512), and Table III names CRYSTALS-Kyber and CRYSTALS-Dilithium at Level V
+parameters, the names ML-KEM and ML-DSA carry today.
+
+Nothing of this file is commentary: it carries what the two publications state and no name they do not, because
+scripts/verify/cnsa.ts reads an algorithm as published when this text states it. An algorithm absent here is absent
+from the suite as NSA publishes it, and the gate names it.
