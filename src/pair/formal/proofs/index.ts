@@ -2276,6 +2276,20 @@ export function leanFeedMarkdown(heading: string = 'Machine-checked theorems'): 
  *  free variation, and an outbound link composed here would be exactly that variation. The tree cited four
  *  authoritative hosts in all before this; of 647 Lean pages and 764 statements not one named a CODATA
  *  quantity, so there was nothing to hang a per-theorem link on and nothing is pretended. */
+/** Lean's own statement for a claim stated in prose, or null when no sealed theorem decides that title.
+ *  LEAN_SEALED_REGISTRY already maps a claim's prose title to the theorems that decide it, and each of those
+ *  carries the proposition the kernel checked. That proposition IS the claim's algebraic form, machine-checked
+ *  and already in symbols, so nothing here composes one: a title the registry does not name gets null, and a
+ *  row with no source stays prose. Read live rather than copied beside the claim, so it cannot drift from the
+ *  theorem it came from. */
+export function algebraFromRegistry(root: string, title: string): { readonly names: readonly string[]; readonly propositions: readonly string[] } | null {
+  const names = LEAN_SEALED_REGISTRY.find((r) => r.theorem === title)?.theorems ?? []
+  if (!names.length) return null
+  const byName = new Map(leanPageRows(root).map((r) => [r.name, r.proposition]))
+  const propositions = names.map((n) => byName.get(n)).filter((p): p is string => typeof p === 'string' && p.trim() !== '')
+  return propositions.length ? { names, propositions } : null
+}
+
 export type ServedStandard = { readonly id: string; readonly name: string; readonly url: string; readonly open: boolean; readonly measured: string }
 
 /** The door that served the standards, read from the seal — the word a page heads that section with. No door

@@ -56,6 +56,7 @@ const COMMIT_GATES = [
   'verify:seo',
   'verify:standards',
   'verify:prose',
+  'verify:algebra',
 ]
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 

@@ -2,6 +2,7 @@
 // Rosetta census dissolve: papers + rest sub-barrels merged here (one routes/corpus home).
 import { computedLimits, foldVerdict} from '../../../3/7/index.ts'
 import { CANONICAL_HOST, DIMENSION_GATES, ROSETTA_AREAS, ROSETTA_SEVEN, ROSETTA_SIX, SQRT2, TAU, algebraicStatementOf, assertedOutsideQuotation, extractDefinitionalIdentity, authoredRelationContainsExtraction, authoredStatementCarriesRelation, extractAlgebraicStatement, earned, entangledArmField, latticeArm, titleCarriesAlgebra } from '../../../3/7/index.ts'
+import { algebraFromRegistry } from '../../../pair/formal/proofs/index.ts'
 import type { MindMatrix, StaticPage } from '../../../types/index.ts'
 // call-time namespace edge (cycle-safe): learning imports corpus; search corpus reads back at call time
 import * as __ns_up_up_thunder_waves from '../../../thunder/waves/index.ts'
@@ -1047,7 +1048,11 @@ export type FormulaRow = {
   readonly formula: string
   readonly theorem: string
   readonly home: string
-  readonly source: 'curated' | 'extracted'
+  readonly source: 'curated' | 'extracted' | 'lean'
+  /** The sealed Lean theorem that states this claim, where the registry names one: its theorem names and the
+   *  proposition the kernel checked. Present whether or not it supplied the formula, so a reader can always
+   *  see what was machine-checked beside what is written. */
+  readonly stated?: { readonly names: readonly string[]; readonly proposition: string }
   readonly relations: readonly string[]
   readonly theoremSlug: string
   readonly tags: readonly string[]
@@ -1083,6 +1088,12 @@ const FORMULA_RELATIONS: readonly { readonly tag: string; readonly test: RegExp 
  * generated sentence. That is what makes the collection citable: every formula shown can be found in
  * the theorem it came from.
  */
+/** The tree's root as a route build sees it; '.' where no process is listening, which makes the Lean lookup
+ *  return null rather than throw, and the prose reading stands as before. */
+function formulaRoot(): string {
+  return typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'
+}
+
 export function formulaRows(matrix: MindMatrix = buildMatrix()): readonly FormulaRow[] {
   return memoByRoot('formulaRows', matrix, () => {
     const atoms = THEOREM_ATOM_SEED as readonly { theorem: string; states?: string; home?: string; algebraicStatement?: string }[]
@@ -1090,7 +1101,20 @@ export function formulaRows(matrix: MindMatrix = buildMatrix()): readonly Formul
     const rows: FormulaRow[] = []
     for (const atom of atoms) {
       const curated = typeof atom.algebraicStatement === 'string' && atom.algebraicStatement.length > 0
-      const equation = curated ? String(atom.algebraicStatement) : (extractAlgebraicStatement(atom.states ?? '') ?? '')
+      // A CLAIM WITH NO ALGEBRA OF ITS OWN IS ASKED OF LEAN BEFORE IT IS ASKED OF ITS OWN PROSE.
+      // The registry maps this claim's title to the theorems that decide it, and each carries the proposition
+      // the kernel checked — symbols, already machine-checked. Extracting symbols from the prose is a reading
+      // of a sentence; Lean's proposition is the statement itself, so it is preferred where one exists. It is
+      // read live and never copied beside the claim, so it cannot drift from the theorem it came from.
+      const stated = curated ? null : algebraFromRegistry(formulaRoot(), atom.theorem)
+      // MEASURED BEFORE CHOOSING, over the 36 rows a sealed theorem states: 29 already carried a readable
+      // equation read out of their own prose and 7 carried none. Neither form covers the other — the prose
+      // gives the general identity (s² = (ct)² − |x|²) and Lean the exact case the kernel decided
+      // (0 < interval (boost …)) — so the fuller statement is not silently replaced by the narrower one.
+      // Lean rides along NAMED on every row it states, which is what the author's rule asks (the source is
+      // never hidden), and it supplies the formula only where the prose yields none.
+      const read = curated ? '' : (extractAlgebraicStatement(atom.states ?? '') ?? '')
+      const equation = curated ? String(atom.algebraicStatement) : (read || stated?.propositions[0] || '')
       // A row with no EQUATION may still carry a DEFINITION — its own text binding the theorem's name to a
       // computed meaning. That binding is an identity in the language domain, so it enters the collection
       // under its own relation and never under equality: the `=` there defines, it does not equate.
@@ -1102,13 +1126,14 @@ export function formulaRows(matrix: MindMatrix = buildMatrix()): readonly Formul
       const n = (seen.get(base) ?? 0) + 1
       seen.set(base, n)
       const relations = defined ? [DEFINITION_TAG] : FORMULA_RELATIONS.filter((r) => r.test.test(formula)).map((r) => r.tag)
-      const source = curated ? 'curated' as const : 'extracted' as const
+      const source = curated ? 'curated' as const : read ? 'extracted' as const : stated ? 'lean' as const : 'extracted' as const
       rows.push({
         slug: n > 1 ? `${base}-${n}` : base,
         formula,
         theorem: atom.theorem,
         home,
         source,
+        stated: stated ? { names: stated.names, proposition: stated.propositions[0]! } : undefined,
         relations,
         theoremSlug: theoremSlug(atom.theorem),
         tags: [home, source, ...relations],
@@ -1124,7 +1149,7 @@ export function formulaTagIndex(matrix: MindMatrix = buildMatrix()): FormulaTagG
   const rows = formulaRows(matrix)
   const relationTags = new Set(FORMULA_RELATIONS.map((r) => r.tag))
   const axisOf = (tag: string): FormulaTagGroup['axis'] =>
-    tag === 'curated' || tag === 'extracted' ? 'source' : relationTags.has(tag) || tag === DEFINITION_TAG ? 'relation' : 'wing'
+    tag === 'curated' || tag === 'extracted' || tag === 'lean' ? 'source' : relationTags.has(tag) || tag === DEFINITION_TAG ? 'relation' : 'wing'
   const groups = new Map<string, FormulaTagGroup>()
   for (const row of rows) {
     for (const tag of row.tags) {

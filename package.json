@@ -1018,7 +1018,8 @@
     "verify:seo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/seo.ts assertSeoLinkGraph",
     "verify:standards": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts assertStandards",
     "standards:fetch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts runNistFetch",
-    "verify:prose": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/prose.ts assertProseFromSource"
+    "verify:prose": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/prose.ts assertProseFromSource",
+    "verify:algebra": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/algebra.ts assertAlgebraResolves"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

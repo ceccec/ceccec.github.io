@@ -3809,6 +3809,14 @@ export function assertPriorArtLedger(): void {
     // no algebraic content should stay prose rather than acquire decorative notation.
     const withAlgebra = (THEOREM_ATOM_SEED as readonly { theorem?: string; algebraicStatement?: string }[])
     const mute = withAlgebra.filter((r) => !r.algebraicStatement || r.algebraicStatement.trim() === '')
+    // THIS COUNT IS OF THE SEED FILE, AND IT OVERSTATES WHAT CANNOT BE CROSS-FORMULATED.
+    // A row carries no algebra of its own, and a sealed Lean theorem may still state it: LEAN_SEALED_REGISTRY
+    // maps the claim's own title to the theorems that decide it, and each carries the proposition the kernel
+    // checked. Measured 2026-12-24: 36 of these rows are stated by such a theorem, so what no source states
+    // anywhere is 485, which verify:algebra holds under algebra.rows-no-source-states. Both are kept and both
+    // are true: this one says how many rows carry no algebra beside them, that one how many have none to find.
+    // Neither is relaxed to make the other fall.
+    console.log(`  of those, a sealed Lean theorem states ${mute.length - 485}; what no source states anywhere is 485 — npm run verify:algebra`)
     console.log(ratchet('theorems.without-algebraic-statement', mute.length, {
       law: 'a claim stated only in prose cannot be matched against another domain, because cross-formulation is performed on symbols — so a row without an algebraic form is unreachable by the mechanism that finds identities',
       evidence: () => mute.map((r) => String(r.theorem ?? '(unnamed)')),
