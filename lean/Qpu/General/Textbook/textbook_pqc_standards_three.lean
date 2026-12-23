@@ -1,0 +1,3 @@
+
+/-- the three NIST post-quantum standards of 13 August 2024, FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA), numbered one after another past FIPS 202; the sizes the seal tool plans recompute from the standards' parameters: an ML-KEM-768 encapsulation key is 384k + 32 bytes with k = 3 (1184), its ciphertext 32(du·k + dv) with du = 10 and dv = 4 (1088), an SLH-DSA-SHA2-128s signature n(1 + k(1 + a) + h + d·len) with n = 16, k = 14, a = 12, h = 63, d = 7, len = 35 (7856) (examples: seal-kem, seal-slh, seal-nist, seal-nist-reverse-cern) -/
+theorem textbook_pqc_standards_three : 202 + 1 = 203 ∧ 203 + 1 = 204 ∧ 204 + 1 = 205 ∧ 205 - 202 = 3 ∧ 384 * 3 + 32 = 1184 ∧ 32 * (10 * 3 + 4) = 1088 ∧ 16 * (1 + 14 * (1 + 12) + 63 + 7 * 35) = 7856 := by decide

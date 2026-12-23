@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Hmac}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Hmac.lean}
+
+\paragraph{\texttt{Hmac.block\_sizes}}
+The block is 64 bytes up to SHA-256 and 128 bytes for SHA-384 and SHA-512.
+\[ \mathrm{Hmac.blockBytes}\ 28 = 64 \land \mathrm{Hmac.blockBytes}\ 32 = 64 \land \mathrm{Hmac.blockBytes}\ 48 = 128 \land \mathrm{Hmac.blockBytes}\ 64 = 128 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Hmac.lean\#L23}
+
+\paragraph{\texttt{Hmac.hmac\_fips\_198\_1}}
+The keyed hash over SHA-384 holds a 128-byte block beside its 48-byte digest.
+\[ \mathrm{Hmac.ipad} ^{}^{}^{\mathrm{Hmac.opad}} = 106 \land \mathrm{Hmac.keyedBytes}\ 48 = 176 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Hmac.lean\#L20}
+
+\paragraph{\texttt{Hmac.pads\_differ}}
+The two pads differ in exactly the bits their exclusive or states.
+\[ \mathrm{Hmac.ipad} ^{}^{}^{\mathrm{Hmac.opad}} = 106 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Hmac.lean\#L17}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Ecdsa}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ecdsa.lean}
+
+\paragraph{\texttt{Ecdsa.ecdsa\_fips\_186\_5}}
+Each signature is twice the bytes its curve order needs, P-521 rounding to sixty-six.
+\[ \mathrm{Ecdsa.signatureBytes}\ 256 = 64 \land \mathrm{Ecdsa.signatureBytes}\ 384 = 96 \land \mathrm{Ecdsa.signatureBytes}\ 521 = 132 \land \mathrm{Ecdsa.orderBytes}\ 521 = 66 \land 521 + 7 = 8 \cdot 66 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ecdsa.lean\#L15}
+
+\paragraph{\texttt{Ecdsa.signature\_is\_even}}
+Every admitted curve gives an even signature, the two integers it pairs.
+\[ (\mathrm{Ecdsa.curveBits.all}\ \lambda \ b \mapsto \mathrm{Ecdsa.signatureBytes}\ b \bmod 2 = 0) = \mathrm{true} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ecdsa.lean\#L20}
+\end{document}

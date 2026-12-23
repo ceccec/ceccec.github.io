@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Ed448}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ed448.lean}
+
+\paragraph{\texttt{Ed448.ed448\_fips\_186\_5}}
+The encoding is fifty-seven bytes, one above the field, and a signature is its two halves.
+\[ \mathrm{Ed448.encodedBytes} = 57 \land \mathrm{Ed448.signatureBytes} = 114 \land 57 \cdot 8 = 456 \land 456 = 448 + 8 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ed448.lean\#L17}
+
+\paragraph{\texttt{Ed448.field\_below\_bound}}
+The field stands below the power that bounds it.
+\[ \mathrm{Ed448.p448} < 2 ^{448} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Ed448.lean\#L21}
+\end{document}

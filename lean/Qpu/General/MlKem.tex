@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.MlKem}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/MlKem.lean}
+
+\paragraph{\texttt{MlKem.ciphertexts}}
+The ciphertexts of the three parameter sets, from their own compression widths.
+\[ \mathrm{MlKem.ctBytes}\ 2\ 10\ 4 = 768 \land \mathrm{MlKem.ctBytes}\ 3\ 10\ 4 = 1088 \land \mathrm{MlKem.ctBytes}\ 4\ 11\ 5 = 1568 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/MlKem.lean\#L24}
+
+\paragraph{\texttt{MlKem.ml\_kem\_fips\_203}}
+The modulus is 3329, and each encapsulation key is its rank of polynomials beside the seed.
+\[ \mathrm{MlKem.q} = 3329 \land \mathrm{MlKem.polyBytes} = 384 \land \mathrm{MlKem.ekBytes}\ 2 = 800 \land \mathrm{MlKem.ekBytes}\ 3 = 1184 \land \mathrm{MlKem.ekBytes}\ 4 = 1568 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/MlKem.lean\#L20}
+\end{document}

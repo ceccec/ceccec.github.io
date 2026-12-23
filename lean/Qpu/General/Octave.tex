@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Octave}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Octave.lean}
+
+\paragraph{\texttt{Octave.anchor\_inside\_band}}
+The frequency the anchor reaches stands inside the visible band.
+\[ \mathrm{Octave.lowEdge} \le \mathrm{Octave.visible}\ 432 \land \mathrm{Octave.visible}\ 432 \le \mathrm{Octave.highEdge} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Octave.lean\#L39}
+
+\paragraph{\texttt{Octave.anchor\_octave\_bridge}}
+The anchor 432 Hz reaches the visible band in forty doublings, at 475 THz and 631 nm.
+\[ \mathrm{Octave.octaves}\ 432\ 64 = 40 \land \mathrm{Octave.terahertz} (\mathrm{Octave.visible}\ 432) = 475 \land \mathrm{Octave.nanometres} (\mathrm{Octave.visible}\ 432) = 631 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Octave.lean\#L30}
+
+\paragraph{\texttt{Octave.harmonics\_share\_one\_colour}}
+Every harmonic reaches the same visible frequency: doubling is octave equivalence.
+\[ (\mathrm{Octave.harmonics.all}\ \lambda \ f \mapsto \mathrm{Octave.visible}\ f = \mathrm{Octave.visible}\ 432) = \mathrm{true} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Octave.lean\#L35}
+\end{document}

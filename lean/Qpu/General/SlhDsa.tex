@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.SlhDsa}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/SlhDsa.lean}
+
+\paragraph{\texttt{SlhDsa.private\_is\_twice\_public}}
+A private key is twice its public key, at every parameter set the standard names.
+\[ (\mathrm{SlhDsa.securityBytes.all}\ \lambda \ n \mapsto \mathrm{SlhDsa.skBytes}\ n = 2 \cdot \mathrm{SlhDsa.pkBytes}\ n) = \mathrm{true} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/SlhDsa.lean\#L20}
+
+\paragraph{\texttt{SlhDsa.slh\_dsa\_fips\_205}}
+Each public key is twice its security parameter and each private key four times it.
+\[ \mathrm{SlhDsa.pkBytes}\ 16 = 32 \land \mathrm{SlhDsa.pkBytes}\ 24 = 48 \land \mathrm{SlhDsa.pkBytes}\ 32 = 64 \land \mathrm{SlhDsa.skBytes}\ 16 = 64 \land \mathrm{SlhDsa.skBytes}\ 24 = 96 \land \mathrm{SlhDsa.skBytes}\ 32 = 128 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/SlhDsa.lean\#L15}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.PrimeCurve}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/PrimeCurve.lean}
+
+\paragraph{\texttt{PrimeCurve.primes\_bits}}
+Each prime has the bit length of its curve: it lies in the interval from 2\^{}(n-1) to 2\^{}n.
+\[ 2 ^{223} \le \mathrm{PrimeCurve.p224} \land \mathrm{PrimeCurve.p224} < 2 ^{224} \land 2 ^{255} \le \mathrm{PrimeCurve.p256} \land \mathrm{PrimeCurve.p256} < 2 ^{256} \land 2 ^{383} \le \mathrm{PrimeCurve.p384} \land \mathrm{PrimeCurve.p384} < 2 ^{384} \land 2 ^{520} \le \mathrm{PrimeCurve.p521} \land \mathrm{PrimeCurve.p521} < 2 ^{521} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/PrimeCurve.lean\#L40}
+
+\paragraph{\texttt{PrimeCurve.primes\_fermat}}
+Each prime passes Fermat's test to the base 2, as a prime does.
+\[ \mathrm{Koblitz.fermat2}\ \mathrm{PrimeCurve.p224} = \mathrm{true} \land \mathrm{Koblitz.fermat2}\ \mathrm{PrimeCurve.p256} = \mathrm{true} \land \mathrm{Koblitz.fermat2}\ \mathrm{PrimeCurve.p384} = \mathrm{true} \land \mathrm{Koblitz.fermat2}\ \mathrm{PrimeCurve.p521} = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/PrimeCurve.lean\#L28}
+\end{document}

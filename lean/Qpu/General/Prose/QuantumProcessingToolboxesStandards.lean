@@ -1,0 +1,80 @@
+import Qpu.Claims.Claim
+import Qpu.Claims.Extract
+import Qpu.General.Iso.standards
+import Qpu.General.Iso.vocabulary
+import Qpu.General.Lattice.fused
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.involution
+import Qpu.General.Lattice.next
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MachineLearning.ZeroShotLearning.split
+import Qpu.General.Movie.carries
+import Qpu.General.Scope.fetches
+import Qpu.General.Sha2
+import Qpu.General.Sha3.capacity
+import Qpu.General.Sha3.rate
+import Qpu.General.Sha3.suffix
+import Qpu.General.Textbook.textbook_doi_resolution
+import Qpu.General.Textbook.textbook_sponge_width
+import Qpu.Physics.Laureate.field
+import Qpu.Physics.Laureate.holds
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.work
+import Qpu.Processing.QuantumComputer.Wiring
+import Qpu.Processing.Verify.MlKem.of
+/-! # Qpu.General.Prose.QuantumProcessingToolboxesStandards
+The prose of `src/quantum/uuid/programs/0/d/3/d/2/8/0/1/index.ts`. Each definition is one sentence, read in TypeScript by its name from prose-index.ts;
+`⟦n⟧` marks where the nth computed value goes. -/
+
+namespace Prose
+
+def quantumProcessingToolboxesStandards_description1 : String := "schema.org JSON-LD, pure: for a block (tool, id, description), a page (url, title, description, uuid?) or an offer of the catalogue (product, variant, currency). The author a Person with an ORCID, the licence a URL, dates ISO 8601, languages ISO 639-1, currencies ISO 4217. Every tools/call result already carries its block's JSON-LD in _meta.jsonLd; every documentation page carries its own in its head."
+def quantumProcessingToolboxesStandards_description2 : String := "The tree's ISO codes validated against the CLDR lists a client fetched (languages ISO 639, currencies ISO 4217, territories ISO 3166-1): every locale of the language toolbox, every currency of the catalogue, the tenants' countries. Without the lists: what would be checked and where the lists are. A code the standard does not know is a lead, never a guess."
+def quantumProcessingToolboxesStandards_statement3 : String := "locale ⟦0⟧ is not an ISO 639 code CLDR names"
+def quantumProcessingToolboxesStandards_reason4 : String := "rename the locale to its code, or it is a dialect to tag under its language"
+def quantumProcessingToolboxesStandards_statement5 : String := "currency ⟦0⟧ is not an ISO 4217 code CLDR names"
+def quantumProcessingToolboxesStandards_reason6 : String := "the catalogue prices in codes the standard names"
+def quantumProcessingToolboxesStandards_says7 : String := "⟦0⟧ of ⟦1⟧ file(s) cite an ISO dimension; ⟦2⟧ unclassified, named"
+def quantumProcessingToolboxesStandards_description8 : String := "Validate against all standards via Payload's standard implementation, in the cheapest possible slices: every standard (the vocabularies, the ISO code lists, the references) with the Payload mechanism that validates it, split into content-addressed slices so validation, reindexing and cleanup run per slice (a page, a job) — the cheapest unit, an unchanged slice skipped by its address (the 304 involution), never the whole at once. online: true asks the ISO Open Data page. A page answer yields the JSONLines link that page publishes. A file answer verifies each ISO dimension by a reference in that file and defines it by the English title and the scope. The catalogue number is the row id."
+def quantumProcessingToolboxesStandards_description9 : String := "true: the ISO Open Data page. { status, text }: that page, or the JSONLines file the page linked"
+def quantumProcessingToolboxesStandards_description10 : String := "the paths to classify (an array, or one per line), the files read by the client as files: each path → the ISO dimensions it cites, the unclassified named"
+def quantumProcessingToolboxesStandards_idea11 : String := "the standards fused: schema.org on every block, page and offer; ISO 8601, 639-1, 4217 and 3166-1 in every date, language, price and country, validated against the CLDR lists discovery reads as contracts"
+def quantumProcessingToolboxesStandards_shows12 : String := "validateStandards validates against all standards via Payload's standard implementation, in the cheapest possible slices: every standard (a codes list by a select/validate against CLDR, a vocabulary by schema.org JSON-LD, a reference by the generated config and its field validations) covered, split into content-addressed slices of six so validation, reindexing (referenceIndex) and cleanup (purify, the RAID GC) run per slice as a job — the cheapest unit, an unchanged slice skipped by its address; the covered and the uncovered make the standards."
+def quantumProcessingToolboxesStandards_shows13 : String := "Every ISO dimension is asked of the ISO Open Data page. The deliverables file is the JSONLines link that page publishes. No catalogue number is kept here. Nothing is verified until that file is the answer. Research and citations are asked of the DOI ecosystem: ISO 690 names the elements, ISO 26324 names the identifier."
+def quantumProcessingToolboxesStandards_shows14 : String := "The ISO Open Data page is the way in. The next request is the JSONLines address that page published, and the dimensions stay unverified until that file is the answer."
+def quantumProcessingToolboxesStandards_shows15 : String := "One row of the open dataset verifies the dimension its reference names. The catalogue page is that row's id. The dimensions the file does not name stay unverified."
+def quantumProcessingToolboxesStandards_instructions16 : String := "jsonld needs no fetch. codes: the client fetches the three CLDR documents the plan names (GET, free, no credential) and calls codes with them; a code the standard does not know is a lead. The discover step reads schema.org's vocabulary and the CLDR lists as contracts; every tools/call result carries _meta.jsonLd and every documentation page a JSON-LD script."
+def quantumProcessingToolboxesStandards_s17 : String := "server only: JSON-LD shapes on fixtures; CLDR fixtures read into code sets; the tree's codes validated"
+def quantumProcessingToolboxesStandards_s18 : String := "client → server: the CLDR lists come from Unicode's repository"
+def quantumProcessingToolboxesStandards_s19 : String := "toolbox → toolbox: offers come from the billing catalogue, locales from the language toolbox, the contracts from discovery"
+def quantumProcessingToolboxesStandards_s20 : String := "CreativeWork with ORCID author, ISO 8601 date, ISO 639-1 language"
+def quantumProcessingToolboxesStandards_s21 : String := "WebPage with identifier and locale"
+def quantumProcessingToolboxesStandards_s22 : String := "Offer in ISO 4217 with a yearly UnitPriceSpecification"
+def quantumProcessingToolboxesStandards_s23 : String := "locales ⟦0⟧ valid, currencies ⟦1⟧ valid, territory XX unknown"
+def quantumProcessingToolboxesStandards_s24 : String := "without the lists nothing is called unknown"
+def quantumProcessingToolboxesStandards_s25 : String := "the vocabulary and a CLDR list are told apart"
+def quantumProcessingToolboxesStandards_s26 : String := "⟦0⟧ dimensions asked through the ISO Open Data page; a published row verifies, a title and a scope define it, and a base document is kept ahead of an amendment"
+def quantumProcessingToolboxesStandards_author : String := "the author of the block or page: a name, or a schema.org Person or Organization; a page on another site than qpu's names no author unless given one"
+def quantumProcessingToolboxesStandards_publisher : String := "the publisher of the block or page: a name, or a schema.org Organization"
+def quantumProcessingToolboxesStandards_isPartOf : String := "the site or work it is part of: a URL, or a schema.org node; by default the origin of url when url is on another site than qpu's"
+def quantumProcessingToolboxesStandards_license : String := "the URL of the licence the caller publishes it under; a page on another site than qpu's carries none unless given one"
+def quantumProcessingToolboxesStandards_locale : String := "the language of the content as a BCP 47 tag (ISO 639 with region or script), any the caller writes in"
+def quantumProcessingToolboxesStandards_item : String := "with kind offer: one product of the caller's own catalogue, { name, sku?, description?, url?, image?, brand?, price?, currency?, availability?, variants?: [{ name?, sku?, price, currency?, availability? }] }, a decimal price in an ISO 4217 currency"
+def quantumProcessingToolboxesStandards_items : String := "with kind catalogue: the caller's own products, each shaped as item, answered as one OfferCatalog"
+def quantumProcessingToolboxesStandards_seller : String := "who sells the caller's products: a name, or a schema.org Organization or Person"
+def quantumProcessingToolboxesStandards_catalogueName : String := "the name of the caller's catalogue"
+def quantumProcessingToolboxesStandards_itemNamed : String := "every item names its product: { name, … }"
+def quantumProcessingToolboxesStandards_currencyShape : String := "⟦0⟧: currency ⟦1⟧ is not an ISO 4217 code of three letters; name it on the variant, the item or the call"
+def quantumProcessingToolboxesStandards_priceShape : String := "⟦0⟧: price ⟦1⟧ is not a non-negative decimal"
+def quantumProcessingToolboxesStandards_locales : String := "the caller's own languages to validate (BCP 47 or ISO 639 codes); by default the tree's locales"
+def quantumProcessingToolboxesStandards_currencies : String := "the caller's own currencies to validate (ISO 4217 codes); by default the tree's catalogue currencies"
+def quantumProcessingToolboxesStandards_cldrShape : String := "cldr is an object: { languages, currencies, territories? }, each the CLDR JSON document the plan's requestList fetches"
+def quantumProcessingToolboxesStandards_cldrDocument : String := "the CLDR document(s) ⟦0⟧ have the wrong shape: each is the JSON the plan's requestList answers, { main: { <locale>: { localeDisplayNames | numbers: … } } }, passed whole"
+def quantumProcessingToolboxesStandards_iso80000Part10 : String := "Quantities and units — Part 10: Atomic and nuclear physics"
+def quantumProcessingToolboxesStandards_sponge : String := "true: every FIPS 202 sponge, its rate and pad byte derived from its row (textbook_sponge_width)"
+def quantumProcessingToolboxesStandards_doi : String := "a DOI name or doi: URI read as ISO 26324 states it (textbook_doi_resolution)"
+def quantumProcessingToolboxesStandards_handle : String := "the resolver's answer to that DOI, read by its responseCode (textbook_doi_resolution)"
+def quantumProcessingToolboxesStandards_showsSponge : String := "Every FIPS 202 sponge is read from its row. The rate is 1600 less the capacity, and the pad byte is the domain suffix then pad10*1 (textbook_sponge_width)."
+def quantumProcessingToolboxesStandards_showsDoi : String := "A DOI URI is read as its name and its display, handle and agency URLs. The resolver's answer holds only on responseCode 1 (textbook_doi_resolution)."
+
+end Prose

@@ -1,0 +1,136 @@
+import Qpu.Application.Shor.half
+import Qpu.Claims.Claim
+import Qpu.Claims.Extract
+import Qpu.Communication.Coil.clay
+import Qpu.Communication.Coil.practice
+import Qpu.General.AesGcm
+import Qpu.General.Clay.relation_15
+import Qpu.General.HexbitChallenges.ledger
+import Qpu.General.HexbitChallenges.register
+import Qpu.General.Iso.standards
+import Qpu.General.Koblitz.order
+import Qpu.General.Lattice.cluster
+import Qpu.General.Lattice.coins
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.measurement
+import Qpu.General.Lattice.n
+import Qpu.General.Lattice.next
+import Qpu.General.Lattice.quantum
+import Qpu.General.Lattice.seed
+import Qpu.General.MachineLearning.FederatedLearning.shares
+import Qpu.General.MachineLearning.ZeroShotLearning.agree
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MachineLearning.ZeroShotLearning.split
+import Qpu.General.MlDsa.k
+import Qpu.General.Movie.served
+import Qpu.General.Program.schema
+import Qpu.General.Scope.fetches
+import Qpu.General.Sha2
+import Qpu.General.Sigma.clay_sigma
+import Qpu.General.Textbook.textbook_artifacts_verified
+import Qpu.General.Textbook.textbook_clay_register_width
+import Qpu.General.Textbook.textbook_cuboctahedron_faces
+import Qpu.General.Textbook.textbook_pages_read_or_unread
+import Qpu.General.Textbook.textbook_shards_cover
+import Qpu.General.Textbook.textbook_shards_disjoint
+import Qpu.General.Vocabulary.model
+import Qpu.Information.Qubit.holding
+import Qpu.Physics.Laureate.holds
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.work
+import Qpu.Physics.PhysicalConstant.value
+import Qpu.Processing.QuantumComputer.Wiring
+import Qpu.Processing.QuantumGate.two
+import Qpu.Processing.QuantumProcessor.Layers.key
+import Qpu.Processing.Verify.Correct.syndrome
+import Qpu.Processing.Verify.Cost.verify
+import Qpu.Processing.Verify.MlKem.of
+import Qpu.Processing.Verify.Uuid.decode
+/-! # Qpu.General.Prose.QuantumProcessingToolboxesFlow
+The prose of `src/quantum/uuid/programs/f/e/c/2/1/d/9/b/index.ts`. Each definition is one sentence, read in TypeScript by its name from prose-index.ts;
+`⟦n⟧` marks where the nth computed value goes. -/
+
+namespace Prose
+
+def quantumProcessingToolboxesFlow_description2 : String := "Discovery before use. The leading step is the seeded 1000-bit trapdoor, decoded by its witness in one reflection; the blind climb is not walked. Without answers: that decode, then every request the client must make — ISO Open Data, CERN Open Data, the NIST CODATA table, the FIPS pages, and the contracts of the hosts this tree talks to (MCP tools/list and catalogue doors, the verifiers' OpenAPI, index or identify documents, /.well-known/qpu.json). With answers: the follow-ups still to fetch, and once none remain the discovery. A textbook is covered only when an answer states it. One the sources do not state stays uncovered. One the DOI precedence already states is cited. Pure; the client fetches."
+def quantumProcessingToolboxesFlow_description3 : String := "a lead id: its words are asked of the public MCP registry first; with answers, the related servers and their extend requests"
+def quantumProcessingToolboxesFlow_description4 : String := "with lead: the statement of a lead not in the registry"
+def quantumProcessingToolboxesFlow_description5 : String := "MCP endpoints to ask; default the unit, this tree's own and Cloudflare's eight servers; a tenant names its own"
+def quantumProcessingToolboxesFlow_description6 : String := "host → bearer token, the tenant's own: forwarded as the authorization header of the requests emitted, never kept"
+def quantumProcessingToolboxesFlow_description7 : String := "the requests answered: each request as emitted plus status, type and text"
+def quantumProcessingToolboxesFlow_note8 : String := "the client fetches this (GET, public, no token) and calls again with answers: the servers, each installable one with its install door"
+def quantumProcessingToolboxesFlow_says9 : String := "⟦0⟧ server(s) answer \"⟦1⟧\": ⟦2⟧ installable as a tenant's connector (a remote url), the rest packages a runtime runs"
+def quantumProcessingToolboxesFlow_s10 : String := "no lead ⟦0⟧; give statement to ask for a lead not in the registry"
+def quantumProcessingToolboxesFlow_note11 : String := "the client fetches each (GET, public, no token) and calls again with answers: the related servers and the tools/list request that extends each through qpu"
+def quantumProcessingToolboxesFlow_statement12 : String := "no MCP in the public registry answers the words of lead ⟦0⟧ (⟦1⟧)"
+def quantumProcessingToolboxesFlow_reason13 : String := "the lead is served by this tree alone until a server appears in the registry; the words are asked again on every run"
+def quantumProcessingToolboxesFlow_s14 : String := "the 1000-bit trapdoor is decoded in ⟦0⟧ step. ⟦1⟧ kernel textbooks: ⟦2⟧ wait on Open Data or NIST, ⟦3⟧ are not stated by those sources, ⟦4⟧ are not in the DOI precedence."
+def quantumProcessingToolboxesFlow_s15 : String := "the 1000-bit trapdoor did not decode"
+def quantumProcessingToolboxesFlow_description16 : String := "The end-to-end gate as a repetition code. standards: true compares every quantum standard with every other and writes one pages seed per pair. Without answers: every combination the dashboards lay out and every example of the textbook, as one tools/call request per host (default the tenants' hosts and the operator's), each carrying the hash of the tree's own answer. With answers (each request plus status, ms, text): every combination decoded by majority over the tree and the hosts — agree, corrected (a flipped host, named by the syndrome), erased (a host that did not answer), uncorrectable (no majority) — the physical and logical error rates against the textbook 3-copy code, every error a UUID block for the stream, and the leads. Pure; the client fetches."
+def quantumProcessingToolboxesFlow_description17 : String := "true: every quantum standard against every other, each pair one pages seed (title, slug, default hero, one content block, meta)"
+def quantumProcessingToolboxesFlow_description18 : String := "MCP endpoints to call; default https://<tenant host>/mcp for every tenant and the operator's workers.dev"
+def quantumProcessingToolboxesFlow_description19 : String := "only these tools' combinations; default every tool"
+def quantumProcessingToolboxesFlow_description20 : String := "A long single task split into short multitasks: the share of a list among n shards (index, count) is every item whose position mod n is the shard's index — the shares cover the list exactly once, proven by the kernel (textbook_shards_cover, textbook_shards_disjoint). The clients of the flow take their share from this door and leave what they settled for the merge; nothing is decided by hand."
+def quantumProcessingToolboxesFlow_reduced21 : String := "the index read as its residue mod the count, a count below 1 as 1: the same shard"
+def quantumProcessingToolboxesFlow_covers22 : String := "every item in exactly one shard"
+def quantumProcessingToolboxesFlow_description23 : String := "The verification wave. Without results: every request the surface's leads and tree facts need, once per URL with the leads it serves. The follow computes the ISO/IEC 4879 wave at 432 Hz. ISO 16 states 440 Hz. The difference of 8 coins is deducted from the 440 source and added to the 432 destination on the signal. With results (each request plus status, ok, ms and the body text): what came back read into one-line notes, a check of each request against the OpenAPI contract its host published (from discovery), and a summary by verifier. Pure; the client fetches."
+def quantumProcessingToolboxesFlow_description24 : String := "host → OpenAPI path templates, from the discovery"
+def quantumProcessingToolboxesFlow_description25 : String := "lead ids to restrict the wave to; default all"
+def quantumProcessingToolboxesFlow_description26 : String := "The unit judges the tree. Phase one (verification, discovery, present, ledger): every lead judged by measurement into served, refuted or trial; the sources as the unit's readiness door takes them; the border plan — every discovered door that takes a statement and answers a verdict, with a hand-written theorem filled in; and the unit plan, the calls the client makes. Phase two (plus border answers and unit answers): the border read, and the page. Pure; the client asks the unit."
+def quantumProcessingToolboxesFlow_description27 : String := "the wave tool's results phase"
+def quantumProcessingToolboxesFlow_description28 : String := "the discover tool's discovery phase"
+def quantumProcessingToolboxesFlow_description29 : String := "cleanup subjects the client measured as present (paths or branches)"
+def quantumProcessingToolboxesFlow_description30 : String := "the hand-written theorem offered at the border; default clay_sigma"
+def quantumProcessingToolboxesFlow_description31 : String := "phase two: the border calls answered ({door, host, arguments, answer | refusal})"
+def quantumProcessingToolboxesFlow_description32 : String := "phase two: the unit's answers (readiness, auras, rights, address)"
+def quantumProcessingToolboxesFlow_s33 : String := "statements[⟦0⟧] is neither a string nor { id, statement }"
+def quantumProcessingToolboxesFlow_description34 : String := "Imagination leads all leads: every lead (or the subset named) matched with the reflection on — hidden factors, angles, mirror queries, cluster, verification requests — every reflection that finds something a new open lead, every untried enum value of every schema a lead, every application family an adaptor to build. all: true addresses every lead as a quantum UUID, and the set of them as one. next: true imagines every next address of the Clay register. Each address is the theorem that proves that relation in practice, with its witnesses in hex, and it names the following relation. game: true is the quantum computer as one game: UUID programs collide into the nil UUID, every bit zero, saved in the root-priority folder. The move is the 1000-bit example seeded by 432, decoded by its witness. The Clay seal is the author claim, cited, and the tree does not restate it. Clay searches online through a client session: the session fetches, passes the microdata it collected, and every lead is verified against that collection. Pure."
+def quantumProcessingToolboxesFlow_description35 : String := "lead ids to imagine; default all"
+def quantumProcessingToolboxesFlow_description36 : String := "true: every lead is the quantum UUID of its content (id, statement, status) — handle 8, program 10, tail 12, stamp 2 — a copy collapses to the address it already has, and all of them is one address of that set"
+def quantumProcessingToolboxesFlow_description37 : String := "true: every next address of the Clay register. Each address is the theorem that proves that relation in practice, and the witnesses of that theorem in hex. The address names the following relation. Nothing is fetched and nothing is written"
+def quantumProcessingToolboxesFlow_description38 : String := "true: the quantum computer as one game. UUID programs collide into the nil UUID, every bit zero, the root-priority folder. The 1000-bit example is seeded by 432 and decoded by its witness. The Clay seal is the author claim, cited, and the tree does not restate it. Nothing is fetched and nothing is written"
+def quantumProcessingToolboxesFlow_description39 : String := "imagine the first n open leads of the tree (by their order), a slice the Payload job and the admin cell take; with leads, the first n of those"
+def quantumProcessingToolboxesFlow_description40 : String := "ad-hoc statements {id, statement} to imagine instead: the rest of the leads from any text"
+def quantumProcessingToolboxesFlow_description41 : String := "the other frameworks, always imagined through payload: [{ name, slots }]. The answer is payload's, and the qpu block's referrer is payload"
+def quantumProcessingToolboxesFlow_description42 : String := "true, or { session }: the online search the client session fetches for the Clay register; { session, microdata: [{ @type, name, identifier, description, url, text }] }: every lead verified by an item that names its id. Token free"
+def quantumProcessingToolboxesFlow_description43 : String := "an integer-only LLM: true, or a text. It speaks the whole integers already written and drops the prose. A decimal is imagined as the factors written on either side of the point; nothing multiplies them"
+def quantumProcessingToolboxesFlow_idea44 : String := "the run of the tree as tools: discover the hosts, verify the leads, let the unit judge, imagine the next leads; the client only fetches and writes"
+def quantumProcessingToolboxesFlow_shows45 : String := "Phase one of the wave: the requests two leads need, once per URL, each naming the leads it serves."
+def quantumProcessingToolboxesFlow_shows46 : String := "Phase one of readiness without measurements: every lead judged (served by its tool, refuted by declaration, or in trial), the sources for the unit, an empty border plan because nothing was discovered, and the unit plan."
+def quantumProcessingToolboxesFlow_shows47 : String := "The share of seven items for shard 1 of 4: the items at positions 1 and 5; the shares of all four shards cover the seven exactly once, proven by the kernel."
+def quantumProcessingToolboxesFlow_shows48 : String := "Leads first: a lead's distinctive words asked of the public MCP registry (registry.modelcontextprotocol.io) and the directories beside it (Smithery's open search, mcpservers.org's open sitemaps) before any guess about which MCP serves it; keyed directories named, never asked without their key; the client fetches, and the answers name the related servers and the request that extends each through qpu."
+def quantumProcessingToolboxesFlow_shows49 : String := "Phase one of discovery: the requests a client makes for every contract — the unit's tools/list, its catalogue door, its well-known file, and the verifiers' contract documents."
+def quantumProcessingToolboxesFlow_shows50 : String := "The seeded 1000-bit trapdoor leads discovery. One witness reflection decodes it, and the blind climb is not walked. The requests ask ISO Open Data, CERN Open Data, the NIST CODATA table and the FIPS pages. A textbook those answers have not stated stays uncovered. The primes are not published."
+def quantumProcessingToolboxesFlow_shows51 : String := "Phase one of the end-to-end gate for three tools: every combination and every example of theirs as a tools/call request to one host, each carrying the hash of the tree's own answer; without tools, every tool's."
+def quantumProcessingToolboxesFlow_shows52 : String := "Two leads imagined: one served by the processor tool, one blocked (a 404), plus the leads every schema and application family open."
+def quantumProcessingToolboxesFlow_s53 : String := "the UUID programs program each other through the Payload MCP plugin"
+def quantumProcessingToolboxesFlow_shows54 : String := "A statement imagined as a string: it is addressed by the UUID of its text (the same sentence is always the same lead), matched with the reflection on, and every reflection that finds something opens a lead."
+def quantumProcessingToolboxesFlow_s55 : String := "the answer of imagine-statement does not hold: "
+def quantumProcessingToolboxesFlow_shows56 : String := "open: 1 imagines the first open lead of the tree, the slice the Payload job qpu-imagine and the admin cell take in one run, so the imagination of 1237 leads runs as 1237 short runs, each an entry."
+def quantumProcessingToolboxesFlow_s57 : String := "the answer of imagine-open does not hold: "
+def quantumProcessingToolboxesFlow_shows58 : String := "Clay searched online through a client session, token free: the session has already fetched and passes the microdata it collected; every lead is verified against that collection, and only the item that names clay-relation_15 verifies it. The rest stay open. Nothing here fetches and no model token is spent."
+def quantumProcessingToolboxesFlow_shows59 : String := "The other frameworks are imagined through payload and nowhere else: twenty-five slots of the website times two of the other framework is fifty, and the qpu block that occupies them names payload as its referrer."
+def quantumProcessingToolboxesFlow_llm60 : String := "The hue is 72. A half is 1.5, and the key is 432."
+def quantumProcessingToolboxesFlow_shows61 : String := "An integer-only LLM: the whole integers already written, 72 and 432, are spoken, and the prose is dropped. The decimal 1.5 is imagined as the factors 1 and 5 written on either side of the point. Nothing multiplies them."
+def quantumProcessingToolboxesFlow_shows62 : String := "The quantum computer is one game. UUID programs collide into the nil UUID, every bit zero, saved in the root-priority folder. The 1000-bit example is seeded by 432 and decoded by its witness. The Clay seal is the author claim, doi 10.5281/zenodo.21781602, submitted 4 August 2026. The tree does not restate it. Nothing is fetched and nothing is written."
+def quantumProcessingToolboxesFlow_shows63 : String := "Every next address of the Clay register. Each address is the theorem that proves that relation in practice: the relation is evaluated and both sides meet. The handle is the place, the program is the theorem numerals and σ of them, and the tail is 6 squares, 8 triangles and 14 faces. Each address names the following relation. Nothing is fetched and nothing is written."
+def quantumProcessingToolboxesFlow_shows64 : String := "Every lead imagined as a quantum UUID: thirty-two nibbles, the handle, the program, the tail and the two stamp nibbles, the seal holding on each. A copy of a lead is the address it already has. All of them is one address of that set."
+def quantumProcessingToolboxesFlow_instructions65 : String := "Use the flow toolbox in phases. discover: call once for the request list, fetch every request as given (POST bodies verbatim), call again with the answers until the phase is \"discovery\"; write discovery.json and the page. wave: call for the request list, fetch each URL once (pace per host), call again with status, ok, ms and the body text, plus the contracts from the discovery; write verification.json and the page. readiness: call with the verification, the discovery, the cleanup subjects you measured present and the theorem ledger; make the border calls and the unit calls it returns, against the MCP hosts; call again with their answers; write readiness.json and the page. imagine: call once; write imagination.json and the page. Before a live run, call clone { toolbox: 'flow' } and record the result; a failed check is a lead, never a stop."
+def quantumProcessingToolboxesFlow_s66 : String := "server only: each tool on fixtures"
+def quantumProcessingToolboxesFlow_s67 : String := "server → client: every request a tool emits is one the client can answer"
+def quantumProcessingToolboxesFlow_s68 : String := "client → server: answers read back into data and pages"
+def quantumProcessingToolboxesFlow_s69 : String := "toolbox → toolbox: discovery feeds wave and readiness, wave feeds readiness, match feeds imagine and the judge"
+def quantumProcessingToolboxesFlow_catalog : String := "the kernel imagined as a catalog, in the collections Payload's ecommerce plugin owns. true: the count of it, every theorem a product and every worked example of it from each of the fourteen witnesses a variant (textbook_cuboctahedron_faces), with what is walked, what is discovered and the products no example claims yet. { product }: one theorem with its documents and every variant. { seeds, page?, limit? }: one collection's documents, a page of them as a find answers, for a site to serve and a seeder to create. { order: { product, example, witness } }: that variant ordered at no price, the public funding the work, with the receipt and every variation of use it opens"
+def quantumProcessingToolboxesFlow_showsCatalog : String := "The kernel as a catalog: every theorem a product and every worked example from each of fourteen witnesses a variant (textbook_cuboctahedron_faces). Every witness maps back, so the catalog is walked; the share of products with a variant is what is discovered, and the rest are named by module as the products no example claims yet."
+def quantumProcessingToolboxesFlow_showsCatalogProduct : String := "One product in full: the theorem that the value 2 ^ k needs k + 1 bits (textbook_clay_register_width), with its worked examples and each of them from fourteen witnesses, every variant a document whose id is the address of its own content."
+def quantumProcessingToolboxesFlow_showsCatalogOrder : String := "A variant ordered: its entry in the orders collection and its transaction as the ecommerce plugin holds them, at no price to the client since the public funds the work, and the receipt opens every variation of the product: each worked example as a call, from each witness (textbook_cuboctahedron_faces)."
+
+def quantumProcessingToolboxesFlow_showsAnswersHandled : String := "Phase two of the wave from the answers the runner fetched: a spent budget is handled, never left unhandled, and nothing final is lost (textbook_artifacts_verified)."
+def quantumProcessingToolboxesFlow_descriptionPages : String := "page addresses (https) to read as leads: one public GET each; with answers, one lead a page, the page's own sentences naming the terms, each quoted under its heading, or what came back instead of the page (textbook_pages_read_or_unread)"
+def quantumProcessingToolboxesFlow_descriptionTerms : String := "with pages: the words a sentence must name to be quoted; default the words of eligibility (eligib, citizen, permanent resident, incorporated, headquartered, non-U.S., foreign, domestic); a page naming none is still read (textbook_pages_read_or_unread)"
+def quantumProcessingToolboxesFlow_descriptionQuotes : String := "with pages: how many of a page's sentences naming the terms are quoted; the limit is this field's and none is written in the code, so without it every such sentence is quoted whole (textbook_pages_read_or_unread)"
+def quantumProcessingToolboxesFlow_descriptionDate : String := "with pages: the day of the read as YYYY-MM-DD, default today, written into each lead whether its page is read or unread (textbook_pages_read_or_unread)"
+def quantumProcessingToolboxesFlow_notePages : String := "the client fetches each page (GET, public, no token) and calls again with answers: one lead a page, read or named unread (textbook_pages_read_or_unread), each naming the door that develops it"
+def quantumProcessingToolboxesFlow_saysPages : String := "⟦0⟧ page(s) asked: ⟦1⟧ read, ⟦2⟧ unread; ⟦3⟧ lead(s) new, ⟦4⟧ changed (textbook_pages_read_or_unread)"
+
+end Prose

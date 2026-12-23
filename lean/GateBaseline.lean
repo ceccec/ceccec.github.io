@@ -1,0 +1,1769 @@
+import Qpu.Application.Grover.groverSize_growth
+import Qpu.Application.Grover.groverSize_pos
+import Qpu.Application.Grover.groverSize_strict_growth
+import Qpu.Application.Grover.grover_all
+import Qpu.Application.Qaoa.qaoaParams_succ
+import Qpu.Application.Qaoa.qaoaX
+import Qpu.Application.Qaoa.qaoaX_succ_layer
+import Qpu.Application.Qaoa.qaoaZz
+import Qpu.Application.Qaoa.qaoaZz_le_edges
+import Qpu.Application.Qaoa.qaoaZz_le_layers
+import Qpu.Application.Qaoa.qaoaZz_succ_edge
+import Qpu.Application.Qaoa.qaoaZz_succ_layer
+import Qpu.Application.Qaoa.qaoa_all
+import Qpu.Application.Qaoa.qaoa_budget_per_layer
+import Qpu.Application.Shor.all_shor
+import Qpu.Application.Shor.half
+import Qpu.Application.Shor.period
+import Qpu.Application.Shor.periodAux
+import Qpu.Application.Shor.powModAux
+import Qpu.Application.Shor.shor
+import Qpu.Application.Shor.shorBase
+import Qpu.Application.Shor.shorModulus
+import Qpu.Application.Shor.shor_cases
+import Qpu.Application.Shor.totientAux
+import Qpu.Claims.Claim
+import Qpu.Communication.Coil.clay
+import Qpu.Communication.Coil.coil
+import Qpu.Communication.Coil.coil_efficiency
+import Qpu.Communication.Coil.coil_is_faces
+import Qpu.Communication.Coil.follow_the_coins
+import Qpu.Communication.Coil.fusion
+import Qpu.Communication.Coil.next_coil
+import Qpu.Communication.Coil.one_plus_six
+import Qpu.Communication.Coil.practice
+import Qpu.Communication.Coil.theory
+import Qpu.Communication.Coil.two_x_seven_coins
+import Qpu.General.AesGcm
+import Qpu.General.Cern
+import Qpu.General.Clay.clay_wings
+import Qpu.General.Clay.relation_10
+import Qpu.General.Clay.relation_1024
+import Qpu.General.Clay.relation_105
+import Qpu.General.Clay.relation_12
+import Qpu.General.Clay.relation_128
+import Qpu.General.Clay.relation_13
+import Qpu.General.Clay.relation_14
+import Qpu.General.Clay.relation_15
+import Qpu.General.Clay.relation_16
+import Qpu.General.Clay.relation_16384
+import Qpu.General.Clay.relation_17
+import Qpu.General.Clay.relation_196
+import Qpu.General.Clay.relation_21
+import Qpu.General.Clay.relation_224
+import Qpu.General.Clay.relation_24
+import Qpu.General.Clay.relation_25
+import Qpu.General.Clay.relation_256
+import Qpu.General.Clay.relation_268435456
+import Qpu.General.Clay.relation_27
+import Qpu.General.Clay.relation_28
+import Qpu.General.Clay.relation_32
+import Qpu.General.Clay.relation_35
+import Qpu.General.Clay.relation_35960
+import Qpu.General.Clay.relation_36
+import Qpu.General.Clay.relation_392
+import Qpu.General.Clay.relation_406
+import Qpu.General.Clay.relation_42
+import Qpu.General.Clay.relation_4294967296
+import Qpu.General.Clay.relation_49
+import Qpu.General.Clay.relation_528
+import Qpu.General.Clay.relation_56
+import Qpu.General.Clay.relation_64
+import Qpu.General.Clay.relation_65536
+import Qpu.General.Clay.relation_7
+import Qpu.General.Clay.relation_8
+import Qpu.General.Clay.relation_8192
+import Qpu.General.Clay.relation_9
+import Qpu.General.Clay.relation_96
+import Qpu.General.Clay.relation_rsa
+import Qpu.General.Combinatorics.choose_five_two
+import Qpu.General.Combinatorics.choose_pascal
+import Qpu.General.Combinatorics.choose_symm_small
+import Qpu.General.Combinatorics.choose_zero
+import Qpu.General.Combinatorics.choose_zero_succ
+import Qpu.General.Combinatorics.factorial_succ
+import Qpu.General.Combinatorics.factorial_three
+import Qpu.General.Combinatorics.factorial_zero
+import Qpu.General.Combinatorics.ramsey22
+import Qpu.General.Combinatorics.ramsey22_eq
+import Qpu.General.Combinatorics.ramsey_three_three
+import Qpu.General.Combinatorics.triangular_four
+import Qpu.General.Combinatorics.triangular_succ
+import Qpu.General.Combinatorics.triangular_zero
+import Qpu.General.Cross.all_complete
+import Qpu.General.Cross.amplitudes_from_sum
+import Qpu.General.Cross.bits_both_forms
+import Qpu.General.Cross.bits_exponential
+import Qpu.General.Cross.coins_bridges_forms
+import Qpu.General.Cross.double_is_sum
+import Qpu.General.Cross.fused_additive_form
+import Qpu.General.Cross.fused_both_directions
+import Qpu.General.Hybrid.hybrid
+import Qpu.General.Hybrid.hybridCost
+import Qpu.General.Hybrid.hybridSpeed
+import Qpu.General.Hybrid.hybrid_cost
+import Qpu.General.Hybrid.hybrid_speed
+import Qpu.General.Hybrid.kvCost
+import Qpu.General.Hybrid.kvSpeed
+import Qpu.General.Hybrid.r2Cost
+import Qpu.General.Hybrid.r2Speed
+import Qpu.General.Lattice.amplitudes
+import Qpu.General.Lattice.around
+import Qpu.General.Lattice.breakthrough
+import Qpu.General.Lattice.cluster
+import Qpu.General.Lattice.coins
+import Qpu.General.Lattice.coins_two
+import Qpu.General.Lattice.crypto
+import Qpu.General.Lattice.cube
+import Qpu.General.Lattice.distribute
+import Qpu.General.Lattice.energy
+import Qpu.General.Lattice.faces
+import Qpu.General.Lattice.faces_harmonic
+import Qpu.General.Lattice.fused
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.health
+import Qpu.General.Lattice.hexbit
+import Qpu.General.Lattice.hexbit_eq
+import Qpu.General.Lattice.hexbit_pos
+import Qpu.General.Lattice.integrity
+import Qpu.General.Lattice.involution
+import Qpu.General.Lattice.kv
+import Qpu.General.Lattice.light
+import Qpu.General.Lattice.measurement
+import Qpu.General.Lattice.mintOf_ge_seed
+import Qpu.General.Lattice.mintOf_lt
+import Qpu.General.Lattice.mintOf_lt_succ
+import Qpu.General.Lattice.mintOf_pos
+import Qpu.General.Lattice.mint_seed
+import Qpu.General.Lattice.n
+import Qpu.General.Lattice.n_eq
+import Qpu.General.Lattice.next
+import Qpu.General.Lattice.next_cover
+import Qpu.General.Lattice.next_fused
+import Qpu.General.Lattice.plane
+import Qpu.General.Lattice.planes
+import Qpu.General.Lattice.propulsion
+import Qpu.General.Lattice.quantum
+import Qpu.General.Lattice.qubits
+import Qpu.General.Lattice.radar
+import Qpu.General.Lattice.raid
+import Qpu.General.Lattice.rays
+import Qpu.General.Lattice.scanner
+import Qpu.General.Lattice.seed
+import Qpu.General.Lattice.seed_eq
+import Qpu.General.Lattice.split_coin
+import Qpu.General.Lattice.tetra
+import Qpu.General.Lattice.vertices
+import Qpu.General.MachineLearning.ProgramSynthesis.fill
+import Qpu.General.Meaning.choose_three_succ
+import Qpu.General.Meaning.choose_two_eq_mixes
+import Qpu.General.Meaning.choose_two_succ
+import Qpu.General.Meaning.fibAux_eq_nat_fib
+import Qpu.General.Meaning.hexbit_paired_completely
+import Qpu.General.Meaning.pair_in_trinities
+import Qpu.General.Meaning.powModAux_eq
+import Qpu.General.Meaning.six_mul_choose_three_eq_trinities
+import Qpu.General.Meaning.six_mul_nat_choose_three
+import Qpu.General.Meaning.trinities_of_pairs
+import Qpu.General.Meaning.trinity_pairs_differ
+import Qpu.General.Meaning.two_mul_nat_choose_two
+import Qpu.General.Mint.mintOf_add
+import Qpu.General.Mint.mintOf_succ
+import Qpu.General.Mint.mintOf_zero
+import Qpu.General.Pi.pi_all
+import Qpu.General.Pi.pi_archimedes_den
+import Qpu.General.Pi.pi_archimedes_num
+import Qpu.General.Pi.pi_half_turn
+import Qpu.General.Pi.pi_turn_degrees
+import Qpu.General.Pi.pi_zu_den
+import Qpu.General.Pi.pi_zu_num
+import Qpu.General.Primes.mersenne_127
+import Qpu.General.Primes.mersenne_3
+import Qpu.General.Primes.mersenne_31
+import Qpu.General.Primes.mersenne_7
+import Qpu.General.Primes.primes_all
+import Qpu.General.Primes.primorial_210
+import Qpu.General.Primes.shor_factored
+import Qpu.General.Primes.shor_modulus_binomial
+import Qpu.General.Primes.twin_gap
+import Qpu.General.Primes.twin_lower
+import Qpu.General.Primes.twin_upper
+import Qpu.General.Program.UuidProgram
+import Qpu.General.Program.close_returns
+import Qpu.General.Program.closedMark
+import Qpu.General.Program.cross_lean
+import Qpu.General.Program.families_closed
+import Qpu.General.Program.familyCount
+import Qpu.General.Program.familyNames
+import Qpu.General.Program.familyNext
+import Qpu.General.Program.fold
+import Qpu.General.Program.folderHandle
+import Qpu.General.Program.folderIntegers
+import Qpu.General.Program.folderNames
+import Qpu.General.Program.mix
+import Qpu.General.Program.noneNext
+import Qpu.General.Program.ofFamily
+import Qpu.General.Program.ofFolder
+import Qpu.General.Program.pitchHz
+import Qpu.General.Program.programHandle
+import Qpu.General.Program.programIntegers
+import Qpu.General.Program.program_handles
+import Qpu.General.Program.program_returns
+import Qpu.General.Program.program_rotates
+import Qpu.General.Program.rot1
+import Qpu.General.Program.rotN
+import Qpu.General.Program.schema
+import Qpu.General.Program.step_keeps
+import Qpu.General.Program.uuid_cross
+import Qpu.General.Program.uuid_drift
+import Qpu.General.Program.uuid_families
+import Qpu.General.Program.uuid_program_all
+import Qpu.General.Program.uuid_programs
+import Qpu.General.Program.waveHz
+import Qpu.General.Program.witnessFaces
+import Qpu.General.Program.witnessSquares
+import Qpu.General.Program.witnessTriangles
+import Qpu.General.Program.witnesses_partition
+import Qpu.General.Sha2
+import Qpu.General.Sigma.clay_sigma
+import Qpu.General.Sigma.key_trinity
+import Qpu.General.Sigma.shor_sigma
+import Qpu.General.Sigma.sigma_choose
+import Qpu.General.Sigma.sigma_grover
+import Qpu.General.Sigma.sigma_hodge
+import Qpu.General.Sigma.sigma_lattice
+import Qpu.General.Sigma.sigma_midpoint
+import Qpu.General.Sigma.sigma_pauli
+import Qpu.General.Sigma.sigma_planck
+import Qpu.General.Sigma.sigma_pvsnp
+import Qpu.General.Sigma.sigma_qft
+import Qpu.General.Sigma.sigma_reflect
+import Qpu.General.Sigma.sigma_ten_involution
+import Qpu.General.Sigma.singularity
+import Qpu.General.Sigma.triad_reflect
+import Qpu.General.Sigma.triad_sum
+import Qpu.General.Textbook.textbook_authorship_tracked
+import Qpu.General.Textbook.textbook_billing_complete
+import Qpu.General.Textbook.textbook_bulgarian_statement_words
+import Qpu.General.Textbook.textbook_checkout_amount_cents
+import Qpu.General.Textbook.textbook_cirq_exports
+import Qpu.General.Textbook.textbook_codata_g_ppb
+import Qpu.General.Textbook.textbook_coil_green
+import Qpu.General.Textbook.textbook_coin_lean_sot
+import Qpu.General.Textbook.textbook_dates_ordered
+import Qpu.General.Textbook.textbook_foreign_door_name
+import Qpu.General.Textbook.textbook_ftqc_t_counts
+import Qpu.General.Textbook.textbook_glagolitic_fifteen
+import Qpu.General.Textbook.textbook_gltf_required_extensions
+import Qpu.General.Textbook.textbook_h2_below_hartree_fock
+import Qpu.General.Textbook.textbook_hexbit_gateway_ftl
+import Qpu.General.Textbook.textbook_hook_workflows
+import Qpu.General.Textbook.textbook_integers_first
+import Qpu.General.Textbook.textbook_iso_22739_hash_function
+import Qpu.General.Textbook.textbook_kwh_joules
+import Qpu.General.Textbook.textbook_lie_collides
+import Qpu.General.Textbook.textbook_market_iso_4217
+import Qpu.General.Textbook.textbook_memo_identity
+import Qpu.General.Textbook.textbook_mongo_update_inc
+import Qpu.General.Textbook.textbook_number_operator
+import Qpu.General.Textbook.textbook_peg_is_fixed
+import Qpu.General.Textbook.textbook_penalty_learned_prevents
+import Qpu.General.Textbook.textbook_penalty_visibility_harmonic
+import Qpu.General.Textbook.textbook_pqc_standards_three
+import Qpu.General.Textbook.textbook_repetition_code_tenth
+import Qpu.General.Textbook.textbook_retry_supersedes
+import Qpu.General.Textbook.textbook_roadmap_milestone_three
+import Qpu.General.Textbook.textbook_scan_stream
+import Qpu.General.Textbook.textbook_sha3_fips_202
+import Qpu.General.Textbook.textbook_step_cache_sound
+import Qpu.General.Textbook.textbook_tamper_detected
+import Qpu.General.Textbook.textbook_tamper_one_nibble
+import Qpu.General.Textbook.textbook_teleport_three_qubits
+import Qpu.General.Textbook.textbook_trotter
+import Qpu.General.Textbook.textbook_ui_deterministic
+import Qpu.General.Textbook.textbook_willow_distance_seven
+import Qpu.General.Textbook.textbook_willow_holds_codes
+import Qpu.General.Thousand.meaning
+import Qpu.Physics.EnergyGap.aluminium
+import Qpu.Physics.EnergyGap.bcs
+import Qpu.Physics.EnergyGap.boltzmann
+import Qpu.Physics.EnergyGap.cooling_stays_positive
+import Qpu.Physics.EnergyGap.cooling_strictly_decreases
+import Qpu.Physics.EnergyGap.gap
+import Qpu.Physics.EnergyGap.gap_doubles
+import Qpu.Physics.EnergyGap.gap_monotone
+import Qpu.Physics.EnergyGap.gap_pos
+import Qpu.Physics.EnergyGap.gap_strict
+import Qpu.Physics.EnergyGap.niobium
+import Qpu.Physics.EnergyGap.photon
+import Qpu.Physics.EnergyGap.physics_all
+import Qpu.Physics.EnergyGap.superconductivity
+import Qpu.Physics.EnergyGap.temperature
+import Qpu.Physics.EnergyGap.transmon
+import Qpu.Physics.Laureate.planck
+import Qpu.Processing.Annealing.annealing_all
+import Qpu.Processing.Annealing.chimera_monotone
+import Qpu.Processing.Annealing.chimera_pos
+import Qpu.Processing.Annealing.chimera_succ
+import Qpu.Processing.Annealing.pegasus_monotone
+import Qpu.Processing.Annealing.pegasus_pos
+import Qpu.Processing.Anyon.anyon_all
+import Qpu.Processing.Anyon.fibAux
+import Qpu.Processing.Anyon.fibAux_step
+import Qpu.Processing.Anyon.fibFusion_seed_step
+import Qpu.Processing.Anyon.isingFusion_pos
+import Qpu.Processing.Anyon.isingFusion_strict_growth
+import Qpu.Processing.Anyon.isingFusion_succ
+import Qpu.Processing.Clifford.cliffordOrder_pos
+import Qpu.Processing.Clifford.clifford_all
+import Qpu.Processing.Clifford.sympFactor_ge_two
+import Qpu.Processing.Clifford.sympProd_grows
+import Qpu.Processing.Clifford.sympProd_pos
+import Qpu.Processing.Clifford.sympProd_step
+import Qpu.Processing.Clifford.symplectic_pos
+import Qpu.Processing.Fusion.fuse
+import Qpu.Processing.Fusion.fusionDim
+import Qpu.Processing.Fusion.fusionDim_doubles
+import Qpu.Processing.Fusion.fusionDim_pos
+import Qpu.Processing.Fusion.fusionEntropy
+import Qpu.Processing.Fusion.fusionEntropy_doubles
+import Qpu.Processing.Fusion.fusionEntropy_pos
+import Qpu.Processing.Fusion.fusionStates_doubles
+import Qpu.Processing.Fusion.fusionStates_pos
+import Qpu.Processing.Fusion.fusion_all
+import Qpu.Processing.Galois.galois_all
+import Qpu.Processing.Galois.gl2
+import Qpu.Processing.Galois.gl2_pos
+import Qpu.Processing.Galois.gl2_zero
+import Qpu.Processing.Galois.glProd
+import Qpu.Processing.Galois.glProd_pos
+import Qpu.Processing.Galois.glProd_step
+import Qpu.Processing.Magic
+import Qpu.Processing.Qft.qftDepth_monotone
+import Qpu.Processing.Qft.qftDepth_succ
+import Qpu.Processing.Qft.qftGates_pos
+import Qpu.Processing.Qft.qftGates_succ
+import Qpu.Processing.Qft.qftStates_growth
+import Qpu.Processing.Qft.qftStates_pos
+import Qpu.Processing.Qft.qftStates_strict_growth
+import Qpu.Processing.Qft.qftSwaps_le
+import Qpu.Processing.Qft.qftSwaps_monotone
+import Qpu.Processing.Qft.qft_all
+import Qpu.Processing.Stabilizer.paulis_growth
+import Qpu.Processing.Stabilizer.paulis_pos
+import Qpu.Processing.Stabilizer.stabProd_grows
+import Qpu.Processing.Stabilizer.stabProd_pos
+import Qpu.Processing.Stabilizer.stabProd_step
+import Qpu.Processing.Stabilizer.stabStates_pos
+import Qpu.Processing.Stabilizer.stabSubgroup
+import Qpu.Processing.Stabilizer.stabSubgroup_doubles
+import Qpu.Processing.Stabilizer.stabilizer_all
+import Qpu.Processing.Surfacecode.sq_ge
+import Qpu.Processing.Surfacecode.surfaceCorrectable_le
+import Qpu.Processing.Surfacecode.surfaceCorrectable_monotone
+import Qpu.Processing.Surfacecode.surfaceLogical
+import Qpu.Processing.Surfacecode.surfacePhysical_pos
+import Qpu.Processing.Surfacecode.surfacecode_all
+/-! # GateBaseline
+GENERATED by `MEANING_RATCHET=1 lake env lean lean/Gate.lean` — never edited by hand. Every standing violation of
+textbook meaning, named. The gate fails on any violation not listed here, and on any listed one that no longer
+stands, so this list only shrinks. -/
+
+def meaningBaseline : Array String := #[
+  "definition Advantage.Receipt.holds: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.Receipt.reads: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.Receipt.walk: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.Receipt: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.rank: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.space: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.unrank: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.uuidGroups: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Advantage.uuidSides: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.Exact: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.Pauli2.mat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.Pauli2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.instDecidableExact: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ipow: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.pauli: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ruleCNOT: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ruleH0: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ruleH1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ruleS0: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.ruleS1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition CircuitBasedQuantumComputing.signFlip: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Coil.flux: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.Formula: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.afterHooks: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.chatShare: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.clayFirst: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.coinQubitSpace: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.formulas: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.gitHooks: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.hookFile: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.insertDefault: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.insertStrategies: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.leanResource: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.nibblePrimes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.officialPlugins: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.passwordHashChoices: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.passwordHashIterations: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.workerHashLimit: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Config.workflows: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Coupler.cz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Coupler.instDecidableCz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Cryostat.coldEnough: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Cryostat.instDecidableColdEnough: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.conj: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.i: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.instAdd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.instMul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.instNeg: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.instOfNat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI.normSq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.GI: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.Vec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.basis: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.instDecidableEqGI.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.instDecidableEqGI: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.instReprGI.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.instReprGI: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition HilbertSpace.sumTo: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.Clause.number: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.Clause: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.Standard: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.clauses: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.groups: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.leap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.letterCodes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.standards: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Iso.vocabulary: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition JosephsonJunction.eExp: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition JosephsonJunction.hExp: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition JosephsonJunction.phi0Den: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition JosephsonJunction.phi0Num: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.Mat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.Same: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.ap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.dag: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.idm: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.instDecidableSame: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.kron: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.mm: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.perm: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Operator.smul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition PhysicalConstant.c: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition PhysicalConstant.deltaNuCs: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition PhysicalConstant.eNum: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition PhysicalConstant.hNum: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition PhysicalConstant.kNum: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag.backdoorPath: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag.children: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag.ordered: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag.parents: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag.path: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Dag: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.directEffect: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.doOp: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.exogenous: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.indirectEffect: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.totalEffect: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.value: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm.valueF: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Scm: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.bounded: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.control: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.controlIn: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.overlap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.sharpRd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.stratum: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.sumY: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.treated: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study.treatedIn: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.Study: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.blocks: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.CausalInference.triangle: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Claim.toJson: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Claim: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimContext.toJson: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimContext: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimKind.ctorElimType: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimKind.toCtorIdx: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimKind.toString: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ClaimKind: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.Vec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.addV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.avgV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.avgZ: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.clipV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.clipZ: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.coord: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.dequantize: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.halve: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.inBox: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.median: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.medianV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.messagesPerRound: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.outside: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.quantize: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.secureAggregate: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.shares: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.sortZ: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.subV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.sumV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.totalMessages: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.trimmed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.trimmedMean: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Federated.zeroV: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.Involute: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L3: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L5: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Harmonic.L6: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Equiv: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Example: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Expr.brecOn.go: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Expr.ctorElimType: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Expr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Pos.brecOn.go: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Pos.ctorElimType: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Pos: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Sketch.brecOn.go: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Sketch.ctorElimType: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Sketch: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.Spec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.affine: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.checkLower: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.complete: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.doubleSpec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.eval: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.fill: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.get?: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.holds: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.holes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.instDecidableEqExpr.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.instDecidableEqExpr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.instDecidableSatisfies: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.instReprExpr.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.instReprExpr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.layer: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.lower: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.propagate: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.prune: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.replace: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.satisfiable: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.satisfies: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.satisfiesB: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.size: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.skeleton: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.succSpec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.synth: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.trace: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ProgramSynthesis.upTo: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.checkRow: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.errAt: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.maj3: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.recover: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.steaneH: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.syndrome: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Correct.syndromeVal: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.category1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.category2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.category3: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.category5: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.chained: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.collision: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.preimage: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Cost.verify: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.chshRoundWon: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.chshWins: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.ghzQuantumOutput: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.ghzRoundWon: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.ghzWins: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Entangle.quantumCheck: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.Gq.add: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.Gq.mul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.Gq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M2.mul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M2.two: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M4.col: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M4.dot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M4.mul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.M4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.V4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.cnot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.g: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.id4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instAddGq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqGq.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqGq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqM2.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqM2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqM4.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqM4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqV4.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instDecidableEqV4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instMulGq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instMulM2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instMulM4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprGq.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprGq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprM2.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprM2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprM4.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprM4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprV4.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.instReprV4: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.matI: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.matS: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.matX: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.matY: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.matZ: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.scaledH: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Gate.swap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Hexbit.hexCode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Hexbit.unhexCode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.checkDs: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.evalDs: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.foldStep: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.merkleFold: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.rerun: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Receipt.sealed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.P1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.Signed2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.Signed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.applySignedCnot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.applySignedCz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.applySignedH: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.applySignedS: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.applySignedSdg: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjCnot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjCnotSigned: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjCz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjH: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjS: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.conjSwap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.instDecidableEqP1.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.instDecidableEqP1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.instReprP1.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.instReprP1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.liftSigned: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.pi: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.px: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.py: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Stabilizer.pz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.decode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.encode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.fixedBits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.messageBits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.programBits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Verify.Uuid.totalBits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.Attention: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.Chain: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.Le: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.Linear.eval: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.Linear: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.ablation: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.attention_concat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.attr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.blend: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.dot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.fidelity: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.hamming: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.igRiemann: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.importance: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.influence: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.mask: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.maskSupport: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.pd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.propagate: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.propagateAll: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.rollout: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.saliency: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.smul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.uniform: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.Xai.vadd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.Attr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.Class: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.Distinct: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.Uniform: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.agree: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.allClasses: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.allVecs: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.bat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.best: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.code: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.dot: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.horse: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.indicator: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instDecidableDistinct: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instDecidableEqClass.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instDecidableEqClass: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instDecidableUniform: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instReprClass.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.instReprClass: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.predict: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.score: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.split: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.zebra: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.ZeroShot.zooSeen: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.author: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.authorOrcid: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.conceptDoi: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.declaredTheorems: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.isReflection: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.licence: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.theoremCounts: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qpu.treeTheorem?: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.balanced: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.constant: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.diffusion: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.dj: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.fval: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.grover: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.iqft: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.mark: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.oracle: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.qft: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.sum8: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumAlgorithm.wPow: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCircuit.cnot02: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCircuit.cnot12: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCircuit.routedGates: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCircuit.swap01: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.TwoCoins: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.cz02: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.encode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.pauliEigen: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.reduced2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.sentFrom: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.superdense: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumCommunication.teleport: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.bell: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.bobMinus: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.bobPlus: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.chshBell: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.chshClassical: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.corr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumEntanglement.ghz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.bitChecks: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.decode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.encode: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.flags: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.flip: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.hamming: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.phaseChecks: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumErrorCorrection.syndrome: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.CNOT: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.H: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.HW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.MatW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.S: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.SWAP: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.SameW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.TOFFOLI: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.TW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.X: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.Y: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.Z: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.conj: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.instAdd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.instMul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.instNeg: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.instOfNat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW.ω: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.ZW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.dagW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.idW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.instDecidableEqZW.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.instDecidableEqZW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.instDecidableSameW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.instReprZW.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.instReprZW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.mmW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumGate.powW: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.Layers.colour: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.Layers.edges: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.Layers.key: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.Layers.layer: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.Layers.touching: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.coupled: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.degree: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.reach: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.sites: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.step: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition QuantumProcessor.width: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.columnCouplers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.couplers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.digits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.effective: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.gateway: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.held: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.holding: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.pairsMin: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.qubitLayoutClaim: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.rowCouplers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.rows: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.variantAt: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Qubit.versionAt: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition ReadoutResonator.instDecidableShift: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition ReadoutResonator.shift: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.Formula: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.bisect: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.bound: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.examplesBelow: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.formulas: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.least: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.meaning: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.probe: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Thousand.reflect: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Transmon.charging: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Transmon.frequency: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Transmon.instDecidableCharging: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Transmon.instDecidableFrequency: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition UuidProgram: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Hd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.I: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.add: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.apply: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.det: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.mul: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.perm: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.trace: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat.transpose: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Mat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.P0: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.P1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Pauli: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Term.brecOn.go: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Term.ctorElimType: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Term.eval: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Term: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Vec: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.X: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.Z: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.basis: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.clusterStabilizers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.commutes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.corrupt: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.decodeBit: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.e0: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.e1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.encode3: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.encodeBit: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.gapSquared: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.hamiltonian: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.inner: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.instDecidableEqMat.decEq: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.instDecidableEqMat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.instReprMat.repr: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.instReprMat: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.level: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.majority3: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.measure: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.mixes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.model: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.observations: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.odd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.prepare: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.registerDim: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.remaining: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.system: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.traceOverlap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.twiceDephasing: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Vocabulary.weights: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition Wiring.through: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition aluminium: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition amplitudes: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition bcs: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition bits: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition boltzmann: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition closedMark: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition coil: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition coins: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition faces: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition familyCount: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition familyNames: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition familyNext: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition fibAux: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition fold: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition folderHandle: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition folderIntegers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition folderNames: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition fused: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition fusionDim: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition fusionEntropy: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition gap: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition gl2: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition glProd: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition half: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition hexbit: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition hybridCost: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition hybridSpeed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition kvCost: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition kvSpeed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition magicBlock: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition magicCubic: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition magicDistance: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition magicLogical: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition mix: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition n: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition niobium: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition noneNext: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition ofFamily: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition ofFolder: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition period: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition periodAux: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition photon: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition pitchHz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition planck: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition plane: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition powModAux: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition practice: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition programHandle: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition programIntegers: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition qaoaX: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition qaoaZz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition r2Cost: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition r2Speed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition radar: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition ramsey22: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition rays: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition rot1: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition rotN: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition scanner: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition schema: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition seed: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition shorBase: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition shorModulus: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition stabSubgroup: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition step: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition surfaceLogical: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition theory: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition totientAux: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition transmon: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition vertices: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition waveHz: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition witnessFaces: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition witnessSquares: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "definition witnessTriangles: no Mathlib meaning (no _eq_ binding in Qpu.General.Meaning)",
+  "theorem Advantage.advantage_unbounded: meaning not from Mathlib (proof head And.intro)",
+  "theorem Advantage.rank_unrank: meaning not from Mathlib (proof head List.rec)",
+  "theorem Advantage.reads_lt_space: meaning not from Mathlib (proof head Nat.lt_of_lt_of_le)",
+  "theorem Advantage.receipt_exact: meaning not from Mathlib (no applied theorem)",
+  "theorem Advantage.receipt_reads: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Advantage.two_pow_le_space: meaning not from Mathlib (proof head List.rec)",
+  "theorem Advantage.unrank_length: meaning not from Mathlib (proof head List.rec)",
+  "theorem Advantage.uuid_address: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem CircuitBasedQuantumComputing.stabilizer_cnot: meaning not from Mathlib (proof head CircuitBasedQuantumComputing.stabilizer_cnot._proof_1_1)",
+  "theorem CircuitBasedQuantumComputing.stabilizer_hadamard: meaning not from Mathlib (proof head CircuitBasedQuantumComputing.stabilizer_hadamard._proof_1_1)",
+  "theorem CircuitBasedQuantumComputing.stabilizer_phase: meaning not from Mathlib (proof head CircuitBasedQuantumComputing.stabilizer_phase._proof_1_1)",
+  "theorem Coil.periodic: meaning not from Mathlib (proof head Nat.add_mul_mod_self_right)",
+  "theorem Config.coin_qubit_space: meaning not from Mathlib (proof head And.intro)",
+  "theorem Config.config_consistent: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Config.git_hooks_are_workflows: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Config.hook_files_distinct: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Config.nibble_primes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Config.password_hash_fits: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Coupler.off: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem Coupler.willow: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Cryostat.qubit_cold_at_ten_millikelvin: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Cryostat.qubit_cold_below: meaning not from Mathlib (proof head id)",
+  "theorem Cryostat.qubit_hot_at_room_temperature: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem HilbertSpace.GI.add_im: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.add_re: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.mul_re: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.one_im: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.one_re: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.zero_im: meaning not from Mathlib (proof head rfl)",
+  "theorem HilbertSpace.GI.zero_re: meaning not from Mathlib (proof head rfl)",
+  "theorem Iso.calendar_cycle: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.clauses_count: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.clauses_numbered: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.country_codes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.currency_codes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.language_codes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.message_identifier: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.quality_characteristics: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.quality_clauses: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.security_controls: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.standards_count: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.token_identifier: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.tuning_octaves: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Iso.vocabulary_whole: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem JosephsonJunction.flux_quantum_definition: meaning not from Mathlib (proof head id)",
+  "theorem JosephsonJunction.flux_quantum_josephson_reciprocal: meaning not from Mathlib (proof head id)",
+  "theorem JosephsonJunction.flux_quantum_value: meaning not from Mathlib (proof head id)",
+  "theorem JosephsonJunction.josephson_constant_value: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.CausalInference.ate_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.CausalInference.children_gt: meaning not from Mathlib (proof head And.left)",
+  "theorem Qpu.CausalInference.common_support: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.CausalInference.do_consistent: meaning not from Mathlib (proof head Qpu.CausalInference.do_valueF_consistent)",
+  "theorem Qpu.CausalInference.do_ordered: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.CausalInference.do_parents_ne: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.CausalInference.do_parents_self: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.CausalInference.do_pre_treatment: meaning not from Mathlib (proof head Qpu.CausalInference.do_valueF_pre)",
+  "theorem Qpu.CausalInference.do_valueF_consistent: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.CausalInference.do_valueF_exogenous: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.CausalInference.do_valueF_pre: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.CausalInference.do_value_self: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.CausalInference.exogenous_do_eq_see: meaning not from Mathlib (proof head Qpu.CausalInference.do_valueF_exogenous)",
+  "theorem Qpu.CausalInference.filter_filter_ne: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.CausalInference.filter_filter_not: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.CausalInference.hte_bounded_average: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.CausalInference.length_filter_partition: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.CausalInference.mediation_decomposition: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.CausalInference.mem_children: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.CausalInference.mem_parents: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.CausalInference.mem_stratum: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.CausalInference.no_cycle: meaning not from Mathlib (proof head Iff.mpr)",
+  "theorem Qpu.CausalInference.ordered_edge: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.CausalInference.overlap_match: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.CausalInference.parent_not_descendant: meaning not from Mathlib (proof head Iff.mpr)",
+  "theorem Qpu.CausalInference.parents_backdoor: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.CausalInference.parents_lt: meaning not from Mathlib (proof head And.left)",
+  "theorem Qpu.CausalInference.parents_lt_vars: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.CausalInference.path_lt: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.CausalInference.positivity: meaning not from Mathlib (proof head And.casesOn)",
+  "theorem Qpu.CausalInference.rd_no_overlap: meaning not from Mathlib (proof head Qpu.CausalInference.rd_no_overlap.match_1_1)",
+  "theorem Qpu.CausalInference.rd_not_overlap: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.CausalInference.sum_le_mul_length: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.CausalInference.treated_control_partition: meaning not from Mathlib (proof head Qpu.CausalInference.length_filter_partition)",
+  "theorem Qpu.CausalInference.triangle_confounded: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.CausalInference.triangle_shape: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.CausalInference.valueF_stable: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.CausalInference.value_eq_valueF: meaning not from Mathlib (proof head Qpu.CausalInference.valueF_stable)",
+  "theorem Qpu.CausalInference.vars_pos_of_edge: meaning not from Mathlib (proof head Nat.lt_of_le_of_lt)",
+  "theorem Qpu.Federated.avgV_bounded: meaning not from Mathlib (proof head Qpu.Federated.avgZ_bounded)",
+  "theorem Qpu.Federated.avgV_replicate: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.avgZ_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.avgZ_replicate: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Federated.byzantine_lattice: meaning not from Mathlib (proof head Qpu.Federated.byzantine_median)",
+  "theorem Qpu.Federated.byzantine_median: meaning not from Mathlib (proof head Qpu.Federated.median_bounded)",
+  "theorem Qpu.Federated.byzantine_medianV: meaning not from Mathlib (proof head Qpu.Federated.byzantine_median)",
+  "theorem Qpu.Federated.byzantine_trimmedMean: meaning not from Mathlib (proof head Qpu.Federated.trimmedMean_bounded)",
+  "theorem Qpu.Federated.clipV_bounded: meaning not from Mathlib (proof head Qpu.Federated.clipZ_bounded)",
+  "theorem Qpu.Federated.clipV_idem: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.clipZ_bounded: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Federated.clipZ_idem: meaning not from Mathlib (proof head Qpu.Federated.clipZ_of_bounded)",
+  "theorem Qpu.Federated.clipZ_ne_iff: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Federated.clipZ_of_bounded: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Federated.clipped_avg_bounded: meaning not from Mathlib (proof head Qpu.Federated.avgZ_bounded)",
+  "theorem Qpu.Federated.clipped_sum_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.communication_lower_bound: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Federated.countP_gt_le_outside: meaning not from Mathlib (proof head List.countP_mono_left)",
+  "theorem Qpu.Federated.countP_lt_le_outside: meaning not from Mathlib (proof head List.countP_mono_left)",
+  "theorem Qpu.Federated.dropout_sum_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.halve_le: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Federated.halving_converges: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Federated.heterogeneity_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.lattice_instance: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Federated.lt_mintOf_self: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Federated.median_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.median_eq_getElem: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.mem_map_clipV_bounded: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.Federated.noised_clipped_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.noised_privacy: meaning not from Mathlib (proof head Exists.intro)",
+  "theorem Qpu.Federated.noised_utility: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem Qpu.Federated.pairwise_mask_cancels: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.privacy_utility_tradeoff: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem Qpu.Federated.quantization_error: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.quantize_clipped_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.rounds_suffice: meaning not from Mathlib (proof head Qpu.Federated.halving_converges)",
+  "theorem Qpu.Federated.secureAggregate_eq: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Federated.shares_consistent: meaning not from Mathlib (proof head Exists.intro)",
+  "theorem Qpu.Federated.shares_length: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.shares_tail_independent: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.shares_traffic: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Federated.sortZ_length: meaning not from Mathlib (proof head List.length_mergeSort)",
+  "theorem Qpu.Federated.sortZ_perm: meaning not from Mathlib (proof head List.mergeSort_perm)",
+  "theorem Qpu.Federated.sortZ_sorted: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Federated.sorted_lower: meaning not from Mathlib (proof head Iff.mp)",
+  "theorem Qpu.Federated.sorted_upper: meaning not from Mathlib (proof head Iff.mp)",
+  "theorem Qpu.Federated.sumV_append: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.sumV_cons: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.sumV_nil: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.sumV_perm: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.sumV_shares: meaning not from Mathlib (proof head funext)",
+  "theorem Qpu.Federated.sumZ_append: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Federated.sumZ_bounded: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Federated.sumZ_cons: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.sumZ_nil: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Federated.sumZ_perm: meaning not from Mathlib (proof head List.Perm.rec)",
+  "theorem Qpu.Federated.sumZ_replicate: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Federated.trimmedMean_bounded: meaning not from Mathlib (proof head Qpu.Federated.avgZ_bounded)",
+  "theorem Qpu.Federated.trimmed_length: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Federated.trimmed_mem_bounded: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Harmonic.L1_range: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Harmonic.L2_range: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Harmonic.closing_count: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Harmonic.closing_set: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Harmonic.involute_eq_100_iff: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Harmonic.involute_values: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.ProgramSynthesis.Expr.brecOn.eq: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.casesOn)",
+  "theorem Qpu.ProgramSynthesis.Pos.brecOn.eq: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Pos.casesOn)",
+  "theorem Qpu.ProgramSynthesis.Sketch.brecOn.eq: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Sketch.casesOn)",
+  "theorem Qpu.ProgramSynthesis.cegis_eliminates: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ProgramSynthesis.checkLower_complete: meaning not from Mathlib (proof head decide_eq_true)",
+  "theorem Qpu.ProgramSynthesis.checkLower_sound: meaning not from Mathlib (proof head Nat.le_trans)",
+  "theorem Qpu.ProgramSynthesis.complete_complete: meaning not from Mathlib (proof head Option.casesOn)",
+  "theorem Qpu.ProgramSynthesis.complete_hole: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.ProgramSynthesis.complete_sound: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ProgramSynthesis.counterexample_of_not_satisfies: meaning not from Mathlib (proof head Classical.byContradiction)",
+  "theorem Qpu.ProgramSynthesis.double_equiv: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.ProgramSynthesis.double_propagate: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.ProgramSynthesis.double_synth: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ProgramSynthesis.equiv_satisfies_trace: meaning not from Mathlib (proof head Iff.mp)",
+  "theorem Qpu.ProgramSynthesis.eval_affine: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.ProgramSynthesis.eval_mono: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.rec)",
+  "theorem Qpu.ProgramSynthesis.eval_replace: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.brecOn)",
+  "theorem Qpu.ProgramSynthesis.eval_zero: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.rec)",
+  "theorem Qpu.ProgramSynthesis.fill_of_holes_zero: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Sketch.brecOn)",
+  "theorem Qpu.ProgramSynthesis.holds_iff: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.lower_le_eval: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ProgramSynthesis.mem_propagate: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.ProgramSynthesis.mem_prune: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.mem_upTo_of_size_le: meaning not from Mathlib (proof head Nat.brecOn)",
+  "theorem Qpu.ProgramSynthesis.programs_unbounded: meaning not from Mathlib (proof head Exists.intro)",
+  "theorem Qpu.ProgramSynthesis.propagate_append_subset: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ProgramSynthesis.propagate_length_le: meaning not from Mathlib (proof head List.brecOn)",
+  "theorem Qpu.ProgramSynthesis.propagate_nil_iff: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ProgramSynthesis.prune_keeps: meaning not from Mathlib (proof head Iff.mpr)",
+  "theorem Qpu.ProgramSynthesis.prune_length_le: meaning not from Mathlib (proof head List.length_filter_le)",
+  "theorem Qpu.ProgramSynthesis.repair_preserves: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ProgramSynthesis.repair_root: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.satisfiable_iff: meaning not from Mathlib (proof head Iff.intro)",
+  "theorem Qpu.ProgramSynthesis.satisfiable_monotone: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ProgramSynthesis.satisfiesB_iff: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.satisfies_append: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.satisfies_of_equiv: meaning not from Mathlib (proof head Iff.intro)",
+  "theorem Qpu.ProgramSynthesis.satisfies_trace: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.ProgramSynthesis.singleton_satisfiable: meaning not from Mathlib (proof head Eq.ndrec)",
+  "theorem Qpu.ProgramSynthesis.size_affine: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ProgramSynthesis.size_compose: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.ProgramSynthesis.size_fill: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Sketch.rec)",
+  "theorem Qpu.ProgramSynthesis.size_le_of_mem_upTo: meaning not from Mathlib (proof head Nat.brecOn)",
+  "theorem Qpu.ProgramSynthesis.size_of_mem_layer: meaning not from Mathlib (proof head Or.casesOn)",
+  "theorem Qpu.ProgramSynthesis.size_pos: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.casesOn)",
+  "theorem Qpu.ProgramSynthesis.size_replace: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.Expr.brecOn)",
+  "theorem Qpu.ProgramSynthesis.sketch_completion_size: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ProgramSynthesis.succ_synth: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.ProgramSynthesis.synth_complete: meaning not from Mathlib (proof head Option.casesOn)",
+  "theorem Qpu.ProgramSynthesis.synth_mem_propagate: meaning not from Mathlib (proof head Iff.mpr)",
+  "theorem Qpu.ProgramSynthesis.synth_minimal: meaning not from Mathlib (proof head Nat.brecOn)",
+  "theorem Qpu.ProgramSynthesis.synth_size: meaning not from Mathlib (proof head Qpu.ProgramSynthesis.size_le_of_mem_upTo)",
+  "theorem Qpu.ProgramSynthesis.synth_sound: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ProgramSynthesis.synth_trace: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.ProgramSynthesis.synth_typed: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.ProgramSynthesis.testing_incomplete: meaning not from Mathlib (proof head And.intro)",
+  "theorem Qpu.ProgramSynthesis.upTo_counts: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.repetition_corrects_clean: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.repetition_corrects_flip0: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.repetition_corrects_flip1: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.repetition_corrects_flip2: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.repetition_fails_on_two_flips: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.shor_nine_corrects_one: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Correct.steane_cannot_correct_two: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_corrects_one: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_miscorrects_double_error: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_no_error_is_silent: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_0: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_1: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_2: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_3: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_4: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_5: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Correct.steane_recovers_6: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.digest_collision_at_category_two: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.digest_preimage_at_category_five: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.forging_costs_more_than_verifying: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Verify.Cost.sha224_collision_below_category_one: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.the_anchor_holds: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.three_uuid_seams_clear_category_one: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.two_uuid_seams_are_still_short: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Cost.uuid_handle_collides_below_category_one: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Entangle.chsh_bound_is_tight: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Entangle.chsh_classical_bound: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Entangle.ghz_classical_bound: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Qpu.Verify.Entangle.ghz_quantum_wins_all_four: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Entangle.ghz_uniform_strategy_loses: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.cnot_is_an_involution: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.cnot_is_not_swap: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.h_unitary: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.h_x_h_is_not_two_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.h_z_h_is_two_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.s_fourth_is_identity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.s_squared_is_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.swap_is_an_involution: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.x_squared: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.y_squared: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Gate.z_squared: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Hexbit.gap_is_rejected: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Hexbit.hex_roundtrips: meaning not from Mathlib (proof head Qpu.Verify.Hexbit.hex_roundtrips.match_1_1)",
+  "theorem Qpu.Verify.Hexbit.non_hex_is_rejected: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Hexbit.prefix_is_high_half: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Hexbit.prefix_width: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Receipt.address_cheaper_once: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Receipt.breaks_even_by_run_two: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Receipt.caching_has_a_cost: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Receipt.fold_is_order_sensitive: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Receipt.speedup_is_thirtyfold: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.conjCnotSigned_agrees_with_ruleCNOT: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.conjCnotSigned_matches_ruleCNOT: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.phase_y_is_not_plus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_ix: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_iz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_ix: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_iy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_iz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_xi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_xy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_yi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_yy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_signed_zi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_xi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_yi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cnot_zi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_commutation_rule: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_involution: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_ix: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_iy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_iz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_sign_rule: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_x_support_rule: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_xi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_xx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_xy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_xz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_yi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_yx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_yy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_yz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_z_support_rule: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_zi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_zx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_zy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_cz_zz: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_hadamard_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_hadamard_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_hadamard_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_phase_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_phase_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_phase_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_swap_exchanges_factors: meaning not from Mathlib (proof head rfl)",
+  "theorem Qpu.Verify.Stabilizer.stabilizer_swap_involution: meaning not from Mathlib (proof head Prod.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.test_cz_does_not_commute_with_xx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_cz_does_not_commute_with_xy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_cz_does_not_commute_with_yx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_cz_does_not_commute_with_yy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_cz_identity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cnot_all_cases: meaning not from Mathlib (proof head Qpu.Verify.Stabilizer.P1.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_all_cases: meaning not from Mathlib (proof head Qpu.Verify.Stabilizer.P1.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_minus_xi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_minus_xx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_minus_xx_is_not_minus_yy: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_plus_xi: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_cz_plus_xx: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_all_cases: meaning not from Mathlib (proof head Qpu.Verify.Stabilizer.P1.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_minus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_minus_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_minus_y_is_not_minus_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_minus_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_plus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_plus_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_hadamard_plus_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_all_cases: meaning not from Mathlib (proof head Qpu.Verify.Stabilizer.P1.casesOn)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_minus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_minus_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_minus_y_is_not_minus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_minus_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_plus_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_plus_y: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_signed_phase_plus_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Stabilizer.test_t_does_not_commute_with_hadamard: meaning not from Mathlib (proof head False.elim)",
+  "theorem Qpu.Verify.Stabilizer.test_t_order_is_eight: meaning not from Mathlib (proof head And.left)",
+  "theorem Qpu.Verify.Stabilizer.test_t_order_is_not_four: meaning not from Mathlib (proof head And.left)",
+  "theorem Qpu.Verify.Uuid.bands_cover_the_free_bits: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Uuid.distinct_slots_distinct_handles: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Uuid.free_is_122: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Uuid.program_capacity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Uuid.slot_round_trips: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Verify.Uuid.slot_round_trips_max_program: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qpu.Xai.ablation_complete: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.attention_rollout_normalised: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.attention_weight_le_total: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Xai.attr_complete: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.attr_sum: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.counterfactual_exists: meaning not from Mathlib (proof head Exists.intro)",
+  "theorem Qpu.Xai.dot_mono: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.dot_set_sub_set: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.dot_sub_set: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.eval_mono: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.eval_set_sub_set: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.eval_sub_set: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.fidelity_le: meaning not from Mathlib (proof head List.length_filter_le)",
+  "theorem Qpu.Xai.fidelity_self: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.Xai.getD_map_natAbs: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.getD_set_ne: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.hamming_le_length: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.hamming_self: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.hamming_set_le_one: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.importance_le_total: meaning not from Mathlib (proof head Qpu.Xai.mem_le_sum)",
+  "theorem Qpu.Xai.influence_loo: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.influence_stability: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.integrated_gradients_linear: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.interaction_zero: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Xai.lattice_attention_bounded: meaning not from Mathlib (proof head Qpu.Xai.attention_weight_le_total)",
+  "theorem Qpu.Xai.lrp_conservation: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.mem_le_sum: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.natAbs_sum_le: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.output_change_le_total_importance: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.pd_slope: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.propagate_sum: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.saliency_zero_iff: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.saliency_zero_insensitive: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Xai.sensitivity_eq_weight: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.Xai.sensitivity_noise_invariant: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.sensitivity_ratio: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.Xai.shap_marginal_constant: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.sum_foldl_vadd: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.sum_replicate_int: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.sum_replicate_nat: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.Xai.sum_rollout: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.sum_smul: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.Xai.sum_vadd: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.support_sufficient: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.Xai.telescope: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.ZeroShot.agree_comm: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.agree_eq_length_iff: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.agree_le_length_left: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.agree_le_length_right: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.agree_lt_of_ne: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ZeroShot.agree_nil_right: meaning not from Mathlib (proof head List.casesOn)",
+  "theorem Qpu.ZeroShot.agree_self: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.agree_triangle: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.allClasses_distinct: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.ZeroShot.allClasses_length: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.allClasses_uniform: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.ZeroShot.allVecs_complete: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.allVecs_length: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.ZeroShot.allVecs_nodup: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.ZeroShot.allVecs_uniform: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.ZeroShot.best_attained: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Qpu.ZeroShot.best_cons_ge: meaning not from Mathlib (proof head Nat.le_max_right)",
+  "theorem Qpu.ZeroShot.best_ge_score: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.best_le_length: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.code_inj: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.code_lt: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.dim_insufficient: meaning not from Mathlib (proof head Nat.lt_irrefl)",
+  "theorem Qpu.ZeroShot.distinct_attr_inj: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.distinct_le_mint: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ZeroShot.dot_comm: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.dot_indicator_le_agree: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.indistinguishable: meaning not from Mathlib (proof head Qpu.ZeroShot.score_of_attr_eq)",
+  "theorem Qpu.ZeroShot.mem_unseen: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ZeroShot.nodup_lt_length_le: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qpu.ZeroShot.predict_cons_of_ge: meaning not from Mathlib (proof head id)",
+  "theorem Qpu.ZeroShot.predict_cons_of_gt: meaning not from Mathlib (proof head Qpu.ZeroShot.predict_cons_of_ge)",
+  "theorem Qpu.ZeroShot.predict_exists: meaning not from Mathlib (proof head Option.casesOn)",
+  "theorem Qpu.ZeroShot.predict_is_argmax: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.predict_mem: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.predict_none_iff: meaning not from Mathlib (proof head List.casesOn)",
+  "theorem Qpu.ZeroShot.predict_score: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.predict_unseen_cons_seen: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.predict_unseen_cons_unseen: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ZeroShot.score_exact: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.score_le_length: meaning not from Mathlib (proof head Qpu.ZeroShot.agree_le_length_left)",
+  "theorem Qpu.ZeroShot.score_of_attr_eq: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ZeroShot.semantic_transitivity: meaning not from Mathlib (no applied theorem)",
+  "theorem Qpu.ZeroShot.separable: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.split_cover: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.split_disjoint: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qpu.ZeroShot.split_length: meaning not from Mathlib (proof head List.rec)",
+  "theorem Qpu.ZeroShot.split_unseen_cons_seen: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Qpu.ZeroShot.vertices_bound: meaning not from Mathlib (proof head Qpu.ZeroShot.distinct_le_mint)",
+  "theorem QuantumAlgorithm.deutsch_jozsa: meaning not from Mathlib (proof head QuantumAlgorithm.deutsch_jozsa._proof_1_1)",
+  "theorem QuantumAlgorithm.grover_search: meaning not from Mathlib (proof head QuantumAlgorithm.grover_search._proof_1_1)",
+  "theorem QuantumAlgorithm.phase_estimation_exact: meaning not from Mathlib (proof head QuantumAlgorithm.phase_estimation_exact._proof_1_1)",
+  "theorem QuantumAlgorithm.qft_unitary: meaning not from Mathlib (proof head QuantumAlgorithm.qft_unitary._proof_1_1)",
+  "theorem QuantumCircuit.needs_routing: meaning not from Mathlib (proof head QuantumCircuit.needs_routing._proof_1_1)",
+  "theorem QuantumCircuit.routed_depth: meaning not from Mathlib (proof head id)",
+  "theorem QuantumCircuit.swap_routing: meaning not from Mathlib (proof head QuantumCircuit.swap_routing._proof_1_1)",
+  "theorem QuantumCommunication.superdense_exact: meaning not from Mathlib (proof head QuantumCommunication.superdense_exact._proof_1_1)",
+  "theorem QuantumCommunication.teleport_exact: meaning not from Mathlib (proof head QuantumCommunication.teleport_exact._proof_1_1)",
+  "theorem QuantumCommunication.teleport_no_signalling: meaning not from Mathlib (proof head QuantumCommunication.teleport_no_signalling._proof_1_1)",
+  "theorem QuantumCommunication.two_coins_one_qubit: meaning not from Mathlib (proof head And.intro)",
+  "theorem QuantumEntanglement.bell_state: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumEntanglement.chsh_classical_bound: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumEntanglement.chsh_quantum_value: meaning not from Mathlib (proof head QuantumEntanglement.chsh_quantum_value._proof_1_1)",
+  "theorem QuantumEntanglement.ghz_state: meaning not from Mathlib (proof head QuantumEntanglement.ghz_state._proof_1_1)",
+  "theorem QuantumErrorCorrection.distance_corrects: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem QuantumErrorCorrection.repetition_corrects: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumErrorCorrection.shor_nine: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumErrorCorrection.steane_corrects: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumErrorCorrection.steane_css: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.cnot: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.h_squared: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.h_unitary: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.paulis_unitary: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.s_squared: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.swap: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.t_gate: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem QuantumGate.toffoli: meaning not from Mathlib (proof head QuantumGate.toffoli._proof_1_1)",
+  "theorem QuantumInformation.no_cloning: meaning not from Mathlib (no applied theorem)",
+  "theorem QuantumProcessor.Layers.layers_bipartite: meaning not from Mathlib (no applied theorem)",
+  "theorem QuantumProcessor.Layers.layers_count: meaning not from Mathlib (proof head QuantumProcessor.Layers.layers_count._proof_1_1)",
+  "theorem QuantumProcessor.Layers.layers_four: meaning not from Mathlib (no applied theorem)",
+  "theorem QuantumProcessor.connected: meaning not from Mathlib (no applied theorem)",
+  "theorem QuantumProcessor.degree_bounds: meaning not from Mathlib (no applied theorem)",
+  "theorem QuantumProcessor.sites_count: meaning not from Mathlib (proof head QuantumProcessor.sites_count._proof_1_1)",
+  "theorem Qubit.chains: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Qubit.couplers_formula: meaning not from Mathlib (no applied theorem)",
+  "theorem Qubit.digits_held: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qubit.digits_thirtytwo: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qubit.effective_formula: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Qubit.gateway_two: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qubit.hexbit_four: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Qubit.holding_formula: meaning not from Mathlib (proof head id)",
+  "theorem Qubit.unbounded: meaning not from Mathlib (proof head Exists.intro)",
+  "theorem ReadoutResonator.sycamore: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Thousand.meaning_sound: meaning not from Mathlib (proof head Exists.casesOn)",
+  "theorem Thousand.reflect_add: meaning not from Mathlib (proof head id)",
+  "theorem Thousand.reflect_reflect: meaning not from Mathlib (proof head id)",
+  "theorem Transmon.frequency_at_fifty: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Transmon.sycamore: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.Term.brecOn.eq: meaning not from Mathlib (proof head Vocabulary.Term.casesOn)",
+  "theorem Vocabulary.adiabatic_gap_open: meaning not from Mathlib (proof head id)",
+  "theorem Vocabulary.basis_length: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem Vocabulary.basis_orthonormal: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.bosons_bunch: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.cluster_stabilizers_commute: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.coding_threshold: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.coherence_bounded_by_relaxation: meaning not from Mathlib (proof head id)",
+  "theorem Vocabulary.coherence_interferes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.decoherence_loses_interference: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.eigenspace_of_identity: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Vocabulary.eigenstates_of_x: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.eigenvalues_of_z: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.fidelity_symmetric: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Vocabulary.gate_fidelity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.hamiltonian_energies: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.key_sifting: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Vocabulary.language_evaluates: meaning not from Mathlib (proof head And.intro)",
+  "theorem Vocabulary.linear_system_solved: meaning not from Mathlib (proof head Iff.intro)",
+  "theorem Vocabulary.logical_qudit_corrects: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.logical_x: meaning not from Mathlib (proof head Bool.casesOn)",
+  "theorem Vocabulary.mitigation_extrapolates: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem Vocabulary.model_fits: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.observable_symmetric: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.operator_linear: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem Vocabulary.parameter_unique: meaning not from Mathlib (proof head Eq.mp)",
+  "theorem Vocabulary.physical_qudit_levels: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.process_fidelity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.projectors: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.quantum_discrete: meaning not from Mathlib (proof head Nat.mul_le_mul_right)",
+  "theorem Vocabulary.qudit_register: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Vocabulary.relaxation_halves: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.sensing_gain: meaning not from Mathlib (proof head Nat.le_mul_self)",
+  "theorem Vocabulary.state_fidelity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.superposition: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem Vocabulary.system_dimension: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem Wiring.stage_floor: meaning not from Mathlib (proof head id)",
+  "theorem all_complete: meaning not from Mathlib (proof head And.intro)",
+  "theorem all_shor: meaning not from Mathlib (proof head rfl)",
+  "theorem amplitudes_from_sum: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem annealing_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem anyon_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem around: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem bits_both_forms: meaning not from Mathlib (proof head And.intro)",
+  "theorem bits_exponential: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem breakthrough: meaning not from Mathlib (proof head And.intro)",
+  "theorem cern: meaning not from Mathlib (proof head And.intro)",
+  "theorem chimera_monotone: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem chimera_pos: meaning not from Mathlib (proof head Nat.mul_pos)",
+  "theorem chimera_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem choose_five_two: meaning not from Mathlib (proof head rfl)",
+  "theorem choose_pascal: meaning not from Mathlib (proof head rfl)",
+  "theorem choose_symm_small: meaning not from Mathlib (proof head rfl)",
+  "theorem choose_three_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem choose_two_eq_mixes: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem choose_two_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem choose_zero: meaning not from Mathlib (proof head Nat.casesAuxOn)",
+  "theorem choose_zero_succ: meaning not from Mathlib (proof head rfl)",
+  "theorem clay: meaning not from Mathlib (proof head And.intro)",
+  "theorem clay_sigma: meaning not from Mathlib (proof head And.intro)",
+  "theorem clay_wings: meaning not from Mathlib (proof head And.intro)",
+  "theorem cliffordOrder_pos: meaning not from Mathlib (proof head Nat.mul_pos)",
+  "theorem clifford_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem close_returns: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem cluster: meaning not from Mathlib (proof head And.intro)",
+  "theorem coil_efficiency: meaning not from Mathlib (proof head And.intro)",
+  "theorem coil_is_faces: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem coins_bridges_forms: meaning not from Mathlib (proof head And.intro)",
+  "theorem coins_two: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem cooling_stays_positive: meaning not from Mathlib (proof head Nat.mul_pos)",
+  "theorem cooling_strictly_decreases: meaning not from Mathlib (proof head Nat.mul_lt_mul_of_pos_left)",
+  "theorem cross_lean: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem crypto: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem cube: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem distribute: meaning not from Mathlib (proof head And.intro)",
+  "theorem double_is_sum: meaning not from Mathlib (proof head Eq.symm)",
+  "theorem energy: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem faces_harmonic: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem factorial_succ: meaning not from Mathlib (proof head rfl)",
+  "theorem factorial_three: meaning not from Mathlib (proof head rfl)",
+  "theorem factorial_zero: meaning not from Mathlib (proof head rfl)",
+  "theorem families_closed: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem fibAux_eq_nat_fib: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem fibAux_step: meaning not from Mathlib (proof head rfl)",
+  "theorem fibFusion_seed_step: meaning not from Mathlib (proof head rfl)",
+  "theorem fill: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem follow_the_coins: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem fuse: meaning not from Mathlib (proof head And.intro)",
+  "theorem fused_additive_form: meaning not from Mathlib (proof head next_fused)",
+  "theorem fused_both_directions: meaning not from Mathlib (proof head And.intro)",
+  "theorem fusion: meaning not from Mathlib (proof head And.intro)",
+  "theorem fusionDim_doubles: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem fusionDim_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem fusionEntropy_doubles: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem fusionEntropy_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem fusionStates_doubles: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem fusionStates_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem fusion_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem galois_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem gap_doubles: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem gap_monotone: meaning not from Mathlib (proof head Or.casesOn)",
+  "theorem gap_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem gap_strict: meaning not from Mathlib (proof head mintOf_lt_succ)",
+  "theorem gl2_pos: meaning not from Mathlib (proof head Nat.casesAuxOn)",
+  "theorem gl2_zero: meaning not from Mathlib (proof head rfl)",
+  "theorem glProd_pos: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem glProd_step: meaning not from Mathlib (proof head rfl)",
+  "theorem groverSize_growth: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem groverSize_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem groverSize_strict_growth: meaning not from Mathlib (proof head mintOf_lt)",
+  "theorem grover_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem handle: meaning not from Mathlib (proof head And.intro)",
+  "theorem health: meaning not from Mathlib (proof head And.intro)",
+  "theorem hexbit_eq: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem hexbit_paired_completely: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem hexbit_pos: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem hybrid: meaning not from Mathlib (proof head And.intro)",
+  "theorem hybrid_cost: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem hybrid_speed: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem integrity: meaning not from Mathlib (proof head And.intro)",
+  "theorem involution: meaning not from Mathlib (no applied theorem)",
+  "theorem isingFusion_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem isingFusion_strict_growth: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem isingFusion_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem key_trinity: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem kv: meaning not from Mathlib (proof head And.intro)",
+  "theorem light: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem magic_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem measurement: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem mersenne_127: meaning not from Mathlib (proof head rfl)",
+  "theorem mersenne_31: meaning not from Mathlib (proof head rfl)",
+  "theorem mersenne_3: meaning not from Mathlib (proof head rfl)",
+  "theorem mersenne_7: meaning not from Mathlib (proof head rfl)",
+  "theorem mintOf_add: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem mintOf_ge_seed: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem mintOf_lt: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem mintOf_lt_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem mintOf_pos: meaning not from Mathlib (proof head Nat.lt_of_lt_of_le)",
+  "theorem mintOf_succ: meaning not from Mathlib (proof head rfl)",
+  "theorem mintOf_zero: meaning not from Mathlib (proof head rfl)",
+  "theorem mint_seed: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem n_eq: meaning not from Mathlib (proof head rfl)",
+  "theorem next: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem next_coil: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem next_cover: meaning not from Mathlib (proof head And.intro)",
+  "theorem next_fused: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem one_plus_six: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem pair_in_trinities: meaning not from Mathlib (no applied theorem)",
+  "theorem paulis_growth: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem paulis_pos: meaning not from Mathlib (proof head mintOf_pos)",
+  "theorem pegasus_monotone: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem pegasus_pos: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem physics_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem pi_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem pi_archimedes_den: meaning not from Mathlib (proof head rfl)",
+  "theorem pi_archimedes_num: meaning not from Mathlib (proof head rfl)",
+  "theorem pi_half_turn: meaning not from Mathlib (proof head rfl)",
+  "theorem pi_turn_degrees: meaning not from Mathlib (proof head rfl)",
+  "theorem pi_zu_den: meaning not from Mathlib (proof head rfl)",
+  "theorem pi_zu_num: meaning not from Mathlib (proof head rfl)",
+  "theorem planes: meaning not from Mathlib (proof head And.intro)",
+  "theorem powModAux_eq: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem primes_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem primorial_210: meaning not from Mathlib (proof head rfl)",
+  "theorem program_handles: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem program_returns: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem program_rotates: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem propulsion: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaParams_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaX_succ_layer: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaZz_le_edges: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaZz_le_layers: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaZz_succ_edge: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoaZz_succ_layer: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qaoa_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem qaoa_budget_per_layer: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftDepth_monotone: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftDepth_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftGates_pos: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftGates_succ: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftStates_growth: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftStates_pos: meaning not from Mathlib (proof head Nat.pow_pos)",
+  "theorem qftStates_strict_growth: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftSwaps_le: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qftSwaps_monotone: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem qft_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem quantum: meaning not from Mathlib (proof head rfl)",
+  "theorem qubits: meaning not from Mathlib (proof head And.intro)",
+  "theorem raid: meaning not from Mathlib (proof head And.intro)",
+  "theorem ramsey22_eq: meaning not from Mathlib (proof head rfl)",
+  "theorem ramsey_three_three: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_1024: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_105: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_10: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_128: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_12: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_13: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_14: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_15: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_16384: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_16: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_17: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_196: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_21: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_224: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_24: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_256: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_25: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_268435456: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_27: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_28: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_32: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_35960: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_35: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_36: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_392: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_406: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_4294967296: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_42: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_49: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_528: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_56: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_64: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_65536: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_7: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_8192: meaning not from Mathlib (proof head rfl)",
+  "theorem relation_8: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_96: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_9: meaning not from Mathlib (proof head And.intro)",
+  "theorem relation_rsa: meaning not from Mathlib (proof head rfl)",
+  "theorem seed_eq: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem shor: meaning not from Mathlib (proof head And.intro)",
+  "theorem shor_cases: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem shor_factored: meaning not from Mathlib (proof head rfl)",
+  "theorem shor_modulus_binomial: meaning not from Mathlib (proof head rfl)",
+  "theorem shor_sigma: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_choose: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_grover: meaning not from Mathlib (proof head sigma_midpoint)",
+  "theorem sigma_hodge: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem sigma_lattice: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_midpoint: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem sigma_pauli: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_planck: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_pvsnp: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem sigma_qft: meaning not from Mathlib (proof head And.intro)",
+  "theorem sigma_reflect: meaning not from Mathlib (proof head Decidable.byContradiction)",
+  "theorem sigma_ten_involution: meaning not from Mathlib (proof head sigma_reflect)",
+  "theorem singularity: meaning not from Mathlib (proof head And.intro)",
+  "theorem six_mul_choose_three_eq_trinities: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem six_mul_nat_choose_three: meaning not from Mathlib (proof head Nat.casesAuxOn)",
+  "theorem split_coin: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem sq_ge: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem stabProd_grows: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem stabProd_pos: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem stabProd_step: meaning not from Mathlib (proof head rfl)",
+  "theorem stabStates_pos: meaning not from Mathlib (proof head Nat.mul_pos)",
+  "theorem stabSubgroup_doubles: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem stabilizer_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem step_keeps: meaning not from Mathlib (proof head And.intro)",
+  "theorem superconductivity: meaning not from Mathlib (proof head And.intro)",
+  "theorem surfaceCorrectable_le: meaning not from Mathlib (proof head Nat.le_trans)",
+  "theorem surfaceCorrectable_monotone: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem surfacePhysical_pos: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem surfacecode_all: meaning not from Mathlib (proof head And.intro)",
+  "theorem sympFactor_ge_two: meaning not from Mathlib (no applied theorem)",
+  "theorem sympProd_grows: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem sympProd_pos: meaning not from Mathlib (proof head Nat.recAux)",
+  "theorem sympProd_step: meaning not from Mathlib (proof head rfl)",
+  "theorem symplectic_pos: meaning not from Mathlib (proof head Nat.mul_pos)",
+  "theorem temperature: meaning not from Mathlib (proof head And.intro)",
+  "theorem tetra: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem textbook_authorship_tracked: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_billing_complete: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_bulgarian_statement_words: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_checkout_amount_cents: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_cirq_exports: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_codata_g_ppb: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_coil_green: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_coin_lean_sot: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_dates_ordered: meaning not from Mathlib (no applied theorem)",
+  "theorem textbook_dates_ordered_contrapositive: meaning not from Mathlib (no applied theorem)",
+  "theorem textbook_dates_ordered_converse: meaning not from Mathlib (no applied theorem)",
+  "theorem textbook_foreign_door_name: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_ftqc_t_counts: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_glagolitic_fifteen: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_gltf_required_extensions: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_h2_below_hartree_fock: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_hexbit_gateway_ftl: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_hook_workflows: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_integers_first: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem textbook_iso_22739_hash_function: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_kwh_joules: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_lie_collides: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_market_iso_4217: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_memo_identity: meaning not from Mathlib (proof head Option.casesOn)",
+  "theorem textbook_mongo_update_inc: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_number_operator: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_peg_is_fixed: meaning not from Mathlib (proof head rfl)",
+  "theorem textbook_penalty_learned_prevents: meaning not from Mathlib (no applied theorem)",
+  "theorem textbook_penalty_visibility_harmonic: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem textbook_pqc_standards_three: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_repetition_code_tenth: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_retry_supersedes: meaning not from Mathlib (proof head of_eq_true)",
+  "theorem textbook_roadmap_milestone_three: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_scan_stream: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_sha3_fips_202: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_step_cache_sound: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem textbook_tamper_detected: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_tamper_one_nibble: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_teleport_three_qubits: meaning not from Mathlib (proof head QuantumCommunication.teleport_exact)",
+  "theorem textbook_trotter: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_ui_deterministic: meaning not from Mathlib (proof head rfl)",
+  "theorem textbook_willow_distance_seven: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem textbook_willow_holds_codes: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem triad_reflect: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem triad_sum: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem triangular_four: meaning not from Mathlib (proof head rfl)",
+  "theorem triangular_succ: meaning not from Mathlib (proof head rfl)",
+  "theorem triangular_zero: meaning not from Mathlib (proof head rfl)",
+  "theorem trinities_of_pairs: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem trinity_pairs_differ: meaning not from Mathlib (no applied theorem)",
+  "theorem twin_gap: meaning not from Mathlib (proof head rfl)",
+  "theorem twin_lower: meaning not from Mathlib (proof head rfl)",
+  "theorem twin_upper: meaning not from Mathlib (proof head rfl)",
+  "theorem two_mul_nat_choose_two: meaning not from Mathlib (proof head Nat.casesAuxOn)",
+  "theorem two_x_seven_coins: meaning not from Mathlib (proof head Eq.mpr)",
+  "theorem uuid_cross: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem uuid_drift: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem uuid_families: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem uuid_program_all: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem uuid_programs: meaning not from Mathlib (proof head of_decide_eq_true)",
+  "theorem witnesses_partition: meaning not from Mathlib (proof head of_decide_eq_true)"
+]

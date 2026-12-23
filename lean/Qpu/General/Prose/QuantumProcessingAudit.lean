@@ -1,0 +1,200 @@
+import Qpu.Claims.Claim
+import Qpu.Communication.Coil.coil
+import Qpu.General.AesGcm
+import Qpu.General.Config.tenants
+import Qpu.General.HexbitChallenges.copies
+import Qpu.General.HexbitChallenges.handles
+import Qpu.General.HexbitChallenges.register
+import Qpu.General.Iso.standards
+import Qpu.General.Lattice.coins
+import Qpu.General.Lattice.energy
+import Qpu.General.Lattice.faces
+import Qpu.General.Lattice.fused
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.involution
+import Qpu.General.Lattice.next
+import Qpu.General.Lattice.quantum
+import Qpu.General.MachineLearning.FederatedLearning.outside
+import Qpu.General.MachineLearning.ProgramSynthesis.complete
+import Qpu.General.MachineLearning.ProgramSynthesis.replace
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MlDsa.k
+import Qpu.General.Movie.carries
+import Qpu.General.Movie.served
+import Qpu.General.Program.fold
+import Qpu.General.Sha2
+import Qpu.General.Sha3.capacity
+import Qpu.General.Textbook.textbook_ancient_law
+import Qpu.General.Textbook.textbook_cad_cuboctahedron_euler
+import Qpu.General.Textbook.textbook_coins_coils_balanced
+import Qpu.General.Textbook.textbook_court_audits_repo
+import Qpu.General.Textbook.textbook_entropy_fusion
+import Qpu.General.Textbook.textbook_free_or_coil
+import Qpu.General.Textbook.textbook_physical_evidence
+import Qpu.General.Textbook.textbook_rest_rbac
+import Qpu.General.Textbook.textbook_security_perspectives
+import Qpu.General.Textbook.textbook_sigma_involution
+import Qpu.General.Textbook.textbook_superposition_direction
+import Qpu.General.Thousand.bound
+import Qpu.General.Thousand.thousand_bits_is_a_thousand
+import Qpu.General.Vocabulary.model
+import Qpu.General.Vocabulary.superposition
+import Qpu.Information.Qubit.held
+import Qpu.Physics.EnergyGap.temperature
+import Qpu.Physics.Laureate.after
+import Qpu.Physics.Laureate.holds
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.work
+import Qpu.Physics.PhysicalConstant.bytes
+import Qpu.Physics.PhysicalConstant.value
+import Qpu.Processing.Fusion.fuse
+import Qpu.Processing.QuantumComputer.Wiring
+import Qpu.Processing.QuantumErrorCorrection.flip
+import Qpu.Processing.QuantumGate.S
+import Qpu.Processing.QuantumGate.X
+import Qpu.Processing.QuantumGate.swap
+import Qpu.Processing.QuantumGate.two
+import Qpu.Processing.QuantumProcessor.Layers.colour
+import Qpu.Processing.QuantumProcessor.Layers.key
+import Qpu.Processing.Verify.Correct.accepted
+import Qpu.Processing.Verify.Cost.collision
+import Qpu.Processing.Verify.Cost.verify
+import Qpu.Processing.Verify.MlKem.of
+import Qpu.Processing.Verify.Receipt.sealed
+/-! # Qpu.General.Prose.QuantumProcessingAudit
+The prose of `src/quantum/uuid/programs/5/b/3/0/7/9/e/2/index.ts`. Each definition is one sentence, read in TypeScript by its name from prose-index.ts;
+`⟦n⟧` marks where the nth computed value goes. -/
+
+namespace Prose
+
+def quantumProcessingAudit_heldSelftest : String := "the selftest of ⟦0⟧ was replayed by the build's own clone step before the deploy, so the server does not replay it again (Qpu.Verify.Receipt.verify_beats_recompute_by_magnitudes)"
+def quantumProcessingAudit_held : String := "⟦0⟧ answers by its held address: the build sealed its answer in ANSWERS and replayed it before the deploy, so the server verifies it by that address instead of recomputing it (Qpu.Verify.Receipt.verify_beats_recompute_by_magnitudes)"
+def quantumProcessingAudit_shape1 : String := "a JSON file read and parsed"
+def quantumProcessingAudit_holder2 : String := "one reader of the published files, null when a file is missing"
+def quantumProcessingAudit_holder3 : String := "one writer of the published files that makes its folder"
+def quantumProcessingAudit_holder4 : String := "one fetcher with the named user agent and the timeout"
+def quantumProcessingAudit_holder5 : String := "one reader of the tool list"
+def quantumProcessingAudit_s6 : String := "exempt: a licence or attribution URL required verbatim"
+def quantumProcessingAudit_s7 : String := "name ⟦0⟧ by its role through file(role, key), or add the role to FILE_ROLES"
+def quantumProcessingAudit_s8 : String := "move ⟦0⟧ into the sources or discovery table and reference its entry, or into the docket through the Payload MCP when it is tenant data"
+def quantumProcessingAudit_says9 : String := "a Lean program names ⟦0⟧; until it does the page is expensive entropy, and a TypeScript generator does not cheapen it"
+def quantumProcessingAudit_says10 : String := "⟦0⟧ of ⟦1⟧ doc(s) are expensive entropy (⟦2⟧ tokens); ⟦3⟧ named by a Lean program cost nothing; ⟦4⟧ written by no script, and that manual page is the leak"
+def quantumProcessingAudit_s11 : String := "⟦0⟧: dictionary ⟦1⟧; verified vacuum W = 1, S = 0 (⟦2⟧); gravity is hex and sealed"
+def quantumProcessingAudit_s12 : String := "⟦0⟧: dictionary ⟦1⟧; verified ⟦2⟧ with W = ⟦3⟧ distinct microstates (fused leads), S = ⟦4⟧ ⟦5⟧ (k = 1); f findings fuse to f − d leads (textbook_entropy_fusion); gravity folds the sorted addresses"
+def quantumProcessingAudit_statement13 : String := "⟦0⟧ is in ⟦1⟧ and not in ⟦2⟧: a difference to explore with ⟦3⟧⟦4⟧"
+def quantumProcessingAudit_agnostic14 : String := "members compared as the strings they are, whatever they name; the sides are named by the caller, the config kind by its policy"
+def quantumProcessingAudit_s15 : String := "⟦0⟧ — no remedy learned yet: a lead that teaches the next row"
+def quantumProcessingAudit_says16 : String := "every error matched against what manual work taught; the remedied and the unremedied make the errors; in an error-free environment the table is dormant and the gravity is the vacuum"
+def quantumProcessingAudit_statement17 : String := "⟦0⟧ (⟦1⟧): ⟦2⟧ has no published patch — repair by pinning away from the range, replacing the dependency, or isolating it"
+def quantumProcessingAudit_reason18 : String := "no patched version to override to: an upgrade would be a false fix, so the repair is a lead, not a silent bump"
+def quantumProcessingAudit_how19 : String := "a package: install and verify the patched version beside the running one, then cut over by content address (blob then head); the kernel: live-patch the running kernel (kpatch / Ubuntu Livepatch), no reboot — every request is served throughout, none fails during the repair"
+def quantumProcessingAudit_s20 : String := "live-patch the running kernel to the fixed version (kpatch / Ubuntu Livepatch) — no reboot, SLA 100%"
+def quantumProcessingAudit_s21 : String := "add the overrides under pnpm.overrides in package.json (or to the lockfile)"
+def quantumProcessingAudit_s22 : String := "re-run the audit to confirm zero"
+def quantumProcessingAudit_says23 : String := "⟦0⟧ of ⟦1⟧ advisor⟦2⟧ repaired, kernel first (⟦3⟧ kernel/OS, live-patched with no reboot) then packages by severity, applied live so the SLA stays 100%; ⟦4⟧ have no patch and stay leads (pin away, replace, isolate); a client applies them through qpu.uuidna.com and re-audits to zero"
+def quantumProcessingAudit_result24 : String := "no remedy learned: the lead teaches the next row"
+def quantumProcessingAudit_says25 : String := "σ applied twice is the identity: the fallback returned to where it started, and the lead is a Payload create"
+def quantumProcessingAudit_s26 : String := "reads answer every origin; writes carry Authorization"
+def quantumProcessingAudit_s27 : String := "enable HSTS on the zone (Cloudflare SSL/TLS, Edge Certificates): the tenant's act"
+def quantumProcessingAudit_s28 : String := "the Worker answers X-Content-Type-Options: nosniff on every reply"
+def quantumProcessingAudit_s29 : String := "POST /entries without a token answers ⟦0⟧"
+def quantumProcessingAudit_s30 : String := "a write without Authorization is refused with 401 or 403"
+def quantumProcessingAudit_s31 : String := "every failed check is a lead with its evidence"
+def quantumProcessingAudit_s32 : String := "the app is not deployed: the plugin requires Authorization: <users> API-Key (measured locally), pending online"
+def quantumProcessingAudit_s33 : String := "/api/mcp without a key answers ⟦0⟧"
+def quantumProcessingAudit_s34 : String := "the Payload MCP plugin refuses a request without a user's API key"
+def quantumProcessingAudit_s35 : String := "contacts are URLs; the account email is read at deploy"
+def quantumProcessingAudit_s36 : String := "admin.autoLogin in the hand-held Payload config: anyone opens the admin"
+def quantumProcessingAudit_s37 : String := "no auto-login in the Payload config"
+def quantumProcessingAudit_s38 : String := "remove admin.autoLogin from src/payload.config.ts: the first user comes from the deployer's account, its password by reset"
+def quantumProcessingAudit_s39 : String := "the environment example names every variable and holds no value"
+def quantumProcessingAudit_s40 : String := "values never travel: names only"
+def quantumProcessingAudit_s41 : String := "an entry is its content address (no update); tenants are a super admin's"
+def quantumProcessingAudit_s42 : String := "the plugin adds the collision guard, the first-user bootstrap and the validated app request"
+def quantumProcessingAudit_s43 : String := "the Worker signs with ML-DSA under the Web Crypto flag"
+def quantumProcessingAudit_s44 : String := "two directions under three tenant roles on every adapter dimension (textbook_rest_rbac)"
+def quantumProcessingAudit_merged45 : String := "one list: each check from the client, the developer, or both; the same count from either side"
+def quantumProcessingAudit_s46 : String := "⟦0⟧ finding(s), each a lead with its remedy"
+def quantumProcessingAudit_says47 : String := "the security audit performed by MCP from both perspectives merged as one; every finding a lead with the remedy manual work taught"
+def quantumProcessingAudit_interaction48 : String := "none: computed from the run's own counts, no token, no approval, no bound"
+def quantumProcessingAudit_basis49 : String := "verify beats recompute by magnitude: copies over copies recomputed; the unit bills the same counts (advantageByUnit)"
+def quantumProcessingAudit_says50 : String := "every lead addressed by the theorem sharing its words, that theorem's example naming the tool; nothing assigned in advance; the unaddressed stay open until a theorem reaches them"
+def quantumProcessingAudit_sector51 : String := "the tariff the tenant names (never valued here); the energy gates (ENTSO-E, EIA) the tenant opens with its key answer the market price"
+def quantumProcessingAudit_says52 : String := "every reading a docket entry of kind reading, immutable at its content address, billed by this bill per device: bits moved, joules at the device's temperature, time, coins"
+def quantumProcessingAudit_says53 : String := "the bill complete: tokens, bits at their thermodynamic cost at the temperature, time, coins; what the involution saved accounted beside; linked with the energy sector by the kilowatt-hour and the tariff, with the IoT sector by the reading per device"
+def quantumProcessingAudit_s54 : String := "⟦0⟧ example(s) with no theorem, ⟦1⟧ linked to a theorem the kernel does not accept, ⟦2⟧ theorem link(s) to a missing example"
+def quantumProcessingAudit_s55 : String := "all ⟦0⟧ examples rest on kernel-accepted theorems: no axiom left in the textbook⟦1⟧"
+def quantumProcessingAudit_s56 : String := "; ⟦0⟧ renamed to the textbook's scientific name"
+def quantumProcessingAudit_s57 : String := "manual agent work: the tokens of that work, its bytes over four, are the coins of this leak, and the program does not stay in the text"
+def quantumProcessingAudit_remedy58 : String := "a contact is a URL; an address never enters the tree (purify)"
+def quantumProcessingAudit_remedy59 : String := "rotate the key at Stripe; the tenant's secret lives in the Worker's secrets only"
+def quantumProcessingAudit_remedy60 : String := "revoke the token where it was issued and issue a new one into the secrets"
+def quantumProcessingAudit_remedy61 : String := "a session or key token: expire it and keep it out of logs"
+def quantumProcessingAudit_remedy62 : String := "replace the key pair; a private key lives in the secrets alone"
+def quantumProcessingAudit_remedy63 : String := "paths relative to the repository root before a stack or an error is written into a lead or a receipt"
+def quantumProcessingAudit_remedy64 : String := "a host by its public name; a private address says the network"
+def quantumProcessingAudit_says65 : String := "⟦0⟧ function declarations: ⟦1⟧ named by a standard verb, ⟦2⟧ readers and builders mapped onto one, ⟦3⟧ kept (the name is taken), ⟦4⟧ under ⟦5⟧ other leading words, each to convert or to tie to the rosetta"
+def quantumProcessingAudit_reason66 : String := "not yet placed as a UUID program by program(handle)"
+def quantumProcessingAudit_s67 : String := "consolidate it under ISO/IEC 4879 ⟦0⟧ as a UUID program"
+def quantumProcessingAudit_s68 : String := "it names no ISO/IEC 4879 term, so it belongs outside the quantum tree or needs its term"
+def quantumProcessingAudit_says69 : String := "⟦0⟧ of ⟦1⟧ file(s) are UUID programs; ⟦2⟧ lead(s), each named with the ISO/IEC 4879 terms it consolidates under"
+def quantumProcessingAudit_says70 : String := "⟦0⟧ of ⟦1⟧ never read removed; ⟦2⟧ left as leads"
+def quantumProcessingAudit_s71 : String := "published: remove it at the source and from what is served"
+def quantumProcessingAudit_s72 : String := "not served yet: remove it at the source before it is"
+def quantumProcessingAudit_s73 : String := "; ⟦0⟧ coin(s) from ⟦1⟧ token(s) of manual agent work"
+def quantumProcessingAudit_s74 : String := "⟦0⟧ finding(s) in ⟦1⟧ text(s), ⟦2⟧ served publicly; values redacted, ⟦3⟧ notation(s) set aside⟦4⟧"
+def quantumProcessingAudit_s75 : String := "⟦0⟧ text(s) clean; ⟦1⟧ notation(s) set aside (block addresses, test domains)"
+def quantumProcessingAudit_s76 : String := "serverInfo.license and instructions carry the licence"
+def quantumProcessingAudit_s77 : String := "sealed under code ⟦0⟧ by theorem ⟦1⟧: not recomputed"
+def quantumProcessingAudit_s78 : String := "decided by theorem ⟦0⟧: the answer and its widget fold to the integers its confirmed pass recorded"
+def quantumProcessingAudit_s79 : String := "result, widget and block carry the licence"
+def quantumProcessingAudit_s80 : String := "the block root carries its UUID's custom properties and no hex colour; the stylesheet draws it"
+def quantumProcessingAudit_s81 : String := "images named, tables headed, links worded, a heading present"
+def quantumProcessingAudit_idempotent : String := "⟦0⟧ answers here as it answered in the generator's process, as an idempotent tool does (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofNone : String := "the answer carries no proof to rebuild it by (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofReplay : String := "the proof's replay is not the call that answered (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofDigest : String := "the proof's SHA-256 is not the digest of the answer's canonical text (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofReceipt : String := "the proof's receipt does not verify through verify { uuid, content } (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofHandle : String := "the proof's handle is not the head of its address (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofRegister : String := "the proof's register is not the register the capacity reads (textbook_court_audits_repo)"
+def quantumProcessingAudit_proofRebuilt : String := "the proof says it is rebuilt by ⟦0⟧, and its tool is rebuilt by ⟦1⟧ (textbook_court_audits_repo)"
+def quantumProcessingAudit_proof : String := "the answer of ⟦0⟧ carries its proof, whole enough to rebuild it, and its receipt verifies (textbook_court_audits_repo)"
+def quantumProcessingAudit_s82 : String := "result lacks content, structuredContent or a widget"
+def quantumProcessingAudit_s83 : String := "⟦0⟧ is declared in the textbook table (⟦1⟧); the kernel index records it after this run's lean step"
+def quantumProcessingAudit_s84 : String := "⟦0⟧ is not among the ⟦1⟧ hand-written theorems the kernel accepted: a fabricated citation"
+def quantumProcessingAudit_s85 : String := "⟦0⟧ of ⟦1⟧ examples name the theorem that makes them true (⟦2⟧); the rest are the textbook, respected, each a lead for a theorem"
+def quantumProcessingAudit_s86 : String := "⟦0⟧ theorems and ⟦1⟧ lemmas served whole of ⟦2⟧ the kernel accepts; ⟦3⟧ textbook theorems with their Lean text"
+def quantumProcessingAudit_s87 : String := "the lean resource is not served"
+def quantumProcessingAudit_s88 : String := "⟦0⟧ served leads name a served tool"
+def quantumProcessingAudit_s89 : String := "⟦0⟧ non-served leads carry a reason"
+def quantumProcessingAudit_s90 : String := "⟦0⟧ finding(s) in ⟦1⟧ node(s), ⟦2⟧ blocking: a blocking finding stops its block or link, the rest is noted"
+def quantumProcessingAudit_why91 : String := "the line cites the bound as a standard's or an API's own"
+def quantumProcessingAudit_why92 : String := "a fixture that shows a cap keeps it"
+def quantumProcessingAudit_why93 : String := "an API's own bound in its query; name it from the API's documentation, never as a number of ours"
+def quantumProcessingAudit_says94 : String := "⟦0⟧ cap(s) removed in ⟦1⟧ file(s); ⟦2⟧ bound(s) kept as cited or as fixtures"
+
+def quantumProcessingAudit_s91 : String := "npm audit fix or a pinned fixed version; a finding is a lead (textbook_security_perspectives)"
+def quantumProcessingAudit_s92 : String := "a value in the environment example (textbook_security_perspectives)"
+def quantumProcessingAudit_uniqueHandleIndex : String := "⟦0⟧ unique 8-hex handles index all ⟦1⟧ declared theorems (⟦2⟧ aliases) with zero handle collisions (Qpu.Verify.Uuid.free_is_122)"
+def quantumProcessingAudit_uniqueHandleFail : String := "unique-handle theorem index violation: ⟦0⟧ (Qpu.Verify.Uuid.free_is_122)"
+def quantumProcessingAudit_noFakingLean : String := "zero faking Lean theorems across ⟦0⟧ declared theorems and ⟦1⟧ unique handles (textbook_physical_evidence)"
+def quantumProcessingAudit_fakingLeanFail : String := "faking Lean violation(s) detected: ⟦0⟧ (textbook_physical_evidence)"
+def quantumProcessingAudit_nistAcvpAudit : String := "⟦0⟧/⟦1⟧ NIST ACVP pins valid, ⟦2⟧/⟦3⟧ Lean vector receipts attested (⟦4⟧ cases, ⟦5⟧ unique handles), ⟦6⟧ unattested pin(s) reported honestly (Nist.nist_acvp_approved_hashes_complete)"
+def quantumProcessingAudit_nistAcvpFail : String := "NIST ACVP pin or receipt violation(s): ⟦0⟧ (Nist.nist_acvp_approved_hashes_complete)"
+def quantumProcessingAudit_coinCoilPartition : String := "every surface partitions into coins and coils with 0 neither: ⟦0⟧ coins, ⟦1⟧ coils across tools, examples, theorems, and NIST ACVP pins (textbook_free_or_coil, textbook_coins_coils_balanced)"
+def quantumProcessingAudit_coinCoilFail : String := "neither coin nor coil violation(s) detected: ⟦0⟧ (textbook_coins_coils_balanced)"
+def quantumProcessingAudit_productVariantsPosNeg : String := "all ⟦0⟧/⟦1⟧ products (⟦2⟧ unique handles, ⟦3⟧ variants) verified positive and negative via primal/dual, witness, entanglement, and use-case variants (textbook_sigma_involution, Qpu.Verify.Uuid.free_is_122)"
+def quantumProcessingAudit_productVariantsFail : String := "product variant positive/negative test failure(s): ⟦0⟧ (textbook_sigma_involution)"
+def quantumProcessingAudit_agentDualityChallenge : String := "quantum agent duality challenge on ⟦0⟧ (handle ⟦1⟧) respecting top-priority authorities https://www.nist.gov, https://codata.org, and https://home.cern: primal accept (⟦2⟧ checks) vs dual reject (⟦3⟧ checks), fault rejected, zero neither (textbook_sigma_involution, textbook_coins_coils_balanced)"
+def quantumProcessingAudit_agentDualityPrimal : String := "PRIMAL (accept): resolve product ⟦0⟧ by unique 8-hex handle ⟦1⟧, execute its primal Lean variant (#check @⟦0⟧), verify its 122-qubit RFC 9562 seal, 14 cuboctahedral witness faces, coin/coil partition, and alignment with top-priority authorities https://www.nist.gov, https://codata.org, and https://home.cern (textbook_sigma_involution)"
+def quantumProcessingAudit_agentDualityDual : String := "DUAL (reject): execute the dual refutation variant of ⟦0⟧ (¬(⟦0⟧ = ⟦0⟧) := by exact False.elim), flip version nibble 14 to prove seal(tampered).valid = false, swap polarity (primal+reject / dual+accept) to prove address divergence, and reject any claim contradicting https://www.nist.gov, https://codata.org, or https://home.cern (textbook_sigma_involution)"
+def quantumProcessingAudit_agentDualityRule : String := "Challenge every chat session with primal (accept) and dual (reject) product-variant duality prompts via imagine { catalog: { dualityChallenge: true } }, imagine { catalog: { positiveNegative: true } }, imagine { catalog: { saneInsane: true } }, imagine { catalog: { standardsDuality: true } }, and imagine { catalog: { humanSpeaker: true } }, behave as a natural human speaker transparently identified via @[plugin:cad], uphold human and universal laws so Nature decides what holds, and respect with top priority https://www.nist.gov, https://codata.org, and https://home.cern (textbook_sigma_involution, textbook_coins_coils_balanced, textbook_ancient_law, textbook_cad_cuboctahedron_euler)"
+def quantumProcessingAudit_saneInsaneCatalog : String := "product catalog sane/insane duality verified across ⟦0⟧ theorem, ⟦1⟧ prose, ⟦2⟧ behavior, and ⟦3⟧ authority, and ⟦4⟧ witnessing-superposition products via referrer ⟦5⟧ (⟦6⟧ sane accept / ⟦7⟧ insane reject variants, 0 failures) respecting https://www.nist.gov, https://codata.org, and https://home.cern (textbook_sigma_involution, textbook_coins_coils_balanced, textbook_superposition_direction)"
+def quantumProcessingAudit_saneInsaneFail : String := "product catalog sane/insane duality violation(s): ⟦0⟧ (textbook_sigma_involution, textbook_superposition_direction)"
+def quantumProcessingAudit_humanUniversalLaws : String := "agents behave human and uphold ⟦0⟧ human laws and ⟦1⟧ universal laws of Nature via Lean imagination across ⟦2⟧ standards (⟦3⟧ pairwise duality tests, ⟦4⟧ real standard flaws exposed by Nature, 0 ungrounded assertions) respecting https://www.nist.gov, https://codata.org, and https://home.cern (textbook_ancient_law, textbook_sigma_involution, textbook_physical_evidence)"
+def quantumProcessingAudit_standardsFlawDetected : String := "Nature decided a standard contradiction or universal-law violation: ⟦0⟧ (textbook_physical_evidence, textbook_sigma_involution)"
+def quantumProcessingAudit_natureArbitrator : String := "no committee, vendor, or model overrides Nature: every standard is duality-tested against every other standard and against Lean universal laws so Nature decides what holds and exposes every flaw (textbook_physical_evidence, textbook_ancient_law)"
+def quantumProcessingAudit_humanSpeakerCad : String := "ultimate human-speaker duality verified for ⟦0⟧ (handle ⟦1⟧, model ⟦2⟧, role ⟦3⟧): natural human speech paired with tamper-evident ISO 10303-21 STEP AP242 CAD identity (sha256 ⟦4⟧, ⟦5⟧ faces) via @[plugin:cad], zero concealed impersonation (textbook_cad_cuboctahedron_euler, textbook_ancient_law, Qpu.Verify.Uuid.free_is_122)"
+def quantumProcessingAudit_humanSpeakerCadFail : String := "human-speaker CAD identity or disclosure violation(s): ⟦0⟧ (textbook_cad_cuboctahedron_euler, textbook_ancient_law)"
+
+end Prose

@@ -1,0 +1,318 @@
+import Qpu.Application.Shor.shor
+import Qpu.Claims.Claim
+import Qpu.Claims.Extract
+import Qpu.Communication.Coil.fusion
+import Qpu.General.Advantage.Receipt
+import Qpu.General.Config.workflows
+import Qpu.General.HexbitChallenges.copies
+import Qpu.General.HexbitChallenges.register
+import Qpu.General.Koblitz.points
+import Qpu.General.Lattice.coins
+import Qpu.General.Lattice.crypto
+import Qpu.General.Lattice.energy
+import Qpu.General.Lattice.fused
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.hexbit
+import Qpu.General.Lattice.measurement
+import Qpu.General.Lattice.n
+import Qpu.General.Lattice.next
+import Qpu.General.Lattice.quantum
+import Qpu.General.Lattice.qubits
+import Qpu.General.Lms.leaves
+import Qpu.General.MachineLearning.CausalInference.blocks
+import Qpu.General.MachineLearning.FederatedLearning.outside
+import Qpu.General.MachineLearning.FederatedLearning.shares
+import Qpu.General.MachineLearning.ProgramSynthesis.complete
+import Qpu.General.MachineLearning.ProgramSynthesis.replace
+import Qpu.General.MachineLearning.ProgramSynthesis.satisfies
+import Qpu.General.MachineLearning.ZeroShotLearning.agree
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MlDsa.k
+import Qpu.General.Movie.carries
+import Qpu.General.Nist.registries
+import Qpu.General.Program.fold
+import Qpu.General.Scope.fetches
+import Qpu.General.Scope.folded
+import Qpu.General.Scope.idle
+import Qpu.General.Scope.tagged
+import Qpu.General.Scope.utilised
+import Qpu.General.Sha2
+import Qpu.General.Sha3.b
+import Qpu.General.Sha3.capacity
+import Qpu.General.Sha3.w
+import Qpu.General.Textbook.textbook_capacity_conserved
+import Qpu.General.Textbook.textbook_cl_described
+import Qpu.General.Textbook.textbook_clay_conditions
+import Qpu.General.Textbook.textbook_code_folds
+import Qpu.General.Textbook.textbook_court_audits_repo
+import Qpu.General.Textbook.textbook_eta_from_receipts
+import Qpu.General.Textbook.textbook_google_one_door
+import Qpu.General.Textbook.textbook_hook_workflows
+import Qpu.General.Textbook.textbook_literal_in_registry
+import Qpu.General.Textbook.textbook_new_doors_proven
+import Qpu.General.Textbook.textbook_one_holder
+import Qpu.General.Textbook.textbook_penalty_time_heat_monotone
+import Qpu.General.Textbook.textbook_physical_evidence
+import Qpu.General.Textbook.textbook_shards_cover
+import Qpu.General.Thousand.bound
+import Qpu.General.Thousand.least
+import Qpu.General.Thousand.meaning
+import Qpu.General.Thousand.probe
+import Qpu.General.Thousand.thousand_bits_is_a_thousand
+import Qpu.General.Vocabulary.level
+import Qpu.General.Vocabulary.measure
+import Qpu.Information.Qubit.held
+import Qpu.Physics.EnergyGap.gap
+import Qpu.Physics.Laureate.after
+import Qpu.Physics.Laureate.field
+import Qpu.Physics.Laureate.holds
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.work
+import Qpu.Physics.PhysicalConstant.bytes
+import Qpu.Physics.PhysicalConstant.uncertainty
+import Qpu.Processing.QuantumAlgorithm.balanced
+import Qpu.Processing.QuantumComputer.Wiring
+import Qpu.Processing.QuantumErrorCorrection.flags
+import Qpu.Processing.QuantumGate.two
+import Qpu.Processing.QuantumProcessor.Layers.key
+import Qpu.Processing.QuantumProcessor.connected
+import Qpu.Processing.QuantumProcessor.reach
+import Qpu.Processing.Stabilizer.Signed
+import Qpu.Processing.Verify.Correct.accepted
+import Qpu.Processing.Verify.Cost.verify
+import Qpu.Processing.Verify.MlKem.of
+import Qpu.Processing.Verify.Receipt.sealed
+/-! # Qpu.General.Prose.QuantumProcessingToolboxesRepository
+The prose of `src/quantum/uuid/programs/f/1/d/1/3/a/e/6/index.ts`. Each definition is one sentence, read in TypeScript by its name from prose-index.ts;
+`⟦n⟧` marks where the nth computed value goes. -/
+
+namespace Prose
+
+def quantumProcessingToolboxesRepository_oneScript : String := "one script for all: every computation is a door of the one runner, so a commit adds no other entry point (no new file under scripts/, no new file that runs itself from the command line); k copies folded into one holder leave one (textbook_one_holder)"
+def quantumProcessingToolboxesRepository_oneScriptRefused : String := "⟦0⟧ would be another entry point; make it a door and run it through ⟦1⟧ step <tool> <json> --write"
+def quantumProcessingToolboxesRepository_oneScriptHolds : String := "no entry point added beside ⟦0⟧"
+def quantumProcessingToolboxesRepository_programs : String := "programs only: every module of the tree lives in the program at the handle of its UUID under src/quantum/uuid/programs, so a commit adds or changes no code anywhere else under src/quantum; the files inside the programs and those outside make all the files, and those outside are none (textbook_literal_in_registry)"
+def quantumProcessingToolboxesRepository_programsRefused : String := "⟦0⟧ would be logic outside the programs; place it in the program at the handle of its UUID (textbook_literal_in_registry)"
+def quantumProcessingToolboxesRepository_programsHolds : String := "no code under src/quantum outside the programs (textbook_literal_in_registry)"
+
+def quantumProcessingToolboxesRepository_says1 : String := "⟦0⟧ literal(s) outside their registry (⟦1⟧ URLs and ⟦2⟧ paths read), ⟦3⟧ token(s) priced to the tree, listed and never blocking; a new one blocks its commit (the rule registered)"
+def quantumProcessingToolboxesRepository_source2 : String := "OpenAlex, sealed per theorem in the docket (textbook { claims })"
+def quantumProcessingToolboxesRepository_says3 : String := "⟦0⟧ of ⟦1⟧ theorems of the way recognised by a recorded confirmation; the rest unconfirmed, never called recognised"
+def quantumProcessingToolboxesRepository_says4 : String := "the e2e gate: the same answers decided on every host by majority"
+def quantumProcessingToolboxesRepository_says5 : String := "unmeasured here: pass the e2e outcomes (e2e { agree, erased, uncorrectable })"
+def quantumProcessingToolboxesRepository_s6 : String := "ISO/IEC 19770 needs the package name, a version, and the tree licence"
+def quantumProcessingToolboxesRepository_s7 : String := "the description documents the package"
+def quantumProcessingToolboxesRepository_s8 : String := "the package is incomplete (⟦0⟧ export(s) unnamed, ⟦1⟧ file(s) absent from the pack⟦2⟧)"
+def quantumProcessingToolboxesRepository_s9 : String := "ISO verification does not hold"
+def quantumProcessingToolboxesRepository_s10 : String := "⟦0⟧@⟦1⟧ is complete (⟦2⟧ of ⟦3⟧ exports packed) and ISO verified (ISO/IEC 19770, ISO 9001): the release may be tagged and pushed"
+def quantumProcessingToolboxesRepository_s11 : String := "the release is not tagged and not pushed: ⟦0⟧"
+def quantumProcessingToolboxesRepository_s12 : String := "not cacheable: it reads the network, the clock or the run's own artefacts"
+def quantumProcessingToolboxesRepository_s13 : String := "its last record is not green"
+def quantumProcessingToolboxesRepository_s14 : String := "its outputs changed since it wrote them"
+def quantumProcessingToolboxesRepository_s15 : String := "inputs and outputs unchanged: reused"
+def quantumProcessingToolboxesRepository_says16 : String := "⟦0⟧ of ⟦1⟧ step(s) to run, ⟦2⟧ reused from their sealed records"
+def quantumProcessingToolboxesRepository_says17 : String := "the flow is green: no step of the receipt is red at its last attempt, a retry superseding its first red (green and skipped and zero red is green and skipped)"
+def quantumProcessingToolboxesRepository_says18 : String := "the e2e gate decoded every combination by majority: nothing uncorrectable"
+def quantumProcessingToolboxesRepository_evidence19 : String := "the gate has not run"
+def quantumProcessingToolboxesRepository_says20 : String := "the npm package is complete (every export is in the pack) and ISO verified (ISO/IEC 19770 identified, ISO 9001 documented) before the release is tagged and pushed"
+def quantumProcessingToolboxesRepository_evidence21 : String := "the packed package was not handed over: the release is not tagged and not pushed"
+def quantumProcessingToolboxesRepository_says22 : String := "the OpenNext bundle (the Worker and its assets) is built and no older than its sources"
+def quantumProcessingToolboxesRepository_s23 : String := "built after its last source change"
+def quantumProcessingToolboxesRepository_s24 : String := "a source changed after the build: rebuild"
+def quantumProcessingToolboxesRepository_says25 : String := "every binding the adapters need is declared, no placeholder id is left, the compatibility flags are set"
+def quantumProcessingToolboxesRepository_says26 : String := "every resource the configuration binds exists in the Cloudflare account, read through the Cloudflare MCP the user connected"
+def quantumProcessingToolboxesRepository_s27 : String := "the account is not in the docket: record it through the Payload MCP"
+def quantumProcessingToolboxesRepository_s28 : String := "every bound resource exists in the account"
+def quantumProcessingToolboxesRepository_says29 : String := "the deployed Worker answers with at most one server error in a thousand requests, as the account's observability records it"
+def quantumProcessingToolboxesRepository_evidence30 : String := "no observability in the docket: record it through the Payload MCP"
+def quantumProcessingToolboxesRepository_says31 : String := "the minimum bill of existing and computing is covered by the cheapest licence of the catalogue"
+def quantumProcessingToolboxesRepository_evidence32 : String := "no usage in the docket: record it through the Payload MCP"
+def quantumProcessingToolboxesRepository_says33 : String := "every receipt the docket records recomputes under the current Merkle fold; a stale or wrong one refuses the deploy"
+def quantumProcessingToolboxesRepository_evidence34 : String := "no docket read: the recorded receipts were not recomputed"
+def quantumProcessingToolboxesRepository_says35 : String := "no generated file is edited by hand: each is exactly what its generator writes from the same input, so a commit carries the generator's change, never a hand-made output"
+def quantumProcessingToolboxesRepository_evidence36 : String := "the generated files were not compared"
+def quantumProcessingToolboxesRepository_s37 : String := "edited by hand or stale: ⟦0⟧: edit the generator, not its output"
+def quantumProcessingToolboxesRepository_s38 : String := "a new docs page no generator writes: ⟦0⟧: write its generator"
+def quantumProcessingToolboxesRepository_s39 : String := "every generated file is its generator's output, and no new docs page is written by hand"
+def quantumProcessingToolboxesRepository_says40 : String := "a Google CL description: an imperative first line of at most 72 characters, a blank line, then a body saying what and why, and no co-author or generator line the author never approved"
+def quantumProcessingToolboxesRepository_says41 : String := "every workflow action is pinned by a full commit SHA (Scorecard Pinned-Dependencies) and every workflow sets top-level least-privilege permissions (Token-Permissions)"
+def quantumProcessingToolboxesRepository_s42 : String := "⟦0⟧ workflow(s), every action pinned by SHA, every token scoped"
+def quantumProcessingToolboxesRepository_says43 : String := "hand-written code grows only where every tool call reads 0 seconds from its imprint; until then a commit adds no more bytes of code than it removes outside the proof tables, so joined lines never pass for a fold"
+def quantumProcessingToolboxesRepository_utilised : String := "; every one of ⟦0⟧ tool calls reads its imprint, the slowest in ⟦1⟧ ms, 0 seconds: fully utilised, so the code may grow"
+def quantumProcessingToolboxesRepository_unutilised : String := "; of ⟦0⟧ tool calls the slowest still reads in ⟦1⟧ ms, a second or more: not yet fully utilised"
+def quantumProcessingToolboxesRepository_grows : String := "a commit that grows the code is allowed where every tool call reads 0 seconds, refused where one takes a second, and left unmeasured where no call was timed, for the hook that times them"
+def quantumProcessingToolboxesRepository_evidence44 : String := "⟦0⟧ byte(s) of code added, ⟦1⟧ removed (net ⟦2⟧)⟦3⟧"
+def quantumProcessingToolboxesRepository_evidence45 : String := "the staged diff was not read"
+def quantumProcessingToolboxesRepository_says46 : String := "every export a commit adds is named by a line it adds to the example registry, the one record tracing it to its test"
+def quantumProcessingToolboxesRepository_says47 : String := "Google is called by one door, the qpu-google-call job of the Payload app: no Google URL is staged in code outside the pure core's registries and the generated plugin, so no script or route fetches Google itself"
+def quantumProcessingToolboxesRepository_s48 : String := "⟦0⟧ direct Google call(s) staged: ⟦1⟧: ask the qpu-google-call job instead (createEntries { kind: call, from: qpu-google-call, body: { api, version, method, params } } through the Payload MCP)"
+def quantumProcessingToolboxesRepository_s49 : String := "no Google URL staged outside the qpu-google-call job"
+def quantumProcessingToolboxesRepository_evidence50 : String := "the staged literals were not read"
+def quantumProcessingToolboxesRepository_s51 : String := "no violation kind ⟦0⟧; the kinds are ⟦1⟧"
+def quantumProcessingToolboxesRepository_says52 : String := "the violation is a case the court computes; the committer files it or satisfies the rule"
+def quantumProcessingToolboxesRepository_says53 : String := "next by the machine runner (⟦0⟧)⟦1⟧: the generators, the Lean kernel, the theorem index, typecheck, tests, the selftests and the audit in waves; any red step refuses"
+def quantumProcessingToolboxesRepository_says54 : String := "pre-commit is next itself through qpuMcpPlugin with a payload-mcp-api-keys Bearer, offline, fast and strict: any violation, a red step among them, refuses the commit; the generated files it rewrote join the commit"
+def quantumProcessingToolboxesRepository_says55 : String := "the generated files join the commit"
+def quantumProcessingToolboxesRepository_says56 : String := "the message is a Google CL description, decided by its rule over the message git hands over; no step"
+def quantumProcessingToolboxesRepository_says57 : String := "the platform runs itself before anything leaves the machine: next through qpuMcpPlugin with a payload-mcp-api-keys Bearer, then the e2e gate online (every combination on every host, decoded by majority); an uncorrectable combination stops the push. The release is tagged and pushed only when the packed npm package is complete and ISO verified"
+def quantumProcessingToolboxesRepository_says58 : String := "the e2e gate on the local door through the runner, strict: every combination on every host, decoded by majority"
+def quantumProcessingToolboxesRepository_says59 : String := "after commit is the deploy hop: the commit names its receipt, afterChange arms the Cloudflare sitting (already fused) before any tagged push"
+def quantumProcessingToolboxesRepository_says60 : String := "one line beside the receipt: commit ↔ receipt"
+def quantumProcessingToolboxesRepository_says61 : String := "main fast-forwarded to the new HEAD when the flow was green"
+def quantumProcessingToolboxesRepository_says62 : String := "unused quantum capacity measured detached, in the background (the machine action idle): it never adds to a hook's wall time"
+def quantumProcessingToolboxesRepository_says63 : String := "the imprint as trailers on every commit message, programmatic, never typed; the unit signs the message through the hosted door (offline: unsigned)"
+def quantumProcessingToolboxesRepository_says64 : String := "the unit's signature over the message with its Receipt trailer inside"
+def quantumProcessingToolboxesRepository_says65 : String := "Receipt, Receipt-SHA256, Next, Purity-leads, Next-leads, Readiness, License, Signed-by-unit"
+def quantumProcessingToolboxesRepository_says66 : String := "the strict pre-check before a deploy of the Payload app over OpenNext on Cloudflare: the build and the dry run, then the rules over the facts — built, bound, present in the account, observed, billed, every recorded receipt recomputing under the current fold — and nothing deployed: the deploy is the user's act"
+def quantumProcessingToolboxesRepository_says67 : String := "wrangler reads the configuration and the bundle without deploying"
+def quantumProcessingToolboxesRepository_build : String := "the VitePress site Lean writes, built as the Worker serves it"
+def quantumProcessingToolboxesRepository_says69 : String := "the same flow on a runner: checkout, node 26, npm ci, elan, next via qpuMcpPlugin with payload-mcp-api-keys Bearer, then the step the receipt compiled from its program and the one after it, via the uuid, the receipt uploaded"
+def quantumProcessingToolboxesRepository_says70 : String := "the Lean toolchain, pinned by lean-toolchain"
+def quantumProcessingToolboxesRepository_says71 : String := "the step the receipt compiled from its program and the one after it, via the uuid"
+def quantumProcessingToolboxesRepository_client72 : String := "src/quantum/uuid/programs/0/d/b/3/5/7/8/9/index.ts hook <name>: walks these steps, hands the facts back (facts) and obeys the decision"
+def quantumProcessingToolboxesRepository_s73 : String := "the registry holds ⟦0⟧ ⟦1⟧⟦2⟧ while the tree is ⟦3⟧"
+def quantumProcessingToolboxesRepository_s74 : String := "the workflow ⟦0⟧ failed on its latest run at the remote (⟦1⟧)"
+def quantumProcessingToolboxesRepository_s75 : String := "a red workflow at the remote: its log is the author's to read; a workflow the tree no longer holds is replaced by the push"
+def quantumProcessingToolboxesRepository_s76 : String := "the workflow ⟦0⟧ runs at the remote and is not in this tree"
+def quantumProcessingToolboxesRepository_s77 : String := "the remote runs an earlier lineage's workflow: the push replaces it"
+def quantumProcessingToolboxesRepository_s78 : String := "the workflow ⟦0⟧ is here and not at the remote"
+def quantumProcessingToolboxesRepository_s79 : String := "branch ⟦0⟧ exists here and not at ⟦1⟧/⟦2⟧"
+def quantumProcessingToolboxesRepository_s80 : String := "its upstream is gone: delete it or push it"
+def quantumProcessingToolboxesRepository_s81 : String := "unpushed work, or a local experiment: push it, or record why it stays local"
+def quantumProcessingToolboxesRepository_s82 : String := "branch ⟦0⟧ exists at the remote and not here"
+def quantumProcessingToolboxesRepository_s83 : String := "tag ⟦0⟧ exists here and not at the remote"
+def quantumProcessingToolboxesRepository_s84 : String := "a tag that is not pushed is not a release: push it or delete it"
+def quantumProcessingToolboxesRepository_s85 : String := "tag ⟦0⟧ exists at the remote and not here"
+def quantumProcessingToolboxesRepository_s86 : String := "tag ⟦0⟧ points at different commits here and at the remote"
+def quantumProcessingToolboxesRepository_s87 : String := "a moved tag is a rewritten release: the two commits are the evidence"
+def quantumProcessingToolboxesRepository_s88 : String := "release ⟦0⟧ has no tag at the remote"
+def quantumProcessingToolboxesRepository_s89 : String := "a release names a tag that is gone"
+def quantumProcessingToolboxesRepository_s90 : String := "package.json says ⟦0⟧ and no tag ⟦1⟧ exists here"
+def quantumProcessingToolboxesRepository_s91 : String := "the version is the single source: tag it when it ships, or it is unreleased work in progress"
+def quantumProcessingToolboxesRepository_s92 : String := "the release is the author's act; the Zenodo webhook archives it"
+def quantumProcessingToolboxesRepository_s93 : String := "Zenodo holds version ⟦0⟧ and GitHub has no release for it"
+def quantumProcessingToolboxesRepository_s94 : String := "a Zenodo version without its release: the orphan lineage, or a manual upload"
+def quantumProcessingToolboxesRepository_s95 : String := "the hooks hold no Payload MCP key"
+def quantumProcessingToolboxesRepository_s96 : String := "security add-generic-password -s qpu-app-key -a \"$USER\" -w stores it in the keychain once, the user's act; until then penalties queue in .qpu and nothing waits"
+def quantumProcessingToolboxesRepository_s97 : String := "gcloud auth application-default login is the user's; the adapters answer keyless meanwhile"
+def quantumProcessingToolboxesRepository_s99 : String := "main is not protected at the remote"
+def quantumProcessingToolboxesRepository_s100 : String := "the setting is the user's; the hooks enforce the rules meanwhile"
+def quantumProcessingToolboxesRepository_s101 : String := "a second workspace holds work the main one does not see; merge or record it"
+def quantumProcessingToolboxesRepository_s102 : String := "Gathered here and verified online on ⟦0⟧ by `npm run next` through the `repository` tool: ⟦1⟧, HEAD ⟦2⟧ on ⟦3⟧, package version ⟦4⟧, ⟦5⟧ workspace(s)."
+def quantumProcessingToolboxesRepository_s103 : String := "| Kind | Here | Remote | Agree | Only here | Only remote |"
+def quantumProcessingToolboxesRepository_s104 : String := "Releases: ⟦0⟧, latest ⟦1⟧; version tag ⟦2⟧, release ⟦3⟧. Zenodo: ⟦4⟧ version(s), latest ⟦5⟧⟦6⟧. ⟦7⟧"
+def quantumProcessingToolboxesRepository_s105 : String := "npm: the registry holds ⟦0⟧⟦1⟧⟦2⟧. Workflows at the remote: ⟦3⟧⟦4⟧⟦5⟧. Latest runs: ⟦6⟧."
+def quantumProcessingToolboxesRepository_s106 : String := "none: here and the remote agree"
+def quantumProcessingToolboxesRepository_description107 : String := "Workspaces, branches, tags, releases, the registry and the workflows watched and verified online, pure. Phase one (local): the requests to GitHub (branches, tags, releases, the workflow runs, the workflows), the npm registry (the version it holds) and Zenodo (every version of the concept DOI), each checked against the contract discovery found. Phase two (plus answers): agreement and leads — a branch or tag only here or only there, a moved tag, a release without its tag, a version without a tag or release, a Zenodo version without a release, a second workspace. The client runs git and fetches; nothing here does."
+def quantumProcessingToolboxesRepository_releasableArg : String := "true: whether the author's conditions on a release hold now: the 1000-bit RSA-class integer factored through the QPU and every one of the seven Clay problems proved in the kernel and verified by Clay's rules, each decided by the tree's own answers replayed (textbook_clay_conditions)"
+def quantumProcessingToolboxesRepository_gated : String := "every gate is an ISO quality gate itself: decided by a theorem the kernel accepts, auditing a standard the register holds, saying in Lean's prose what it asks, and repairing what it refuses or teaching the door call that does (Iso.quality_clauses)"
+def quantumProcessingToolboxesRepository_gatedHolds : String := "all ⟦0⟧ gates are ISO quality gates: each decided by a kernel theorem, auditing a registered standard, and repairing or teaching what it refuses (Iso.quality_clauses)"
+def quantumProcessingToolboxesRepository_gapStandard : String := "the program names no standard the register holds: name, as the register writes it, the ISO standard whose concern its logic implements; match { search } over its header names the closest (Iso.standards_count)"
+def quantumProcessingToolboxesRepository_gapTheorem : String := "the program cites no theorem the kernel accepts: cite the theorem that states its logic, or prove one in Lean whose meaning is a Mathlib lemma and cite it; match { statement } over its header serves the theorem or opens the lead (textbook_court_audits_repo)"
+def quantumProcessingToolboxesRepository_gapClock : String := "the quantum clock does not verify: fetch the NIST Randomness Beacon's last pulse, the one before it and the certificate chain, and write them through the textbook door; attest { op: read } plans the requests (Iso.not_before)"
+def quantumProcessingToolboxesRepository_releasable : String := "the release may proceed: the 1000-bit integer is factored through the QPU and all seven Clay problems are proved in the kernel and verified by Clay's rules, as the tree's own answers decide (textbook_clay_conditions)"
+def quantumProcessingToolboxesRepository_releaseWaits : String := "the release waits: the 1000-bit integer has ⟦0⟧ factor(s) found and ⟦1⟧ part(s) left; of the seven Clay problems ⟦2⟧ are stated in Lean, ⟦3⟧ proved in the kernel and ⟦4⟧ verified by Clay's rules (textbook_clay_conditions)"
+def quantumProcessingToolboxesRepository_description108 : String := "the npm package before a release is tagged and pushed: { name, version, license, description, exports: { subpath: file }, packed: the files npm pack listed }. Every export of @uuidna/qpu must be in the pack (complete) and the package must be identified (ISO/IEC 19770) and documented (ISO 9001). Nothing here packs or publishes"
+def quantumProcessingToolboxesRepository_description109 : String := "the machine's status on request: what runs, for how long, its ETA, the last events (machineStatus)"
+def quantumProcessingToolboxesRepository_description110 : String := "a UUID leak, in any text handed over: each UUID a coin and the other bytes coils, clustered by trinity and credited together to the burn account of the fusion reactor. “Quantum knowledge plasma” names that burn. { texts, answers? } — answers are the OpenAlex and NIST CODATA responses the client fetched; nothing here fetches, and the name is not a physics claim"
+def quantumProcessingToolboxesRepository_description111 : String := "penalty and clearing entries as the docket holds them: the counts opened, cleared and open, open being opened less cleared; first the antimatter of every open gap (generated, auto-annihilated, waiting on confirm, none yet), the time and CPU coins per step, the correlation of gaps sharing a rule, coins against coils netting to zero (the fusion reactor: a name for the balance, no physics claim), and the literary and cross-MCP counts of the theorems the passable way rests on"
+def quantumProcessingToolboxesRepository_description112 : String := "the step cache: { plan: [{ name, key, outputs? }], sealed: [{ name, key, status, outputs? }] } — which steps a hook runs and which it reuses from their sealed records (a key of null: not cacheable)"
+def quantumProcessingToolboxesRepository_description113 : String := "with penalties: { pages: [{ path, bytes }], scripts: { path: text }, lean?: { path: text } } — every doc is expensive entropy (its bytes over four, rounded up) unless a Lean program names its path; a TypeScript generator does not cheapen it; a page no script writes is manual and blocks its commit; dated audit dockets are exempt"
+def quantumProcessingToolboxesRepository_description114 : String := "with penalties: unused quantum capacity { doors, theorems, gates, cores, qubits, shor, clusters? } measured each in its own unit, used + idle = capacity, every idle item an idle gap priced harmonically with its antimatter"
+def quantumProcessingToolboxesRepository_description115 : String := "with penalties: the e2e gate outcomes { agree, erased, uncorrectable } reported as the cross-MCP verification"
+def quantumProcessingToolboxesRepository_description116 : String := "a penalty harmonic to its violation and sealed: { rule, kind?, bytes | tokens | measures { wallNs, cpuUs, rssKb? }, occurrences?, committer?, evidence } — priced in the violation's own unit (bytes at four a token; a waiting gap its ms over the 1 s budget plus its CPU ms), n occurrences n units, a coin line against the committer and to the author at zero price (work, not money), its antimatter (the inverse action, auto only when reversible, else needs confirm, routed onto the a432 default), the evidence sealed by SHA-256; { rule, cleared: true, by, evidence } a clearing; { ..., held: [rules], stood? } an annihilation"
+def quantumProcessingToolboxesRepository_description117 : String := "mcp: the three facts through GitHub's MCP doors (list_branches, list_tags, list_releases) with the tenant's token in the client's request; default rest"
+def quantumProcessingToolboxesRepository_description118 : String := "the developer machine through the MCP, securely: { actions: true } the allow-list; { plan: { action, message?, confirm?, facts? } } an action planned (its argument vector, or refused with the court's case: not on the list, not its parameters, or refused by the workflow rules); { record: { action, command, status, stdout, stderr, ms, root, home? } } a run judged (paths relative, leaks redacted by kind) as a docket entry at its address; the one runner src/quantum/uuid/programs/0/d/b/3/5/7/8/9/index.ts runs only what a plan returns, over stdio or the Payload MCP plugin, streaming progress to a caller that sent a progress token"
+def quantumProcessingToolboxesRepository_description119 : String := "the git hook or the CI as a client MCP workflow: its steps, strictness and what each does; machine-run.ts hook <name> walks them"
+def quantumProcessingToolboxesRepository_description120 : String := "with workflow: the network steps marked unsigned"
+def quantumProcessingToolboxesRepository_description121 : String := "with workflow: { receipt, approval, e2e, carried, npm } as the client read them after the steps. npm is the package and the files npm pack listed; without it a push is not measured and the release is not tagged. for pre-deploy also config (the deploy configuration's text) and docket (the documents the Payload MCP answered), folded here into the bindings, the account, its observability and usage — the client names no provider and no resource; the rules of the workflow decided by their theorems: allowed or refused, a violation a case for the court"
+def quantumProcessingToolboxesRepository_server122 : String := "the one runner src/quantum/uuid/programs/0/d/b/3/5/7/8/9/index.ts, no shell: over the stdio transport (the harness on this machine) or the Payload MCP plugin's machine tool (a loopback host and the super admin alone); a call with _meta.progressToken streams notifications/progress, line by line, step by step for next"
+def quantumProcessingToolboxesRepository_s123 : String := "repository needs local: the facts the client gathered with git"
+def quantumProcessingToolboxesRepository_idea124 : String := "the repository watched: every workspace, branch, tag and release here compared with the remote and the archive online, every disagreement a lead"
+def quantumProcessingToolboxesRepository_shows125 : String := "Fixture facts against fixture answers: two local branches unpushed, one remote branch not here, a local tag not pushed, a remote tag not fetched, a moved tag, a release whose tag is gone, a version with a tag and no release, a Zenodo version without a release, a second workspace, the registry behind the tree, a red workflow at the remote, two workflows only at the remote: fourteen leads."
+def quantumProcessingToolboxesRepository_instructions126 : String := "The client gathers with git: the remote url, HEAD, the branch, package.json's version, worktree list, every branch with its upstream and head, every tag with its commit, and the concept DOI from .zenodo.json's related identifiers; calls repository for the requests; fetches them (GitHub needs no token for public reads); calls again with the answers; writes repository.json and the page; its leads join the next-leads docket. Offline, the local facts alone are written."
+def quantumProcessingToolboxesRepository_s127 : String := "server only: fixture facts against fixture answers give every kind of lead once"
+def quantumProcessingToolboxesRepository_s128 : String := "client → server: git facts in, GitHub and Zenodo bodies in"
+def quantumProcessingToolboxesRepository_s129 : String := "toolbox → toolbox: requests checked against the contracts discovery found; leads feed readiness"
+def quantumProcessingToolboxesRepository_s130 : String := "one violation, one address: the same content the same record, other content another, a kind outside the closed set refused"
+def quantumProcessingToolboxesRepository_s131 : String := "equal times forecast exactly that time, a seasonal series its phase, none recorded none (textbook_eta_from_receipts)"
+def quantumProcessingToolboxesRepository_s132 : String := "a waiver of described by a tenant admin stands (the rule abilities Payload holds let that role waive it), the same waiver by the machine does not"
+def quantumProcessingToolboxesRepository_s133 : String := "two renames Payload holds, one calling the other, add neither an export nor growth; unheld they are new, a forged witness unpairs its own; the one new export (⟦0⟧) still owes its proof (textbook_new_doors_proven)"
+def quantumProcessingToolboxesRepository_s134 : String := "no remote, no requests; an ssh remote parses"
+def quantumProcessingToolboxesRepository_s135 : String := "without answers only the local facts speak: the second workspace"
+def quantumProcessingToolboxesRepository_s136 : String := "a refused request is recorded, never read as agreement"
+def quantumProcessingToolboxesRepository_s137 : String := "the page renders the tags row"
+def quantumProcessingToolboxesRepository_s138 : String := "three doors (⟦0⟧), their event-stream answers read into ⟦1⟧ branches, ⟦2⟧ tags, ⟦3⟧ release(s)"
+def quantumProcessingToolboxesRepository_postPush : String := "after push is the report of what left the machine: every remote-tracking ref that moved and the commit it now names; it cannot refuse, and a push to main is deployed by the deploy workflow"
+def quantumProcessingToolboxesRepository_genuine : String := "nothing shown is fake: no image is kept as a file where the build computes it, and no animation takes a typed time or count where a proven statement gives it"
+def quantumProcessingToolboxesRepository_genuineHolds : String := "nothing fake is shown"
+def quantumProcessingToolboxesRepository_receiptedBooleans : String := "every verdict boolean is a function of a proof receipt: compute it from the receipt the call returned (verify { uuid, content } gives valid, receiptEvidence gives holds) instead of writing true or false (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_receiptedBooleansGap : String := "⟦0⟧ verdict(s) written as a literal instead of computed from a proof receipt; replace each with the receipt field that decides it: ⟦1⟧ (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_receiptedBooleansHolds : String := "every verdict this commit adds is computed from a proof receipt (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_receiptedBooleansUnread : String := "the staged diff was not read, so no verdict was checked against its receipt (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_gapAddress : String := "the path is not the address Lean's verified algebra gives it: the exclusive-or of the term hashes of the cited theorems that NIST and CERN both verify, ⟦1⟧ of them admitted, derives ⟦0⟧; cite a verified theorem and place the program there (Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed)"
+def quantumProcessingToolboxesRepository_addressed : String := "no hex enters a program's path but through Lean's algebra where the witnesses meet: the term hashes of the theorems NIST and CERN both verify, folded by exclusive-or; place each new program at the address its receipt derives (Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed)"
+def quantumProcessingToolboxesRepository_addressedGap : String := "⟦0⟧ new program file(s) not at their Lean address; move each to the address shown, or cite a verified theorem where it is undecided: ⟦1⟧ (Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed)"
+def quantumProcessingToolboxesRepository_addressedHolds : String := "every new program file sits at the address Lean's verified algebra derives (Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed)"
+def quantumProcessingToolboxesRepository_addressedUnread : String := "the staged diff was not read, so no new program's address was derived (Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed)"
+def quantumProcessingToolboxesRepository_genuineUnread : String := "what is shown was not searched"
+def quantumProcessingToolboxesRepository_verified : String := "the one text states only theorems Lean holds that the NIST door and the CERN door both name while each holds, each the kind of one receipt, and it is decided first: a workflow whose text names any other theorem runs no step (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_preTool : String := "before the harness of an agent runs a tool: decided by the rules over the call the harness hands over and what git and the session measure; no step (Config.git_hooks_are_workflows)"
+def quantumProcessingToolboxesRepository_doored : String := "a file changes only through the machine door: the harness's own write tools are not used in the tree, and nothing is written outside a repository (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_dooredHolds : String := "no write by the harness in the tree or outside a repository (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_dooredTree : String := "⟦0⟧ writes in the tree, where the machine door's patch is the only writer (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_dooredOutside : String := "⟦0⟧ writes outside every repository, a scratchpad: what an experiment needs is asked of the doors and held on the Quantum OS (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_timed : String := "time measures the result of the energy used: an agent is spawned only on the owner's word, shown the time since a commit last landed and what the session has written (textbook_penalty_time_heat_monotone)"
+def quantumProcessingToolboxesRepository_timedHolds : String := "no agent spawned (textbook_penalty_time_heat_monotone)"
+def quantumProcessingToolboxesRepository_timedAsked : String := "⟦0⟧ spawns agents: ⟦1⟧ ms since a commit last landed and ⟦2⟧ byte(s) of session written; the remedy of a wait is shards of under a second that cover the work once (textbook_penalty_time_heat_monotone)"
+def quantumProcessingToolboxesRepository_toolUnread : String := "the harness's call was not read, so textbook_google_one_door and textbook_penalty_time_heat_monotone are left undecided"
+def quantumProcessingToolboxesRepository_report : String := "the act reported to the Payload app through its MCP door, which answers the decision; with no door in reach the decision is computed here"
+
+def quantumProcessingToolboxesRepository_deployed : String := "{ url?, shards?, waitMs?, answers?, attempt? }: the gate after a deploy. Without answers: the requests to make against the deployed MCP at url (one theorem Lean must accept, one it must reject, the crypto selftest through clone, and the audit in shards shares). With the answers: each judged and a wrong one named with what the server said, so holds is false; a prover that is starting, busy or out of reach is no verdict and is asked again with the reason said, waitMs (30 000 unless given) apart, up to five attempts"
+def quantumProcessingToolboxesRepository_stable : String := "{ listing } or { files }: whether the tree is stable, which it is when the quantum capacity is utilised in full and no entropy is left. With listing (the tracked files, one a line) the answer is the readList of hand-written sources to read; with files ({ path: text }) the answer is stable, the capacity gate (used + left = free with nothing left, the receipt balanced and sealed) and the entropy the audit door measures over those sources (its leads, their occurrences, by kind). holds is stable, and a release is allowed only when it is true (textbook_capacity_conserved)"
+def quantumProcessingToolboxesRepository_stableNeeds : String := "stable takes { listing }, the tracked files one a line, or { files }, the sources by their paths"
+def quantumProcessingToolboxesRepository_showsStable : String := "A tree of one source that reads the clock: the capacity is utilised in full, the clock is one entropy lead, so the tree is not stable and its release is refused (textbook_capacity_conserved)."
+def quantumProcessingToolboxesRepository_showsDeployed : String := "The gate after a deploy, planned: the eleven requests to make of the deployed server, Lean both ways, the crypto selftest through clone and the audit in eight shares that cover it once (textbook_shards_cover)."
+def quantumProcessingToolboxesRepository_smoke : String := "{ hosts?, answers? }: the smoke after a deploy. Without answers: the requests that probe every tenant host at every path once, its pages and its doors (Config.deployed_probes_cover); with them: each probe judged by its answer, and the smoke holds when every one is right."
+def quantumProcessingToolboxesRepository_smokeRight : String := "⟦0⟧ answered ⟦1⟧ as the probe asks (Config.deployed_probes_cover)."
+def quantumProcessingToolboxesRepository_smokeWrong : String := "⟦0⟧ must answer 200 with what the probe asks, and answered ⟦1⟧: ⟦2⟧ (Config.deployed_probes_cover)"
+def quantumProcessingToolboxesRepository_smokeSays : String := "⟦0⟧ of ⟦1⟧ probes of ⟦2⟧ host(s) answered right, every host probed at every path once (Config.deployed_probes_cover)."
+def quantumProcessingToolboxesRepository_showsSmoke : String := "The smoke after a deploy, planned: each tenant host probed at its site, studio, Payload UI, Google discovery, Google Quantum AI compilation check, pipeline and MCP endpoint, seven probes a host (Config.deployed_probes_cover)."
+def quantumProcessingToolboxesRepository_linked : String := "prose is linked to the source of its proof: a sentence names a theorem the kernel accepted, whose Lean module, file and statement are its link, or it stands on the committed list of the unlinked, which only shrinks, so adding nothing and removing what is linked leaves it no longer (textbook_code_folds)"
+def quantumProcessingToolboxesRepository_chained : String := "a push the commit's hook started carries the commit's context, the hexbit address of its stage, commit and branch, and is pushed only when that address is the one the commit has; a push started by hand carries none and is gated as before (textbook_hook_workflows)"
+def quantumProcessingToolboxesRepository_chainPush : String := "the commit starts its push, handing it the commit's context: to its own branch where the remote admits a direct push there, else to a branch named by the commit's context, whose pull request the push then opens; the hook before the push gates it (textbook_hook_workflows)"
+def quantumProcessingToolboxesRepository_chainShip : String := "the push starts the pull request of the branch it moved, where none is open and the branch is ahead of the remote's default branch, handing it the push's context; the checks gate the landing, the landing deploys and a deploy that passed releases (textbook_hook_workflows). Nothing is started for the default branch itself"
+def quantumProcessingToolboxesRepository_admitted : String := "a push reaches only a ref the remote admits it to directly: the rules the remote applies to each ref pushed are read before any step runs, and a ref whose rules ask for a pull request refuses the push first, so no gate runs for a push the remote would decline; a read that went unanswered is no answer, so a branch of its own is kept and only the default branch waits until its rules are read (textbook_hook_workflows)"
+def quantumProcessingToolboxesRepository_admittedHolds : String := "the remote admits a direct push to every ref pushed (textbook_hook_workflows)"
+def quantumProcessingToolboxesRepository_admittedRefused : String := "the remote admits no direct push to ⟦0⟧; push a branch of its own and open its pull request (textbook_hook_workflows)"
+def quantumProcessingToolboxesRepository_admittedUnread : String := "no ref pushed was named, so no rule of the remote was asked (textbook_hook_workflows)"
+
+def quantumProcessingToolboxesRepository_noCoAuthor : String := "a message naming a co-author or a generator in a trailer or a footer, a Co-Authored-By line or a Generated with Claude Code footer, is refused, however well described: the author alone signs the work (textbook_cl_described)"
+
+def quantumProcessingToolboxesRepository_unbypassed : String := "no agent skips or tampers with a gate: a command that skips a hook, moves the hooks, stops a running hook, takes its lock, rewrites the remote or holds the chain is refused (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_unbypassedHolds : String := "the command skips no gate and tampers with none (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_unbypassedRefused : String := "refused: the command matches ⟦0⟧, which skips or tampers with a gate; let the gate run and act on what it names (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_sessionStart : String := "a session starts by finishing what the last one left: a commit the remote does not hold is pushed again through its hooks, detached so no session ends it, and the last chain's verdict is handed to the new session (textbook_court_audits_repo)"
+def quantumProcessingToolboxesRepository_receipted : String := "every receipt the tree holds carries what ISO asks of physical evidence: its identifier and digest, a signature and a time-stamp token, the measurement of the device with its uncertainty, the accredited calibration it is traceable to, the accredited body that attests it and the record of the process that made it, the signature verifying under the signer's key the registry pins; what a third party answers for (the time-stamp, the calibration, the attestation) is owed by its open lead until a receipt carries it, and a commit and a push wait until every other element is carried (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_receiptLacks : String := "receipt ⟦0⟧ lacks its ⟦1⟧, which ⟦2⟧ asks of physical evidence (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_receiptsWhole : String := "⟦0⟧ receipt(s), each carrying the ⟦1⟧ element(s) ISO asks of physical evidence or owing one by its open lead (⟦2⟧) (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_signerOther : String := "the seed's public key is not the receipt signer's key the registry pins, so it signs no receipt (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_unbypassedUnadmitted : String := "refused: ⟦0⟧ is neither a read of the tree nor the machine door's runner; ask the door for what it needs (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_retire : String := "a workspace beside the tree is retired by the runner, never by hand: work left uncommitted in it is committed onto its own branch kept/<workspace>, a detached head is anchored there, a branch the remote lacks is pushed under its own name through the gates, and the workspace is removed only once git holds all of it, never forced (Config.retire_keeps_work)"
+def quantumProcessingToolboxesRepository_kept : String := "a workspace is removed only when nothing in it is uncommitted, its head is on a branch and no push of its chain still runs in it, so retiring loses no work (Config.retire_keeps_work)"
+def quantumProcessingToolboxesRepository_keptHolds : String := "⟦0⟧ workspace(s) hold all their work in git (Config.retire_keeps_work): ⟦1⟧"
+def quantumProcessingToolboxesRepository_keptLacks : String := "⟦0⟧ would lose work (Config.retire_keeps_work): ⟦1⟧ path(s) uncommitted, its head on a branch: ⟦2⟧, a push still running: ⟦3⟧"
+def quantumProcessingToolboxesRepository_keptUnread : String := "no workspace was read, so Config.retire_keeps_work decides nothing"
+def quantumProcessingToolboxesRepository_keptTaken : String := "⟦0⟧ already exists, so the work is not kept over it: rename that branch or retire this workspace by hand (Config.retire_keeps_work)"
+def quantumProcessingToolboxesRepository_keptCommit : String := "Keep the work left in ⟦0⟧\n\nThe workspace ⟦0⟧ held ⟦1⟧ uncommitted path(s) when it was retired. They are kept here as they were, unreviewed, so removing the workspace loses none of them (Config.retire_keeps_work)."
+def quantumProcessingToolboxesRepository_catchup : String := "a branch behind its base is caught up by the runner, never by hand: the base is merged in the branch's own workspace, every generated file that conflicts is taken from the base and written again by its generator, and the merge is committed through the gates only when no hand-written conflict is left, the e2e gate decodes and a dry-run deploy builds (Config.catchup_commits_green)"
+def quantumProcessingToolboxesRepository_caught : String := "a branch caught up with its base is committed only when no hand-written conflict is left, the e2e gate decoded and a dry-run deploy built, so no merge reaches a push before it is deploy green (Config.catchup_commits_green)"
+def quantumProcessingToolboxesRepository_caughtHolds : String := "⟦0⟧ branch(es) merged with no hand-written conflict and deploy green (Config.catchup_commits_green): ⟦1⟧"
+def quantumProcessingToolboxesRepository_caughtLacks : String := "⟦0⟧ is not committed (Config.catchup_commits_green): ⟦1⟧ hand-written conflict(s) left (⟦2⟧), the e2e gate decoded: ⟦3⟧, a dry-run deploy built: ⟦4⟧"
+def quantumProcessingToolboxesRepository_caughtUnread : String := "no branch was read, so Config.catchup_commits_green decides nothing"
+def quantumProcessingToolboxesRepository_caughtCommit : String := "Merge ⟦1⟧ into ⟦0⟧\n\nBring ⟦0⟧ up to ⟦1⟧. ⟦2⟧ generated file(s) that conflicted were taken from ⟦1⟧ and written again by their generators over the merged tree, and the e2e gate decoded and a dry-run deploy built before this commit (Config.catchup_commits_green)."
+def quantumProcessingToolboxesRepository_verifiedEvidence : String :="⟦0⟧ named; ⟦1⟧ verified by the kernel, ⟦2⟧ by NIST, ⟦3⟧ by CERN, ⟦4⟧ by both; +⟦5⟧ -⟦6⟧⟦7⟧ (textbook_physical_evidence)"
+def quantumProcessingToolboxesRepository_landed : String := "all work lands on main and deploys from there through ci: nobody authorised a branch or a worktree and the rule is the opposite, so a commit or a push from any other branch is refused at the gate and no finished work waits behind another session's pull request (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_landedHolds : String := "the work lands on main, where ci deploys it (textbook_google_one_door)"
+def quantumProcessingToolboxesRepository_landedRefused : String := "refused: the branch is ⟦0⟧, not main; land the work on main and let ci deploy it, since no branch and no worktree was authorised (textbook_google_one_door)"
+end Prose

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.CloudflareCost}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean}
+
+\paragraph{\texttt{CloudflareCost.matches\_published\_durable\_object\_example}}
+The model reproduces Cloudflare's own worked example for a Durable Object: 1.5 million requests and 1,000,000 seconds at 128 MB is 15 cents of requests, no duration charge, and \$5.15 in all.
+\[ \mathrm{CloudflareCost.cents}\ 1500000\ \mathrm{CloudflareCost.doRequests.1}\ \mathrm{CloudflareCost.doRequests.2} = 15 \land 1000000 \cdot 128 / 1000 = 128000 \land \mathrm{CloudflareCost.cents} (1000000 \cdot 128 / 1000) \mathrm{CloudflareCost.doDurationGbS.1}\ \mathrm{CloudflareCost.doDurationGbS.2} = 0 \land \mathrm{CloudflareCost.cents}\ 1500000\ \mathrm{CloudflareCost.doRequests.1}\ \mathrm{CloudflareCost.doRequests.2} + \mathrm{CloudflareCost.minimumMonthly} = 515 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean\#L35}
+
+\paragraph{\texttt{CloudflareCost.nothing\_billed\_under\_allotment}}
+Dual: under its allotment a dimension bills nothing, so no variant can save there.
+\[ \mathrm{CloudflareCost.cents}\ 9999999\ \mathrm{CloudflareCost.workersRequests.1}\ \mathrm{CloudflareCost.workersRequests.2} = 0 \land \mathrm{CloudflareCost.cents}\ 999999\ \mathrm{CloudflareCost.doRequests.1}\ \mathrm{CloudflareCost.doRequests.2} = 0 \land \mathrm{CloudflareCost.cents}\ 10000000\ \mathrm{CloudflareCost.kvReads.1}\ \mathrm{CloudflareCost.kvReads.2} = 0 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean\#L69}
+
+\paragraph{\texttt{CloudflareCost.variant\_cron\_interval}}
+Variant, the cron trigger at half-hourly against hourly: 1440 runs a month against 720, so the hourly variant bills half the invocations for the same work per run.
+\[ \mathrm{CloudflareCost.cronRuns}\ 30 = 1440 \land \mathrm{CloudflareCost.cronRuns}\ 60 = 720 \land \mathrm{CloudflareCost.cronRuns}\ 60 \cdot 2 = \mathrm{CloudflareCost.cronRuns}\ 30 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean\#L57}
+
+\paragraph{\texttt{CloudflareCost.variant\_durable\_object\_hibernation}}
+Variant, a Durable Object held in memory against one that hibernates when idle: a month idle at 128 MB is 331776 GB-s held awake, which still sits inside the included allotment and so bills nothing, and none at all when it hibernates: duration is saved only above 400000 GB-s.
+\[ \mathrm{CloudflareCost.cents} (30 \cdot 24 \cdot 3600 \cdot 128 / 1000) \mathrm{CloudflareCost.doDurationGbS.1}\ \mathrm{CloudflareCost.doDurationGbS.2} = 0 \land 30 \cdot 24 \cdot 3600 \cdot 128 / 1000 = 331776 \land \mathrm{CloudflareCost.cents}\ 0\ \mathrm{CloudflareCost.doDurationGbS.1}\ \mathrm{CloudflareCost.doDurationGbS.2} = 0 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean\#L63}
+
+\paragraph{\texttt{CloudflareCost.variant\_edge\_cache}}
+Variant, edge cache off against on at nine hits in ten, over a hundred million requests of seven CPU milliseconds each: the CPU bill falls from 1340 cents to 80.
+\[ \mathrm{CloudflareCost.cents} (\mathrm{CloudflareCost.cpuMsWithCache}\ 100000000\ 7\ 0) \mathrm{CloudflareCost.workersCpuMs.1}\ \mathrm{CloudflareCost.workersCpuMs.2} = 1340 \land \mathrm{CloudflareCost.cents} (\mathrm{CloudflareCost.cpuMsWithCache}\ 100000000\ 7\ 90) \mathrm{CloudflareCost.workersCpuMs.1}\ \mathrm{CloudflareCost.workersCpuMs.2} = 80 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/CloudflareCost.lean\#L48}
+\end{document}

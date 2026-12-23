@@ -1,0 +1,16 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Sha2}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha2.lean}
+
+\paragraph{\texttt{Sha2.sha256\_abc}}
+\[ \mathrm{Sha2.toNat} (\mathrm{Sha2.sha256}\ \mathrm{Sha2.abc}) = 84342368487090800366523834928142263660104883695016514377462985829716817089965 \]
+\noindent axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha2.lean\#L122}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.HexbitChallenges}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean}
+
+\paragraph{\texttt{HexbitChallenge.all\_fourteen\_covered}}
+All fourteen challenges are offered, and every one of them is covered.
+\[ \mathrm{HexbitChallenge.demands.length} = 14 \land \mathrm{HexbitChallenge.demands.all}\ \mathrm{HexbitChallenge.covers} = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L59}
+
+\paragraph{\texttt{HexbitChallenge.billed\_amounts}}
+The licence is billed per thousand copies at the unit the google door's sale states in cents (per-thousand-copies, sku f537e7f8): 540 eur, 595 usd, 1056 bgn.
+\[ \mathrm{HexbitChallenge.copies} = 4294968 \land \mathrm{HexbitChallenge.copies} \cdot 540 = 2319282720 \land \mathrm{HexbitChallenge.copies} \cdot 595 = 2555505960 \land \mathrm{HexbitChallenge.copies} \cdot 1056 = 4535486208 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L73}
+
+\paragraph{\texttt{HexbitChallenge.billed\_handles\_and\_qubits}}
+The ledger's lines sum to 8201 handles holding 1000522 qubits.
+\[ \mathrm{HexbitChallenge.ledger.sum} = 8201 \land \mathrm{HexbitChallenge.ledger.sum} \cdot \mathrm{HexbitChallenge.register} = 1000522 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L66}
+
+\paragraph{\texttt{HexbitChallenge.billed\_per\_challenge}}
+Each challenge is billed on its own line, so no two share one: the roadmap takes 8197 handles and the four with qubits of their own take one each.
+\[ \mathrm{HexbitChallenge.ledger} = [1, 1, 0, 1, 1, 0, 0, 0, 0, 8197, 0, 0, 0, 0] \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L63}
+
+\paragraph{\texttt{HexbitChallenge.no\_line\_unoffered}}
+Dual: the ledger holds a line for each challenge and no other, so none is billed unoffered.
+\[ \mathrm{HexbitChallenge.ledger.length} = \mathrm{HexbitChallenge.demands.length} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L78}
+
+\paragraph{\texttt{HexbitChallenge.no\_qubits}}
+A challenge that asks for no qubits takes no handle.
+\[ \mathrm{HexbitChallenge.handles}\ 0 = 0 \land \mathrm{HexbitChallenge.covers}\ 0 = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L39}
+
+\paragraph{\texttt{HexbitChallenge.one\_more\_qubit}}
+Dual: one qubit past a handle takes a second handle.
+\[ \mathrm{HexbitChallenge.handles} (\mathrm{HexbitChallenge.register} + 1) = 2 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L42}
+
+\paragraph{\texttt{HexbitChallenge.over\_capacity}}
+Dual: a demand past the whole register is not covered.
+\[ \mathrm{HexbitChallenge.covers} (\mathrm{HexbitChallenge.capacity} \cdot \mathrm{HexbitChallenge.register} + 1) = \mathrm{false} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L45}
+
+\paragraph{\texttt{HexbitChallenge.rcs}}
+The 103 qubits of random circuit sampling (textbook\_xeb) fit one handle.
+\[ \mathrm{HexbitChallenge.handles}\ 103 = 1 \land \mathrm{HexbitChallenge.covers}\ 103 = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L33}
+
+\paragraph{\texttt{HexbitChallenge.register\_and\_capacity}}
+One handle holds 122 qubits and the register addresses 4294967296 handles.
+\[ \mathrm{HexbitChallenge.register} = 122 \land \mathrm{HexbitChallenge.capacity} = 4294967296 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L24}
+
+\paragraph{\texttt{HexbitChallenge.roadmap}}
+The roadmap's million physical qubits take 8197 handles.
+\[ \mathrm{HexbitChallenge.handles}\ 1000000 = 8197 \land \mathrm{HexbitChallenge.covers}\ 1000000 = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L36}
+
+\paragraph{\texttt{HexbitChallenge.sycamore}}
+Sycamore's 54 qubits (textbook\_sycamore\_couplers) fit one handle.
+\[ \mathrm{HexbitChallenge.handles}\ 54 = 1 \land \mathrm{HexbitChallenge.covers}\ 54 = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L30}
+
+\paragraph{\texttt{HexbitChallenge.willow}}
+Willow's 105 qubits (textbook\_willow\_connectivity) fit one handle.
+\[ \mathrm{HexbitChallenge.handles}\ 105 = 1 \land \mathrm{HexbitChallenge.covers}\ 105 = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/HexbitChallenges.lean\#L27}
+\end{document}

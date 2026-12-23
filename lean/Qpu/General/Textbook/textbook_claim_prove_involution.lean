@@ -1,0 +1,4 @@
+
+/-- the claim↔proof gate as the reflection σ_d(x) = d − x on x ≤ d: σ_d(σ_d(x)) = x, the claim kept at strength (x · 1 = x), the impossibility collapsed to zero (x · 0 = 0), and the possibility partitioned (d − x) + x = d. From Mathlib's `tsub_tsub_cancel_of_le`, `mul_one`, `mul_zero` and `tsub_add_cancel_of_le`, `StarOrderedRing.toExistsAddOfLE`, `Nat.instStarOrderedRing`, `IsOrderedAddMonoid.toAddLeftMono`, `Nat.instIsOrderedAddMonoid`, `Nat.instOrderedSub`, `IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT`, `AddLeftCancelSemigroup.toIsLeftCancelAdd`, `contravariant_lt_of_covariant_le`, `MulZeroClass.mul_zero` (examples: clay-reflection) -/
+theorem textbook_claim_prove_involution (d x : Nat) (h : x ≤ d) : d - (d - x) = x ∧ x * 1 = x ∧ x * 0 = 0 ∧ (d - x) + x = d :=
+  ⟨tsub_tsub_cancel_of_le h, mul_one x, mul_zero x, tsub_add_cancel_of_le h⟩

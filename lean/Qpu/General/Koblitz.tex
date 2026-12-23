@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Koblitz}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean}
+
+\paragraph{\texttt{Koblitz.k233\_field}}
+\[ \mathrm{Koblitz.isField}\ 233 [233, 74, 0] = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L84}
+
+\paragraph{\texttt{Koblitz.k233\_sq}}
+\[ \mathrm{Koblitz.sqRun} (\mathrm{Koblitz.poly} [233, 74, 0]) 2\ 233 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L78}
+
+\paragraph{\texttt{Koblitz.k233\_step\_0}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f233}\ 2\ 50 = 12147156602640370709122686998413229028124371319045809279775899870250088 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L69}
+
+\paragraph{\texttt{Koblitz.k233\_step\_1}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f233}\ 12147156602640370709122686998413229028124371319045809279775899870250088\ 50 = 5732963120602978168358739828098607336101782281066003542576895390418584 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L71}
+
+\paragraph{\texttt{Koblitz.k233\_step\_2}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f233}\ 5732963120602978168358739828098607336101782281066003542576895390418584\ 50 = 7181143342351942048426533506884626668648997030984063584985108455437251 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L73}
+
+\paragraph{\texttt{Koblitz.k233\_step\_3}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f233}\ 7181143342351942048426533506884626668648997030984063584985108455437251\ 50 = 8458216364049482461230127613232648951159746121248959839102006791467382 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L75}
+
+\paragraph{\texttt{Koblitz.k233\_step\_4}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f233}\ 8458216364049482461230127613232648951159746121248959839102006791467382\ 33 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L77}
+
+\paragraph{\texttt{Koblitz.k283\_field}}
+\[ \mathrm{Koblitz.isField}\ 283 [283, 12, 7, 5, 0] = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L108}
+
+\paragraph{\texttt{Koblitz.k283\_sq}}
+\[ \mathrm{Koblitz.sqRun} (\mathrm{Koblitz.poly} [283, 12, 7, 5, 0]) 2\ 283 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L101}
+
+\paragraph{\texttt{Koblitz.k283\_step\_0}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 2\ 50 = 2374338311016938286748236953967256511855156117733533403751216188054192292981417024687 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L90}
+
+\paragraph{\texttt{Koblitz.k283\_step\_1}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 2374338311016938286748236953967256511855156117733533403751216188054192292981417024687\ 50 = 2551138542214474279624267197019942164766374485492015217686131523041866936652722393916 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L92}
+
+\paragraph{\texttt{Koblitz.k283\_step\_2}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 2551138542214474279624267197019942164766374485492015217686131523041866936652722393916\ 50 = 2860159111926082324360198667395170014464644516475093700920760034596876826315558491321 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L94}
+
+\paragraph{\texttt{Koblitz.k283\_step\_3}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 2860159111926082324360198667395170014464644516475093700920760034596876826315558491321\ 50 = 1987826128115971801504369576764792949542903904939322210547371654844958986212329788663 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L96}
+
+\paragraph{\texttt{Koblitz.k283\_step\_4}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 1987826128115971801504369576764792949542903904939322210547371654844958986212329788663\ 50 = 12982789185432066608741672064760606168120259952272209663827924457822320619308065519405 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L98}
+
+\paragraph{\texttt{Koblitz.k283\_step\_5}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f283}\ 12982789185432066608741672064760606168120259952272209663827924457822320619308065519405\ 33 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L100}
+
+\paragraph{\texttt{Koblitz.k409\_field}}
+\[ \mathrm{Koblitz.isField}\ 409 [409, 87, 0] = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L141}
+
+\paragraph{\texttt{Koblitz.k409\_sq}}
+\[ \mathrm{Koblitz.sqRun} (\mathrm{Koblitz.poly} [409, 87, 0]) 2\ 409 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L131}
+
+\paragraph{\texttt{Koblitz.k409\_step\_0}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 2\ 50 = 975045633999950255929687420627470712531178018824954226318388761393847655976791504046037717005402913703352035080040562131796 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L114}
+
+\paragraph{\texttt{Koblitz.k409\_step\_1}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 975045633999950255929687420627470712531178018824954226318388761393847655976791504046037717005402913703352035080040562131796\ 50 = 574962638075292525749346001219203937903761036718234943894804430554750358889336021236885389360299628917743519742442012388876 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L116}
+
+\paragraph{\texttt{Koblitz.k409\_step\_2}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 574962638075292525749346001219203937903761036718234943894804430554750358889336021236885389360299628917743519742442012388876\ 50 = 838673685144435313546182568772325755208132612272333810179393078447131231829526980426087358802650163473675745703048767131434 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L118}
+
+\paragraph{\texttt{Koblitz.k409\_step\_3}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 838673685144435313546182568772325755208132612272333810179393078447131231829526980426087358802650163473675745703048767131434\ 50 = 902666456578790028005570567513537690211552653712777417519325583515189548692392992213754419341198650901915331697065245441100 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L120}
+
+\paragraph{\texttt{Koblitz.k409\_step\_4}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 902666456578790028005570567513537690211552653712777417519325583515189548692392992213754419341198650901915331697065245441100\ 50 = 299402345669644473228212360349972139694759537007683135083851501042351944189958487715184461267022317026741580953004938048584 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L122}
+
+\paragraph{\texttt{Koblitz.k409\_step\_5}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 299402345669644473228212360349972139694759537007683135083851501042351944189958487715184461267022317026741580953004938048584\ 50 = 8265166786811406110033711979688079378664087068770757382139213296942414719952936291643835455255852639190684316923519700014 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L124}
+
+\paragraph{\texttt{Koblitz.k409\_step\_6}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 8265166786811406110033711979688079378664087068770757382139213296942414719952936291643835455255852639190684316923519700014\ 50 = 290228533939072877486691537048814808020373768864923381560268452095182402218220489660230601369140804414239246759074466106618 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L126}
+
+\paragraph{\texttt{Koblitz.k409\_step\_7}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 290228533939072877486691537048814808020373768864923381560268452095182402218220489660230601369140804414239246759074466106618\ 50 = 2521728396569246810663801485206303244962630016152871673307312354152549312761748674123774791944610680258031954843144192 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L128}
+
+\paragraph{\texttt{Koblitz.k409\_step\_8}}
+\[ \mathrm{Koblitz.sqRun}\ \mathrm{Koblitz.f409}\ 2521728396569246810663801485206303244962630016152871673307312354152549312761748674123774791944610680258031954843144192\ 9 = 2 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L130}
+
+\paragraph{\texttt{Koblitz.order\_fermat}}
+The derived order of each curve's base point passes Fermat's test to the base 2.
+\[ \mathrm{Koblitz.fermat2} (\mathrm{Koblitz.order}\ 233) = \mathrm{true} \land \mathrm{Koblitz.fermat2} (\mathrm{Koblitz.order}\ 283) = \mathrm{true} \land \mathrm{Koblitz.fermat2} (\mathrm{Koblitz.order}\ 409) = \mathrm{true} \land \mathrm{Koblitz.fermat2} (\mathrm{Koblitz.order}\ 571) = \mathrm{true} \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L148}
+
+\paragraph{\texttt{Koblitz.points\_cofactor}}
+The point count is divisible by the cofactor 4 on every curve, as the standard's cofactor requires.
+\[ \mathrm{Koblitz.points}\ 233 \bmod 4 = 0 \land \mathrm{Koblitz.points}\ 283 \bmod 4 = 0 \land \mathrm{Koblitz.points}\ 409 \bmod 4 = 0 \land \mathrm{Koblitz.points}\ 571 \bmod 4 = 0 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L145}
+
+\paragraph{\texttt{Koblitz.points\_hasse}}
+The point counts satisfy Hasse's bound, (points - 2\^{}m - 1)\^{}2 ≤ 4 · 2\^{}m, on every curve.
+\[ (\uparrow (\mathrm{Koblitz.points}\ 233) - 2 ^{233} - 1) ^{2} \le 4 \cdot 2 ^{233} \land (\uparrow (\mathrm{Koblitz.points}\ 283) - 2 ^{283} - 1) ^{2} \le 4 \cdot 2 ^{283} \land (\uparrow (\mathrm{Koblitz.points}\ 409) - 2 ^{409} - 1) ^{2} \le 4 \cdot 2 ^{409} \land (\uparrow (\mathrm{Koblitz.points}\ 571) - 2 ^{571} - 1) ^{2} \le 4 \cdot 2 ^{571} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L151}
+
+\paragraph{\texttt{Koblitz.sqRun\_add}}
+Squaring m + n times is squaring m times and then n times.
+\[ \forall (f\ m\ n\ a : \mathbb{N}), \mathrm{Koblitz.sqRun}\ f\ a (m + n) = \mathrm{Koblitz.sqRun}\ f (\mathrm{Koblitz.sqRun}\ f\ a\ m) n \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L33}
+
+\paragraph{\texttt{Koblitz.sqRun\_chain}}
+Two chained steps compose into one.
+\[ \forall \{f\ a\ b\ c\ m\ n : \mathbb{N}\}, \mathrm{Koblitz.sqRun}\ f\ a\ m = b \to \mathrm{Koblitz.sqRun}\ f\ b\ n = c \to \mathrm{Koblitz.sqRun}\ f\ a (m + n) = c \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Koblitz.lean\#L39}
+\end{document}

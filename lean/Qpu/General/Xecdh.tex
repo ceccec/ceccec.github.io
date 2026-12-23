@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Xecdh}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Xecdh.lean}
+
+\paragraph{\texttt{Xecdh.xecdh\_rfc\_7748}}
+Each key is the bytes its field needs, and the X448 prime stands below the power that bounds it.
+\[ \mathrm{Xecdh.keyBytes}\ 255 = 32 \land \mathrm{Xecdh.keyBytes}\ 448 = 56 \land 32 \cdot 8 = 256 \land 56 \cdot 8 = 448 \land \mathrm{Xecdh.p448} < 2 ^{448} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Xecdh.lean\#L15}
+\end{document}

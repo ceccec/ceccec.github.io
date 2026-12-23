@@ -1,0 +1,133 @@
+import Qpu.Communication.QuantumCommunication.teleport
+import Qpu.General.AesGcm
+import Qpu.General.HexbitChallenges.register
+import Qpu.General.Lattice.around
+import Qpu.General.Lattice.coins
+import Qpu.General.Lattice.crypto
+import Qpu.General.Lattice.hexbit
+import Qpu.General.Lattice.next
+import Qpu.General.Lattice.qubits
+import Qpu.General.Lattice.seed
+import Qpu.General.Lms.leaves
+import Qpu.General.MachineLearning.FederatedLearning.outside
+import Qpu.General.MachineLearning.ProgramSynthesis.size
+import Qpu.General.Mint.mint
+import Qpu.General.Octave.c
+import Qpu.General.Pbkdf.iterations
+import Qpu.General.Program.fold
+import Qpu.General.Scope.tagged
+import Qpu.General.Sha2
+import Qpu.General.Sha3.b
+import Qpu.General.Sha3.capacity
+import Qpu.General.Textbook.textbook_machine_allow_list
+import Qpu.General.Thousand.least
+import Qpu.General.Vocabulary.superposition
+import Qpu.Information.Qubit.held
+import Qpu.Physics.Laureate.after
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.space
+import Qpu.Physics.PhysicalConstant.bytes
+import Qpu.Physics.PhysicalConstant.digits
+import Qpu.Physics.PhysicalConstant.scale
+import Qpu.Physics.PhysicalConstant.value
+import Qpu.Processing.QuantumGate.S
+import Qpu.Processing.QuantumGate.two
+import Qpu.Processing.QuantumProcessor.Layers.key
+import Qpu.Processing.Verify.MlKem.of
+import Qpu.Processing.Verify.Receipt.merkleFold
+import Qpu.Processing.Verify.Receipt.sealed
+/-! # Qpu.General.Prose.QuantumProcessingCryptoIndex
+The prose of `src/quantum/uuid/programs/e/1/9/1/6/4/9/c/index.ts`. Each definition is one sentence, read in TypeScript by its name from prose-index.ts;
+`⟦n⟧` marks where the nth computed value goes. -/
+
+namespace Prose
+
+def quantumProcessingCryptoIndex_s1 : String := "crypto config hosts: tenant domains from payload { cryptoConfig } or tenants.settings.arguments"
+def quantumProcessingCryptoIndex_s2 : String := "crypto config missing ATTEST_APIS id ⟦0⟧: configure via Payload MCP"
+def quantumProcessingCryptoIndex_says3 : String := "⟦0⟧ integer case(s) merge to one address; ⟦1⟧ byte(s) of fuel burned; ⟦2⟧ ⟦3⟧ with W = ⟦4⟧, S = ⟦5⟧ ⟦6⟧; the wave leaves ⟦7⟧ lead(s), never more than the cases"
+def quantumProcessingCryptoIndex_says4 : String := "six program-space neighbours, each a sealed lead"
+def quantumProcessingCryptoIndex_says5 : String := "the team is the six neighbours and their stream"
+def quantumProcessingCryptoIndex_says6 : String := "the program rotates one place; ten rotations return it"
+def quantumProcessingCryptoIndex_says7 : String := "sixty combinations held at once; the a432 key chooses one"
+def quantumProcessingCryptoIndex_says8 : String := "a UUID-only stream filtered and executed without storing the space"
+def quantumProcessingCryptoIndex_says9 : String := "6×7 and 7×6 are one scale of forty-two read two ways"
+def quantumProcessingCryptoIndex_says10 : String := "every named space counted; none of its compositions stored"
+def quantumProcessingCryptoIndex_says11 : String := "Queneau, plugins, adapters, sets, algorithm and installations counted by one primitive"
+def quantumProcessingCryptoIndex_says12 : String := "hexbit qubits on each of thirty-two digits; capacity delivered as six neighbour leads"
+def quantumProcessingCryptoIndex_says13 : String := "navigation, teleport and σ₁₅ signal over the register"
+def quantumProcessingCryptoIndex_says14 : String := "fingerprint, combination and tail laid by trinity"
+def quantumProcessingCryptoIndex_says15 : String := "repeated addresses merge to one sealed coin"
+def quantumProcessingCryptoIndex_s16 : String := "⟦0⟧ UUID superposition(s) of ⟦1⟧: six neighbour leads, sixty harmonic combinations, the ⟦2⟧-qubit register and its exchange and the combination spaces — none walked, none fetched."
+def quantumProcessingCryptoIndex_s17 : String := "a UUID superposition did not hold"
+def quantumProcessingCryptoIndex_reverse18 : String := "step back returns the program"
+def quantumProcessingCryptoIndex_reverse19 : String := "each neighbour's opposite step returns the program"
+def quantumProcessingCryptoIndex_reverse20 : String := "one step back and ten around"
+def quantumProcessingCryptoIndex_reverse21 : String := "σ both ways on the delivery coin"
+def quantumProcessingCryptoIndex_reverse22 : String := "σ₁₅ signal and neighbour program steps"
+def quantumProcessingCryptoIndex_s23 : String := "⟦0⟧ UUID superposition(s) reversed for ⟦1⟧: every neighbour steps back to the program, next undoes, the harmonic index rebuilds its digits, the rosetta transpose undoes, σ twice returns the parts, and coins merge once — none walked, none fetched."
+def quantumProcessingCryptoIndex_s24 : String := "a UUID superposition did not reverse: ⟦0⟧"
+def quantumProcessingCryptoIndex_s25 : String := "x25519 scalar and point are 32 bytes each"
+def quantumProcessingCryptoIndex_s26 : String := "pbkdf2 takes { password, salt, iterations }"
+def quantumProcessingCryptoIndex_change27 : String := "uuidna commit 0a4c4e9d87 (2026-09-25) tagged every leaf toUuid('leaf:' + x), as RFC 6962 does, after merkleFold([a,b,c]) === merkleFold([merge(a,b),c]) was witnessed"
+def quantumProcessingCryptoIndex_change28 : String := "the fold before uuidna commit 0a4c4e9d87: bare addresses as leaves, shaped like a node"
+def quantumProcessingCryptoIndex_s29 : String := "receipts takes [{ id, leaves: [uuid… | { seed }], recorded }]"
+def quantumProcessingCryptoIndex_s30 : String := "receipts[⟦0⟧] is { id, leaves: [uuid… | { seed }], recorded }"
+def quantumProcessingCryptoIndex_s31 : String := "receipts[⟦0⟧].leaves[⟦1⟧] is an address or { seed } to mint one from"
+def quantumProcessingCryptoIndex_says32 : String := "⟦0⟧ reproduces ⟦1⟧ exactly and ⟦2⟧ folds the same leaves to ⟦3⟧: the fold's history, not a correction of the record; reseal under ⟦4⟧"
+def quantumProcessingCryptoIndex_says33 : String := "no known fold of these ⟦0⟧ leaves gives ⟦1⟧; ⟦2⟧ gives ⟦3⟧"
+def quantumProcessingCryptoIndex_says34 : String := "⟦0⟧ recorded receipt⟦1⟧ recomputed under ⟦2⟧: ⟦3⟧ hold, ⟦4⟧ stale (an earlier fold reproduces them exactly: reseal, the inputs did not move), ⟦5⟧ wrong (no known fold does); ⟦6⟧ + ⟦7⟧ + ⟦8⟧ = ⟦9⟧"
+def quantumProcessingCryptoIndex_s35 : String := "merkle takes { leaves }, { leaves, index }, or { leaf, proof, root }"
+def quantumProcessingCryptoIndex_s36 : String := "cipher is aes-256-gcm or chacha20-poly1305"
+def quantumProcessingCryptoIndex_s37 : String := "aead takes a key and a nonce, as hex"
+def quantumProcessingCryptoIndex_s38 : String := "open takes the ciphertext and the tag, as hex"
+def quantumProcessingCryptoIndex_s39 : String := "aead takes the text to seal, or open: { ciphertext, tag }"
+def quantumProcessingCryptoIndex_s40 : String := "referer is the address of the referer block (a UUID), or { address, chunks }"
+def quantumProcessingCryptoIndex_s41 : String := "chunks is a whole number of 32-byte seeds, at least one"
+def quantumProcessingCryptoIndex_keyVar42 : String := "QPU_PROOF_SIGNING_KEY (its 32-byte seed the input keying material; never sent here)"
+def quantumProcessingCryptoIndex_says43 : String := "at most the secret's bits: the referer is public and recomputable, so it adds none, however the seed is chunked"
+def quantumProcessingCryptoIndex_binds44 : String := "a seed belongs to one referer and one chunk: another referer or chunk gives another seed, and nobody without the secret can make either"
+def quantumProcessingCryptoIndex_s45 : String := "not a .glb: the magic is not glTF"
+def quantumProcessingCryptoIndex_s46 : String := "a .glb whose header says ⟦0⟧ bytes, not ⟦1⟧"
+def quantumProcessingCryptoIndex_s47 : String := "no glTF JSON: hand glb64 (a .glb as base64) or json (a .gltf)"
+def quantumProcessingCryptoIndex_s48 : String := "it requires ⟦0⟧, which this reader does not support"
+def quantumProcessingCryptoIndex_says59 : String := "SHA-1, SHA-256 and SHA-512 of one text"
+def quantumProcessingCryptoIndex_says60 : String := "ECDSA P-256 signs the SHA-256 of the text here and verifies the signature"
+def quantumProcessingCryptoIndex_says61 : String := "SHA3-256 and SHA3-512 beside SHA-256"
+def quantumProcessingCryptoIndex_says62 : String := "SHAKE128 of 32 bytes and SHAKE256 of 64 bytes"
+def quantumProcessingCryptoIndex_says63 : String := "⟦0⟧ encapsulates a shared secret here and decapsulates the same one"
+def quantumProcessingCryptoIndex_says64 : String := "⟦0⟧ signs the text here and verifies the signature"
+def quantumProcessingCryptoIndex_says65 : String := "⟦0⟧ derives its key here and, given a text, signs it and verifies the signature"
+def quantumProcessingCryptoIndex_says66 : String := "PBKDF2-HMAC-SHA256 one-iteration vector"
+def quantumProcessingCryptoIndex_says67 : String := "AES-256-GCM seals to its known ciphertext and tag"
+def quantumProcessingCryptoIndex_says68 : String := "CODATA is named and not fetched"
+def quantumProcessingCryptoIndex_says69 : String := "NIST Open Data is asked and not fetched"
+def quantumProcessingCryptoIndex_says70 : String := "attest plans every open API and the live certificate of ⟦0⟧"
+def quantumProcessingCryptoIndex_says71 : String := "⟦0⟧ NIST scenario(s) across ⟦1⟧ standard(s); ⟦2⟧ request(s) and ⟦3⟧ live certificate(s) for ⟦4⟧. Nothing is fetched."
+def quantumProcessingCryptoIndex_reverse72 : String := "⟦0⟧ derives a key of its public-key size here; the fast set also signs, verifies and refuses a changed message"
+def quantumProcessingCryptoIndex_reverse73 : String := "⟦0⟧ verifies its own signature and refuses a changed message"
+def quantumProcessingCryptoIndex_reverseKem : String := "⟦0⟧ decapsulates the shared secret it encapsulated"
+def quantumProcessingCryptoIndex_reverse74 : String := "digests recompute the same hex"
+def quantumProcessingCryptoIndex_reverse75 : String := "ECDSA P-256 verifies its own signature over the SHA-256 and refuses a changed message"
+def quantumProcessingCryptoIndex_reverse76 : String := "SHA-3 digests recompute the same hex"
+def quantumProcessingCryptoIndex_reverse77 : String := "SHAKE digests recompute the same hex"
+def quantumProcessingCryptoIndex_reverse78 : String := "PBKDF2 recomputes the one-iteration vector"
+def quantumProcessingCryptoIndex_reverse79 : String := "AES-256-GCM opens the text it sealed"
+def quantumProcessingCryptoIndex_reverse80 : String := "inclusion proof verifies against the root"
+def quantumProcessingCryptoIndex_reverse81 : String := "CODATA is named again and not fetched"
+def quantumProcessingCryptoIndex_reverse82 : String := "CERN Open Data is the pivot and is not fetched"
+def quantumProcessingCryptoIndex_s83 : String := "⟦0⟧ NIST scenario(s) reversed via CERN (⟦1⟧): AES opens what it sealed, Merkle verifies, digests and plans recompute, and ⟦2⟧ request(s) lead with CERN Open Data. Nothing is fetched."
+def quantumProcessingCryptoIndex_s84 : String := "a NIST scenario did not reverse via CERN: ⟦0⟧"
+def quantumProcessingCryptoIndex_s85 : String := "the last pulse's previous value is the previous pulse's output"
+def quantumProcessingCryptoIndex_s86 : String := "SHA-512 of the last local random value is the previous precommitment"
+def quantumProcessingCryptoIndex_s87 : String := "the tree head is not from the future"
+def quantumProcessingCryptoIndex_s88 : String := "FIPS 203, 204 and 205 named on the page"
+def quantumProcessingCryptoIndex_cnsa : String := "⟦0⟧: ⟦1⟧ of the ⟦2⟧ algorithms it names are outside CNSA 2.0, as NSA PP-26-4956 prohibits: ⟦3⟧ (textbook_machine_allow_list)"
+def quantumProcessingCryptoIndex_says89 : String := "NIST Open Data is asked at data.nist.gov. Nothing is fetched. Hand the body back as nist."
+def quantumProcessingCryptoIndex_s90 : String := "⟦0⟧ NIST Open Data record(s), ⟦1⟧ with a DOI, each addressed by a sealed UUID."
+def quantumProcessingCryptoIndex_s91 : String := "a NIST Open Data record did not hold its DOI or its seal"
+def quantumProcessingCryptoIndex_s92 : String := "cernOpenData requests need crypto config from payload { cryptoConfig } or tenants.settings.arguments"
+def quantumProcessingCryptoIndex_says93 : String := "CERN Open Data is asked at opendata.cern.ch. Nothing is fetched. Hand the body back as cern."
+def quantumProcessingCryptoIndex_s94 : String := "⟦0⟧ CERN Open Data record(s), ⟦1⟧ with a DOI, each addressed by a sealed UUID."
+def quantumProcessingCryptoIndex_s95 : String := "a CERN Open Data record did not hold its DOI or its seal"
+
+end Prose

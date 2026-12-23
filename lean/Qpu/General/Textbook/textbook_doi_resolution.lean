@@ -1,0 +1,3 @@
+
+/-- a DOI name is resolved with only percent, quote, hash, space and question mark encoded, the codes 37, 34, 35, 32 and 63, never the slash, 47, each as a percent sign and two hex digits, since a byte is written in at most two hex digits exactly when it is below 16², from Mathlib's `Nat.digits_length_le_iff`; the resolver answers responseCode 1, 2, 100 or 200, four distinct codes (examples: standards-doi) -/
+theorem textbook_doi_resolution (byte : ℕ) : ((Nat.digits 16 byte).length ≤ 2 ↔ byte < 16 ^ 2) ∧ '%'.toNat = 37 ∧ '"'.toNat = 34 ∧ '#'.toNat = 35 ∧ ' '.toNat = 32 ∧ '?'.toNat = 63 ∧ '/'.toNat = 47 ∧ [1, 2, 100, 200].Nodup := ⟨Nat.digits_length_le_iff (by decide) byte, by decide⟩

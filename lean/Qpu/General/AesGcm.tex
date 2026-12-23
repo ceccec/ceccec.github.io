@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.AesGcm}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/AesGcm.lean}
+
+\paragraph{\texttt{AesGcm.aes\_gcm\_sp\_800\_38d}}
+The vector is 96 bits, the counter block fills the 128-bit block, and the tag is that block.
+\[ \mathrm{AesGcm.bits}\ \mathrm{AesGcm.ivBytes} = 96 \land \mathrm{AesGcm.counterBits} = 128 \land \mathrm{AesGcm.bits}\ \mathrm{AesGcm.blockBytes} = 128 \land \mathrm{AesGcm.counterBits} = \mathrm{AesGcm.bits}\ \mathrm{AesGcm.blockBytes} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/AesGcm.lean\#L19}
+\end{document}

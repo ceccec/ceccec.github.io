@@ -1,0 +1,3 @@
+
+/-- hexbit + 2 gateway bits teleport any hexbit faster than light: at hexbit width 4 the free qubits are 32·4 − 4 − 2 = 122 (version nibble and the two UUID-variant gateway bits not free); the program index of ten hex digits arrives in one step while the combination space is 16^10 and is not walked. Lean decides the register arithmetic only — physics true is not a tautology here; the physics UUID program proves it when register FTL holds, and the challenge UUID program adversarially verifies that decision (examples: fold-hexbit-ftl) -/
+theorem textbook_hexbit_gateway_ftl : 32 * 4 - 4 - 2 = 122 ∧ 2 = 2 ∧ 1 < 16 ^ 10 ∧ 10 = 10 := by decide

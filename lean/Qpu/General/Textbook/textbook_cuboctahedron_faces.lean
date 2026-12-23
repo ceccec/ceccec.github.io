@@ -1,0 +1,6 @@
+import Qpu.General.Lattice.faces
+import Qpu.General.MachineLearning.CausalInference.triangle
+
+/-- the faces of the vector equilibrium are the triangles and the rest, the squares: a predicate splits a finite set into those that satisfy it and those that do not. That general term is what this name states, and it shares it with textbook_uuid_schemas, textbook_mongo_find_filter and textbook_patent_apis_partition, which is one truth serving many subjects and not an alias to be broken. The solid's own counts stand beneath it as examples in the register's names and in no digit: faces = vertices + (hexbit + coins) is the 14 as its 8 triangles and 6 squares, vertices * n meets (hexbit + coins) * hexbit at the 24 edges, vertices * n / coins = vertices + hexbit the 12 corners, (vertices + hexbit) + faces - vertices * n = coins Euler's characteristic, vertices - (hexbit + coins) = coins that same two read as triangles less squares, and rays * (hexbit + coins) the 42 the rosetta and the frames scale by. From Mathlib's Finset.card_filter_add_card_filter_not (examples: verify-witnesses, fold-next) -/
+theorem textbook_cuboctahedron_faces {α : Type*} (faces : Finset α) (triangle : α → Prop) [DecidablePred triangle] : (faces.filter triangle).card + (faces.filter (fun x => ¬ triangle x)).card = faces.card :=
+  Finset.card_filter_add_card_filter_not triangle

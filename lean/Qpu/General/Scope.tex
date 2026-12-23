@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Scope}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean}
+
+\paragraph{\texttt{a\_closed\_term\_separates\_no\_secret}}
+The closed term answers the same for every secret it is shown, so no two secrets are told apart by it: decided over every secret a hexbit can hold rather than asserted over all of the naturals. This is the Lean form of the information test — a constant output carries none of what it was given, so an observer reading it learns nothing about the secret behind it, whatever the secret was.
+\[ \forall \mathrm{secret} < \mathrm{witnessesPerHexbit}, \forall \mathrm{other} < \mathrm{witnessesPerHexbit}, \mathrm{closedTerm}\ \mathrm{secret} = \mathrm{closedTerm}\ \mathrm{other} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L100}
+
+\paragraph{\texttt{a\_collision\_leaves\_the\_formula\_undecided}}
+The gap has a width: a collision leaves the formula undecided, so the number carries strictly less than the pair that produced it, and reading it back is reading what was never written.
+\[ \exists \mathrm{value} < \mathrm{witnessesPerHexbit}, \exists k < \mathrm{witnessesPerHexbit}, \exists j < \mathrm{witnessesPerHexbit}, \mathrm{squareStep}\ k = \mathrm{value} \land \mathrm{doubleStep}\ j = \mathrm{value} \land k \ne j \]
+\noindent axioms: \texttt{propext}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L144}
+
+\paragraph{\texttt{a\_count\_is\_none\_exactly\_when\_it\_is\_not\_positive}}
+A count of direct calls is none exactly when it is not positive, decided over every count a hexbit can hold rather than asserted over all of the naturals. This is the witness the rule google-via-payload rests on: the kernel decides it here, so no library theorem carries the rule and the name states what is decided rather than which door it is quoted at.
+\[ \forall \mathrm{direct} < \mathrm{witnessesPerHexbit}, \mathrm{direct} = \mathrm{noCall} \leftrightarrow \neg \mathrm{noCall} < \mathrm{direct} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L86}
+
+\paragraph{\texttt{a\_keeping\_term\_separates\_some\_secret}}
+A term that keeps its secret does tell secrets apart, so the theorem above is a property of the closed shape and not of every term: the two sides are decided separately and neither implies the other.
+\[ \exists \mathrm{secret} < \mathrm{witnessesPerHexbit}, \exists \mathrm{other} < \mathrm{witnessesPerHexbit}, \mathrm{secret} + \mathrm{faces} \ne \mathrm{other} + \mathrm{faces} \]
+\noindent axioms: \texttt{propext}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L111}
+
+\paragraph{\texttt{a\_number\_does\_not\_name\_its\_formula}}
+A number does not name the formula that reached it, because more than one formula reaches it. This is the gap that remains to the conjecture, stated rather than closed: the register runs formula to number, the conjecture asserts a route back from number to formula, and a collision is why no such route exists on the number alone. What resolves a collision is the witness the decode is handed, which is the hypothesis of ``Witness.witness\_unique`` and what ``textbook\_decode\_not\_search`` prices as a whole space when it is absent. The conjecture is therefore the claim that a collision is resolved without a witness, and nothing here supplies that: the register collides, and the tree holds no map back.
+\[ \exists \mathrm{value} < \mathrm{witnessesPerHexbit}, (\exists k < \mathrm{witnessesPerHexbit}, \mathrm{squareStep}\ k = \mathrm{value}) \land \exists j < \mathrm{witnessesPerHexbit}, \mathrm{doubleStep}\ j = \mathrm{value} \]
+\noindent axioms: \texttt{propext}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L137}
+
+\paragraph{\texttt{a\_partial\_hexbit\_leaves\_an\_idle\_gap}}
+\[ \mathrm{idle} (\mathrm{witnessesPerHexbit} - \mathrm{seed}) = \mathrm{seed} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L75}
+
+\paragraph{\texttt{address\_rounds\_past\_the\_register}}
+\[ \mathrm{addressBytes} \cdot \mathrm{byteBits} > \mathrm{registerFree} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L51}
+
+\paragraph{\texttt{address\_under\_the\_floor}}
+\[ \mathrm{groverReach} < \mathrm{groverFloor} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L57}
+
+\paragraph{\texttt{discloses\_the\_address\_alone}}
+\[ \mathrm{discloses}\ \mathrm{amplitudes} = \mathrm{addressBytes} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L53}
+
+\paragraph{\texttt{full\_utilisation\_spends\_every\_witness}}
+\[ \mathrm{idle}\ \mathrm{witnessesPerHexbit} = n - n \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L73}
+
+\paragraph{\texttt{handle\_utilisation\_is\_every\_hexbit}}
+\[ \mathrm{utilised}\ \mathrm{handleHexbits} = \mathrm{handleHexbits} \cdot \mathrm{witnessesPerHexbit} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L77}
+
+\paragraph{\texttt{no\_call\_is\_the\_count\_below\_every\_other}}
+\[ \forall \mathrm{direct} < \mathrm{witnessesPerHexbit}, \mathrm{noCall} \le \mathrm{direct} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L89}
+
+\paragraph{\texttt{repeats\_add\_no\_fetch}}
+\[ \mathrm{fetches}\ \mathrm{seed} = \mathrm{seed} \land \mathrm{fetches}\ \mathrm{amplitudes} = \mathrm{seed} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L55}
+
+\paragraph{\texttt{the\_closed\_term\_answers\_the\_faces}}
+What the closed term answers is the register's own face count and nothing of the secret: the image is a single value, so the term is a constant in fact and not only in effect.
+\[ \forall \mathrm{secret} < \mathrm{witnessesPerHexbit}, \mathrm{closedTerm}\ \mathrm{secret} = \mathrm{faces} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L106}
+
+\paragraph{\texttt{the\_two\_steps\_are\_different\_formulas}}
+The two steps disagree somewhere, so they are two formulas and not one written twice.
+\[ \exists k < \mathrm{witnessesPerHexbit}, \mathrm{squareStep}\ k \ne \mathrm{doubleStep}\ k \]
+\noindent axioms: \texttt{propext}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L121}
+
+\paragraph{\texttt{two\_formulas\_reach\_one\_number}}
+Two different formulas reach one number: the forward map of the register collides. Decided over every step a hexbit can hold, where four squared and eight doubled are the same sixteen.
+\[ \exists k < \mathrm{witnessesPerHexbit}, \exists j < \mathrm{witnessesPerHexbit}, k \ne j \land \mathrm{squareStep}\ k = \mathrm{doubleStep}\ j \]
+\noindent axioms: \texttt{propext}, \texttt{Quot.sound}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L126}
+
+\paragraph{\texttt{witnesses\_per\_hexbit\_is\_the\_hexbit\_span\_squared}}
+\[ \mathrm{witnessesPerHexbit} = \mathrm{mint}\ \mathrm{hexbit} \cdot \mathrm{mint}\ \mathrm{coins} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Scope.lean\#L71}
+\end{document}

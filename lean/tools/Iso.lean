@@ -1,0 +1,115 @@
+import Lean
+import Qpu.Claims.Claim
+import Qpu.General.HexbitChallenges.register
+import Qpu.General.Iso.Clause
+import Qpu.General.Iso.clauses
+import Qpu.General.Iso.groups
+import Qpu.General.Iso.standards
+import Qpu.General.Iso.useCases
+import Qpu.General.Iso.vocabulary
+import Qpu.General.Koblitz.order
+import Qpu.General.Lattice.n
+import Qpu.General.MachineLearning.ProgramSynthesis.eval
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MlDsa.k
+import Qpu.General.Movie.served
+import Qpu.General.Octave.c
+import Qpu.Physics.Laureate.holds
+import Qpu.Physics.Laureate.named
+import Qpu.Processing.QuantumGate.g
+import Qpu.Processing.QuantumGate.two
+import Qpu.Processing.QuantumProcessor.Layers.key
+import Qpu.Processing.Verify.MlKem.of
+
+/-! # Iso
+
+Lean writes the register of standards the code reads: the groups and terms of ISO/IEC 4879:2024, each term with the
+theorem that witnesses it and that theorem's statement as the kernel accepted it, and every standard the tree names,
+each with its witness or marked open, and the use cases the standards define, each with its witness, the door that
+serves it and the arguments it calls the door with. A witness that is not a theorem the author declared stops the run: the register
+cannot be written with a clause the kernel does not carry.
+
+Run from the repository root: `lake env lean lean/tools/Iso.lean`.
+The index is written to `.lake/build/iso-index.ts`; `lake run index` installs it and `lake run check` compares it. -/
+
+open Lean Meta Iso
+
+/-- Where the rendered index is written. -/
+def isoOut : System.FilePath := ".lake" / "build" / "iso-index.ts"
+
+/-- The key code names a standard by: `iso` and the standard's number, its parts joined by `_`, the year left off
+    (`ISO/IEC/IEEE 29119-3:2021` is `iso29119_3`), so the reference itself is written by Lean alone. -/
+def isoKey (reference : String) : String :=
+  "iso" ++ ((reference.dropWhile (fun c => !c.isDigit)).takeWhile (· != ':')).toString.map (fun c => if c == '-' then '_' else c)
+
+#eval show MetaM Unit from do
+  let declared ← Qpu.declaredTheorems
+  -- a witness is a theorem the author declared: its name, its module and its statement
+  let witnessed (name : Name) : MetaM (List (String × Json)) := do
+    let some (_, module) := declared.find? (·.1 == name)
+      | throwError "{name} is named as a witness and is not a theorem the author declared"
+    let statement ← ppExpr (← getConstInfo name).type
+    return [("witness", .str name.toString), ("module", .str module.toString), ("statement", .str (toString statement))]
+  let mut clauseRows : Array Json := #[]
+  for c in clauses do
+    let sentence := s!"Clause {c.number} of {vocabulary}, {c.name}, is witnessed by the theorem {c.witness}, which the kernel accepted."
+    clauseRows := clauseRows.push (Json.mkObj ([("clause", .str c.number), ("name", .str c.name), ("check", .str c.check), ("says", .str sentence)] ++ (← witnessed c.witness)))
+  let mut standardRows : Array Json := #[]
+  let mut open_ := 0
+  for s in standards do
+    match s.witness with
+    | some name =>
+      let sentence := s!"{s.reference} is witnessed by the theorem {name}, which states a fact the standard fixes and which the kernel accepted."
+      standardRows := standardRows.push (Json.mkObj ([("reference", .str s.reference), ("says", .str sentence)] ++ (← witnessed name)))
+    | none =>
+      open_ := open_ + 1
+      let sentence := s!"{s.reference} is named by the tree."
+      standardRows := standardRows.push (Json.mkObj [("reference", .str s.reference), ("says", .str sentence), ("witness", .null)])
+  -- every use case names a standard of the register, calls its door with JSON, and every application ISO/IEC 4879:2024
+  -- defines (3.5 and 3.6) is a use case of it, in the order the standard numbers them
+  let mut useCaseRows : Array Json := #[]
+  for (standard, name, witness, door, call) in useCases do
+    unless standards.any (·.reference == standard) do
+      throwError "the use case {name} names {standard}, which is not a standard of the register"
+    let arguments ← match Json.parse call with
+      | .ok j => pure j
+      | .error e => throwError "the use case {name} of {standard} calls {door} with arguments that are not JSON: {e}"
+    let sentence := s!"{standard} defines the use case {name}, witnessed by the theorem {witness} and served by the door {door}."
+    useCaseRows := useCaseRows.push (Json.mkObj ([("standard", .str standard), ("name", .str name), ("says", .str sentence)] ++ (← witnessed witness) ++ [("door", .str door), ("arguments", arguments)]))
+  let applications := (clauses.filter (·.group ≥ 5)).map (·.name)
+  let used := (useCases.filter (·.1 == vocabulary)).map (·.2.1)
+  unless used == applications do
+    throwError "the applications of {vocabulary} are {applications}, and its use cases are {used}"
+  let groupRows := groups.map fun (g, title, n) => Json.mkObj [("group", .str s!"3.{g}"), ("title", .str title), ("terms", .num n)]
+  let references := Json.arr (standards.map fun s => Json.str s.reference).toArray
+  let keyed := standards.map fun s => (isoKey s.reference, s.reference)
+  unless (keyed.map (·.1)).eraseDups.length == keyed.length do
+    throwError "two standards share a key: {keyed.map (·.1)}"
+  let isoMap := Json.mkObj (keyed.map fun (k, r) => (k, Json.str r))
+  let sentence := s!"The tree names {standards.length} standards: {standards.length - open_} have a theorem that states a fact the standard fixes. Each of the {clauses.length} terms of {vocabulary} has a theorem the kernel accepted."
+  let text := "\n".intercalate (
+    [ "// GENERATED by lake run index from Qpu.General.Iso. Do not edit: Lean is the author and the kernel decides."
+    , "/** The vocabulary standard whose terms the register holds. */"
+    , s!"export const ISO_VOCABULARY = {(Json.str vocabulary).compress} as const"
+    , "/** What the register holds, in Lean's own counts. */"
+    , s!"export const ISO_SAYS = {(Json.str sentence).compress}"
+    , "/** The groups of the vocabulary standard, each with the number of its terms. */"
+    , s!"export const ISO_GROUPS: readonly \{ group: string; title: string; terms: number }[] = {(Json.arr groupRows.toArray).compress}"
+    , "/** Every term of the vocabulary standard: its clause, its name, the check the processor runs for it, and the theorem that witnesses it with its statement. */"
+    , "export const ISO_CLAUSES: readonly { clause: string; name: string; check: string; says: string; witness: string; module: string; statement: string }[] = [" ]
+    ++ clauseRows.toList.map (fun row => s!"  {row.compress},") ++
+    [ "]"
+    , "/** Every standard the tree names, in the order Lean lists them. */"
+    , s!"export const ISO_DIMENSIONS = {references.compress} as const"
+    , "/** Every standard the tree names, by its key: code names a standard by the key and Lean alone writes its reference. */"
+    , s!"export const ISO = {isoMap.compress} as const"
+    , "/** Every standard the tree names, with the theorem that states a fact it fixes, where the tree holds one. */"
+    , "export const ISO_STANDARDS: readonly { reference: string; says: string; witness: string | null; module?: string; statement?: string }[] = [" ]
+    ++ standardRows.toList.map (fun row => s!"  {row.compress},") ++
+    [ "]"
+    , "/** Every use case the standards define: its standard, its name, the theorem that witnesses it with its statement, and the door that serves it with the arguments it is called with. */"
+    , "export const ISO_USE_CASES: readonly { standard: string; name: string; says: string; witness: string; module: string; statement: string; door: string; arguments: Record<string, unknown> }[] = [" ]
+    ++ useCaseRows.toList.map (fun row => s!"  {row.compress},") ++ [ "]", "" ])
+  IO.FS.createDirAll (".lake" / "build")
+  IO.FS.writeFile isoOut text
+  IO.println s!"wrote {clauseRows.size} clause(s), all witnessed, {standardRows.size} standard(s), {standardRows.size - open_} witnessed, and {useCaseRows.size} use case(s), to {isoOut}"

@@ -1,0 +1,226 @@
+import Lean
+import Qpu.Application.Shor.period
+import Qpu.Claims.Claim
+import Qpu.Claims.Extract
+import Qpu.General.AesGcm
+import Qpu.General.Config.afterHooks
+import Qpu.General.Config.agentConfirmRules
+import Qpu.General.Config.agentShellTools
+import Qpu.General.Config.agentSpawnTools
+import Qpu.General.Config.agentWriteTools
+import Qpu.General.Config.catalogCollections
+import Qpu.General.Config.catalogVariantTypes
+import Qpu.General.Config.chatShare
+import Qpu.General.Config.clayFirst
+import Qpu.General.Config.cnsa2Algorithms
+import Qpu.General.Config.cnsa2_algorithms_distinct
+import Qpu.General.Config.coinQubitSpace
+import Qpu.General.Config.dnodeTypeBits
+import Qpu.General.Config.gitHooks
+import Qpu.General.Config.hookFile
+import Qpu.General.Config.insertDefault
+import Qpu.General.Config.insertStrategies
+import Qpu.General.Config.leanResource
+import Qpu.General.Config.mailHost
+import Qpu.General.Config.mailOwner
+import Qpu.General.Config.mail_host_is_business_tenant
+import Qpu.General.Config.officialPlugins
+import Qpu.General.Config.passwordHashIterations
+import Qpu.General.Config.sdkCollections
+import Qpu.General.Config.workerRoutes
+import Qpu.General.Config.workflows
+import Qpu.General.HexbitChallenges.handles
+import Qpu.General.HexbitChallenges.ledger
+import Qpu.General.Iso.groups
+import Qpu.General.Koblitz.order
+import Qpu.General.Lattice.handle
+import Qpu.General.Lattice.n
+import Qpu.General.Lattice.quantum
+import Qpu.General.Lms.leaves
+import Qpu.General.MachineLearning.ProgramSynthesis.eval
+import Qpu.General.MachineLearning.ZeroShotLearning.code
+import Qpu.General.MlDsa.k
+import Qpu.General.MlDsa.omega
+import Qpu.General.Movie.carries
+import Qpu.General.Movie.served
+import Qpu.General.Pbkdf.iterations
+import Qpu.General.Program.schema
+import Qpu.General.Sha2
+import Qpu.General.Sha3.b
+import Qpu.General.Thousand.bound
+import Qpu.General.Thousand.formulas
+import Qpu.Information.Qubit.held
+import Qpu.Physics.HilbertSpace.i
+import Qpu.Physics.Laureate.after
+import Qpu.Physics.Laureate.field
+import Qpu.Physics.Laureate.named
+import Qpu.Physics.Laureate.space
+import Qpu.Physics.PhysicalConstant.bytes
+import Qpu.Physics.PhysicalConstant.digits
+import Qpu.Physics.PhysicalConstant.value
+import Qpu.Processing.QuantumComputer.Wiring
+import Qpu.Processing.QuantumProcessor.width
+import Qpu.Processing.Verify.MlKem.of
+
+/-! # Config
+
+Lean writes the configuration the connector reads, from `Qpu.General.Config`. A formula whose witness is not a theorem
+the author declared stops the run.
+
+Run from the repository root: `lake env lean lean/tools/Config.lean`.
+The index is written to `.lake/build/config-index.ts`; `lake run index` installs it and `lake run check` compares it. -/
+
+open Lean Meta Config
+
+/-- The text of one git hook, written by Lean: the hook is only the client of its workflow. The hook after a push is
+    git's `reference-transaction`: it stays silent until a remote-tracking ref has moved, and hands the moves over. -/
+def hookText (hook : String) : String :=
+  let client := s!"# {hookFile hook} is the client of the workflow {hook}: the machine runner asks repository \{ workflow: '{hook}' }, walks its steps, hands back the facts and obeys the decision.\n"
+  if hookFile hook == hook then
+    "#!/bin/sh\n" ++ client ++ s!"exec node src/quantum/uuid/programs/0/d/b/3/5/7/8/9/index.ts hook {hook} \"$@\"\n"
+  else
+    "#!/bin/sh\n" ++ client
+    ++ "[ \"$1\" = committed ] || exit 0\n"
+    ++ "moved=$(grep ' refs/remotes/' || true)\n"
+    ++ "[ -n \"$moved\" ] || exit 0\n"
+    ++ s!"exec node src/quantum/uuid/programs/0/d/b/3/5/7/8/9/index.ts hook {hook} $moved\n"
+
+/-- The account's concurrent vCPU (developers.cloudflare.com/containers/platform/limits, Account limits), counted in sixteenths of
+    a core, the least a container is given (lite, 1/16 vCPU). -/
+def accountSixteenths : Nat := 15000 * 16
+/-- The sixteenths the account's other container applications reserve at their max_instances, as `wrangler containers info`
+    reports them: vibesdk-production-userappsandboxservice 10 instances of 2 vCPU, svilena 5 of 1/16. Cloudflare refuses an
+    application whose max_instances, with these, asks for more than the account holds ("Surpassed total account limits"). -/
+def otherSixteenths : Nat := 10 * 2 * 16 + 5 * 1
+/-- The cores of one prover instance: standard-4's four vCPU, each checking one source at once (alpine/prover-server.ts AT_ONCE). -/
+def proverCores : Nat := 4
+/-- The prover's instances: every standard-4 instance the account has left. -/
+def proverInstances : Nat := (accountSixteenths - otherSixteenths) / (proverCores * 16)
+theorem prover_instances_fit : proverInstances * (proverCores * 16) + otherSixteenths ≤ accountSixteenths ∧ accountSixteenths < (proverInstances + 1) * (proverCores * 16) + otherSixteenths := by decide
+/-- A wave packed core by core (packOf): its k-th core is on instance k / proverCores, and a wave no larger than every core of
+    every instance stays on the declared instances. -/
+theorem pack_fits (k : Nat) (h : k < proverInstances * proverCores) : k / proverCores < proverInstances :=
+  (Nat.div_lt_iff_lt_mul (by decide)).2 h
+/-- Each instance holds exactly proverCores consecutive cores of a packed wave, so a wave fills every instance it starts but its last. -/
+theorem pack_exact (i k : Nat) : k / proverCores = i ↔ i * proverCores ≤ k ∧ k < (i + 1) * proverCores := by
+  unfold proverCores; omega
+
+/-- Wrangler's configuration, written by Lean, so the Worker's routes are the tenants of `Config.tenants` and of no
+    other list. `/api/mcp` is served by `serveMcp` and every other path is the VitePress site `lake run site` builds.
+    The migrations repeat the tags the live Worker holds (v2 deleted its only class). The prover is the prover stage of
+    the Alpine image, started by its Durable Object with no internet; local development starts it with the Worker, so a
+    `lean` call answers under `wrangler dev` as it does at the edge.
+    `webcrypto_modern_algorithms` turns on ML-KEM-768, ML-KEM-1024 and ML-DSA-44/65/87 in the Worker's Web Crypto.
+    One request may spend 300 000 ms of CPU, the most a Worker is given: the audit replays every example and the
+    default of 30 000 ms ended it with error 1102 before it answered. -/
+def wranglerText : String :=
+  let obj := Json.mkObj
+  let strs (xs : List String) : Json := Json.arr (xs.map Json.str).toArray
+  "// GENERATED by lake run index from Qpu.General.Config (lean/tools/Config.lean). Do not edit: Lean is the author.\n" ++
+  (obj [ ("$schema", "node_modules/wrangler/config-schema.json"), ("main", "src/quantum/uuid/programs/8/7/b/1/e/7/e/9/index.ts"), ("name", "qpu")
+       , ("compatibility_date", "2025-08-15"), ("compatibility_flags", strs ["nodejs_compat", "global_fetch_strictly_public", "webcrypto_modern_algorithms"])
+       , ("routes", Json.arr (tenants.map fun (host, _) => obj [("pattern", host), ("custom_domain", true)]).toArray)
+       , ("assets", obj [("directory", "docs/dist"), ("binding", "ASSETS"), ("run_worker_first", strs workerRoutes)])
+       , ("migrations", Json.arr #[ obj [("tag", "v1"), ("new_sqlite_classes", strs ["DocketObject"])], obj [("tag", "v2"), ("deleted_classes", strs ["DocketObject"])]
+                                 , obj [("tag", "v3"), ("new_sqlite_classes", strs ["Mailbox"])], obj [("tag", "v4"), ("new_sqlite_classes", strs ["Prover"])] ])
+       , ("limits", obj [("cpu_ms", (300000 : Nat))])
+       , ("triggers", obj [("crons", strs ["*/30 * * * *"])])
+       , ("dev", obj [("enable_containers", false)])
+       , ("containers", Json.arr #[obj [("class_name", "Prover"), ("image", "./alpine/Dockerfile"), ("image_build_context", "."), ("instance_type", "standard-4"), ("max_instances", proverInstances)]])
+       , ("durable_objects", obj [("bindings", Json.arr #[obj [("name", "MAILBOX"), ("class_name", "Mailbox")], obj [("name", "PROVER"), ("class_name", "Prover")]])])
+       , ("send_email", Json.arr #[obj [("name", "EMAIL")]])
+       , ("ratelimits", Json.arr #[obj [("name", "LIMITER"), ("namespace_id", "1001"), ("simple", obj [("limit", (600 : Nat)), ("period", (60 : Nat))])]])
+       , ("vars", obj [("QPU_MAIL_OWNER", mailOwner), ("QPU_MAIL_HOST", mailHost)])
+       , ("ai", obj [("binding", "AI"), ("remote", true)])
+       , ("observability", obj
+           [ ("enabled", true)
+           , ("logs", obj [("enabled", true), ("head_sampling_rate", Json.num ⟨1, 1⟩), ("invocation_logs", true)])
+           , ("traces", obj [("enabled", true), ("head_sampling_rate", Json.num ⟨5, 2⟩)]) ]) ]).pretty ++ "\n"
+
+/-- Where the rendered index is written. -/
+def configOut : System.FilePath := ".lake" / "build" / "config-index.ts"
+
+#eval show MetaM Unit from do
+  let declared ← Qpu.declaredTheorems
+  let strings (xs : List String) : String := (Json.arr (xs.map Json.str).toArray).compress
+  let mut formulaFields : Array String := #[]
+  for f in formulas do
+    unless declared.any (·.1 == f.witness) do
+      throwError "{f.witness} is named by a formula and is not a theorem the author declared"
+    formulaFields := formulaFields.push s!"{f.name}: \{ theorem: {(Json.str f.witness.toString).compress}, params: {strings f.params} }"
+  let text := "\n".intercalate
+    [ "// GENERATED by lake run index from Qpu.General.Config. Do not edit: Lean is the author and the kernel decides."
+    , "/** The formulas the connector solves, each with the theorem that states it. */"
+    , s!"export const FORMULA = \{ {", ".intercalate formulaFields.toList} } as const"
+    , "/** The primes a hexadecimal digit can hold, computed by Lean. */"
+    , s!"export const NIBBLE_PRIMES = {(Json.arr (nibblePrimes.map fun n => Json.num n).toArray).compress} as const"
+    , "/** The Payload plugins the connector expects to find mounted. */"
+    , s!"export const OFFICIAL_PLUGINS = {strings officialPlugins} as const"
+    , "/** The tools served first. */"
+    , s!"export const CLAY_FIRST: readonly string[] = {strings clayFirst}"
+    , "/** The most theorems one chat share carries. */"
+    , s!"export const CHAT_SHARE = {chatShare}"
+    , "/** The address of the theorem ledger among the connector's resources. */"
+    , s!"export const LEAN_RESOURCE = {(Json.str leanResource).compress}"
+    , "/** The ways an operation is inserted into a circuit, and the one used when none is named. */"
+    , s!"export const INSERT_SCHEMA = \{ enum: {strings insertStrategies}, default: {(Json.str insertDefault).compress} }"
+    , "/** The coin qubit space, from Config.coinQubitSpace: the most remembered results a computation keeps at once. */"
+    , s!"export const COIN_QUBIT_SPACE = {coinQubitSpace}"
+    , "/** The prover's instances and the cores of each, from Config.proverInstances and Config.proverCores (prover_instances_fit, pack_exact). */"
+    , s!"export const PROVER_INSTANCES = {proverInstances}"
+    , s!"export const PROVER_CORES = {proverCores}"
+    , "/** The bytes of answers a process remembers at once: 2 ^ 24, sixteen mebibytes, an eighth of the 128 MiB a Worker is given, each answer held as its text, deflated where zlib is at hand, and counted at the bytes its held form takes; the rest stays for the code itself and the request being answered, so the answers kept can never be what ends it; past it the oldest answer is forgotten. */"
+    , s!"export const ANSWER_MEMORY_BYTES = {(2 : Nat) ^ 24}"
+    , "/** The PBKDF2 iterations a password is hashed with, from Config.passwordHashIterations: the largest Payload offers that a Worker runs. */"
+    , s!"export const PASSWORD_HASH_ITERATIONS = {passwordHashIterations}"
+    , "/** The workflows the repository tool serves, from Config.workflows. */"
+    , s!"export const WORKFLOWS = {strings workflows} as const"
+    , "/** The workflows git starts, from Config.gitHooks. */"
+    , s!"export const GIT_HOOKS = {strings gitHooks} as const"
+    , "/** The workflows that run after the act and cannot refuse it, from Config.afterHooks. */"
+    , s!"export const AFTER_HOOKS = {strings afterHooks} as const"
+    , "/** The workflows the harness of an agent starts before it runs a tool, from Config.agentEvents. */"
+    , s!"export const AGENT_HOOKS = {strings (agentEvents.map (·.1))} as const"
+    , "/** The harness tools that write a file, from Config.agentWriteTools. */"
+    , s!"export const AGENT_WRITE_TOOLS = {strings agentWriteTools} as const"
+    , "/** The harness tools that spawn agents, from Config.agentSpawnTools. */"
+    , s!"export const AGENT_SPAWN_TOOLS = {strings agentSpawnTools} as const"
+    , "/** The harness tool that runs a shell command, from Config.agentShellTools. */"
+    , s!"export const AGENT_SHELL_TOOLS = {strings agentShellTools} as const"
+    , "/** The rules of an agent hook that ask the owner instead of refusing, from Config.agentConfirmRules. */"
+    , s!"export const AGENT_CONFIRM_RULES = {strings agentConfirmRules} as const"
+    , "/** The groups of a UUID as it is written, from Advantage.uuidGroups: the hexadecimal digits between its dashes. */"
+    , s!"export const UUID_GROUPS = {(Json.arr (Advantage.uuidGroups.map fun n => Json.num n).toArray).compress} as const"
+    , "/** The shape of a UUID as a pattern, built from its groups; every check of a UUID in the code reads this one. */"
+    , s!"export const UUID_SHAPE = {(Json.str ("-".intercalate (Advantage.uuidGroups.map fun n => "[0-9a-f]" ++ "{" ++ toString n ++ "}"))).compress}"
+    , "/** The domains bound to the Worker, each with its tenant, from Config.tenants: Wrangler's routes and the hosts served free. */"
+    , s!"export const TENANTS: Readonly<Record<string, string>> = \{ {", ".intercalate (tenants.map fun (host, tenant) => s!"{(Json.str host).compress}: {(Json.str tenant).compress}")} }"
+    , "/** The local part and host of the one mailbox every message leaves from and is answered at, from Config.mailOwner and Config.mailHost (mail_host_is_business_tenant): `<owner>+<handle>@<host>`, RFC 5233. */"
+    , s!"export const MAIL_OWNER = {(Json.str mailOwner).compress}"
+    , s!"export const MAIL_HOST = {(Json.str mailHost).compress}"
+    , "/** The Payload ecommerce collections seeded in order, from Config.catalogCollections. */"
+    , s!"export const CATALOG_COLLECTIONS = {strings catalogCollections} as const"
+    , "/** The variant types every theorem product carries, from Config.catalogVariantTypes. */"
+    , s!"export const CATALOG_VARIANT_TYPES = {strings catalogVariantTypes} as const"
+    , "/** The width of the dnode type field in bits, from Config.dnodeTypeBits: the on-disk format gives it a byte. */"
+    , s!"export const DNODE_TYPE_BITS = {dnodeTypeBits}"
+    , "/** The dn_type value each object type carries, from Config.dnodeTypes: its place in that table counted from one. */"
+    , s!"export const DNODE_TYPES: Readonly<Record<string, number>> = \{ {", ".intercalate (dnodeTypes.map fun (name, value) => s!"{(Json.str name).compress}: {value}")} }"
+    , "/** Every collection the harmonized Payload and VitePress SDK serves through Cloudflare, from Config.sdkCollections. */"
+    , s!"export const SDK_COLLECTIONS = {strings sdkCollections} as const"
+    , "/** The routes the Cloudflare Worker handles first, from Config.workerRoutes. */"
+    , s!"export const WORKER_ROUTES = {strings workerRoutes} as const"
+    , "/** The NSA CNSA 2.0 suite, from Config.cnsa2Algorithms (theorem cnsa2_algorithms_distinct). */"
+    , s!"export const CNSA2_ALGORITHMS = {strings cnsa2Algorithms} as const"
+    , "/** The headers every answer of the Worker and every static asset leaves with, from Config.securityHeaders. */"
+    , s!"export const SECURITY_HEADERS: Readonly<Record<string, string>> = \{ {", ".intercalate (securityHeaders.map fun (name, value) => s!"{(Json.str name).compress}: {(Json.str value).compress}")} }"
+    , "" ]
+  IO.FS.createDirAll (".lake" / "build")
+  IO.FS.writeFile (".lake" / "build" / "wrangler.jsonc") wranglerText
+  -- each git hook is the client of its workflow: one line that hands the hook to the machine runner, which asks the
+  -- repository tool for the workflow, walks its steps and obeys the decision
+  IO.FS.createDirAll (".lake" / "build" / "githooks")
+  for hook in gitHooks do
+    IO.FS.writeFile (".lake" / "build" / "githooks" / hookFile hook) (hookText hook)
+  IO.FS.writeFile configOut text
+  IO.println s!"wrote {formulas.length} formula(s), {nibblePrimes.length} prime(s) and {officialPlugins.length} plugin(s) to {configOut}"

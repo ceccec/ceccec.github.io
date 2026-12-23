@@ -1,0 +1,4 @@
+
+/-- when both the public key and the signature grow with the security category, so does what a signature costs on the wire, key plus signature (FIPS 204 ML-DSA-44, -65, -87: 3732 < 5261 < 7219 bytes). From Mathlib's `add_lt_add`, `IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono`, `instIsLeftCancelAddOfAddLeftReflectLE`, `IsOrderedCancelAddMonoid.toAddLeftReflectLE`, `Nat.instIsOrderedCancelAddMonoid`, `IsOrderedAddMonoid.toAddLeftMono`, `Nat.instIsOrderedAddMonoid`, `IsRightCancelAdd.addRightStrictMono_of_addRightMono`, `instIsRightCancelAddOfAddRightReflectLE`, `addRightReflectLE_of_addLeftReflectLE`, `IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT`, `AddLeftCancelSemigroup.toIsLeftCancelAdd`, `contravariant_lt_of_covariant_le`, `covariant_swap_add_of_covariant_add` (examples: seal-block-sign-ml-dsa-44) -/
+theorem textbook_ml_dsa_fips_204 (pk₁ sig₁ pk₂ sig₂ : Nat) (hpk : pk₁ < pk₂) (hsig : sig₁ < sig₂) : pk₁ + sig₁ < pk₂ + sig₂ :=
+  add_lt_add hpk hsig

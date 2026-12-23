@@ -1,0 +1,8 @@
+import Qpu.Physics.PhysicalConstant.hyperfine_transition_frequency_of_cs_133_row
+import Qpu.Physics.PhysicalConstant.mantissa
+
+namespace PhysicalConstant
+
+def hyperfine_transition_frequency_of_cs_133 : Nat := mantissa hyperfine_transition_frequency_of_cs_133_row
+
+end PhysicalConstant

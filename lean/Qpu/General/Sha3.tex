@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Sha3}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean}
+
+\paragraph{\texttt{Sha3.rho\_offsets\_match\_table}}
+The rotation offsets of the walk are the ones Table 2 of the standard publishes.
+\[ \mathrm{Sha3.rhoOffset}\ 0 = 1 \land \mathrm{Sha3.rhoOffset}\ 1 = 3 \land \mathrm{Sha3.rhoOffset}\ 2 = 6 \land \mathrm{Sha3.rhoOffset}\ 3 = 10 \land \mathrm{Sha3.rhoOffset}\ 4 = 15 \land \mathrm{Sha3.rhoOffset}\ 5 = 21 \land \mathrm{Sha3.rhoOffset}\ 6 = 28 \land \mathrm{Sha3.rhoOffset}\ 7 = 36 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean\#L69}
+
+\paragraph{\texttt{Sha3.round\_constants\_match\_table}}
+The derived round constants are the ones Table 2 of the standard publishes.
+\[ \mathrm{Sha3.roundConstant}\ 0 = 1 \land \mathrm{Sha3.roundConstant}\ 1 = 32898 \land \mathrm{Sha3.roundConstant}\ 2 = 9223372036854808714 \land \mathrm{Sha3.roundConstant}\ 3 = 9223372039002292224 \land \mathrm{Sha3.roundConstant}\ 4 = 32907 \land \mathrm{Sha3.roundConstant}\ 5 = 2147483649 \]
+\noindent axioms: \texttt{propext}; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean\#L62}
+
+\paragraph{\texttt{Sha3.sha3\_rates\_fips\_202}}
+The rate of each SHA-3 instance is the width less twice its digest length (§6.1).
+\[ \mathrm{Sha3.rate}\ 224 = 1152 \land \mathrm{Sha3.capacity}\ 224 = 448 \land \mathrm{Sha3.rate}\ 256 = 1088 \land \mathrm{Sha3.rate}\ 384 = 832 \land \mathrm{Sha3.capacity}\ 384 = 768 \land \mathrm{Sha3.rate}\ 512 = 576 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean\#L53}
+
+\paragraph{\texttt{Sha3.shake\_fips\_202}}
+The rate of each SHAKE instance is the width less twice its security strength (§6.2).
+\[ \mathrm{Sha3.rate}\ 128 = 1344 \land \mathrm{Sha3.capacity}\ 128 = 256 \land \mathrm{Sha3.rate}\ 256 = 1088 \land \mathrm{Sha3.capacity}\ 256 = 512 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean\#L58}
+
+\paragraph{\texttt{Sha3.width\_is\_1600}}
+The width is 1600 bits and the sponge runs twenty-four rounds.
+\[ \mathrm{Sha3.b} = 1600 \land \mathrm{Sha3.rounds} = 24 \land \mathrm{Sha3.w} = 64 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Sha3.lean\#L50}
+\end{document}

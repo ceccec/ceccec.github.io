@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Xwing}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Xwing.lean}
+
+\paragraph{\texttt{Xwing.xwing\_kem}}
+Each X-Wing length is its ML-KEM-768 part beside its X25519 part, neither typed here.
+\[ \mathrm{Xwing.ciphertextBytes} = 1120 \land \mathrm{Xwing.keyBytes} = 1216 \land \mathrm{Xwing.kemCiphertext} = 1088 \land \mathrm{Xwing.kemKey} = 1184 \land \mathrm{Xwing.xKey} = 32 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Xwing.lean\#L23}
+\end{document}

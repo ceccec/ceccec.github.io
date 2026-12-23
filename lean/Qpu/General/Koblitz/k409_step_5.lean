@@ -1,0 +1,8 @@
+import Qpu.General.Koblitz.f409
+import Qpu.General.Koblitz.sqRun
+
+namespace Koblitz
+
+theorem k409_step_5 : sqRun f409 0x73f2416484fe711eadaa813a3cad5117597da8f19ca069703c112195a8ad250bce329c518918888f8b2ef666d3b499403b3448 50 = 0x333652034d937b42caa81639d64cd67b52398b2ea42a77d562115dade51db286ed2de1bd321504f75d18f4eed92075dc60c2e := by decide +kernel
+
+end Koblitz

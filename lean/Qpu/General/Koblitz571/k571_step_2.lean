@@ -1,0 +1,8 @@
+import Qpu.General.Koblitz.sqRun
+import Qpu.General.Koblitz571.f571
+
+namespace Koblitz
+
+theorem k571_step_2 : sqRun f571 0x6b24e78e893a3e7833a85ded6b0ac8c72ab66de466007cfc3e1875ebce0c49ecd779fbd80c6f2f290ca288a043e6740ce8c36442cc9eafa4d5bad1ce5fd1354a456c33d174e114e 50 = 0x6c87c9238087cf0f0d8c0608683441faa52f39ac097d99f6dce834e061eb18f36a0c47ee9549471ab04476d368650e1627c9d7d0c49fa336ed9cfffe1d9887fd84c0a58fdf49f2 := by decide +kernel
+
+end Koblitz

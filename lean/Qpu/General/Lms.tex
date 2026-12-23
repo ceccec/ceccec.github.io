@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\title{Qpu.General.Lms}
+\author{Tsvetan Rouschev}
+\date{@uuidna/qpu v1.1.1, CC-BY-NC-ND-4.0}
+\begin{document}
+\maketitle
+\noindent\url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Lms.lean}
+
+\paragraph{\texttt{Lms.lms\_sp\_800\_208}}
+Each admitted height holds the one-time keys its power of two states.
+\[ \mathrm{Lms.leaves}\ 5 = 32 \land \mathrm{Lms.leaves}\ 10 = 1024 \land \mathrm{Lms.leaves}\ 15 = 32768 \land \mathrm{Lms.leaves}\ 20 = 1048576 \land \mathrm{Lms.leaves}\ 25 = 33554432 \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Lms.lean\#L18}
+
+\paragraph{\texttt{Lms.taller\_doubles}}
+A tree one height taller holds twice the one-time keys.
+\[ (\mathrm{Lms.heights.all}\ \lambda \ h \mapsto \mathrm{Lms.leaves} (h + 1) = 2 \cdot \mathrm{Lms.leaves}\ h) = \mathrm{true} \]
+\noindent axioms: none; proof: \url{https://github.com/uuidna/qpu/blob/v1.1.1/lean/Qpu/General/Lms.lean\#L23}
+\end{document}

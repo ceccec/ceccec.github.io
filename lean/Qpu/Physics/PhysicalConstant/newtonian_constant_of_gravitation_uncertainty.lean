@@ -1,0 +1,9 @@
+import Qpu.Physics.PhysicalConstant.newtonian_constant_of_gravitation_row
+import Qpu.Physics.PhysicalConstant.uncertainty
+
+namespace PhysicalConstant
+
+def newtonian_constant_of_gravitation_uncertainty : Nat := uncertainty newtonian_constant_of_gravitation_row
+
+
+end PhysicalConstant
