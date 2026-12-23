@@ -2230,8 +2230,36 @@ export function clayInvolutionWitnesses(root: string = typeof process !== 'undef
 /** THE HOME IS THE LEAN FEED (owner, 2026-11-15: 'consolidate all around lean feed so vitepress becomes lean blog'). Every
  *  locale home loads this body: a heading and the feed component, which reads the posts' own rows and tags. The heading is
  *  passed in already translated by the caller's locale transform, so this stays one generator for all three homes. */
+/**
+ * THE BREAKTHROUGH, AND ONLY THE BREAKTHROUGH (user, 2026-12-23: "on homepage surface only breakthrough").
+ *
+ * Each answer qpu serves and scripts/verify/catalog.ts pins — the 1000-bit Clay census (clay { thousand: true }) and
+ * the Google Quantum AI challenges (google { challenges: true }) — reports as its OWN sealed sentence and nothing
+ * more. The 22 family formulas, the 121 numbers more than one formula reaches and the 14 challenge rows stay at the
+ * door that recomputes them: a surface carries the result, not the register. An absent pin SAYS SO, with the command
+ * that reads it, and is never silently dropped. qpu's content is © Tsvetan Rouschev under CC-BY-NC-ND-4.0 and travels
+ * with its licence. Read at build time, so no byte of a pin ships to the client.
+ */
+export const QPU_PINS: readonly { readonly title: string; readonly file: string; readonly read: string }[] = [
+  { title: 'The census at the bound', file: '.vitepress/data/clay-thousand.json', read: 'clay-thousand' },
+  { title: 'The Google Quantum AI challenges', file: '.vitepress/data/challenges.json', read: 'challenges' },
+]
+export function qpuBreakthroughLines(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): string[] {
+  const fs = typeof process !== 'undefined'
+    ? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import('node:fs') }).getBuiltinModule?.('node:fs')
+    : undefined
+  return QPU_PINS.flatMap(({ title, file, read }) => {
+    let pin: { address?: string; sha256?: string; recompute?: { name: string; arguments: unknown }; answer?: { says?: string } } | null = null
+    try { pin = fs ? JSON.parse(fs.readFileSync(`${root.replace(/\/+$/, '')}/${file}`, 'utf8')) : null } catch { pin = null }
+    const says = pin?.answer?.says
+    if (!says || !pin?.address || !pin.sha256) return [`**${title}** — not pinned here: \`npm run catalog -- ${read}\` reads it from qpu's door.`, '']
+    const door = `${pin.recompute?.name ?? '?'} ${JSON.stringify(pin.recompute?.arguments ?? {})}`
+    return [`**${title}** — "${says}" Sealed by qpu at \`${pin.address}\`, SHA-256 \`${pin.sha256.slice(0, 12)}…\`, recomputed by \`${door}\` (© Tsvetan Rouschev, CC-BY-NC-ND-4.0); \`npm run verify:catalog\` refuses a pin that is not what was sealed.`, '']
+  })
+}
+
 export function leanFeedMarkdown(heading: string = 'Machine-checked theorems'): string {
-  return `# ${heading}\n\n<LeanTheoremIndex />\n`
+  return `# ${heading}\n\n${qpuBreakthroughLines().join('\n')}\n<LeanTheoremIndex />\n`
 }
 
 export function leanPageRows(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): readonly LeanPageRow[] {

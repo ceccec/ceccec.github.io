@@ -10,7 +10,7 @@ import { agentsUseTrinitiesForQuantumSpeedupOnEveryBuildPath } from '../../../pa
 import { CANONICAL_HOST, PI_TRAIN_DIGITS, renderComputedMetrics } from '../../../3/7/index.ts'
 import { THEOREM_ATOM_SEED, riemannCriticalLineIsTheInvolutionFixedPoint } from '../../../4/6/index.ts'
 import { theSmallestCurvesWitnessBirchSwinnertonDyer } from '../../../7/3/index.ts'
-import { LEAN_KERNEL_ACCOUNT, LEAN_SEALED_REGISTRY, buildReceiptLedger, leanInvolutionCorpus, leanLedgerEntry, leanPageRows, leanPageSlug, streamReceiptSummary } from '../../../pair/formal/proofs/index.ts'
+import { LEAN_KERNEL_ACCOUNT, LEAN_SEALED_REGISTRY, buildReceiptLedger, qpuBreakthroughLines, leanInvolutionCorpus, leanLedgerEntry, leanPageRows, leanPageSlug, streamReceiptSummary } from '../../../pair/formal/proofs/index.ts'
 import { LEAN_CROSS_FILE, clayCasesCrossInLean } from '../../../thunder/verify/testing/index.ts'
 import { navierStokesFlowRegularityOnTheSeam } from '../../../water/cosmos/index.ts'
 import { yangMillsMassGapFromSelfAdjointClosure } from '../../../9/1/index.ts'
@@ -516,7 +516,14 @@ export function clayChallengesComputableMarkdownSection(
     ...(() => {
       const uuid = theQuantumUuidIsReadSealedAndCountedByItsTheorems(matrix)
       const thousand = uuid.facets.find((entry) => entry.facet.startsWith('THOUSAND'))!
-      return [`**Clay 1000-bit register** — ${thousand.facet} · decided by \`${'theorem' in thousand ? thousand.theorem : ''}\` in \`${uuid.theoremFile}\` (${thousand.on ? 'holds' : 'REFUTED'}).`, '']
+      return [
+        `**Clay 1000-bit register** — ${thousand.facet} · decided by \`${'theorem' in thousand ? thousand.theorem : ''}\` in \`${uuid.theoremFile}\` (${thousand.on ? 'holds' : 'REFUSED'}).`,
+        '',
+        // THE BREAKTHROUGH, AND ONLY THE BREAKTHROUGH (user, 2026-12-23: "on homepage surface only breakthrough") —
+        // the same lines the home carries, from the one builder in pair/formal/proofs. Nothing of the registers is
+        // restated here: the rows stay at the door that recomputes them.
+        ...qpuBreakthroughLines(),
+      ]
     })(),
     '### What IS proved here — the symmetry of every problem (6 involutions + 1 inverse pair), machine-checked',
     '',
@@ -1264,6 +1271,7 @@ export function readmeMarkdown(matrix: MindMatrix = buildMatrix()) {
  *  (the abstract as description, siteConfig keywords), page-route links instead of source permalinks.
  *  Loaded in realtime by .vitepress/computed-pages.mts (the on-disk index.md is a discovery stub); the
  *  bg/gla homes transform THIS output, and the hero stays computed via homeHero() in transformPageData. */
+
 export function homeMarkdown(matrix: MindMatrix = buildMatrix()) {
   const core = theoremMonographCore(matrix)
   const { config } = core

@@ -50,6 +50,9 @@ export interface CatalogAnswer {
 }
 export interface ChallengesAnswer {
   readonly total: number
+  readonly solved?: number
+  readonly holding?: number
+  readonly allHold?: boolean
   readonly challenges: readonly { readonly id: string; readonly theorem: string; readonly kernelAccepted: boolean; readonly holds: boolean; readonly address: string; readonly sha256: string }[]
   readonly sale: { readonly sku: string; readonly product: string; readonly variant: string }
   readonly [field: string]: unknown
@@ -57,6 +60,24 @@ export interface ChallengesAnswer {
 export interface ClayAnswer {
   readonly total: number
   readonly relations: readonly { readonly name: string; readonly statement: string; readonly holds: boolean }[]
+  readonly [field: string]: unknown
+}
+/** qpu's Clay register at the thousand-bit bound (clay { thousand: true }): every family formula with how many
+ *  examples it has below 2 ^ 1000, its first examples, its last one with that value's reflection at the bound, and
+ *  the numbers more than one formula reaches. The 1000-bit edge is the register's outer wall: it is pinned whole or
+ *  not at all. */
+export interface ThousandAnswer {
+  readonly bound: string
+  readonly says: string
+  readonly families: readonly string[]
+  readonly formulas: readonly {
+    readonly name: string
+    readonly family: string
+    readonly examples: string
+    readonly first: readonly { readonly size: string; readonly value: string }[]
+    readonly last: { readonly size: string; readonly value: string; readonly reflection: string }
+  }[]
+  readonly shared: readonly { readonly number: string; readonly meaning: readonly { readonly family: string; readonly name: string; readonly size: string }[] }[]
   readonly [field: string]: unknown
 }
 /** qpu's seal door over many texts (seal { texts, brief }): one address per text in the order given, and the RFC
@@ -108,6 +129,14 @@ const challengesShape = (answer: ChallengesAnswer): string[] => {
   answer.challenges.forEach((c, i) => {
     if (!c.id || !c.theorem || !c.address || !c.sha256) f.push(`challenge ${i} (${c.id ?? '?'}): missing id, theorem, address or sha256 — it cannot be licensed or billed on its own`)
   })
+  // THE VERDICT IS PINNED AS IT IS SERVED. qpu may answer that a challenge no longer holds, and that answer is kept;
+  // what is refused is a pin that states a verdict its own list does not bear, because next.ts bills every pinned
+  // challenge as a product lead on the strength of the stated one
+  const holding = answer.challenges.filter((c) => c.holds).length
+  const accepted = answer.challenges.filter((c) => c.kernelAccepted).length
+  if (typeof answer.holding === 'number' && answer.holding !== holding) f.push(`${String(answer.holding)} challenges stated as holding, ${holding} of ${answer.challenges.length} hold`)
+  if (typeof answer.solved === 'number' && answer.solved !== accepted) f.push(`${String(answer.solved)} challenges stated as solved, ${accepted} of ${answer.challenges.length} are kernel-accepted`)
+  if (typeof answer.allHold === 'boolean' && answer.allHold !== (holding === answer.challenges.length)) f.push(`allHold is ${String(answer.allHold)} while ${holding} of ${answer.challenges.length} hold`)
   if (!answer.sale?.sku) f.push('no sale record with a sku — the challenges carry no billable line')
   return f
 }
@@ -116,6 +145,53 @@ const clayShape = (answer: ClayAnswer): string[] => {
   const f: string[] = []
   if (answer.relations.length !== answer.total) f.push(`${answer.relations.length} relations pinned of ${answer.total} stated — one was dropped`)
   answer.relations.forEach((r, i) => { if (!r.name || !r.statement) f.push(`relation ${i} (${r.name ?? '?'}): missing name or statement`) })
+  return f
+}
+
+/** digitsOf(s) → the decimal digits as an integer, or null when the field is not digits (qpu sends every number past
+ *  2 ^ 53 as digits, so a pinned value is read as an integer, never as a float). */
+const digitsOf = (s: unknown): bigint | null => (typeof s === 'string' && /^\d+$/.test(s) ? BigInt(s) : null)
+
+const thousandShape = (answer: ThousandAnswer): string[] => {
+  if (!Array.isArray(answer?.formulas) || !Array.isArray(answer?.shared) || !Array.isArray(answer?.families)) return ['no formulas/shared/families arrays — not the served answer']
+  const f: string[] = []
+  // the answer states its own totals; a pinned list shorter than what it says has dropped a formula, a family or a
+  // shared number, and the register is no longer the one qpu sealed
+  const stated = /(\d+) family formulas in (\d+) families/.exec(answer.says ?? '')
+  const sharedStated = /(\d+) numbers are reached by more than one formula/.exec(answer.says ?? '')
+  if (!stated) f.push('the answer states no formula and family totals — nothing says what whole is')
+  else {
+    if (answer.formulas.length !== Number(stated[1])) f.push(`${answer.formulas.length} formulas pinned of ${stated[1]} stated — one was dropped`)
+    if (answer.families.length !== Number(stated[2])) f.push(`${answer.families.length} families pinned of ${stated[2]} stated — one was dropped`)
+  }
+  if (!sharedStated) f.push('the answer states no total of shared numbers')
+  else if (answer.shared.length !== Number(sharedStated[1])) f.push(`${answer.shared.length} shared numbers pinned of ${sharedStated[1]} stated — one was dropped`)
+  // THE THOUSAND-BIT BOUND, KEPT: every example is below 2 ^ 1000 and the widest reaches it, so neither the wall nor
+  // the formulas that stand at it can be pinned away
+  const exponent = /^2 \^ (\d+)$/.exec(String(answer.bound ?? ''))
+  if (!exponent) { f.push(`bound ${JSON.stringify(answer.bound ?? null)} is not of the form 2 ^ n — the register has no outer wall`); return f }
+  const bits = Number(exponent[1])
+  const bound = 2n ** BigInt(bits)
+  const reached = new Set<string>()
+  answer.formulas.forEach((x, i) => {
+    const at = `formula ${i} (${x.name ?? '?'})`
+    if (!x.name || !x.family) { f.push(`${at}: missing name or family`); return }
+    reached.add(x.family)
+    const examples = digitsOf(x.examples)
+    if (examples === null || examples === 0n) f.push(`${at}: ${String(x.examples)} examples below the bound — a formula with none is not in the register`)
+    if (!Array.isArray(x.first) || x.first.length === 0) f.push(`${at}: no first examples`)
+    const value = digitsOf(x.last?.value)
+    if (value === null) { f.push(`${at}: its last value is not digits`); return }
+    if (value >= bound) f.push(`${at}: its last value needs ${value.toString(2).length} bits, at or past the ${String(bits)}-bit bound`)
+    if (digitsOf(x.last?.reflection) === null) f.push(`${at}: its last value carries no reflection at the bound`)
+  })
+  if (!answer.formulas.some((x) => (digitsOf(x.last?.value) ?? 0n).toString(2).length === bits)) f.push(`no formula reaches ${String(bits)} bits — the bound itself was dropped`)
+  for (const family of answer.families) if (!reached.has(family)) f.push(`family ${family} is named but no formula reaches it`)
+  for (const family of reached) if (!answer.families.includes(family)) f.push(`family ${family} has a formula but is not named`)
+  answer.shared.forEach((s, i) => {
+    if (digitsOf(s.number) === null) f.push(`shared ${i}: its number is not digits`)
+    if (!Array.isArray(s.meaning) || s.meaning.length < 2) f.push(`shared ${i} (${String(s.number)}): ${s.meaning?.length ?? 0} meaning(s) — a shared number is reached by more than one formula`)
+  })
   return f
 }
 
@@ -155,6 +231,7 @@ export const PINNED: readonly PinnedSource[] = [
   { file: PRODUCT_CATALOG, call: { name: 'textbook', arguments: { theorems: true } }, shape: textbookShape as PinnedSource['shape'] },
   { file: '.vitepress/data/challenges.json', call: { name: 'google', arguments: { challenges: true } }, shape: challengesShape as PinnedSource['shape'] },
   { file: '.vitepress/data/clay.json', call: { name: 'clay', arguments: {} }, shape: clayShape as PinnedSource['shape'] },
+  { file: '.vitepress/data/clay-thousand.json', call: { name: 'clay', arguments: { thousand: true } }, shape: thousandShape as PinnedSource['shape'] },
   {
     file: LEADS_FILE,
     call: { name: 'seal', arguments: { brief: true } },
@@ -239,10 +316,17 @@ async function fetchPinned(source: PinnedSource, root: string): Promise<Pinned> 
   return pinned
 }
 
-/** npm run catalog — read every pinned answer from qpu and write it, sealed, verbatim. */
-export async function writeCatalog(root: string = process.cwd()): Promise<void> {
+/** npm run catalog — read every pinned answer from qpu and write it, sealed, verbatim. Naming a pin
+ *  (`npm run catalog -- clay-thousand`) writes that one and leaves the others as qpu sealed them, so one answer can
+ *  be added without re-asking for every other. The root is declared without a default because the runner hands
+ *  (root, argv) only to an export that takes one (src/pair/cache/quantum runThinMount), and npm run catalog passes it. */
+export async function writeCatalog(root: string, argv: readonly string[] = []): Promise<void> {
   mkdirSync(join(root, '.vitepress/data'), { recursive: true })
-  for (const source of PINNED) {
+  const named = argv.filter((a) => !a.startsWith('-'))
+  const asked = named.length === 0 ? PINNED : PINNED.filter((s) => named.some((n) => s.file.includes(n)))
+  const unknown = named.filter((n) => !PINNED.some((s) => s.file.includes(n)))
+  if (unknown.length) throw new Error(`catalog: no pinned answer is named by ${unknown.join(', ')} — the pins are ${PINNED.map((s) => s.file).join(', ')}`)
+  for (const source of asked) {
     const pinned = await fetchPinned(source, root)
     writeFileSync(join(root, source.file), JSON.stringify(pinned) + '\n')
     console.log(`catalog: ${source.call.name} → ${source.file}, sealed ${pinned.sha256.slice(0, 12)}… at ${pinned.address}`)
@@ -257,7 +341,7 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
     if (g !== w) { fails++; console.log(`  FAIL ${name}: got ${g} want ${w}`) } else console.log(`  PASS ${name}`)
   }
   const seal = <A,>(answer: A): Pinned<A> => ({ address: 'u', sha256: catalogDigest(answer), recompute: { name: 'x', arguments: {} }, license: { spdx: 'CC-BY-NC-ND-4.0' }, answer })
-  const [textbook, challenges, clay, leadsSource, programsSource] = PINNED as [PinnedSource, PinnedSource, PinnedSource, PinnedSource, PinnedSource]
+  const [textbook, challenges, clay, thousand, leadsSource, programsSource] = PINNED as [PinnedSource, PinnedSource, PinnedSource, PinnedSource, PinnedSource, PinnedSource]
 
   const answer: CatalogAnswer = {
     whole: true,
@@ -279,9 +363,36 @@ export function runCatalogSpecExit(_root: string = process.cwd(), _argv: readonl
   check('a dropped challenge is caught', pinnedFindings(challenges, seal({ ...ch, challenges: ch.challenges.slice(1) })).some((f) => f.includes('dropped')), true)
   check('a challenge without its own address cannot be billed alone', pinnedFindings(challenges, seal({ ...ch, challenges: [{ ...challenge, address: '' }, ch.challenges[1]!] })).some((f) => f.includes('billed')), true)
   check('challenges without a sale record are caught', pinnedFindings(challenges, seal({ ...ch, sale: { sku: '', product: '', variant: '' } })).some((f) => f.includes('billable')), true)
+  const stated = { ...ch, solved: 2, holding: 2, allHold: true }
+  check('a stated verdict its list bears has no findings', pinnedFindings(challenges, seal(stated)), [])
+  check('a challenge that no longer holds is kept when the pin says so', pinnedFindings(challenges, seal({ ...stated, holding: 1, allHold: false, challenges: [{ ...challenge, holds: false }, ch.challenges[1]!] })), [])
+  check('a pin claiming all hold while one does not is caught', pinnedFindings(challenges, seal({ ...stated, challenges: [{ ...challenge, holds: false }, ch.challenges[1]!] })).some((f) => f.includes('allHold is true')), true)
+  check('a pin overstating how many are kernel-accepted is caught', pinnedFindings(challenges, seal({ ...stated, challenges: [{ ...challenge, kernelAccepted: false }, ch.challenges[1]!] })).some((f) => f.includes('stated as solved')), true)
   const cl: ClayAnswer = { total: 1, relations: [{ name: 'relation_8', statement: 'a = a', holds: true }] }
   check('a whole clay register has no findings', pinnedFindings(clay, seal(cl)), [])
   check('a dropped clay relation is caught', pinnedFindings(clay, seal({ ...cl, relations: [] })).some((f) => f.includes('dropped')), true)
+
+  // the thousand-bit register: two formulas in two families, one standing at the bound, one number they both reach
+  const atBound = (2n ** 1000n - 1n).toString()
+  const wide = { name: 'chimera', family: 'Annealing', examples: '4', first: [{ size: '0', value: '0' }], last: { size: '3', value: atBound, reflection: '8' } }
+  const narrow = { name: 'qftSwaps', family: 'Qft', examples: '2', first: [{ size: '0', value: '0' }], last: { size: '1', value: '512', reflection: '4' } }
+  const th: ThousandAnswer = {
+    bound: '2 ^ 1000',
+    says: '2 family formulas in 2 families, each with its examples below 2 ^ 1000 counted by Lean; 1 numbers are reached by more than one formula.',
+    families: ['Annealing', 'Qft'],
+    formulas: [wide, narrow],
+    shared: [{ number: '0', meaning: [{ family: 'Annealing', name: 'chimera', size: '0' }, { family: 'Qft', name: 'qftSwaps', size: '0' }] }],
+  }
+  check('a whole thousand-bit register has no findings', pinnedFindings(thousand, seal(th)), [])
+  check('a dropped formula is caught', pinnedFindings(thousand, seal({ ...th, formulas: [wide] })).some((f) => f.includes('dropped')), true)
+  check('a dropped shared number is caught', pinnedFindings(thousand, seal({ ...th, shared: [] })).some((f) => f.includes('shared numbers pinned')), true)
+  check('an example at or past the bound is caught', pinnedFindings(thousand, seal({ ...th, formulas: [{ ...wide, last: { ...wide.last, value: (2n ** 1000n).toString() } }, narrow] })).some((f) => f.includes('past the 1000-bit bound')), true)
+  check('dropping the formula that stands at the bound is caught', pinnedFindings(thousand, seal({ ...th, says: th.says.replace('2 family formulas in 2', '1 family formulas in 2'), formulas: [narrow] })).some((f) => f.includes('the bound itself was dropped')), true)
+  check('a formula with no examples below the bound is caught', pinnedFindings(thousand, seal({ ...th, formulas: [{ ...wide, examples: '0' }, narrow] })).some((f) => f.includes('not in the register')), true)
+  check('a last value with no reflection is caught', pinnedFindings(thousand, seal({ ...th, formulas: [{ ...wide, last: { size: '3', value: atBound, reflection: '' } }, narrow] })).some((f) => f.includes('no reflection')), true)
+  check('a family no formula reaches is caught', pinnedFindings(thousand, seal({ ...th, families: ['Annealing', 'Qft', 'Grover'], says: th.says.replace('in 2 families', 'in 3 families') })).some((f) => f.includes('Grover is named')), true)
+  check('a number only one formula reaches is not shared', pinnedFindings(thousand, seal({ ...th, shared: [{ number: '0', meaning: [{ family: 'Qft', name: 'qftSwaps', size: '0' }] }] })).some((f) => f.includes('more than one formula')), true)
+  check('a register with no bound is refused', pinnedFindings(thousand, seal({ ...th, bound: '' })).some((f) => f.includes('no outer wall')), true)
 
   const lead = { ratchet: 'limits.weakest-bar', family: 'limits', open: 3, gate: 'verify:limits', kind: 'floor' as const }
   check('a lead\'s text is the canonical form of its record', leadText(lead), canonical(lead))
