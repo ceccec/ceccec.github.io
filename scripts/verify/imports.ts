@@ -30,7 +30,7 @@ const CANDIDATE_SUFFIXES = ['', '.ts', '.mts', '.vue', '.js', '.mjs', '/index.ts
 
 export type Unresolved = { file: string; spec: string; line: number }
 
-function sources(root: string, dirs: readonly string[]): string[] {
+export function sources(root: string, dirs: readonly string[]): string[] {
   const out: string[] = []
   const walk = (dir: string) => {
     let entries: string[] = []

@@ -291,7 +291,7 @@ export function drawBursts(ctx: CanvasRenderingContext2D, w: number, h: number, 
 // ☲ Lí · Fire · clinging · upper·yang · depthFade — plane-wave exports (Maxwell field, polarization, content-address)
 // The base Maxwell field the three modalities share. ε₀ — the one constant the field adds (no permittivity yet).
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */
-export const VACUUM_PERMITTIVITY = 8.8541878128e-12 // ε₀, F/m (CODATA); with 1/(μ₀c²)=ε₀ the E and B energy halves are equal
+export const VACUUM_PERMITTIVITY = 8.8541878188e-12 // vacuum electric permittivity, F/m (CODATA); with 1/(μ₀c²)=ε₀ the E and B energy halves are equal
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */
 export function waveNumber(wavelengthM: number): number { return (TAU) / wavelengthM } // k = 2π/λ
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */

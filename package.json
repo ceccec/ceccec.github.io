@@ -1003,7 +1003,10 @@
     "scan:manual": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts runScan",
     "codemod:manual": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts runCodemod",
     "verify:manual": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts assertManualOnlyWhenUpgrading",
-    "manual:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts runManualSpecExit"
+    "manual:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts runManualSpecExit",
+    "verify:codata": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts assertCodata",
+    "codata:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts runCodataSpecExit",
+    "codata:fetch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts runCodataFetch"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

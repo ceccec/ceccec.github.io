@@ -315,7 +315,7 @@ export const REDUCED_PLANCK = PLANCK / TAU
 export const SCHWINGER_FIELD_VM = 1.32e18 // V/m — the critical field for vacuum e⁺e⁻ pair production (Schwinger 1951); beyond any laser, not yet observed
 // SCALAR_SPECTRAL_INDEX_NS → pi-train wave 7 tier-A at src/7/3.
 // CRITICAL_MAGNETIC_FIELD_T → pi-train wave 11 tier-A at src/9/1.
-export const PROTON_MASS_MEV = 938.272 // MeV/c² (CODATA)
+export const PROTON_MASS_MEV = 938.272 // proton mass energy equivalent in MeV (CODATA)
 
 export function seesawLightMassEv(diracMassEv: number, majoranaMassEv: number): number { return (diracMassEv * diracMassEv) / majoranaMassEv }
 

@@ -2071,7 +2071,7 @@ export function quantumTracesCompileInTrinitiesByConsensusAFractal() {
 // idea a challenger wave refutes it by local computation; what SURVIVES the challenge is its computable shadow —
 // the overclaim falls, the core stands. Challenge is how HARMONY≠TRUTH is enforced: surviving is corroboration.
 export function curiosityWavesChallengeTheImpossibleAndProveOnlyTheHonestCore() {
-  const c = 2.998e10 // cm/s (CODATA)
+  const c = 2.998e10 // speed of light in vacuum, stated in cm/s (CODATA)
   // square the circle — impossible (π transcendental, not constructible), shadow: π is approximable from primes
   const smallPrimes = [2, 3, 5, 7]
   let euler = 1; for (const p of smallPrimes) euler *= 1 / (1 - 1 / (p * p))

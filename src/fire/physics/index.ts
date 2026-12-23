@@ -940,7 +940,7 @@ export function planckScaleFromTheExponentLattice(matrix: MindMatrix = buildMatr
   const fineStructure = (ELECTRONVOLT * ELECTRONVOLT) / fourPiEps0HbarC // e²/(4πε₀ħc); ELECTRONVOLT is e in coulombs, SI-exact
   // CODATA 2022: α⁻¹ = 137.035999177(21). A MEASURED datum, not derived here — the point is that this
   // corpus's own constants reproduce it, so it is the comparison and never an input.
-  const CODATA_INVERSE_FINE_STRUCTURE = 137.035999177
+  const CODATA_INVERSE_FINE_STRUCTURE = 137.035999177 // inverse fine-structure constant (CODATA)
   const alphaAgreesWithMeasurement = abs(1 / fineStructure - CODATA_INVERSE_FINE_STRUCTURE) / CODATA_INVERSE_FINE_STRUCTURE < 1e-8
   // q_P/e = 1/√α is exact algebra, not a coincidence: both sides are √(4πε₀ħc)/e. It is checked anyway,
   // because an identity that fails is arithmetic gone wrong somewhere upstream.
@@ -1134,7 +1134,7 @@ export function teslasRotatingFieldAndThePlatonicSolidsAreBothFiniteSubgroupsOfS
 // because v_φ·v_g = c² exactly (the fold to ∞ balanced by v_g → 0), and because plasma is confined in the folded
 // topology — the torus, and Spitzer's 1951 figure-8 stellarator, the lemniscate, the folded 0 made physical.
 export function foldingZeroIsMostStableAsPlasma() {
-  const c = 2.998e10 // speed of light, cm/s (CODATA)
+  const c = 2.998e10 // speed of light in vacuum, stated in cm/s (CODATA)
   const wp = 1 // plasma frequency, normalised
   const nOf = (w: number) => sqrt(1 - (wp * wp) / (w * w)) // refractive index of an EM wave in plasma
   const vPhi = (w: number) => c / nOf(w)

@@ -1,0 +1,2493 @@
+{
+  "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+  "read": "2026-12-23",
+  "sha384": "75979f8b2f3c41b129da2c57104095d1d90d7e633954227cb7282e98188050fb835b89c5f0a7cd56045279ccceb01c65",
+  "count": 355,
+  "constants": {
+    "alpha particle-electron mass ratio": {
+      "value": 7294.29954171,
+      "written": "7294.29954171",
+      "uncertainty": "0.00000017",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle mass": {
+      "value": 6.644657345e-27,
+      "written": "6.6446573450e-27",
+      "uncertainty": "0.0000000021e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle mass energy equivalent": {
+      "value": 5.9719201997e-10,
+      "written": "5.9719201997e-10",
+      "uncertainty": "0.0000000019e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle mass energy equivalent in mev": {
+      "value": 3727.3794118,
+      "written": "3727.3794118",
+      "uncertainty": "0.0000012",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle mass in u": {
+      "value": 4.001506179129,
+      "written": "4.001506179129",
+      "uncertainty": "0.000000000062",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle molar mass": {
+      "value": 0.0040015061833,
+      "written": "4.0015061833e-3",
+      "uncertainty": "0.0000000012e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle-proton mass ratio": {
+      "value": 3.972599690252,
+      "written": "3.972599690252",
+      "uncertainty": "0.000000000070",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle relative atomic mass": {
+      "value": 4.001506179129,
+      "written": "4.001506179129",
+      "uncertainty": "0.000000000062",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "alpha particle rms charge radius": {
+      "value": 1.6785e-15,
+      "written": "1.6785e-15",
+      "uncertainty": "0.0021e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "angstrom star": {
+      "value": 1.00001495e-10,
+      "written": "1.00001495e-10",
+      "uncertainty": "0.00000090e-10",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass constant": {
+      "value": 1.66053906892e-27,
+      "written": "1.66053906892e-27",
+      "uncertainty": "0.00000000052e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass constant energy equivalent": {
+      "value": 1.49241808768e-10,
+      "written": "1.49241808768e-10",
+      "uncertainty": "0.00000000046e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass constant energy equivalent in mev": {
+      "value": 931.49410372,
+      "written": "931.49410372",
+      "uncertainty": "0.00000029",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-electron volt relationship": {
+      "value": 931494103.72,
+      "written": "9.3149410372e8",
+      "uncertainty": "0.0000000029e8",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-hartree relationship": {
+      "value": 34231776.922,
+      "written": "3.4231776922e7",
+      "uncertainty": "0.0000000011e7",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-hertz relationship": {
+      "value": 2.25234272185e+23,
+      "written": "2.25234272185e23",
+      "uncertainty": "0.00000000070e23",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-inverse meter relationship": {
+      "value": 751300662090000,
+      "written": "7.5130066209e14",
+      "uncertainty": "0.0000000023e14",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-joule relationship": {
+      "value": 1.49241808768e-10,
+      "written": "1.49241808768e-10",
+      "uncertainty": "0.00000000046e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-kelvin relationship": {
+      "value": 10809540206700,
+      "written": "1.08095402067e13",
+      "uncertainty": "0.00000000034e13",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic mass unit-kilogram relationship": {
+      "value": 1.66053906892e-27,
+      "written": "1.66053906892e-27",
+      "uncertainty": "0.00000000052e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of 1st hyperpolarizability": {
+      "value": 3.2063612996e-53,
+      "written": "3.2063612996e-53",
+      "uncertainty": "0.0000000015e-53",
+      "unit": "C^3 m^3 J^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of 2nd hyperpolarizability": {
+      "value": 6.2353799735e-65,
+      "written": "6.2353799735e-65",
+      "uncertainty": "0.0000000039e-65",
+      "unit": "C^4 m^4 J^-3",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of action": {
+      "value": 1.054571817e-34,
+      "written": "1.054571817...e-34",
+      "uncertainty": "(exact)",
+      "unit": "J s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of charge": {
+      "value": 1.602176634e-19,
+      "written": "1.602176634e-19",
+      "uncertainty": "(exact)",
+      "unit": "C",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of charge density": {
+      "value": 1081202386770,
+      "written": "1.08120238677e12",
+      "uncertainty": "0.00000000051e12",
+      "unit": "C m^-3",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of current": {
+      "value": 0.0066236182375082,
+      "written": "6.6236182375082e-3",
+      "uncertainty": "0.0000000000072e-3",
+      "unit": "A",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric dipole mom.": {
+      "value": 8.4783536198e-30,
+      "written": "8.4783536198e-30",
+      "uncertainty": "0.0000000013e-30",
+      "unit": "C m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric field": {
+      "value": 514220675112,
+      "written": "5.14220675112e11",
+      "uncertainty": "0.00000000080e11",
+      "unit": "V m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric field gradient": {
+      "value": 9.7173624424e+21,
+      "written": "9.7173624424e21",
+      "uncertainty": "0.0000000030e21",
+      "unit": "V m^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric polarizability": {
+      "value": 1.64877727212e-41,
+      "written": "1.64877727212e-41",
+      "uncertainty": "0.00000000051e-41",
+      "unit": "C^2 m^2 J^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric potential": {
+      "value": 27.211386245981,
+      "written": "27.211386245981",
+      "uncertainty": "0.000000000030",
+      "unit": "V",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of electric quadrupole mom.": {
+      "value": 4.4865515185e-40,
+      "written": "4.4865515185e-40",
+      "uncertainty": "0.0000000014e-40",
+      "unit": "C m^2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of energy": {
+      "value": 4.359744722206e-18,
+      "written": "4.3597447222060e-18",
+      "uncertainty": "0.0000000000048e-18",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of force": {
+      "value": 8.2387235038e-8,
+      "written": "8.2387235038e-8",
+      "uncertainty": "0.0000000013e-8",
+      "unit": "N",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of length": {
+      "value": 5.29177210544e-11,
+      "written": "5.29177210544e-11",
+      "uncertainty": "0.00000000082e-11",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of mag. dipole mom.": {
+      "value": 1.85480201315e-23,
+      "written": "1.85480201315e-23",
+      "uncertainty": "0.00000000058e-23",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of mag. flux density": {
+      "value": 235051.757077,
+      "written": "2.35051757077e5",
+      "uncertainty": "0.00000000073e5",
+      "unit": "T",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of magnetizability": {
+      "value": 7.8910365794e-29,
+      "written": "7.8910365794e-29",
+      "uncertainty": "0.0000000049e-29",
+      "unit": "J T^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of mass": {
+      "value": 9.1093837139e-31,
+      "written": "9.1093837139e-31",
+      "uncertainty": "0.0000000028e-31",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of momentum": {
+      "value": 1.99285191545e-24,
+      "written": "1.99285191545e-24",
+      "uncertainty": "0.00000000031e-24",
+      "unit": "kg m s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of permittivity": {
+      "value": 1.1126500562e-10,
+      "written": "1.11265005620e-10",
+      "uncertainty": "0.00000000017e-10",
+      "unit": "F m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of time": {
+      "value": 2.4188843265864e-17,
+      "written": "2.4188843265864e-17",
+      "uncertainty": "0.0000000000026e-17",
+      "unit": "s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "atomic unit of velocity": {
+      "value": 2187691.26216,
+      "written": "2.18769126216e6",
+      "uncertainty": "0.00000000034e6",
+      "unit": "m s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "avogadro constant": {
+      "value": 6.02214076e+23,
+      "written": "6.02214076e23",
+      "uncertainty": "(exact)",
+      "unit": "mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr magneton": {
+      "value": 9.2740100657e-24,
+      "written": "9.2740100657e-24",
+      "uncertainty": "0.0000000029e-24",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr magneton in ev/t": {
+      "value": 0.000057883817982,
+      "written": "5.7883817982e-5",
+      "uncertainty": "0.0000000018e-5",
+      "unit": "eV T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr magneton in hz/t": {
+      "value": 13996244917.1,
+      "written": "1.39962449171e10",
+      "uncertainty": "0.00000000044e10",
+      "unit": "Hz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr magneton in inverse meter per tesla": {
+      "value": 46.686447719,
+      "written": "46.686447719",
+      "uncertainty": "0.000000015",
+      "unit": "m^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr magneton in k/t": {
+      "value": 0.67171381472,
+      "written": "0.67171381472",
+      "uncertainty": "0.00000000021",
+      "unit": "K T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "bohr radius": {
+      "value": 5.29177210544e-11,
+      "written": "5.29177210544e-11",
+      "uncertainty": "0.00000000082e-11",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "boltzmann constant": {
+      "value": 1.380649e-23,
+      "written": "1.380649e-23",
+      "uncertainty": "(exact)",
+      "unit": "J K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "boltzmann constant in ev/k": {
+      "value": 0.00008617333262,
+      "written": "8.617333262...e-5",
+      "uncertainty": "(exact)",
+      "unit": "eV K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "boltzmann constant in hz/k": {
+      "value": 20836619120,
+      "written": "2.083661912...e10",
+      "uncertainty": "(exact)",
+      "unit": "Hz K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "boltzmann constant in inverse meter per kelvin": {
+      "value": 69.50348004,
+      "written": "69.50348004...",
+      "uncertainty": "(exact)",
+      "unit": "m^-1 K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "characteristic impedance of vacuum": {
+      "value": 376.730313412,
+      "written": "376.730313412",
+      "uncertainty": "0.000000059",
+      "unit": "ohm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "classical electron radius": {
+      "value": 2.8179403205e-15,
+      "written": "2.8179403205e-15",
+      "uncertainty": "0.0000000013e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "compton wavelength": {
+      "value": 2.42631023538e-12,
+      "written": "2.42631023538e-12",
+      "uncertainty": "0.00000000076e-12",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conductance quantum": {
+      "value": 0.00007748091729,
+      "written": "7.748091729...e-5",
+      "uncertainty": "(exact)",
+      "unit": "S",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of ampere-90": {
+      "value": 1.00000008887,
+      "written": "1.00000008887...",
+      "uncertainty": "(exact)",
+      "unit": "A",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of coulomb-90": {
+      "value": 1.00000008887,
+      "written": "1.00000008887...",
+      "uncertainty": "(exact)",
+      "unit": "C",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of farad-90": {
+      "value": 0.9999999822,
+      "written": "0.99999998220...",
+      "uncertainty": "(exact)",
+      "unit": "F",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of henry-90": {
+      "value": 1.00000001779,
+      "written": "1.00000001779...",
+      "uncertainty": "(exact)",
+      "unit": "H",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of josephson constant": {
+      "value": 483597900000000,
+      "written": "483597.9e9",
+      "uncertainty": "(exact)",
+      "unit": "Hz V^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of ohm-90": {
+      "value": 1.00000001779,
+      "written": "1.00000001779...",
+      "uncertainty": "(exact)",
+      "unit": "ohm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of volt-90": {
+      "value": 1.00000010666,
+      "written": "1.00000010666...",
+      "uncertainty": "(exact)",
+      "unit": "V",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of von klitzing constant": {
+      "value": 25812.807,
+      "written": "25812.807",
+      "uncertainty": "(exact)",
+      "unit": "ohm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "conventional value of watt-90": {
+      "value": 1.00000019553,
+      "written": "1.00000019553...",
+      "uncertainty": "(exact)",
+      "unit": "W",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "copper x unit": {
+      "value": 1.00207697e-13,
+      "written": "1.00207697e-13",
+      "uncertainty": "0.00000028e-13",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron-electron mag. mom. ratio": {
+      "value": -0.000466434555,
+      "written": "-4.664345550e-4",
+      "uncertainty": "0.000000012e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron-electron mass ratio": {
+      "value": 3670.482967655,
+      "written": "3670.482967655",
+      "uncertainty": "0.000000063",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron g factor": {
+      "value": 0.8574382335,
+      "written": "0.8574382335",
+      "uncertainty": "0.0000000022",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mag. mom.": {
+      "value": 4.330735087e-27,
+      "written": "4.330735087e-27",
+      "uncertainty": "0.000000011e-27",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mag. mom. to bohr magneton ratio": {
+      "value": 0.0004669754568,
+      "written": "4.669754568e-4",
+      "uncertainty": "0.000000012e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mag. mom. to nuclear magneton ratio": {
+      "value": 0.8574382335,
+      "written": "0.8574382335",
+      "uncertainty": "0.0000000022",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mass": {
+      "value": 3.3435837768e-27,
+      "written": "3.3435837768e-27",
+      "uncertainty": "0.0000000010e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mass energy equivalent": {
+      "value": 3.00506323491e-10,
+      "written": "3.00506323491e-10",
+      "uncertainty": "0.00000000094e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mass energy equivalent in mev": {
+      "value": 1875.612945,
+      "written": "1875.61294500",
+      "uncertainty": "0.00000058",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron mass in u": {
+      "value": 2.013553212544,
+      "written": "2.013553212544",
+      "uncertainty": "0.000000000015",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron molar mass": {
+      "value": 0.00201355321466,
+      "written": "2.01355321466e-3",
+      "uncertainty": "0.00000000063e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron-neutron mag. mom. ratio": {
+      "value": -0.44820652,
+      "written": "-0.44820652",
+      "uncertainty": "0.00000011",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron-proton mag. mom. ratio": {
+      "value": 0.3070122093,
+      "written": "0.30701220930",
+      "uncertainty": "0.00000000079",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron-proton mass ratio": {
+      "value": 1.9990075012699,
+      "written": "1.9990075012699",
+      "uncertainty": "0.0000000000084",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron relative atomic mass": {
+      "value": 2.013553212544,
+      "written": "2.013553212544",
+      "uncertainty": "0.000000000015",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "deuteron rms charge radius": {
+      "value": 2.12778e-15,
+      "written": "2.12778e-15",
+      "uncertainty": "0.00027e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron charge to mass quotient": {
+      "value": -175882000838,
+      "written": "-1.75882000838e11",
+      "uncertainty": "0.00000000055e11",
+      "unit": "C kg^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-deuteron mag. mom. ratio": {
+      "value": -2143.9234921,
+      "written": "-2143.9234921",
+      "uncertainty": "0.0000056",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-deuteron mass ratio": {
+      "value": 0.0002724437107629,
+      "written": "2.724437107629e-4",
+      "uncertainty": "0.000000000047e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron g factor": {
+      "value": -2.00231930436092,
+      "written": "-2.00231930436092",
+      "uncertainty": "0.00000000000036",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron gyromag. ratio": {
+      "value": 176085962784,
+      "written": "1.76085962784e11",
+      "uncertainty": "0.00000000055e11",
+      "unit": "s^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron gyromag. ratio in mhz/t": {
+      "value": 28024.9513861,
+      "written": "28024.9513861",
+      "uncertainty": "0.0000087",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-helion mass ratio": {
+      "value": 0.0001819543074649,
+      "written": "1.819543074649e-4",
+      "uncertainty": "0.000000000053e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mag. mom.": {
+      "value": -9.2847646917e-24,
+      "written": "-9.2847646917e-24",
+      "uncertainty": "0.0000000029e-24",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mag. mom. anomaly": {
+      "value": 0.00115965218046,
+      "written": "1.15965218046e-3",
+      "uncertainty": "0.00000000018e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mag. mom. to bohr magneton ratio": {
+      "value": -1.00115965218046,
+      "written": "-1.00115965218046",
+      "uncertainty": "0.00000000000018",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mag. mom. to nuclear magneton ratio": {
+      "value": -1838.281971877,
+      "written": "-1838.281971877",
+      "uncertainty": "0.000000032",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mass": {
+      "value": 9.1093837139e-31,
+      "written": "9.1093837139e-31",
+      "uncertainty": "0.0000000028e-31",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mass energy equivalent": {
+      "value": 8.187105788e-14,
+      "written": "8.1871057880e-14",
+      "uncertainty": "0.0000000026e-14",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mass energy equivalent in mev": {
+      "value": 0.51099895069,
+      "written": "0.51099895069",
+      "uncertainty": "0.00000000016",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron mass in u": {
+      "value": 0.0005485799090441,
+      "written": "5.485799090441e-4",
+      "uncertainty": "0.000000000097e-4",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron molar mass": {
+      "value": 5.4857990962e-7,
+      "written": "5.4857990962e-7",
+      "uncertainty": "0.0000000017e-7",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-muon mag. mom. ratio": {
+      "value": 206.7669881,
+      "written": "206.7669881",
+      "uncertainty": "0.0000046",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-muon mass ratio": {
+      "value": 0.0048363317,
+      "written": "4.83633170e-3",
+      "uncertainty": "0.00000011e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-neutron mag. mom. ratio": {
+      "value": 960.92048,
+      "written": "960.92048",
+      "uncertainty": "0.00023",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-neutron mass ratio": {
+      "value": 0.00054386734416,
+      "written": "5.4386734416e-4",
+      "uncertainty": "0.0000000022e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-proton mag. mom. ratio": {
+      "value": -658.21068789,
+      "written": "-658.21068789",
+      "uncertainty": "0.00000019",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-proton mass ratio": {
+      "value": 0.0005446170214889,
+      "written": "5.446170214889e-4",
+      "uncertainty": "0.000000000094e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron relative atomic mass": {
+      "value": 0.0005485799090441,
+      "written": "5.485799090441e-4",
+      "uncertainty": "0.000000000097e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-tau mass ratio": {
+      "value": 0.000287585,
+      "written": "2.87585e-4",
+      "uncertainty": "0.00019e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron to alpha particle mass ratio": {
+      "value": 0.0001370933554733,
+      "written": "1.370933554733e-4",
+      "uncertainty": "0.000000000032e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron to shielded helion mag. mom. ratio": {
+      "value": 864.05823986,
+      "written": "864.05823986",
+      "uncertainty": "0.00000070",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron to shielded proton mag. mom. ratio": {
+      "value": -658.2275856,
+      "written": "-658.2275856",
+      "uncertainty": "0.0000027",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron-triton mass ratio": {
+      "value": 0.0001819200062327,
+      "written": "1.819200062327e-4",
+      "uncertainty": "0.000000000068e-4",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt": {
+      "value": 1.602176634e-19,
+      "written": "1.602176634e-19",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-atomic mass unit relationship": {
+      "value": 1.07354410083e-9,
+      "written": "1.07354410083e-9",
+      "uncertainty": "0.00000000033e-9",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-hartree relationship": {
+      "value": 0.036749322175665,
+      "written": "3.6749322175665e-2",
+      "uncertainty": "0.0000000000040e-2",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-hertz relationship": {
+      "value": 241798924200000,
+      "written": "2.417989242...e14",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-inverse meter relationship": {
+      "value": 806554.3937,
+      "written": "8.065543937...e5",
+      "uncertainty": "(exact)",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-joule relationship": {
+      "value": 1.602176634e-19,
+      "written": "1.602176634e-19",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-kelvin relationship": {
+      "value": 11604.51812,
+      "written": "1.160451812...e4",
+      "uncertainty": "(exact)",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "electron volt-kilogram relationship": {
+      "value": 1.782661921e-36,
+      "written": "1.782661921...e-36",
+      "uncertainty": "(exact)",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "elementary charge": {
+      "value": 1.602176634e-19,
+      "written": "1.602176634e-19",
+      "uncertainty": "(exact)",
+      "unit": "C",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "elementary charge over h-bar": {
+      "value": 1519267447000000,
+      "written": "1.519267447...e15",
+      "uncertainty": "(exact)",
+      "unit": "A J^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "faraday constant": {
+      "value": 96485.33212,
+      "written": "96485.33212...",
+      "uncertainty": "(exact)",
+      "unit": "C mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "fermi coupling constant": {
+      "value": 0.000011663787,
+      "written": "1.1663787e-5",
+      "uncertainty": "0.0000006e-5",
+      "unit": "GeV^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "fine-structure constant": {
+      "value": 0.0072973525643,
+      "written": "7.2973525643e-3",
+      "uncertainty": "0.0000000011e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "first radiation constant": {
+      "value": 3.741771852e-16,
+      "written": "3.741771852...e-16",
+      "uncertainty": "(exact)",
+      "unit": "W m^2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "first radiation constant for spectral radiance": {
+      "value": 1.191042972e-16,
+      "written": "1.191042972...e-16",
+      "uncertainty": "(exact)",
+      "unit": "W m^2 sr^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-atomic mass unit relationship": {
+      "value": 2.92126231797e-8,
+      "written": "2.92126231797e-8",
+      "uncertainty": "0.00000000091e-8",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-electron volt relationship": {
+      "value": 27.211386245981,
+      "written": "27.211386245981",
+      "uncertainty": "0.000000000030",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree energy": {
+      "value": 4.359744722206e-18,
+      "written": "4.3597447222060e-18",
+      "uncertainty": "0.0000000000048e-18",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree energy in ev": {
+      "value": 27.211386245981,
+      "written": "27.211386245981",
+      "uncertainty": "0.000000000030",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-hertz relationship": {
+      "value": 6579683920499900,
+      "written": "6.5796839204999e15",
+      "uncertainty": "0.0000000000072e15",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-inverse meter relationship": {
+      "value": 21947463.136314,
+      "written": "2.1947463136314e7",
+      "uncertainty": "0.0000000000024e7",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-joule relationship": {
+      "value": 4.359744722206e-18,
+      "written": "4.3597447222060e-18",
+      "uncertainty": "0.0000000000048e-18",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-kelvin relationship": {
+      "value": 315775.02480398,
+      "written": "3.1577502480398e5",
+      "uncertainty": "0.0000000000034e5",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hartree-kilogram relationship": {
+      "value": 4.8508702095419e-35,
+      "written": "4.8508702095419e-35",
+      "uncertainty": "0.0000000000053e-35",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion-electron mass ratio": {
+      "value": 5495.88527984,
+      "written": "5495.88527984",
+      "uncertainty": "0.00000016",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion g factor": {
+      "value": -4.2552506995,
+      "written": "-4.2552506995",
+      "uncertainty": "0.0000000034",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mag. mom.": {
+      "value": -1.07461755198e-26,
+      "written": "-1.07461755198e-26",
+      "uncertainty": "0.00000000093e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mag. mom. to bohr magneton ratio": {
+      "value": -0.00115874098083,
+      "written": "-1.15874098083e-3",
+      "uncertainty": "0.00000000094e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mag. mom. to nuclear magneton ratio": {
+      "value": -2.1276253498,
+      "written": "-2.1276253498",
+      "uncertainty": "0.0000000017",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mass": {
+      "value": 5.0064127862e-27,
+      "written": "5.0064127862e-27",
+      "uncertainty": "0.0000000016e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mass energy equivalent": {
+      "value": 4.4995394185e-10,
+      "written": "4.4995394185e-10",
+      "uncertainty": "0.0000000014e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mass energy equivalent in mev": {
+      "value": 2808.39161112,
+      "written": "2808.39161112",
+      "uncertainty": "0.00000088",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion mass in u": {
+      "value": 3.014932246932,
+      "written": "3.014932246932",
+      "uncertainty": "0.000000000074",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion molar mass": {
+      "value": 0.0030149322501,
+      "written": "3.01493225010e-3",
+      "uncertainty": "0.00000000094e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion-proton mass ratio": {
+      "value": 2.993152671552,
+      "written": "2.993152671552",
+      "uncertainty": "0.000000000070",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion relative atomic mass": {
+      "value": 3.014932246932,
+      "written": "3.014932246932",
+      "uncertainty": "0.000000000074",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "helion shielding shift": {
+      "value": 0.000059967029,
+      "written": "5.9967029e-5",
+      "uncertainty": "0.0000023e-5",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-atomic mass unit relationship": {
+      "value": 4.439821659e-24,
+      "written": "4.4398216590e-24",
+      "uncertainty": "0.0000000014e-24",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-electron volt relationship": {
+      "value": 4.135667696e-15,
+      "written": "4.135667696...e-15",
+      "uncertainty": "(exact)",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-hartree relationship": {
+      "value": 1.5198298460574e-16,
+      "written": "1.5198298460574e-16",
+      "uncertainty": "0.0000000000017e-16",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-inverse meter relationship": {
+      "value": 3.335640951e-9,
+      "written": "3.335640951...e-9",
+      "uncertainty": "(exact)",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-joule relationship": {
+      "value": 6.62607015e-34,
+      "written": "6.62607015e-34",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-kelvin relationship": {
+      "value": 4.799243073e-11,
+      "written": "4.799243073...e-11",
+      "uncertainty": "(exact)",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hertz-kilogram relationship": {
+      "value": 7.372497323e-51,
+      "written": "7.372497323...e-51",
+      "uncertainty": "(exact)",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "hyperfine transition frequency of cs-133": {
+      "value": 9192631770,
+      "written": "9192631770",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse fine-structure constant": {
+      "value": 137.035999177,
+      "written": "137.035999177",
+      "uncertainty": "0.000000021",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-atomic mass unit relationship": {
+      "value": 1.33102504824e-15,
+      "written": "1.33102504824e-15",
+      "uncertainty": "0.00000000041e-15",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-electron volt relationship": {
+      "value": 0.000001239841984,
+      "written": "1.239841984...e-6",
+      "uncertainty": "(exact)",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-hartree relationship": {
+      "value": 4.5563352529132e-8,
+      "written": "4.5563352529132e-8",
+      "uncertainty": "0.0000000000050e-8",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-hertz relationship": {
+      "value": 299792458,
+      "written": "299792458",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-joule relationship": {
+      "value": 1.986445857e-25,
+      "written": "1.986445857...e-25",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-kelvin relationship": {
+      "value": 0.01438776877,
+      "written": "1.438776877...e-2",
+      "uncertainty": "(exact)",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse meter-kilogram relationship": {
+      "value": 2.210219094e-42,
+      "written": "2.210219094...e-42",
+      "uncertainty": "(exact)",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "inverse of conductance quantum": {
+      "value": 12906.40372,
+      "written": "12906.40372...",
+      "uncertainty": "(exact)",
+      "unit": "ohm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "josephson constant": {
+      "value": 483597848400000,
+      "written": "483597.8484...e9",
+      "uncertainty": "(exact)",
+      "unit": "Hz V^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-atomic mass unit relationship": {
+      "value": 6700535247.1,
+      "written": "6.7005352471e9",
+      "uncertainty": "0.0000000021e9",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-electron volt relationship": {
+      "value": 6241509074000000000,
+      "written": "6.241509074...e18",
+      "uncertainty": "(exact)",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-hartree relationship": {
+      "value": 229371227839690000,
+      "written": "2.2937122783969e17",
+      "uncertainty": "0.0000000000025e17",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-hertz relationship": {
+      "value": 1.509190179e+33,
+      "written": "1.509190179...e33",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-inverse meter relationship": {
+      "value": 5.034116567e+24,
+      "written": "5.034116567...e24",
+      "uncertainty": "(exact)",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-kelvin relationship": {
+      "value": 7.242970516e+22,
+      "written": "7.242970516...e22",
+      "uncertainty": "(exact)",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "joule-kilogram relationship": {
+      "value": 1.112650056e-17,
+      "written": "1.112650056...e-17",
+      "uncertainty": "(exact)",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-atomic mass unit relationship": {
+      "value": 9.2510872884e-14,
+      "written": "9.2510872884e-14",
+      "uncertainty": "0.0000000029e-14",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-electron volt relationship": {
+      "value": 0.00008617333262,
+      "written": "8.617333262...e-5",
+      "uncertainty": "(exact)",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-hartree relationship": {
+      "value": 0.0000031668115634564,
+      "written": "3.1668115634564e-6",
+      "uncertainty": "0.0000000000035e-6",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-hertz relationship": {
+      "value": 20836619120,
+      "written": "2.083661912...e10",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-inverse meter relationship": {
+      "value": 69.50348004,
+      "written": "69.50348004...",
+      "uncertainty": "(exact)",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-joule relationship": {
+      "value": 1.380649e-23,
+      "written": "1.380649e-23",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kelvin-kilogram relationship": {
+      "value": 1.536179187e-40,
+      "written": "1.536179187...e-40",
+      "uncertainty": "(exact)",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-atomic mass unit relationship": {
+      "value": 6.0221407537e+26,
+      "written": "6.0221407537e26",
+      "uncertainty": "0.0000000019e26",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-electron volt relationship": {
+      "value": 5.609588603e+35,
+      "written": "5.609588603...e35",
+      "uncertainty": "(exact)",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-hartree relationship": {
+      "value": 2.0614857887415e+34,
+      "written": "2.0614857887415e34",
+      "uncertainty": "0.0000000000022e34",
+      "unit": "E_h",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-hertz relationship": {
+      "value": 1.356392489e+50,
+      "written": "1.356392489...e50",
+      "uncertainty": "(exact)",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-inverse meter relationship": {
+      "value": 4.524438335e+41,
+      "written": "4.524438335...e41",
+      "uncertainty": "(exact)",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-joule relationship": {
+      "value": 89875517870000000,
+      "written": "8.987551787...e16",
+      "uncertainty": "(exact)",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "kilogram-kelvin relationship": {
+      "value": 6.50965726e+39,
+      "written": "6.509657260...e39",
+      "uncertainty": "(exact)",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "lattice parameter of silicon": {
+      "value": 5.431020511e-10,
+      "written": "5.431020511e-10",
+      "uncertainty": "0.000000089e-10",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "lattice spacing of ideal si (220)": {
+      "value": 1.920155716e-10,
+      "written": "1.920155716e-10",
+      "uncertainty": "0.000000032e-10",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "loschmidt constant (273.15 k, 100 kpa)": {
+      "value": 2.651645804e+25,
+      "written": "2.651645804...e25",
+      "uncertainty": "(exact)",
+      "unit": "m^-3",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "loschmidt constant (273.15 k, 101.325 kpa)": {
+      "value": 2.686780111e+25,
+      "written": "2.686780111...e25",
+      "uncertainty": "(exact)",
+      "unit": "m^-3",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "luminous efficacy": {
+      "value": 683,
+      "written": "683",
+      "uncertainty": "(exact)",
+      "unit": "lm W^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "mag. flux quantum": {
+      "value": 2.067833848e-15,
+      "written": "2.067833848...e-15",
+      "uncertainty": "(exact)",
+      "unit": "Wb",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar gas constant": {
+      "value": 8.314462618,
+      "written": "8.314462618...",
+      "uncertainty": "(exact)",
+      "unit": "J mol^-1 K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar mass constant": {
+      "value": 0.00100000000105,
+      "written": "1.00000000105e-3",
+      "uncertainty": "0.00000000031e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar mass of carbon-12": {
+      "value": 0.0120000000126,
+      "written": "12.0000000126e-3",
+      "uncertainty": "0.0000000037e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar planck constant": {
+      "value": 3.990312712e-10,
+      "written": "3.990312712...e-10",
+      "uncertainty": "(exact)",
+      "unit": "J Hz^-1 mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar volume of ideal gas (273.15 k, 100 kpa)": {
+      "value": 0.02271095464,
+      "written": "22.71095464...e-3",
+      "uncertainty": "(exact)",
+      "unit": "m^3 mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar volume of ideal gas (273.15 k, 101.325 kpa)": {
+      "value": 0.02241396954,
+      "written": "22.41396954...e-3",
+      "uncertainty": "(exact)",
+      "unit": "m^3 mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molar volume of silicon": {
+      "value": 0.00001205883199,
+      "written": "1.205883199e-5",
+      "uncertainty": "0.000000060e-5",
+      "unit": "m^3 mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "molybdenum x unit": {
+      "value": 1.00209952e-13,
+      "written": "1.00209952e-13",
+      "uncertainty": "0.00000053e-13",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon compton wavelength": {
+      "value": 1.17344411e-14,
+      "written": "1.173444110e-14",
+      "uncertainty": "0.000000026e-14",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon-electron mass ratio": {
+      "value": 206.7682827,
+      "written": "206.7682827",
+      "uncertainty": "0.0000046",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon g factor": {
+      "value": -2.00233184123,
+      "written": "-2.00233184123",
+      "uncertainty": "0.00000000082",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mag. mom.": {
+      "value": -4.4904483e-26,
+      "written": "-4.49044830e-26",
+      "uncertainty": "0.00000010e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mag. mom. anomaly": {
+      "value": 0.00116592062,
+      "written": "1.16592062e-3",
+      "uncertainty": "0.00000041e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mag. mom. to bohr magneton ratio": {
+      "value": -0.00484197048,
+      "written": "-4.84197048e-3",
+      "uncertainty": "0.00000011e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mag. mom. to nuclear magneton ratio": {
+      "value": -8.89059704,
+      "written": "-8.89059704",
+      "uncertainty": "0.00000020",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mass": {
+      "value": 1.883531627e-28,
+      "written": "1.883531627e-28",
+      "uncertainty": "0.000000042e-28",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mass energy equivalent": {
+      "value": 1.692833804e-11,
+      "written": "1.692833804e-11",
+      "uncertainty": "0.000000038e-11",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mass energy equivalent in mev": {
+      "value": 105.6583755,
+      "written": "105.6583755",
+      "uncertainty": "0.0000023",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon mass in u": {
+      "value": 0.1134289257,
+      "written": "0.1134289257",
+      "uncertainty": "0.0000000025",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon molar mass": {
+      "value": 0.0001134289258,
+      "written": "1.134289258e-4",
+      "uncertainty": "0.000000025e-4",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon-neutron mass ratio": {
+      "value": 0.1124545168,
+      "written": "0.1124545168",
+      "uncertainty": "0.0000000025",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon-proton mag. mom. ratio": {
+      "value": -3.183345146,
+      "written": "-3.183345146",
+      "uncertainty": "0.000000071",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon-proton mass ratio": {
+      "value": 0.1126095262,
+      "written": "0.1126095262",
+      "uncertainty": "0.0000000025",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "muon-tau mass ratio": {
+      "value": 0.0594635,
+      "written": "5.94635e-2",
+      "uncertainty": "0.00040e-2",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of action": {
+      "value": 1.054571817e-34,
+      "written": "1.054571817...e-34",
+      "uncertainty": "(exact)",
+      "unit": "J s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of action in ev s": {
+      "value": 6.582119569e-16,
+      "written": "6.582119569...e-16",
+      "uncertainty": "(exact)",
+      "unit": "eV s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of energy": {
+      "value": 8.187105788e-14,
+      "written": "8.1871057880e-14",
+      "uncertainty": "0.0000000026e-14",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of energy in mev": {
+      "value": 0.51099895069,
+      "written": "0.51099895069",
+      "uncertainty": "0.00000000016",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of length": {
+      "value": 3.8615926744e-13,
+      "written": "3.8615926744e-13",
+      "uncertainty": "0.0000000012e-13",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of mass": {
+      "value": 9.1093837139e-31,
+      "written": "9.1093837139e-31",
+      "uncertainty": "0.0000000028e-31",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of momentum": {
+      "value": 2.73092453446e-22,
+      "written": "2.73092453446e-22",
+      "uncertainty": "0.00000000085e-22",
+      "unit": "kg m s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of momentum in mev/c": {
+      "value": 0.51099895069,
+      "written": "0.51099895069",
+      "uncertainty": "0.00000000016",
+      "unit": "MeV/c",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of time": {
+      "value": 1.28808866644e-21,
+      "written": "1.28808866644e-21",
+      "uncertainty": "0.00000000040e-21",
+      "unit": "s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "natural unit of velocity": {
+      "value": 299792458,
+      "written": "299792458",
+      "uncertainty": "(exact)",
+      "unit": "m s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron compton wavelength": {
+      "value": 1.31959090382e-15,
+      "written": "1.31959090382e-15",
+      "uncertainty": "0.00000000067e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-electron mag. mom. ratio": {
+      "value": 0.00104066884,
+      "written": "1.04066884e-3",
+      "uncertainty": "0.00000024e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-electron mass ratio": {
+      "value": 1838.683662,
+      "written": "1838.68366200",
+      "uncertainty": "0.00000074",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron g factor": {
+      "value": -3.82608552,
+      "written": "-3.82608552",
+      "uncertainty": "0.00000090",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron gyromag. ratio": {
+      "value": 183247174,
+      "written": "1.83247174e8",
+      "uncertainty": "0.00000043e8",
+      "unit": "s^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron gyromag. ratio in mhz/t": {
+      "value": 29.1646935,
+      "written": "29.1646935",
+      "uncertainty": "0.0000069",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mag. mom.": {
+      "value": -9.6623653e-27,
+      "written": "-9.6623653e-27",
+      "uncertainty": "0.0000023e-27",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mag. mom. to bohr magneton ratio": {
+      "value": -0.00104187565,
+      "written": "-1.04187565e-3",
+      "uncertainty": "0.00000025e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mag. mom. to nuclear magneton ratio": {
+      "value": -1.91304276,
+      "written": "-1.91304276",
+      "uncertainty": "0.00000045",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mass": {
+      "value": 1.67492750056e-27,
+      "written": "1.67492750056e-27",
+      "uncertainty": "0.00000000085e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mass energy equivalent": {
+      "value": 1.50534976514e-10,
+      "written": "1.50534976514e-10",
+      "uncertainty": "0.00000000076e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mass energy equivalent in mev": {
+      "value": 939.56542194,
+      "written": "939.56542194",
+      "uncertainty": "0.00000048",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron mass in u": {
+      "value": 1.00866491606,
+      "written": "1.00866491606",
+      "uncertainty": "0.00000000040",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron molar mass": {
+      "value": 0.00100866491712,
+      "written": "1.00866491712e-3",
+      "uncertainty": "0.00000000051e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-muon mass ratio": {
+      "value": 8.89248408,
+      "written": "8.89248408",
+      "uncertainty": "0.00000020",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mag. mom. ratio": {
+      "value": -0.68497935,
+      "written": "-0.68497935",
+      "uncertainty": "0.00000016",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mass difference": {
+      "value": 2.30557461e-30,
+      "written": "2.30557461e-30",
+      "uncertainty": "0.00000067e-30",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mass difference energy equivalent": {
+      "value": 2.07214712e-13,
+      "written": "2.07214712e-13",
+      "uncertainty": "0.00000060e-13",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mass difference energy equivalent in mev": {
+      "value": 1.29333251,
+      "written": "1.29333251",
+      "uncertainty": "0.00000038",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mass difference in u": {
+      "value": 0.00138844948,
+      "written": "1.38844948e-3",
+      "uncertainty": "0.00000040e-3",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-proton mass ratio": {
+      "value": 1.00137841946,
+      "written": "1.00137841946",
+      "uncertainty": "0.00000000040",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron relative atomic mass": {
+      "value": 1.00866491606,
+      "written": "1.00866491606",
+      "uncertainty": "0.00000000040",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron-tau mass ratio": {
+      "value": 0.528779,
+      "written": "0.528779",
+      "uncertainty": "0.000036",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "neutron to shielded proton mag. mom. ratio": {
+      "value": -0.68499694,
+      "written": "-0.68499694",
+      "uncertainty": "0.00000016",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "newtonian constant of gravitation": {
+      "value": 6.6743e-11,
+      "written": "6.67430e-11",
+      "uncertainty": "0.00015e-11",
+      "unit": "m^3 kg^-1 s^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "newtonian constant of gravitation over h-bar c": {
+      "value": 6.70883e-39,
+      "written": "6.70883e-39",
+      "uncertainty": "0.00015e-39",
+      "unit": "(GeV/c^2)^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "nuclear magneton": {
+      "value": 5.0507837393e-27,
+      "written": "5.0507837393e-27",
+      "uncertainty": "0.0000000016e-27",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "nuclear magneton in ev/t": {
+      "value": 3.15245125417e-8,
+      "written": "3.15245125417e-8",
+      "uncertainty": "0.00000000098e-8",
+      "unit": "eV T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "nuclear magneton in inverse meter per tesla": {
+      "value": 0.0254262341009,
+      "written": "2.54262341009e-2",
+      "uncertainty": "0.00000000079e-2",
+      "unit": "m^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "nuclear magneton in k/t": {
+      "value": 0.00036582677706,
+      "written": "3.6582677706e-4",
+      "uncertainty": "0.0000000011e-4",
+      "unit": "K T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "nuclear magneton in mhz/t": {
+      "value": 7.6225932188,
+      "written": "7.6225932188",
+      "uncertainty": "0.0000000024",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck constant": {
+      "value": 6.62607015e-34,
+      "written": "6.62607015e-34",
+      "uncertainty": "(exact)",
+      "unit": "J Hz^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck constant in ev/hz": {
+      "value": 4.135667696e-15,
+      "written": "4.135667696...e-15",
+      "uncertainty": "(exact)",
+      "unit": "eV Hz^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck length": {
+      "value": 1.616255e-35,
+      "written": "1.616255e-35",
+      "uncertainty": "0.000018e-35",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck mass": {
+      "value": 2.176434e-8,
+      "written": "2.176434e-8",
+      "uncertainty": "0.000024e-8",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck mass energy equivalent in gev": {
+      "value": 12208900000000000000,
+      "written": "1.220890e19",
+      "uncertainty": "0.000014e19",
+      "unit": "GeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck temperature": {
+      "value": 1.416784e+32,
+      "written": "1.416784e32",
+      "uncertainty": "0.000016e32",
+      "unit": "K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "planck time": {
+      "value": 5.391247e-44,
+      "written": "5.391247e-44",
+      "uncertainty": "0.000060e-44",
+      "unit": "s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton charge to mass quotient": {
+      "value": 95788331.43,
+      "written": "9.5788331430e7",
+      "uncertainty": "0.0000000030e7",
+      "unit": "C kg^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton compton wavelength": {
+      "value": 1.3214098536e-15,
+      "written": "1.32140985360e-15",
+      "uncertainty": "0.00000000041e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton-electron mass ratio": {
+      "value": 1836.152673426,
+      "written": "1836.152673426",
+      "uncertainty": "0.000000032",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton g factor": {
+      "value": 5.5856946893,
+      "written": "5.5856946893",
+      "uncertainty": "0.0000000016",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton gyromag. ratio": {
+      "value": 267522187.08,
+      "written": "2.6752218708e8",
+      "uncertainty": "0.0000000011e8",
+      "unit": "s^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton gyromag. ratio in mhz/t": {
+      "value": 42.577478461,
+      "written": "42.577478461",
+      "uncertainty": "0.000000018",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mag. mom.": {
+      "value": 1.41060679545e-26,
+      "written": "1.41060679545e-26",
+      "uncertainty": "0.00000000060e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mag. mom. to bohr magneton ratio": {
+      "value": 0.0015210322023,
+      "written": "1.52103220230e-3",
+      "uncertainty": "0.00000000045e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mag. mom. to nuclear magneton ratio": {
+      "value": 2.79284734463,
+      "written": "2.79284734463",
+      "uncertainty": "0.00000000082",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mag. shielding correction": {
+      "value": 0.0000256715,
+      "written": "2.56715e-5",
+      "uncertainty": "0.00041e-5",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mass": {
+      "value": 1.67262192595e-27,
+      "written": "1.67262192595e-27",
+      "uncertainty": "0.00000000052e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mass energy equivalent": {
+      "value": 1.50327761802e-10,
+      "written": "1.50327761802e-10",
+      "uncertainty": "0.00000000047e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mass energy equivalent in mev": {
+      "value": 938.27208943,
+      "written": "938.27208943",
+      "uncertainty": "0.00000029",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton mass in u": {
+      "value": 1.0072764665789,
+      "written": "1.0072764665789",
+      "uncertainty": "0.0000000000083",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton molar mass": {
+      "value": 0.00100727646764,
+      "written": "1.00727646764e-3",
+      "uncertainty": "0.00000000031e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton-muon mass ratio": {
+      "value": 8.88024338,
+      "written": "8.88024338",
+      "uncertainty": "0.00000020",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton-neutron mag. mom. ratio": {
+      "value": -1.45989802,
+      "written": "-1.45989802",
+      "uncertainty": "0.00000034",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton-neutron mass ratio": {
+      "value": 0.99862347797,
+      "written": "0.99862347797",
+      "uncertainty": "0.00000000040",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton relative atomic mass": {
+      "value": 1.0072764665789,
+      "written": "1.0072764665789",
+      "uncertainty": "0.0000000000083",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton rms charge radius": {
+      "value": 8.4075e-16,
+      "written": "8.4075e-16",
+      "uncertainty": "0.0064e-16",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "proton-tau mass ratio": {
+      "value": 0.528051,
+      "written": "0.528051",
+      "uncertainty": "0.000036",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "quantum of circulation": {
+      "value": 0.00036369475467,
+      "written": "3.6369475467e-4",
+      "uncertainty": "0.0000000011e-4",
+      "unit": "m^2 s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "quantum of circulation times 2": {
+      "value": 0.00072738950934,
+      "written": "7.2738950934e-4",
+      "uncertainty": "0.0000000023e-4",
+      "unit": "m^2 s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced compton wavelength": {
+      "value": 3.8615926744e-13,
+      "written": "3.8615926744e-13",
+      "uncertainty": "0.0000000012e-13",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced muon compton wavelength": {
+      "value": 1.867594306e-15,
+      "written": "1.867594306e-15",
+      "uncertainty": "0.000000042e-15",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced neutron compton wavelength": {
+      "value": 2.100194152e-16,
+      "written": "2.1001941520e-16",
+      "uncertainty": "0.0000000011e-16",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced planck constant": {
+      "value": 1.054571817e-34,
+      "written": "1.054571817...e-34",
+      "uncertainty": "(exact)",
+      "unit": "J s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced planck constant in ev s": {
+      "value": 6.582119569e-16,
+      "written": "6.582119569...e-16",
+      "uncertainty": "(exact)",
+      "unit": "eV s",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced planck constant times c in mev fm": {
+      "value": 197.3269804,
+      "written": "197.3269804...",
+      "uncertainty": "(exact)",
+      "unit": "MeV fm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced proton compton wavelength": {
+      "value": 2.10308910051e-16,
+      "written": "2.10308910051e-16",
+      "uncertainty": "0.00000000066e-16",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "reduced tau compton wavelength": {
+      "value": 1.110538e-16,
+      "written": "1.110538e-16",
+      "uncertainty": "0.000075e-16",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "rydberg constant": {
+      "value": 10973731.568157,
+      "written": "10973731.568157",
+      "uncertainty": "0.000012",
+      "unit": "m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "rydberg constant times c in hz": {
+      "value": 3289841960250000,
+      "written": "3.2898419602500e15",
+      "uncertainty": "0.0000000000036e15",
+      "unit": "Hz",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "rydberg constant times hc in ev": {
+      "value": 13.60569312299,
+      "written": "13.605693122990",
+      "uncertainty": "0.000000000015",
+      "unit": "eV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "rydberg constant times hc in j": {
+      "value": 2.179872361103e-18,
+      "written": "2.1798723611030e-18",
+      "uncertainty": "0.0000000000024e-18",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "sackur-tetrode constant (1 k, 100 kpa)": {
+      "value": -1.15170753496,
+      "written": "-1.15170753496",
+      "uncertainty": "0.00000000047",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "sackur-tetrode constant (1 k, 101.325 kpa)": {
+      "value": -1.16487052149,
+      "written": "-1.16487052149",
+      "uncertainty": "0.00000000047",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "second radiation constant": {
+      "value": 0.01438776877,
+      "written": "1.438776877...e-2",
+      "uncertainty": "(exact)",
+      "unit": "m K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion gyromag. ratio": {
+      "value": 203789460.78,
+      "written": "2.0378946078e8",
+      "uncertainty": "0.0000000018e8",
+      "unit": "s^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion gyromag. ratio in mhz/t": {
+      "value": 32.434100033,
+      "written": "32.434100033",
+      "uncertainty": "0.000000028",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion mag. mom.": {
+      "value": -1.07455311035e-26,
+      "written": "-1.07455311035e-26",
+      "uncertainty": "0.00000000093e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion mag. mom. to bohr magneton ratio": {
+      "value": -0.00115867149457,
+      "written": "-1.15867149457e-3",
+      "uncertainty": "0.00000000094e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion mag. mom. to nuclear magneton ratio": {
+      "value": -2.1274977624,
+      "written": "-2.1274977624",
+      "uncertainty": "0.0000000017",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion to proton mag. mom. ratio": {
+      "value": -0.76176657721,
+      "written": "-0.76176657721",
+      "uncertainty": "0.00000000066",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded helion to shielded proton mag. mom. ratio": {
+      "value": -0.7617861334,
+      "written": "-0.7617861334",
+      "uncertainty": "0.0000000031",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded proton gyromag. ratio": {
+      "value": 267515319.4,
+      "written": "2.675153194e8",
+      "uncertainty": "0.000000011e8",
+      "unit": "s^-1 T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded proton gyromag. ratio in mhz/t": {
+      "value": 42.57638543,
+      "written": "42.57638543",
+      "uncertainty": "0.00000017",
+      "unit": "MHz T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded proton mag. mom.": {
+      "value": 1.410570583e-26,
+      "written": "1.4105705830e-26",
+      "uncertainty": "0.0000000058e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded proton mag. mom. to bohr magneton ratio": {
+      "value": 0.0015209931551,
+      "written": "1.5209931551e-3",
+      "uncertainty": "0.0000000062e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielded proton mag. mom. to nuclear magneton ratio": {
+      "value": 2.792775648,
+      "written": "2.792775648",
+      "uncertainty": "0.000000011",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielding difference of d and p in hd": {
+      "value": 1.9877e-8,
+      "written": "1.98770e-8",
+      "uncertainty": "0.00010e-8",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "shielding difference of t and p in ht": {
+      "value": 2.3945e-8,
+      "written": "2.39450e-8",
+      "uncertainty": "0.00020e-8",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "speed of light in vacuum": {
+      "value": 299792458,
+      "written": "299792458",
+      "uncertainty": "(exact)",
+      "unit": "m s^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "standard acceleration of gravity": {
+      "value": 9.80665,
+      "written": "9.80665",
+      "uncertainty": "(exact)",
+      "unit": "m s^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "standard atmosphere": {
+      "value": 101325,
+      "written": "101325",
+      "uncertainty": "(exact)",
+      "unit": "Pa",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "standard-state pressure": {
+      "value": 100000,
+      "written": "100000",
+      "uncertainty": "(exact)",
+      "unit": "Pa",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "stefan-boltzmann constant": {
+      "value": 5.670374419e-8,
+      "written": "5.670374419...e-8",
+      "uncertainty": "(exact)",
+      "unit": "W m^-2 K^-4",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau compton wavelength": {
+      "value": 6.97771e-16,
+      "written": "6.97771e-16",
+      "uncertainty": "0.00047e-16",
+      "unit": "m",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau-electron mass ratio": {
+      "value": 3477.23,
+      "written": "3477.23",
+      "uncertainty": "0.23",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau energy equivalent": {
+      "value": 1776.86,
+      "written": "1776.86",
+      "uncertainty": "0.12",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau mass": {
+      "value": 3.16754e-27,
+      "written": "3.16754e-27",
+      "uncertainty": "0.00021e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau mass energy equivalent": {
+      "value": 2.84684e-10,
+      "written": "2.84684e-10",
+      "uncertainty": "0.00019e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau mass in u": {
+      "value": 1.90754,
+      "written": "1.90754",
+      "uncertainty": "0.00013",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau molar mass": {
+      "value": 0.00190754,
+      "written": "1.90754e-3",
+      "uncertainty": "0.00013e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau-muon mass ratio": {
+      "value": 16.817,
+      "written": "16.8170",
+      "uncertainty": "0.0011",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau-neutron mass ratio": {
+      "value": 1.89115,
+      "written": "1.89115",
+      "uncertainty": "0.00013",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "tau-proton mass ratio": {
+      "value": 1.89376,
+      "written": "1.89376",
+      "uncertainty": "0.00013",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "thomson cross section": {
+      "value": 6.6524587051e-29,
+      "written": "6.6524587051e-29",
+      "uncertainty": "0.0000000062e-29",
+      "unit": "m^2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton-electron mass ratio": {
+      "value": 5496.92153551,
+      "written": "5496.92153551",
+      "uncertainty": "0.00000021",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton g factor": {
+      "value": 5.95792493,
+      "written": "5.957924930",
+      "uncertainty": "0.000000012",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mag. mom.": {
+      "value": 1.5046095178e-26,
+      "written": "1.5046095178e-26",
+      "uncertainty": "0.0000000030e-26",
+      "unit": "J T^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mag. mom. to bohr magneton ratio": {
+      "value": 0.0016223936648,
+      "written": "1.6223936648e-3",
+      "uncertainty": "0.0000000032e-3",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mag. mom. to nuclear magneton ratio": {
+      "value": 2.978962465,
+      "written": "2.9789624650",
+      "uncertainty": "0.0000000059",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mass": {
+      "value": 5.0073567512e-27,
+      "written": "5.0073567512e-27",
+      "uncertainty": "0.0000000016e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mass energy equivalent": {
+      "value": 4.5003878119e-10,
+      "written": "4.5003878119e-10",
+      "uncertainty": "0.0000000014e-10",
+      "unit": "J",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mass energy equivalent in mev": {
+      "value": 2808.92113668,
+      "written": "2808.92113668",
+      "uncertainty": "0.00000088",
+      "unit": "MeV",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton mass in u": {
+      "value": 3.01550071597,
+      "written": "3.01550071597",
+      "uncertainty": "0.00000000010",
+      "unit": "u",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton molar mass": {
+      "value": 0.00301550071913,
+      "written": "3.01550071913e-3",
+      "uncertainty": "0.00000000094e-3",
+      "unit": "kg mol^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton-proton mass ratio": {
+      "value": 2.99371703403,
+      "written": "2.99371703403",
+      "uncertainty": "0.00000000010",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton relative atomic mass": {
+      "value": 3.01550071597,
+      "written": "3.01550071597",
+      "uncertainty": "0.00000000010",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "triton to proton mag. mom. ratio": {
+      "value": 1.0666399189,
+      "written": "1.0666399189",
+      "uncertainty": "0.0000000021",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "unified atomic mass unit": {
+      "value": 1.66053906892e-27,
+      "written": "1.66053906892e-27",
+      "uncertainty": "0.00000000052e-27",
+      "unit": "kg",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "vacuum electric permittivity": {
+      "value": 8.8541878188e-12,
+      "written": "8.8541878188e-12",
+      "uncertainty": "0.0000000014e-12",
+      "unit": "F m^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "vacuum mag. permeability": {
+      "value": 0.00000125663706127,
+      "written": "1.25663706127e-6",
+      "uncertainty": "0.00000000020e-6",
+      "unit": "N A^-2",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "von klitzing constant": {
+      "value": 25812.80745,
+      "written": "25812.80745...",
+      "uncertainty": "(exact)",
+      "unit": "ohm",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "weak mixing angle": {
+      "value": 0.22305,
+      "written": "0.22305",
+      "uncertainty": "0.00023",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "wien frequency displacement law constant": {
+      "value": 58789257570,
+      "written": "5.878925757...e10",
+      "uncertainty": "(exact)",
+      "unit": "Hz K^-1",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "wien wavelength displacement law constant": {
+      "value": 0.002897771955,
+      "written": "2.897771955...e-3",
+      "uncertainty": "(exact)",
+      "unit": "m K",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    },
+    "w to z mass ratio": {
+      "value": 0.88145,
+      "written": "0.88145",
+      "uncertainty": "0.00013",
+      "unit": "",
+      "source": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt (sha384 75979f8b2f3c…)"
+    }
+  }
+}
