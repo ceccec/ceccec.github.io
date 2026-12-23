@@ -1008,7 +1008,11 @@
     "codata:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts runCodataSpecExit",
     "codata:fetch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts runCodataFetch",
     "verify:lean-link": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-link.ts assertLeanLink",
-    "scan:lean-link": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-link.ts runScan"
+    "scan:lean-link": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-link.ts runScan",
+    "lean:serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runServe",
+    "lean:served": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runServedExit",
+    "lean:normalise": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runNormaliseExit",
+    "verify:lean-serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts assertLeanServe"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",
