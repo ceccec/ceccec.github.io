@@ -1,0 +1,28 @@
+# THE RULES ARE SEALED. Every push to any branch and every pull request is checked against scripts/verify/rules.seal.json,
+# with no paths-ignore: deploy.yml skips pushes that touch only .claude/**, and .claude/CLAUDE.md is a sealed rule file.
+name: Sealed rules
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5 # version read from "packageManager" in package.json
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Sealed rules (through the MCP door)
+        run: node --experimental-strip-types packages/quantum-dev-sdk/bin/client.ts run_gate verify:rules

@@ -41,6 +41,7 @@ const COMMIT_GATES = [
   'verify:pqc',
   'verify:movie',
   'verify:main-ci',
+  'verify:rules',
   'catalog:spec',
   'verify:cnsa:spec',
 ]
