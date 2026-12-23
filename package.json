@@ -1012,7 +1012,9 @@
     "lean:serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runServe",
     "lean:served": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runServedExit",
     "lean:normalise": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts runNormaliseExit",
-    "verify:lean-serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts assertLeanServe"
+    "verify:lean-serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts assertLeanServe",
+    "scan:lean-generate": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-generate.ts runScan",
+    "lean-generate:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-generate.ts runSpecExit"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",
