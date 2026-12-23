@@ -2270,6 +2270,25 @@ export function leanFeedMarkdown(heading: string = 'Machine-checked theorems'): 
   return `# ${heading}\n\n${qpuBreakthroughLines().join('\n')}\n<LeanTheoremIndex />\n`
 }
 
+/** THE STANDARDS THE TREE IS MEASURED AGAINST, as the qpu `attest` door states them — its own id, its own
+ *  name, its own address and what it measured there. Written by scripts/verify/standards.ts (standards:fetch)
+ *  and never by hand: the author's rule of 2026-12-23 is that the meaning comes from its first source with no
+ *  free variation, and an outbound link composed here would be exactly that variation. The tree cited four
+ *  authoritative hosts in all before this; of 647 Lean pages and 764 statements not one named a CODATA
+ *  quantity, so there was nothing to hang a per-theorem link on and nothing is pretended. */
+export type ServedStandard = { readonly id: string; readonly name: string; readonly url: string; readonly open: boolean; readonly measured: string }
+
+export function servedStandards(root: string): readonly ServedStandard[] {
+  const io = ledgerIo()
+  if (!io) return []
+  const at = io.path.join(root, '.vitepress/data/standards.json')
+  if (!io.fs.existsSync(at)) return []
+  const sealed = JSON.parse(io.fs.readFileSync(at, 'utf8') as string) as { apis?: ServedStandard[] }
+  // A template is not a link: crt.sh/?q=<host> and tls://<host>:443 are questions a caller fills in, so the
+  // seal keeps them and no page renders them.
+  return (sealed.apis ?? []).filter((a) => a.open && /^https?:\/\/[^<>${}]+$/.test(a.url))
+}
+
 /** How many relation links one page carries: a page that links to everything says nothing. */
 const LINKS_PER_PAGE = 12
 
@@ -2379,6 +2398,7 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
  *  per-page data — so a post page never ships the other 588 rows (it shipped all of them: 311 KB per post). */
 export function leanPagePaths(root?: string): { params: { slug: string; title: string; description: string; row: LeanPageRow; siblings: { slug: string; title: string }[] } }[] {
   const rows = leanPageRows(root)
+  const standards = servedStandards(root ?? (typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'))
   const describe = (row: (typeof rows)[number]) => row.doc?.trim() || `${row.name}: ${row.proposition}`
   // A name or a doc that more than one file carries (the station files state each law AT their own digit, under one
   // name) is told apart by its file — otherwise two pages would share one title and one description.
@@ -2390,6 +2410,7 @@ export function leanPagePaths(root?: string): { params: { slug: string; title: s
     description: descriptionRepeats(row) ? `${row.file}: ${describe(row)}` : describe(row),
     row,
     siblings: rows.filter((r) => r.file === row.file && r.slug !== row.slug).map((r) => ({ slug: r.slug, title: r.title })),
+    standards,
   } }))
 }
 

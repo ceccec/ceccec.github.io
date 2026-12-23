@@ -1015,7 +1015,9 @@
     "verify:lean-serve": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts assertLeanServe",
     "scan:lean-generate": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-generate.ts runScan",
     "lean-generate:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-generate.ts runSpecExit",
-    "verify:seo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/seo.ts assertSeoLinkGraph"
+    "verify:seo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/seo.ts assertSeoLinkGraph",
+    "verify:standards": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts assertStandards",
+    "standards:fetch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts runNistFetch"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

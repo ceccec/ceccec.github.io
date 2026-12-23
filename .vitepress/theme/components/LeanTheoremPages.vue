@@ -22,6 +22,9 @@ const tr = (text: string) => (locale.value === 'gla' ? toGlagolitic(text) : text
 const { params } = useData()
 const rows = computed<LeanPageRow[]>(() => (params.value?.row ? [params.value.row as LeanPageRow] : []))
 const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug: string; title: string }[]
+// THE STANDARDS THE TREE IS MEASURED AGAINST, served by the qpu `attest` door and sealed under its sha384
+// (standards:fetch). Each link is the door's own address under the door's own name — nothing is worded here.
+const standards = () => (params.value?.standards ?? []) as { id: string; name: string; url: string; measured: string }[]
 </script>
 
 <template>
@@ -93,7 +96,14 @@ const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug
       </li>
     </ul>
 
-    <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ tr('All machine-checked theorems') }}</a></p>
+    <h2 v-if="standards().length">{{ tr('Measured against') }}</h2>
+    <ul v-if="standards().length" class="standards">
+      <li v-for="s in standards()" :key="s.id">
+        <a :href="s.url" rel="noopener nofollow">{{ s.name }}</a>
+      </li>
+    </ul>
+
+        <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ tr('All machine-checked theorems') }}</a></p>
   </article>
 </template>
 

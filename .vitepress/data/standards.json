@@ -1,0 +1,130 @@
+{
+  "fetchedAt": "2026-12-23T16:21:49.438Z",
+  "sha384": "e92aa4a723e7c94f49668a6f87e0671f4701046ce817e6c82b3de21696b14e88a7ef898368811a83929a29db70ce2879",
+  "apis": [
+    {
+      "id": "nist-beacon",
+      "name": "NIST Randomness Beacon 2.0, the last pulse",
+      "url": "https://beacon.nist.gov/beacon/2.0/pulse/last",
+      "open": true,
+      "measured": "HTTP 200 JSON: pulse { chainIndex, pulseIndex, timeStamp, period 60000, localRandomValue, listValues[previous|hour|day|month|year], precommitmentValue, signatureValue (1024 hex), outputValue (128 hex) }"
+    },
+    {
+      "id": "ct-sth",
+      "name": "Certificate Transparency, Google Argon 2026h2 log, the signed tree head",
+      "url": "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-sth",
+      "open": true,
+      "measured": "HTTP 200 JSON: tree_size 3 461 480 042, timestamp, sha256_root_hash (base64 of 32 bytes), tree_head_signature"
+    },
+    {
+      "id": "acme-directory",
+      "name": "Let's Encrypt ACME v2 directory (RFC 8555)",
+      "url": "https://acme-v02.api.letsencrypt.org/directory",
+      "open": true,
+      "measured": "HTTP 200 JSON: newNonce, newAccount, newOrder, revokeCert, keyChange, meta"
+    },
+    {
+      "id": "nvd-cves",
+      "name": "NIST NVD, CVEs on ML-KEM",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=ML-KEM&resultsPerPage=5",
+      "open": true,
+      "measured": "HTTP 200 JSON: totalResults 10; vulnerabilities[].cve { id, published, lastModified, metrics.cvssMetricV31[].cvssData.baseScore }; five requests a thirty seconds without a key"
+    },
+    {
+      "id": "cern-opendata",
+      "name": "CERN Open Data Portal, records on the Higgs",
+      "url": "https://opendata.cern.ch/api/records/?q=higgs&size=5",
+      "open": true,
+      "measured": "HTTP 200 JSON: hits.total 5566; hits.hits[].metadata { recid, title, files[] { size, checksum adler32:<8 hex> }, relations[].doi 10.7483/…, license CC0-1.0 }"
+    },
+    {
+      "id": "crt-sh",
+      "name": "crt.sh, the certificates logged for a host",
+      "url": "https://crt.sh/?q=<host>&output=json",
+      "open": true,
+      "measured": "HTTP 502 on 2026-10-26 (its gateway); when it answers, JSON entries with not_before, not_after, issuer_name"
+    },
+    {
+      "id": "tls-live",
+      "name": "a host's live TLS certificate, read by the client (openssl or node:tls), never fetched by the tree",
+      "url": "tls://<host>:443",
+      "open": true,
+      "measured": "qpu.uuidna.com: Google Trust Services WE1, 2026-09-09 to 2026-12-08 (90 days)"
+    },
+    {
+      "id": "csrc-pqc",
+      "name": "NIST CSRC, the post-quantum cryptography project page",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "open": true,
+      "measured": "HTTP 200 HTML (60 KB) naming FIPS 203, 204, 205"
+    },
+    {
+      "id": "nist-codata",
+      "name": "NIST CODATA fundamental physical constants (allascii)",
+      "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "open": true,
+      "measured": "HTTP 200 text/plain: Quantity / Value / Uncertainty / Unit rows; Planck exact, G measured"
+    }
+  ],
+  "iso": [
+    "ISO/IEC 4879:2024",
+    "ISO 80000-10",
+    "ISO 80000-5:2019",
+    "IEC 80000-13:2008",
+    "ISO/IEC 9834-8",
+    "ISO 22739:2024",
+    "ISO 23257:2022",
+    "ISO/TR 23455:2019",
+    "ISO 24165",
+    "ISO 20022",
+    "ISO 4217",
+    "ISO 8601",
+    "ISO 639-1",
+    "ISO 3166-1",
+    "ISO 690:2021",
+    "ISO 26324:2025",
+    "ISO 27729:2012",
+    "ISO 56005:2020",
+    "ISO/IEC 5962:2021",
+    "ISO/IEC 5230:2020",
+    "ISO/IEC 19770",
+    "ISO 16",
+    "ISO 9001",
+    "ISO/IEC/IEEE 12207:2026",
+    "ISO/IEC/IEEE 15289:2019",
+    "ISO/IEC/IEEE 29119-3:2021",
+    "ISO/IEC/IEEE 42010:2022",
+    "ISO/IEC 25010:2023",
+    "ISO/IEC 25051:2014",
+    "ISO/IEC 27001:2022",
+    "ISO/IEC 10118-3:2018",
+    "ISO/IEC 14888-1:2008",
+    "ISO/IEC 14888-2:2008",
+    "ISO/IEC 9594-8:2020",
+    "ISO/IEC 18014-1:2008",
+    "ISO/IEC 18014-3:2009",
+    "ISO/IEC 17025:2017",
+    "ISO/IEC Guide 98-3:2008",
+    "ISO/IEC 17050-1:2004",
+    "ISO/IEC 17065:2012"
+  ],
+  "theorems": [
+    "textbook_hash_bits",
+    "textbook_beacon_period",
+    "textbook_chain_index_steps",
+    "textbook_chain_links_by_output",
+    "textbook_precommitment_is_sha512",
+    "textbook_tree_size_positive",
+    "textbook_acme_resources_five",
+    "textbook_cve_id_well_formed",
+    "textbook_cvss_bounded",
+    "textbook_dates_ordered",
+    "textbook_total_at_least_page",
+    "textbook_size_nonnegative",
+    "textbook_adler32_width",
+    "textbook_doi_well_formed",
+    "textbook_cert_validity_bound",
+    "textbook_now_within_validity",
+    "textbook_pqc_standards_three"
+  ]
+}
