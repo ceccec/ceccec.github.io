@@ -22,6 +22,7 @@ const COMMIT_GATES = [
   'verify:tautology',
   'verify:paths',
   'verify:imports',
+  'verify:structure',
   'verify:scope',
   'verify:limits',
   'verify:side-effects',

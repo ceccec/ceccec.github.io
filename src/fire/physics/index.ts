@@ -29,7 +29,10 @@ import { QUANTUM_COMMAND_PAIR_IDS } from '../../pair/enforcement/index.ts'
 import * as __ns_water_encryption from '../../water/encryption/index.ts'
 import * as __ns_water_stack from '../../water/stack/index.ts'
 
-import { Discovery, agnosticToolbox, isTotalBijection, titleCarriesAlgebra, titleFromAlgebra } from '../../3/7/index.ts'
+// Discovery is a type-only export of src/3/7: imported as a value, Node's type stripping keeps the
+// import and the module cannot load (see the same repair in src/ledger). It is used only as `Discovery[]`.
+import type { Discovery } from '../../3/7/index.ts'
+import { agnosticToolbox, isTotalBijection, titleCarriesAlgebra, titleFromAlgebra } from '../../3/7/index.ts'
 import { resonantAmplitude } from '../../6/4/index.ts'
 import { hawkingTemperature } from '../../4/6/index.ts'
 import { unruhTemperature } from '../../5/5/index.ts'

@@ -6,7 +6,13 @@ import { buildMatrix } from '../heaven/compute/index.ts'
 import { abs, cos, exp, floor, isUuid, log2, max, memoByRoot, merge, merkleFold, min, pow, round, roundTo, sealFacets, seedFromText, sin, sqrt, toUuid } from '../0/index.ts'
 import { a432, quantumSimulation, repositoryLedger } from '../fire/li/index.ts'
 import { DIMENSION_NAMES } from '../quantum/mountain/dimensions/index.ts'
-import { AtomInclusionProof, MerkleProof, MerkleStep, analytics, buildStatistics, foldPair } from '../quantum/heaven/mind/index.ts'
+// THE TYPES COME IN AS TYPES. These three were imported as values beside the three functions, and
+// quantum/heaven/mind exports them with `export type`: tsc and esbuild erase such an import, but Node's
+// own type stripping keeps it and the module then fails to load at all — `does not provide an export
+// named 'AtomInclusionProof'`. Every gate runs under --experimental-strip-types, so this file could not
+// be imported by any of them; nothing imported it, so nothing said so.
+import type { AtomInclusionProof, MerkleProof, MerkleStep } from '../quantum/heaven/mind/index.ts'
+import { analytics, buildStatistics, foldPair } from '../quantum/heaven/mind/index.ts'
 
 // Dive into the micro-sciences and create the apparatus for shared experiments that
 // prove harmonic solutions — exact, deterministic, recomputable, so anyone running
