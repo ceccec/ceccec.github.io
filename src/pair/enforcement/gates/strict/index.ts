@@ -11,7 +11,10 @@ import {
   scanVitepressIndex,
   type StrictGateSnapshot,
   type StrictHyphenOffender,
-  type StrictNonTsOffender } from './scan/index.ts'
+  type StrictNonTsOffender,
+  SRC_MERKLE_HEX,
+  SRC_MERKLE_ALGORITHM,
+} from './scan/index.ts'
 
 export {
   MONOLITH_FILE_BYTES,
@@ -149,7 +152,7 @@ export function auditStrictGates(facts: { root: string; strict: StrictGateSnapsh
       severity: 'error',
       kind: 'merkle',
       harmonic: 'pipeline',
-      detail: 'src merkle not sealed (expected 64 hex chars)' })
+      detail: `src merkle not sealed (expected ${SRC_MERKLE_HEX} hex chars of ${SRC_MERKLE_ALGORITHM})` })
   }
   if (!s.digitPassed) {
     findings.push({

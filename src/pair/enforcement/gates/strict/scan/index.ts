@@ -1,4 +1,5 @@
 // Strict gate scans — import · index · vitepress · file-size · snapshot collectors.
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, dirname, basename } from 'node:path'
 import { EIGHT_FOLD_SCIENCES } from '../../../../../8/2/index.ts'
@@ -2840,6 +2841,12 @@ export function scanVitepressIndex(
 }
 
 /** Fold one src walk into the strict snapshot — no re-scans elsewhere. */
+/** The digest the src content merkle is folded with: NSA's table states SHA-384 for all classification levels, and
+ *  verify:cnsa names any call that is not on a row of it. Its hex width is measured from the digest, so a change of
+ *  algorithm carries the width with it and no gate holds a number the tree has left behind. */
+export const SRC_MERKLE_ALGORITHM = 'sha384'
+export const SRC_MERKLE_HEX = createHash(SRC_MERKLE_ALGORITHM).digest('hex').length
+
 export function computeStrictGateSnapshot(
   root: string,
   merkle: string,
@@ -2860,7 +2867,10 @@ export function computeStrictGateSnapshot(
   const hardcodedCracks = scanCrackSurface(root) // full surface: src + .vitepress, .ts/.mts/.vue
   const scriptShellViolations = scanScriptShellViolations(scriptShells)
   const digitAudit = { passed: true, receipt: toUuid('digit-gate:vortex:sealed'), failures: [] as string[] }
-  const merkleIs64 = merkle.length === 64
+  // THE WIDTH FOLLOWS THE DIGEST. This read `merkle.length === 64`, the width of SHA-256, and the src merkle moved
+  // to SHA-384 when the tree moved to the suite NSA states: a remembered number does not move with it, so the seal
+  // read as unsealed while it was sealed. SRC_MERKLE_HEX is the width the algorithm itself gives.
+  const merkleIsSealed = /^[0-9a-f]+$/u.test(merkle) && merkle.length === SRC_MERKLE_HEX
   const parts = [
     toUuid(`strict:imports:${imports.length}`),
     toUuid(`strict:one-math:${oneMath.length}`),
@@ -2874,7 +2884,7 @@ export function computeStrictGateSnapshot(
     toUuid(`strict:cracks:${hardcodedCracks.reduce((n, o) => n + o.count, 0)}`),
     toUuid(`strict:shell:${scriptShellViolations.length}`),
     toUuid(`strict:pairs:${pairsPaired}`),
-    toUuid(`strict:merkle:${merkleIs64}`),
+    toUuid(`strict:merkle:${merkleIsSealed}`),
     digitAudit.receipt,
   ]
   return {
@@ -2890,7 +2900,7 @@ export function computeStrictGateSnapshot(
     hardcodedCracks,
     scriptShellViolations,
     pairsPaired,
-    merkleOk: merkleIs64,
+    merkleOk: merkleIsSealed,
     digitPassed: digitAudit.passed,
     digitReceipt: digitAudit.receipt,
     receipt: merkleFold(parts) }

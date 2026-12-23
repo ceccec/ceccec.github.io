@@ -17,6 +17,7 @@ import { packageScriptsOf,
   buildMin,
   waveVerify,
   rostersDeriveOrLedger,
+  SRC_MERKLE_ALGORITHM,
 } from './strict/scan/index.ts'
 import { THEOREM_ATOM_SEED, IDENTITY_JUDGED_PROCESS } from '../../../4/6/index.ts'
 import {
@@ -266,7 +267,7 @@ let lastFacts: { key: string; facts: EnforcementFacts } | undefined
 export function collectEnforcementFacts(root: string): EnforcementFacts {
   const out: WalkOut = { listing: [], merkleFiles: [], codeFiles: [], indexTs: [], bodies: new Map(), hyphenFolders: [], nonTs: [] }
   walkSrcTree(root, out)
-  const hash = createHash('sha384')
+  const hash = createHash(SRC_MERKLE_ALGORITHM)
   for (const file of out.merkleFiles.sort()) {
     hash.update(relative(root, file))
     hash.update(readFileSync(file))
@@ -280,7 +281,7 @@ export function collectEnforcementFacts(root: string): EnforcementFacts {
   const merkle = hash.digest('hex')
   seedMerkleCache(root, merkle)
   const vitepressFiles = vitepressSourceFiles(root).map((file) => relative(root, file))
-  const key = createHash('sha384').update([root, merkle, ...out.listing!, '', ...vitepressFiles].join('\n')).digest('hex')
+  const key = createHash(SRC_MERKLE_ALGORITHM).update([root, merkle, ...out.listing!, '', ...vitepressFiles].join('\n')).digest('hex')
   if (lastFacts?.key === key) return lastFacts.facts
   const scriptShells = scanScriptShells(root, { wiredOnly: true })
   const pairs = gatesSavedInQuantumPairs()
