@@ -2372,6 +2372,21 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
     if (holders.length > 1) byKey.set(key, holders)
   }
   const bySlug = new Map(base.map((row) => [row.slug, row] as const))
+  // THE REFLECTION IS A RELATION, AND THE CORPUS PROVES IT. 327 of the 365 pages nothing linked to carry no
+  // outgoing link either: they are the station theorems, each stating a law AT its digit with no definition
+  // shared with anywhere else, so neither a named reference nor a shared key reaches them. Their relation is
+  // the pi-train the whole kernel is built on — reflect d = 10 - d, pairing 1↔9, 2↔8, 3↔7, 4↔6 with 5 its own
+  // fixed point (corpus.lean, reflection_pairs_and_one_fixed_point, by decide), and src/0 the vault that
+  // pairs with nothing. Nothing in src/0-9 changes here: the station files are READ, and the pairing is the
+  // one their own kernel decides, so a nine.lean theorem reaches its mirror in one.lean and back.
+  const STATION = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'] as const
+  const stationOf = (file: string): number => STATION.indexOf(file.replace(/\.lean$/, '') as (typeof STATION)[number]) + 1
+  // The mirror is the name as far from the end as this one is from the start: reflect d = 10 - d read off
+  // the nine station names, so the base is the list's own length and no ten is written here.
+  const mirrorFile = (file: string): string | null => {
+    const d = stationOf(file)
+    return d >= 1 && d <= STATION.length ? `${STATION[STATION.length - d]}.lean` : null
+  }
   return base.map((row) => {
     const text = textOf.get(row.slug)!
     const relations = new Map<string, { slug: string; name: string; title: string; via: string }>()
@@ -2379,6 +2394,13 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
     for (const [name, target] of byName) {
       if (name === row.name || name.length < 4 || !carries(text, name)) continue
       relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: name })
+    }
+    const mirror = mirrorFile(row.file)
+    if (mirror) {
+      for (const target of base) {
+        if (target.file !== mirror || relations.size >= LINKS_PER_PAGE || relations.has(target.slug)) continue
+        relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: `reflect ${stationOf(row.file)}` })
+      }
     }
     for (const [key, holders] of [...byKey].sort((a, b) => a[1].length - b[1].length)) {
       if (!holders.includes(row.slug)) continue
