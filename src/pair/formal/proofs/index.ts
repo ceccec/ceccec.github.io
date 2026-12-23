@@ -1791,6 +1791,14 @@ export type LeanPageRow = {
   readonly tags: readonly string[]
   /** The Clay cases this theorem is bonded to (clayCasesOf) — empty for a theorem whose subject is not a Clay case. */
   readonly cases: readonly ClayCase[]
+  /** THE THEOREMS THIS ONE COMPUTES WITH, AS REAL LINKS. The author, on the call of 2026-12-23: use the Lean
+   *  relations to tie the site together as real links, for full SEO coverage — and the meaning of every number
+   *  comes from its first source, Lean itself, "без право на никакви свободни вариации", so a link carries the
+   *  TARGET'S OWN Lean prose as its text and nothing composed here. A relation is an identifier, never a shared
+   *  word: this theorem's statement or proof names that theorem by name, which is a reference and not a
+   *  resemblance. Before this the only tie between posts was the file they share, so a theorem used by a proof
+   *  three files away was reachable from nothing that mentions it. */
+  readonly relations: readonly { readonly slug: string; readonly name: string; readonly title: string; readonly via: string }[]
   /** THE PROGRAM'S ADDRESS: a uuid over the source path, the name, the statement and the whole proof — what the post IS,
    *  not what it is called. Its animation and colour are drawn from this hex (owner, 2026-11-16: "the live representation
    *  of the uuid program hex meaning not name"). Change one character of the proof and the post animates differently. */
@@ -2262,11 +2270,47 @@ export function leanFeedMarkdown(heading: string = 'Machine-checked theorems'): 
   return `# ${heading}\n\n${qpuBreakthroughLines().join('\n')}\n<LeanTheoremIndex />\n`
 }
 
+/** How many relation links one page carries: a page that links to everything says nothing. */
+const LINKS_PER_PAGE = 12
+
+/**
+ * Every definition the Lean corpus DECLARES — the axiom keys a theorem computes with, read from the `def`
+ * and `abbrev` lines of the sources themselves.
+ *
+ * The first version harvested every lowercase identifier out of the statements, which swept up the tactics:
+ * two theorems came out "related via decide" when decide is how all 647 are proved. A key shared by
+ * everything says nothing about anything, which is the same vacuity scripts/verify/figures.ts was written
+ * against. A declaration is the test, and a declaration is in the file.
+ */
+export function leanCorpusDefinitions(root: string): readonly string[] {
+  const io = ledgerIo()
+  if (!io) return []
+  const names = new Set<string>()
+  const dirs = [LEAN_REGISTRY_DIR, 'src/pair/formal/proofs']
+  for (const dir of dirs) {
+    const at = io.path.join(root, dir)
+    if (!io.fs.existsSync(at)) continue
+    const walk = (where: string): void => {
+      for (const entry of io.fs.readdirSync(where) as string[]) {
+        const full = io.path.join(where, String(entry))
+        if (io.fs.statSync(full).isDirectory()) walk(full)
+        else if (String(entry).endsWith('.lean')) {
+          for (const m of (io.fs.readFileSync(full, 'utf8') as string).matchAll(/^\s*(?:def|abbrev)\s+([A-Za-z_][A-Za-z0-9_]*)/gm)) {
+            if (m[1]!.length > 2) names.add(m[1]!)
+          }
+        }
+      }
+    }
+    walk(at)
+  }
+  return [...names]
+}
+
 export function leanPageRows(root: string = typeof process !== 'undefined' && process.cwd ? process.cwd() : '.'): readonly LeanPageRow[] {
   // BOTH CORPORA GET PAGES. The registry corpus had none: its theorems could seal a registry row and had no URL.
   // A deposit record exists only for the involution corpus (scripts/verify/discoveries.ts), so the registry rows
   // carry an empty depositId and the page shows no deposit line for them.
-  return [...leanTheoremsForLatex(root), ...leanRegistryTheoremsForLatex(root), ...leanDigitTheoremsForLatex(root)].map((t) => ({
+  const base = [...leanTheoremsForLatex(root), ...leanRegistryTheoremsForLatex(root), ...leanDigitTheoremsForLatex(root)].map((t) => ({
     slug: leanPageSlug(t.file, t.name),
     title: t.title,
     name: t.name,
@@ -2286,7 +2330,47 @@ export function leanPageRows(root: string = typeof process !== 'undefined' && pr
       t.axioms === null ? 'unrecorded' : t.axioms.length === 0 ? 'kernel' : t.axioms.join(' + '),
       isInvolutionFile(t.dir, t.file) ? 'involution' : t.dir === LEAN_REGISTRY_DIR ? 'registry' : 'station',
     ],
+    relations: [],
   }))
+  // THE RELATIONS, IN A SECOND PASS, because a row can only name rows once every row exists.
+  //
+  // TWO THEOREMS ARE RELATED BY WHAT THEY COMPUTE WITH, which in this corpus is a definition: `reflect`,
+  // `fib`, `digits`, `digitLattice`. A decide-proof names no other theorem, so matching theorem names alone
+  // found 14 links across 647 pages and left 637 that nothing linked to. The shared key IS the relation —
+  // the author's own model, "аксиомните ключове към другите теореми, които участват в даденото изчисление" —
+  // and it is an identifier both sides carry, never a word they happen to share.
+  //
+  // A page that links to everything says nothing, so each page keeps the rarest keys first: the fewer
+  // theorems a key is shared with, the more that key says about this one, and at most LINKS_PER_PAGE follow.
+  const byName = new Map(base.map((row) => [row.name, row] as const))
+  const keys = leanCorpusDefinitions(root)
+  const carries = (text: string, identifier: string): boolean =>
+    new RegExp(`(?<![A-Za-z0-9_.])${identifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9_'])`).test(text)
+  const textOf = new Map(base.map((row) => [row.slug, `${row.proposition} ${row.tactic}`] as const))
+  const byKey = new Map<string, string[]>()
+  for (const key of keys) {
+    const holders = base.filter((row) => carries(textOf.get(row.slug)!, key)).map((row) => row.slug)
+    if (holders.length > 1) byKey.set(key, holders)
+  }
+  const bySlug = new Map(base.map((row) => [row.slug, row] as const))
+  return base.map((row) => {
+    const text = textOf.get(row.slug)!
+    const relations = new Map<string, { slug: string; name: string; title: string; via: string }>()
+    // A theorem this one names outright comes first: a direct reference outranks a shared key.
+    for (const [name, target] of byName) {
+      if (name === row.name || name.length < 4 || !carries(text, name)) continue
+      relations.set(target.slug, { slug: target.slug, name: target.name, title: target.title, via: name })
+    }
+    for (const [key, holders] of [...byKey].sort((a, b) => a[1].length - b[1].length)) {
+      if (!holders.includes(row.slug)) continue
+      for (const slug of holders) {
+        if (slug === row.slug || relations.size >= LINKS_PER_PAGE) continue
+        const target = bySlug.get(slug)
+        if (target && !relations.has(slug)) relations.set(slug, { slug, name: target.name, title: target.title, via: key })
+      }
+    }
+    return { ...row, relations: [...relations.values()].sort((a, b) => a.name.localeCompare(b.name)) }
+  })
 }
 
 /** Each Lean page describes itself: its own doc comment, or its name and proposition where it has none — never the

@@ -53,6 +53,7 @@ const COMMIT_GATES = [
   'verify:lean-link',
   'verify:lean-serve',
   'lean-generate:spec',
+  'verify:seo',
 ]
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 

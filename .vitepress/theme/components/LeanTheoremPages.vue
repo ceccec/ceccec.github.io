@@ -81,6 +81,18 @@ const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug
       </li>
     </ul>
 
+    <!-- THE RELATIONS AS REAL LINKS (owner, on the call of 2026-12-23: tie the site together with the Lean
+         relations as real links, for full SEO coverage). Each one is a theorem this one computes with, named
+         by the axiom key both carry, and the link's text is the TARGET'S OWN Lean prose — no wording is
+         composed here, because the meaning comes from Lean and takes no free variation. -->
+    <h2 v-if="row.relations.length">{{ tr('Computes with') }}</h2>
+    <ul v-if="row.relations.length" class="relations">
+      <li v-for="rel in row.relations" :key="rel.slug">
+        <a :href="withBase(leanPostLink(rel.slug, locale))">{{ tr(rel.title) }}</a>
+        <span class="relations__via"> · <code>{{ rel.via }}</code></span>
+      </li>
+    </ul>
+
     <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ tr('All machine-checked theorems') }}</a></p>
   </article>
 </template>
@@ -91,6 +103,7 @@ const siblings = (_row: LeanPageRow) => (params.value?.siblings ?? []) as { slug
 .ledger dt { font-weight: var(--ich-weight-semibold); }
 .ledger dd { grid-column: 2; margin: 0; }
 .ledger__statement { white-space: normal; }
+.relations__via { color: var(--vp-c-text-2); }
 .claim { border-left: var(--ich-border-3) solid var(--vp-c-brand-1); padding: var(--ich-sp6) var(--ich-sp8); background: var(--vp-c-bg-soft); }
 /* line-height inherits from the theme: a typed 1.9 here is a literal the crack ledger counts, and
    the site already has one reading rhythm — a component should not invent a second. */
