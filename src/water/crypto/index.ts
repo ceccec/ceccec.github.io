@@ -5,7 +5,7 @@ import { conditionalEntropyBits, landauerLimit, TAU } from '../../3/7/index.ts'
 import type { MindMatrix } from '../../types/index.ts'
 import { buildMatrix } from '../../heaven/compute/index.ts'
 import { DIGEST_BITS, FORGE_COST_CEILING, abs, cbrt, ceil, cos, exp, floor, hmacSha256, log, log2, max, min, pow, prng, round} from '../../0/index.ts'
-import { addressEntropyBits, ed25519Sign, findContentAddressCollision, foldPair, isUuid, logConsistent, memoByRoot, merge, merkleFold, roundTo, sha256, sha256Sync, toUuid, toUuidSha256, transparencyLogRoot, verifySha256Proof, sealFacets, uuidPoint } from '../../0/index.ts'
+import { addressEntropyBits, ed25519Sign, findContentAddressCollision, foldPair, isUuid, logConsistent, memoByRoot, merge, merkleFold, roundTo, sha256, sha256Sync, toUuid, toUuidSha256, transparencyLogRoot, verifySha384Proof, sealFacets, uuidPoint } from '../../0/index.ts'
 import { ratIsInteger, ratStr } from '../../9/1/index.ts'
 import { tamperEvident } from '../../5/5/index.ts'
 import { helmholtzFreeEnergy } from '../../4/6/index.ts'
@@ -499,14 +499,14 @@ export function cryptoFuture(matrix: MindMatrix = buildMatrix()) {
   ]
   const canonical = roots.join('\n')
   // The two "available now" tools are now IMPLEMENTED as reusable, verified primitives in src/0 (no longer
-  // aspirational): sha256 (Web Crypto digest) and the SHA-256 Merkle tree (sha256MerkleRoot/Proof + verifySha256Proof).
+  // aspirational): sha256 (the address protocol's digest) and the SHA-384 Merkle tree (sha384MerkleRoot/Proof + verifySha384Proof).
   const allImplemented =
-    typeof sha256 === 'function' && typeof verifySha256Proof === 'function' &&
+    typeof sha256 === 'function' && typeof verifySha384Proof === 'function' &&
     typeof ed25519Sign === 'function' && typeof transparencyLogRoot === 'function' &&
     typeof logConsistent === 'function' && typeof sha256Sync === 'function' && typeof toUuidSha256 === 'function'
   const tools = [
     { tool: 'web-crypto SHA-256 digest', status: 'built', how: 'crypto.subtle.digest over the canonical roots, in-browser', impl: 'sha256', residual: null },
-    { tool: 'SHA-256 Merkle proof', status: 'built', how: 'a vetted-hash Merkle tree over command UUIDs with inclusion paths', impl: 'sha256MerkleRoot · sha256MerkleProof · verifySha256Proof', residual: null },
+    { tool: 'SHA-384 Merkle proof', status: 'built', how: 'a vetted-hash Merkle tree over command UUIDs with inclusion paths', impl: 'sha384MerkleRoot · sha384MerkleProof · verifySha384Proof', residual: null },
     { tool: 'Ed25519 signing', status: 'built', how: 'sign the digest with a key so it is attestation, not only evidence', impl: 'ed25519Keypair · ed25519Sign · ed25519Verify', residual: 'the math is done; true attestation also needs trusted KEY CUSTODY (a persistent build/author key) — a deployment concern, not code' },
     { tool: 'Sigstore / transparency log', status: 'built (structure)', how: 'keyless signing + public transparency log for the build', impl: 'transparencyLogRoot · logInclusion · logConsistent (the append-only Merkle log)', residual: 'the PUBLIC SERVICE — Fulcio OIDC keyless + the public Rekor log — is external infrastructure, integrated at deploy, not src/0 code' },
     { tool: 'migrate toUuid -> SHA-256', status: 'built (ready)', how: 'make the whole content-address cryptographic, not only this layer', impl: 'sha256Sync · toUuidSha256 (pure, synchronous, drop-in)', residual: 'flipping the global default is a DELIBERATE breaking cutover — it changes every uuid/root/seal — so it is built + verified, NOT silently applied' },
@@ -517,10 +517,10 @@ export function cryptoFuture(matrix: MindMatrix = buildMatrix()) {
     roots,
     tools,
     allImplemented,
-    implemented: ['sha256', 'sha256MerkleRoot', 'sha256MerkleProof', 'verifySha256Proof', 'ed25519Keypair', 'ed25519Sign', 'ed25519Verify', 'transparencyLogRoot', 'logInclusion', 'logConsistent', 'sha256Sync', 'toUuidSha256'],
+    implemented: ['sha256', 'sha384MerkleRoot', 'sha384MerkleProof', 'verifySha384Proof', 'ed25519Keypair', 'ed25519Sign', 'ed25519Verify', 'transparencyLogRoot', 'logInclusion', 'logConsistent', 'sha256Sync', 'toUuidSha256'],
     residuals: tools.filter((t) => t.residual).map((t) => ({ tool: t.tool, residual: t.residual })),
     root: merkleFold(tools.map((entry) => entry.receipt)),
-    statement: 'The crypto roadmap, fully built in src/0 — with the irreducible residual of each item stated, not hidden. (1) Web Crypto SHA-256 (sha256, verified vs the NIST "abc" vector) over the canonical roots. (2) A SHA-256 Merkle tree with verifiable inclusion proofs (sha256MerkleRoot/Proof + verifySha256Proof). (3) Ed25519 signing (ed25519Keypair/Sign/Verify) — a real signature, evidence becoming a signed claim. (4) The transparency-log STRUCTURE (transparencyLogRoot/logInclusion/logConsistent) — an append-only Merkle log with inclusion + append-only consistency. (5) A pure, synchronous SHA-256 content-address (sha256Sync/toUuidSha256) — the drop-in migration target for the FNV toUuid. All real, all verified.',
+    statement: 'The crypto roadmap, fully built in src/0 — with the irreducible residual of each item stated, not hidden. (1) Web Crypto SHA-256 (sha256, verified vs the NIST "abc" vector) over the canonical roots. (2) A SHA-256 Merkle tree with verifiable inclusion proofs (sha384MerkleRoot/Proof + verifySha384Proof). (3) Ed25519 signing (ed25519Keypair/Sign/Verify) — a real signature, evidence becoming a signed claim. (4) The transparency-log STRUCTURE (transparencyLogRoot/logInclusion/logConsistent) — an append-only Merkle log with inclusion + append-only consistency. (5) A pure, synchronous SHA-256 content-address (sha256Sync/toUuidSha256) — the drop-in migration target for the FNV toUuid. All real, all verified.',
     boundary: 'HONEST about the residual of each — what is genuinely code vs what stays deployment/external/breaking. Ed25519: the math is done, but a real ATTESTATION also needs trusted KEY CUSTODY (a persistent build/author key) — a deployment fact, not code. Sigstore: the append-only log STRUCTURE is built and verifiable, but the PUBLIC SERVICE (Fulcio OIDC keyless + the public Rekor log) is external infrastructure, integrated at deploy. toUuid→SHA-256: sha256Sync/toUuidSha256 are built and verified (a pure, dependency-free, synchronous drop-in), but flipping the GLOBAL default is a deliberate breaking cutover — it changes every uuid, root and seal in the project — so it is provided behind a switch, NOT silently applied (that would invalidate every committed baseline, and the seal checks cannot even regenerate while the build hangs). The honest net: every roadmap item now has a real, verified implementation in src/0; what remains is custody, a public service, and a deliberate cutover — none of which is code this layer can honestly fake.' }
 }
 
@@ -648,7 +648,7 @@ export function tamperingCostDecoded(matrix: MindMatrix = buildMatrix()) {
     'Non-cryptographic hashes (FNV-1a — what toUuid uses — MurmurHash, CRC) are fast and well-distributed but NOT collision-resistant; the FNV spec itself says it is "not suitable for cryptographic use". They give integrity and error-detection, not adversarial security.',
     'Three honestly-different things get conflated as one "tampering cost": (a) the cost to REPRODUCE a deterministic computation (integrity/provenance), (b) cryptographic UNFORGEABILITY (collision/preimage hardness), (c) CONFIDENTIALITY (encryption). A keyless, public function offers no adversarial unforgeability — the attacker simply runs the same function.',
     'Blockchain "immutability" is the same idea made costly: the hash-linked chain + Merkle root give tamper-evidence, and Proof-of-Work / Proof-of-Stake make a rewrite economically irrational (redo all the work and out-race the chain; or lose the staked collateral). It is security-by-expense, not security-by-impossibility — and it has FAILED on small chains (Bitcoin Gold and Ethereum Classic were 51%-attacked, ETC reorganising >3,000 blocks for ~$200K of rented hashpower).',
-    'This site already builds the fix (cryptoFuture, all verified in src/0): sha256 / sha256MerkleRoot / verifySha256Proof, ed25519Sign / Verify, the transparency-log structure, and sha256Sync / toUuidSha256 — the drop-in cryptographic content-address. What remains is key custody, a public log service, and a deliberate cutover — deployment facts, not missing code.',
+    'This site already builds the fix (cryptoFuture, all verified in src/0): sha256 / sha384MerkleRoot / verifySha384Proof, ed25519Sign / Verify, the transparency-log structure, and sha256Sync / toUuidSha256 — the drop-in cryptographic content-address. What remains is key custody, a public log service, and a deliberate cutover — deployment facts, not missing code.',
   ]
   const flagged = [
     '"Maximum tampering cost" / "T_max = ∞" as a SECURITY claim. Honest: against an adversary the FNV fold\'s forge cost is NOT 2^128 and not infinite — it is negligible, because FNV collisions are cheap to craft. The defensible claim is "content-addressed and TAMPER-EVIDENT against accidental corruption", plus "reproduce the whole deterministic model" as a provenance cost — not cryptographic unforgeability.',
@@ -721,7 +721,7 @@ export function cryptoChallenges(matrix: MindMatrix = buildMatrix()) {
     'The collision is FOUND, not asserted: a deterministic birthday search returns two distinct seeds whose 32-bit content-address word is identical (the 32-bit birthday bound is ~2^16). A non-cryptographic hash (FNV-1a) gives no collision resistance — the FNV spec itself says "not suitable for cryptographic use".',
     'Bit-width is not security strength. The "128-bit" toUuid masks 6 bits (the UUID version nibble + 2 variant bits), so its effective width is 122 bits and its birthday-collision bound is ~2^61 — feasible for a resourced adversary (SHA-1, 160-bit, was broken at ~2^63 by SHAttered), where SHA-256 (2^128) is not.',
     'Integrity is not authenticity. A content-address proves content maps to a root (any honest party recomputes it); it does NOT prove WHO produced it — anyone can mint a valid root for tampered content. Authenticity needs a signature (Ed25519), where forging requires the private key. (Git\'s author: its hash "has nothing to do with security".)',
-    'Every solution is already built and verified in src/0 — sha256Sync / toUuidSha256 (the drop-in), sha256MerkleRoot / verifySha256Proof, ed25519Sign / Verify, the transparency-log structure. The found collision does NOT collide under SHA-256: the same cheap attack fails against the vetted hash. The residual is a deliberate cutover + key custody, not missing cryptography.',
+    'Every solution is already built and verified in src/0 — sha256Sync / toUuidSha256 (the drop-in), sha384MerkleRoot / verifySha384Proof, ed25519Sign / Verify, the transparency-log structure. The found collision does NOT collide under SHA-256: the same cheap attack fails against the vetted hash. The residual is a deliberate cutover + key custody, not missing cryptography.',
   ]
   const flagged = [
     'Do NOT read the found 32-bit collision as a full toUuid break: it collides ONE of the four words, proving the building block is weak; a full 128-bit collision is ~2^61 (computed, not brute-forced here), not demonstrated by this pair.',
@@ -1651,7 +1651,7 @@ export function improveSecurityByQuantumMeansSha256CutoverForTheSecurityLayer() 
     { facet: `SHA-256 IS REAL, NIST-VERIFIED — sha256Sync('abc') equals the exact NIST test vector (${nistVerified}); a correct, deterministic SHA-256, not a stub`, on: nistVerified },
     { facet: `THE CUTOVER: 2^${fnvBirthdayExp} → 2^${shaBirthdayExp} — FNV toUuid's birthday bound is ~2^${fnvBirthdayExp} (weak); toUuidSha256's is ~2^${shaBirthdayExp} (collision-resistant), a 2^${improvementExp} improvement, still a content-address (quantum means)`, on: cutoverImproves },
     { facet: `LAYERED, NOT REPLACED — security-critical addresses (seal, keys, tamper-evidence) use toUuidSha256; fast non-security addressing keeps FNV toUuid — same UUID shape (${quantumMeansPreserved}), the content-addressed architecture preserved`, on: collisionResistantAddress && quantumMeansPreserved },
-    { facet: `AUTHENTICITY IS AVAILABLE — beyond integrity, ed25519Sign (real, src/0) gives authenticity (a forger cannot sign without the key) and verifySha256Proof / transparencyLogRoot give tamper-evident inclusion — the full cutover toolkit exists`, on: nistVerified },
+    { facet: `AUTHENTICITY IS AVAILABLE — beyond integrity, ed25519Sign (real, src/0) gives authenticity (a forger cannot sign without the key) and verifySha384Proof / transparencyLogRoot give tamper-evident inclusion — the full cutover toolkit exists`, on: nistVerified },
     { facet: `THE DEMARCATION — the improvement is REAL collision-resistance for the security layer (2^${improvementExp} over FNV), computed and NIST-verified; SHA-256 is 2^${shaBirthdayExp}, NOT infinite — a scalable quantum computer would weaken it (Grover/BHT), but none exists at scale.`, on: cutoverImproves },
   ].map((entry) => ({ ...entry, receipt: toUuid(`security-cutover:${entry.facet}:${entry.on}`) }))
   return {

@@ -22,7 +22,7 @@
       "rule": "no-door"
     },
     {
-      "subject": "SHA-256 at src/0/index.ts:2162",
+      "subject": "SHA-256 at src/0/index.ts:2166",
       "rule": "uses-unapproved"
     },
     {
@@ -131,10 +131,11 @@
       "section": "Algorithms Allowed in Specific Applications"
     }
   ],
-  "uses": 41,
+  "uses": 42,
   "usesUnapproved": 1,
   "usesByCall": [
     "SHA-256",
+    "SHA-384",
     "aes-256-gcm",
     "ml-dsa-87",
     "ml-kem-1024",

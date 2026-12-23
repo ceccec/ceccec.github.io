@@ -70,7 +70,7 @@ export * from '../../../src/0/index.ts'
 // compute a tampering cost and had no way to learn the address is 122 effective bits with a demonstrated
 // collision in its 32-bit core. Shipping the arithmetic without the ceiling is the weak claim in package form.
 export {
-  sha256, sha256Sync, sha256MerkleRoot, sha256MerkleProof, verifySha256Proof,
+  sha256, sha256Sync, sha384MerkleRoot, sha384MerkleProof, verifySha384Proof,
   ed25519Keypair, ed25519Sign, ed25519Verify,
   transparencyLogRoot, logInclusion, logConsistent, toUuidSha256,
   addressEntropyBits, findContentAddressCollision, FORGE_COST_CEILING,

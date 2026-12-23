@@ -1551,7 +1551,7 @@ export function originConsolidated(matrix: MindMatrix = buildMatrix()) {
     'uuid logic — Uuid · merkabaFoldUrl · entry · uuidHero',
     'encryption — trinityKey · derivePublicKey',
     'simulators (6 families) — quantum · probabilistic · reversible · cellular-automaton · dynamical · network',
-    'vetted crypto — sha256 · sha256 Merkle · Ed25519 · transparency log · sha256Sync/toUuidSha256',
+    'vetted crypto — sha256 address protocol · SHA-384 Merkle · Ed25519 · transparency log · sha256Sync/toUuidSha256',
   ]
   return {
     consolidated: waves.every((w) => w.ok),

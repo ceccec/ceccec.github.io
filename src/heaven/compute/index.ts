@@ -8537,7 +8537,7 @@ export function cryptoToolsForChatSha256Ed25519TamperEvidentHonest() {
     { id: 'address', api: 'toUuidSha256', role: 'content-address', strength: 'sha256', egress: false, note: 'collision-resistant UUID from SHA-256 (2^128)' },
     { id: 'sign', api: 'ed25519Sign', role: 'authenticity', strength: 'ed25519', egress: false, note: 'RFC 8032 signatures — a forger cannot sign without the key' },
     { id: 'encrypt', api: 'keyed involution (4-key cross)', role: 'confidentiality', strength: 'keystream', egress: false, note: 'the referrer⊕id⊕prev⊕next keystream involution' },
-    { id: 'tamper-evidence', api: 'transparencyLogRoot / verifySha256Proof', role: 'inclusion', strength: 'sha256-merkle', egress: false, note: 'merkle inclusion proof — tamper-evident log' },
+    { id: 'tamper-evidence', api: 'transparencyLogRoot / verifySha384Proof', role: 'inclusion', strength: 'sha256-merkle', egress: false, note: 'merkle inclusion proof — tamper-evident log' },
   ]
   const allLocal = tools.every((t) => t.egress === false)
   const nistVerified = sha256Sync('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'

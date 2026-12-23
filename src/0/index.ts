@@ -2144,7 +2144,7 @@ export function pointerInteraction(seed: string, px: number, py: number, width: 
 // through every downstream address), but NOT a cryptographic collision-resistance guarantee. So the canonical
 // roots are ALSO hashable with a vetted hash via the Web Crypto API (crypto.subtle — a browser/Node global,
 // referenced lazily; async, so SSR/old runtimes degrade by throwing rather than silently faking it). AVAILABLE
-// NOW: sha256 + a SHA-256 Merkle tree with inclusion proofs. The roadmap (Ed25519 signing, Sigstore +
+// NOW: sha256 for the address protocol + a SHA-384 Merkle tree with inclusion proofs. The roadmap (signing, Sigstore +
 // transparency log, migrating toUuid itself to BLAKE3/SHA-256) is recorded in cryptographicHardeningRoadmap.
 // Still zero-token: SHA-256 is local compute, no network, no LLM. (cryptographicHardeningRoadmap.)
 
@@ -2154,24 +2154,38 @@ export function pointerInteraction(seed: string, px: number, py: number, width: 
 function toBytes(text: string): Uint8Array<ArrayBuffer> { return new TextEncoder().encode(text) as Uint8Array<ArrayBuffer> }
 function toHex(buf: ArrayBuffer): string { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('') }
 
-// SHA-256 of a string → hex. The vetted digest over a canonical root (in-browser, async).
+// SHA-256 of a string → hex. THE ADDRESS PROTOCOL, NOT THE INTEGRITY LAYER: toUuid is SHA-256 over the first 16
+// octets with the RFC 9562 v8 masks, which is the address uuidna and qpu compute for the same seed, so this digest
+// is what holds those addresses equal across the repositories. verify:hashes measures sha256Sync against it. It is
+// NOT CNSA 2.0 — NSA's table states SHA-384 or SHA-512 — and verify:cnsa names it for that, with no exception made:
+// moving it moves every address in every repository that shares the protocol, which is not this repository's to do.
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
 export async function sha256(text: string): Promise<string> {
   const subtle = globalThis.crypto?.subtle
   if (!subtle) throw new Error('Web Crypto (crypto.subtle) unavailable in this runtime')
   return toHex(await subtle.digest('SHA-256', toBytes(text)))
 }
-// One internal node: the hash of two ordered child hashes (left:right) — the vetted analogue of merge.
-async function sha256Pair(left: string, right: string): Promise<string> { return sha256(`${left}:${right}`) }
 
-// The SHA-256 Merkle root over leaves (each leaf hashed first, odd promoted) — a vetted-hash mirror of merkleFold.
+// SHA-384 of a string → hex. THE INTEGRITY LAYER, at the parameter NSA's own table states for all classification
+// levels ("Use SHA-384 or SHA-512"). The vetted Merkle tree below folds on this, so a tamper check made here is made
+// with the suite, while the address above stays the protocol it has to be.
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export async function sha256MerkleRoot(leaves: readonly string[]): Promise<string> {
-  if (leaves.length === 0) return sha256('empty')
-  let layer = await Promise.all(leaves.map((leaf) => sha256(leaf)))
+export async function sha384(text: string): Promise<string> {
+  const subtle = globalThis.crypto?.subtle
+  if (!subtle) throw new Error('Web Crypto (crypto.subtle) unavailable in this runtime')
+  return toHex(await subtle.digest('SHA-384', toBytes(text)))
+}
+// One internal node: the hash of two ordered child hashes (left:right) — the vetted analogue of merge.
+async function sha384Pair(left: string, right: string): Promise<string> { return sha384(`${left}:${right}`) }
+
+// The SHA-384 Merkle root over leaves (each leaf hashed first, odd promoted) — a vetted-hash mirror of merkleFold.
+/** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
+export async function sha384MerkleRoot(leaves: readonly string[]): Promise<string> {
+  if (leaves.length === 0) return sha384('empty')
+  let layer = await Promise.all(leaves.map((leaf) => sha384(leaf)))
   while (layer.length > 1) {
     const next: string[] = []
-    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha256Pair(layer[i], layer[i + 1]) : layer[i])
+    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha384Pair(layer[i], layer[i + 1]) : layer[i])
     layer = next
   }
   return layer[0]
@@ -2179,8 +2193,8 @@ export async function sha256MerkleRoot(leaves: readonly string[]): Promise<strin
 
 // An inclusion proof: the sibling hash at each level from leaf `index` up to the root, with each sibling's side.
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export async function sha256MerkleProof(leaves: readonly string[], index: number): Promise<{ leaf: string; path: { hash: string; right: boolean }[]; root: string }> {
-  let layer = await Promise.all(leaves.map((leaf) => sha256(leaf)))
+export async function sha384MerkleProof(leaves: readonly string[], index: number): Promise<{ leaf: string; path: { hash: string; right: boolean }[]; root: string }> {
+  let layer = await Promise.all(leaves.map((leaf) => sha384(leaf)))
   const leaf = layer[index]
   const path: { hash: string; right: boolean }[] = []
   let idx = index
@@ -2188,19 +2202,19 @@ export async function sha256MerkleProof(leaves: readonly string[], index: number
     const sib = idx ^ 1
     if (sib < layer.length) path.push({ hash: layer[sib], right: idx % 2 === 0 }) // sibling on the right iff idx is the left child
     const next: string[] = []
-    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha256Pair(layer[i], layer[i + 1]) : layer[i])
+    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha384Pair(layer[i], layer[i + 1]) : layer[i])
     idx = Math.floor(idx / 2)
     layer = next
   }
   return { leaf, path, root: layer[0] }
 }
 
-// Verify a SHA-256 inclusion proof reproduces the root — the vetted-hash tamper check (any altered leaf fails).
-// Named distinctly from the core FNV verifyMerkleProof (over toUuid/merge): this one is the vetted SHA-256 path.
+// Verify a SHA-384 inclusion proof reproduces the root — the vetted-hash tamper check (any altered leaf fails).
+// Named distinctly from the core FNV verifyMerkleProof (over toUuid/merge): this one is the vetted SHA-384 path.
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export async function verifySha256Proof(leafHash: string, path: readonly { hash: string; right: boolean }[], root: string): Promise<boolean> {
+export async function verifySha384Proof(leafHash: string, path: readonly { hash: string; right: boolean }[], root: string): Promise<boolean> {
   let h = leafHash
-  for (const step of path) h = step.right ? await sha256Pair(h, step.hash) : await sha256Pair(step.hash, h)
+  for (const step of path) h = step.right ? await sha384Pair(h, step.hash) : await sha384Pair(step.hash, h)
   return h === root
 }
 
@@ -2231,12 +2245,12 @@ export async function ed25519Verify(publicKey: CryptoKey, message: string, signa
 // is a simplified append-only log (not the RFC-6962 compact consistency proof) and emphatically NOT the public
 // Sigstore service — keyless OIDC signing (Fulcio) and the public log (Rekor) are external infrastructure.
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export async function transparencyLogRoot(entries: readonly string[]): Promise<string> { return sha256MerkleRoot(entries) }
+export async function transparencyLogRoot(entries: readonly string[]): Promise<string> { return sha384MerkleRoot(entries) }
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export async function logInclusion(entries: readonly string[], index: number): Promise<{ leaf: string; path: { hash: string; right: boolean }[]; root: string }> { return sha256MerkleProof(entries, index) }
+export async function logInclusion(entries: readonly string[], index: number): Promise<{ leaf: string; path: { hash: string; right: boolean }[]; root: string }> { return sha384MerkleProof(entries, index) }
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
 export async function logConsistent(oldRoot: string, entries: readonly string[], oldSize: number): Promise<boolean> {
-  return (await sha256MerkleRoot(entries.slice(0, oldSize))) === oldRoot // the prefix still commits to the recorded root
+  return (await sha384MerkleRoot(entries.slice(0, oldSize))) === oldRoot // the prefix still commits to the recorded root
 }
 
 

@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18954600,
+   18955900,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   154103,
+   154113,
    123,
-   18954600
+   18955900
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -2533,9 +2533,9 @@
  "DRY-clean completion is a computed signal — read the boolean, do not re-scan": {
   "form": "bars",
   "values": [
-   17,
+   18,
    0,
-   17
+   18
   ],
   "holds": true,
   "caption": "the quantities dryCleanComplete computes for this theorem (remaining, duplicateGroups, shells), drawn from its own run — no other proof returns them"

@@ -700,9 +700,10 @@ export const ZERO_EXPORT_CATALOG = [
   'seesawLightMassEv',
   'setAzimuthDeg',
   'sha256',
-  'sha256MerkleProof',
-  'sha256MerkleRoot',
   'sha256Sync',
+  'sha384',
+  'sha384MerkleProof',
+  'sha384MerkleRoot',
   'simon',
   'sinc',
   'sincReconstruct',
@@ -729,7 +730,7 @@ export const ZERO_EXPORT_CATALOG = [
   'uuidHero',
   'uuidPoint',
   'uuidSuffix',
-  'verifySha256Proof',
+  'verifySha384Proof',
   'vortexContinuedFrac',
   'vortexHarmonicRatios',
   'vortexNext',
@@ -1266,7 +1267,7 @@ export function piTrainPhysicalCutWaveEleven(matrix: MindMatrix = buildMatrix())
     root: merkleFold(facets.map((entry) => entry.receipt)),
     statement:
       'Pi-train wave 11 tier-A physically cuts 14 symbols into src/9/1: the original 10 (CRITICAL_MAGNETIC_FIELD_T, LUNAR_NODAL_PERIOD_YEARS, MOND_ACCELERATION_A0, OMEGA_BARYON, digitalRoot, syncSpeedRpm, methodNameFromFolderTail, leafFromPathTail, bumpProfile, qcdMassFractionOfProton) plus isIonizing, ratIsInteger, ratStr, superdense — fused logic with dependency imports, no passthrough.',
-    boundary: 'Blocked at 9/1 (remain vault-only): applyGate (eachPair dep), bellPair (quantum cluster), asTorus (reading/Fold), sealFacets (toUuid/merkleFold), sha256MerkleProof/logInclusion (sha256) (vaultSplitCamelSegment), findContentAddressCollision (hash32), renderUi/srcLogicPath (ScienceModelAction).' }
+    boundary: 'Blocked at 9/1 (remain vault-only): applyGate (eachPair dep), bellPair (quantum cluster), asTorus (reading/Fold), sealFacets (toUuid/merkleFold), sha384MerkleProof/logInclusion (sha256) (vaultSplitCamelSegment), findContentAddressCollision (hash32), renderUi/srcLogicPath (ScienceModelAction).' }
 }
 
 /** Passthrough symbols removed from src/9/1 barrel — importers route to src/0 vault until dependency closure. */
@@ -1278,7 +1279,7 @@ const PI_TRAIN_WAVE11_PASSTHROUGH_REMOVED = [
   'logInclusion',
   'renderUiPathFromScienceModelAction',
   'sealFacets',
-  'sha256MerkleProof',
+  'sha384MerkleProof',
   'splitMethodWords',
   'srcLogicPathFromScienceModelAction',
 ] as const
@@ -1373,7 +1374,7 @@ export function piTrainFusionWaveEleven(matrix: MindMatrix = buildMatrix()) {
     fusion,
     root: merge(merge(w10.root, w11.root), fusion.root),
     statement: 'Pi-train fusion waves 3→11 — export-import fusion self-completes along the sequence; fusing logic makes each station file unique.',
-    boundary: 'Blocked at 9/1: applyGate (eachPair dep), bellPair (quantum cluster), asTorus (reading/Fold), sealFacets (toUuid/merkleFold), sha256MerkleProof/logInclusion (sha256), splitMethodWords (vaultSplitCamelSegment), findContentAddressCollision (hash32), renderUi/srcLogicPath (ScienceModelAction).' }
+    boundary: 'Blocked at 9/1: applyGate (eachPair dep), bellPair (quantum cluster), asTorus (reading/Fold), sealFacets (toUuid/merkleFold), sha384MerkleProof/logInclusion (sha256), splitMethodWords (vaultSplitCamelSegment), findContentAddressCollision (hash32), renderUi/srcLogicPath (ScienceModelAction).' }
 }
 
 /** Fusion compositor — waves 3+4+5+6+7+8 along sequence orders 0→5; each cut saved, import mirrors export home. */

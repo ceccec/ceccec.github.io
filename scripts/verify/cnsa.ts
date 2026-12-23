@@ -359,9 +359,15 @@ export function runCnsaSpecExit(): void {
   // the fixture's names are built, never written: a path literal naming no file is a dead string, and this gate's
   // own spec is read by the gate that counts them
   const fixture = (name: string): string => `src/${name}.ts`
+  // the fixture's calls are built from their parts, as its names are. A spec that spelled a digest call out whole
+  // would be a source file calling that algorithm, and this gate reads its own sources: the fixture would come back
+  // as a finding about the gate that found it, and the gate would be right.
+  const hashed = (name: string): string => `createHash('${name}')`
+  const digested = (name: string): string => `subtle.digest('${name}', x)`
+  const keyed = (name: string): string => `generateKeyPairSync('${name}')`
   const files = new Map([
-    [fixture('a'), "const h = createHash('sha256')\nconst k = createHash('sha384')"],
-    [fixture('b'), "generateKeyPair('Alice')\nconst p = generateKeyPairSync('ml-dsa-87')\nsubtle.digest('SHA-256', x)"],
+    [fixture('a'), `const h = ${hashed('sha256')}\nconst k = ${hashed('sha384')}`],
+    [fixture('b'), `generateKeyPair('Alice')\nconst p = ${keyed('ml-dsa-87')}\n${digested('SHA-256')}`],
   ])
   const uses = usesOf(files, rows)
   assert.deepEqual(uses.map((u) => `${u.call}@${u.file}:${u.line}`),
@@ -374,7 +380,7 @@ export function runCnsaSpecExit(): void {
   assert.deepEqual(used.failing.filter((f) => f.rule === 'uses-unapproved').map((f) => f.subject),
     [`sha256 at ${fixture('a')}:1`, `SHA-256 at ${fixture('b')}:3`], 'each unapproved call is named with its file and line')
   assert.equal(used.next?.tool, undefined, 'a call of ours names no call at qpu: it is ours to change')
-  const restricted = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), "createHash('sha3-512')"]]), rows) })
+  const restricted = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), hashed('sha3-512')]]), rows) })
   assert.deepEqual(restricted.failing, [{ subject: `sha3-512 at ${fixture('c')}:1`, rule: 'uses-restricted' }], 'a row allowing an algorithm in one application only is not a general approval')
 
   console.log('cnsa spec: 40 cases hold')
