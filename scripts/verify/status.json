@@ -17,6 +17,7 @@
   "imports.unresolved": 0,
   "independence.cross-checked": -473,
   "independence.gate-exercised": -33,
+  "lean-link.unlinked-theorems": 239,
   "lean.registry-sealed": -78,
   "limits.weakest-bar": 0,
   "mcp.browser-claim-unverified": 19,

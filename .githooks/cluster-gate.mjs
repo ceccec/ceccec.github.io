@@ -50,6 +50,7 @@ const COMMIT_GATES = [
   'verify:manual',
   'codata:spec',
   'verify:codata',
+  'verify:lean-link',
 ]
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 
