@@ -1029,7 +1029,8 @@
     "citation:cut": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts writeCitationAsCut",
     "receipt": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/receipt.ts writeReceipt",
     "verify:receipt": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/receipt.ts verifyReceipt",
-    "verify:package": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/package.ts assertPackageIsWhatItPromises"
+    "verify:package": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/package.ts assertPackageIsWhatItPromises",
+    "verify:qubits": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/qubits.ts assertTwelveTwoQubitsPerUuid"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",
