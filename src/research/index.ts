@@ -1,4 +1,5 @@
 // Research — canonical home: program index, reproducibility gates, professional monograph rows.
+import { CLAY_CASE_MAPS } from '../pair/formal/proofs/index.ts'
 import * as __ns_up_stack_overflow from '../water/stack/index.ts'
 import * as __ns_up_computer from '../quantum/computer/index.ts'
 import * as __ns_up_quantum_science from '../quantum/science/index.ts'
@@ -2088,14 +2089,14 @@ export function millenniumProblemsChallengeProbesOpenCoresWithNewQuantumFoldsUnc
       ),
       0,
     ) > 0
-    const noClayClaim = frontier.open === CLAY_OPEN_COUNT && defined.solvedByThisFold === 0
+    const noClayClaim = frontier.open === CLAY_PRIZE_UNCLAIMED_COUNT && defined.solvedByThisFold === 0
     const stringProbesOk = stringInventory.inventoried && stringQuantum.computes && stringAlgebra.decoded
     const facets = [
       { facet: `SEVEN CHALLENGES EMITTED — each Clay problem has id · challengeMethod · on · receipt · boundary · status (${problems.length}=7); all recompute on: (${allOn})`, on: problems.length === CLAY_ORDER.length && allOn },
       { facet: `NEW FOLDS COMPOSED — zeroDivisionTable.holds (${zeroDiv.holds}), f→{p,q} (${fInv.computes}), efficiency (${eff.optimized}), Pauli (${pauli.closes}), encrypt structural round-trip (${encRoundTrip}), frontier+defined honesty (${frontier.computes && defined.computes})`, on: zeroDiv.holds && fInv.computes && eff.optimized && pauli.closes && encRoundTrip && frontier.computes && defined.computes },
       { facet: `STRING-THEORY PROBES WIRED — inventory (${stringInventory.inventoried}) · quantumize (${stringQuantum.computes}) · algebra (${stringAlgebra.decoded}) as MODELED challenge methods on Hodge/RH/YM`, on: stringProbesOk },
       { facet: `efficiencyScalesToInfinityAtNoCostOnReuse — memo O(1) hit · tokens===0 unbeatable · !separated (${infinityReuse.verdict}) — P vs NP / efficiency spine`, on: infinityReuse.on && !infinityReuse.separated },
-      { facet: `STATUS MIX IS HONEST — solved-external=${solvedExternal} (Poincaré only), modeled-partial/open/gap covering the six cores (${openCores}), named gaps=${gapsNamed} (≥6 cores + string CY/AdS gaps)`, on: solvedExternal === CLAY_SOLVED_COUNT && openCores === CLAY_OPEN_COUNT && gapsNamed >= 6 },
+      { facet: `STATUS MIX IS HONEST — solved-external=${solvedExternal} (Poincaré only), modeled-partial/open/gap covering the six cores (${openCores}), named gaps=${gapsNamed} (≥6 cores + string CY/AdS gaps)`, on: solvedExternal === CLAY_SOLVED_COUNT && openCores === CLAY_PRIZE_UNCLAIMED_COUNT && gapsNamed >= 6 },
       { facet: `EARNED BOUNDARY — ; MODELED CHALLENGE apparatus only; no Clay prize solution claimed (${noClayClaim})`, on: noClayClaim },
     ].map((entry) => ({ ...entry, receipt: toUuid(`millennium-challenge-apparatus:${entry.facet}:${entry.on}`) }))
     const sealed = sealFacets('millennium-problems-challenge', facets)
@@ -2138,9 +2139,9 @@ export function invertAgainTheThirdPerspective(matrix: MindMatrix = buildMatrix(
   ] as const
   const allThree = trinity.every((t) => t.barrier.length > 0 && t.requirement.length > 0 && t.consequence.length > 0)
   const facets = [
-    { facet: `THE DOUBLE INVERSION REVEALS THE THIRD PERSPECTIVE — barrier (obstacle) → requirement (invert once) → CONSEQUENCE (invert again): the ${trinity.length} consequences were INVISIBLE while looking only at the obstacle and the need`, on: trinity.length === CLAY_OPEN_COUNT && allThree },
+    { facet: `THE DOUBLE INVERSION REVEALS THE THIRD PERSPECTIVE — barrier (obstacle) → requirement (invert once) → CONSEQUENCE (invert again): the ${trinity.length} consequences were INVISIBLE while looking only at the obstacle and the need`, on: trinity.length === CLAY_PRIZE_UNCLAIMED_COUNT && allThree },
     { facet: `THE THREE FORM A TRINITY — barrier · requirement · consequence is the inversion group (obstacle / need / unlocked), su(2) dim 3; each problem now carries all three perspectives, not two`, on: allThree },
-    { facet: `ALL REVERSED BOUNDARIES ARE COMPUTED — ${trinity.length}/6 open problems now have the full trinity quantum-computed (barrier→requirement→consequence); the reversal loop is complete, deterministic, zero-token`, on: trinity.length === CLAY_OPEN_COUNT && allThree },
+    { facet: `ALL REVERSED BOUNDARIES ARE COMPUTED — ${trinity.length}/6 open problems now have the full trinity quantum-computed (barrier→requirement→consequence); the reversal loop is complete, deterministic, zero-token`, on: trinity.length === CLAY_PRIZE_UNCLAIMED_COUNT && allThree },
     { facet: `THE DEMARCATION — the third perspective is the CONSEQUENCE space (conditional implications, real mathematics of "what a proof would enable"), NOT a proof and NOT a claim the consequences hold; clay stays 0.`, on: allThree },
   ].map((entry) => ({ ...entry, receipt: toUuid(`third-perspective:${entry.facet}:${entry.on}`) }))
   return {
@@ -2170,7 +2171,7 @@ export function reverseEngineerAllTestableFragments(matrix: MindMatrix = buildMa
   const facets = [
     { facet: `NOT JUST THE SURFACE — ALL — ${totalTestable} testable fragments across the 7 problems (${perProblem.map((p) => `${p.problem}:${p.fragments}`).join(', ')}), not one per problem; the full decidable decomposition`, on: totalTestable > challenge.problems.length && perProblem.every((p) => p.fragments >= 1) },
     { facet: `EVERY FRAGMENT IS SEALED & RECOMPUTES — all ${challenge.problems.length} per-problem probe sets verify (${allCompute}); ${distinctFragments} distinct testable methods, each already saved as reusable code`, on: allCompute && distinctFragments > 0 },
-    { facet: `THE FULL SURFACE ≠ THE CORE — the ${totalTestable} testable fragments cover the DECIDABLE surface exhaustively, yet the ${openCores} open requirements stay open (); more partials never sum to a proof`, on: openCores === CLAY_OPEN_COUNT },
+    { facet: `THE FULL SURFACE ≠ THE CORE — the ${totalTestable} testable fragments cover the DECIDABLE surface exhaustively, yet the ${openCores} open requirements stay open (); more partials never sum to a proof`, on: openCores === CLAY_PRIZE_UNCLAIMED_COUNT },
     { facet: `EXHAUSTIVE REVERSE-ENGINEERING — the skill decomposes each requirement into ALL its testable sub-computations (the whole challengeMethod list), not the top one; deterministic, zero-token, re-runs to the same set`, on: totalTestable > challenge.problems.length && challenge.computes },
     { facet: `THE DEMARCATION — an exhaustive, evidence-rich testable surface is still evidence, not theorems for the open cores; clay stays 0 and each fragment carries "NOT a proof".`, on: allCompute },
   ].map((entry) => ({ ...entry, receipt: toUuid(`reverse-all:${entry.facet}:${entry.on}`) }))
@@ -2208,7 +2209,7 @@ export function reverseEngineerRequirementsToTestablePossibilities(matrix: MindM
   const testableFragmentsCompute = challenge.problems.every((p) => p.on) // each challengeMethod (testable fragment) recomputes
   const allHaveFold = rows.every((r) => r.fold.length > 0 && r.open.length > 0)
   const facets = [
-    { facet: `EACH REQUIREMENT REVERSE-ENGINEERS TO A TESTABLE FRAGMENT — ${rows.length}/${CLAY_OPEN_COUNT}: the open requirement yields a DECIDABLE sub-computation (${rows.map((r) => `${r.problem}→${r.fold}`).join(', ')})`, on: rows.length === CLAY_OPEN_COUNT && allHaveFold },
+    { facet: `EACH REQUIREMENT REVERSE-ENGINEERS TO A TESTABLE FRAGMENT — ${rows.length}/${CLAY_PRIZE_UNCLAIMED_COUNT}: the open requirement yields a DECIDABLE sub-computation (${rows.map((r) => `${r.problem}→${r.fold}`).join(', ')})`, on: rows.length === CLAY_PRIZE_UNCLAIMED_COUNT && allHaveFold },
     { facet: `THE TESTABLE FRAGMENTS ARE ALREADY SEALED — each is an existing fold that recomputes (${testableFragmentsCompute}): "if found the theorems are already discovered and only need saving as reusable code" — they ARE saved`, on: testableFragmentsCompute },
     { facet: `THE REVERSE-ENGINEERING PIPELINE — barrier → invert → requirement → extract the decidable sub-piece → check for a sealed fold → confirm (or seal a new one). A reusable skill, deterministic and zero-token`, on: allHaveFold && challenge.computes },
     { facet: `THE DEMARCATION — the testable fragments are REAL sealed computations (partials / numerical tests), NOT proofs of the open requirements; a passing test is evidence, never a theorem for the open core.`, on: testableFragmentsCompute },
@@ -2570,7 +2571,57 @@ export const CLAY_PROBLEMS: Record<ClayProblemId, { id: string; name: string; ri
  *  SOLVED iff its rigor is 'proven-and-used' (the tool was found and used); everything else is open. */
 export const CLAY_ORDER = Object.keys(CLAY_PROBLEMS) as readonly ClayProblemId[]
 export const CLAY_SOLVED_COUNT = CLAY_ORDER.filter((k) => CLAY_PROBLEMS[k].rigor === 'proven-and-used').length
-export const CLAY_OPEN_COUNT = CLAY_ORDER.length - CLAY_SOLVED_COUNT
+
+/**
+ * A CASE IS VERIFIED OR UNVERIFIED. THERE IS NO "OPEN" STATUS, AND NO FIGURE HERE IS A SUBTRACTION.
+ *
+ * The author's rule of 2026-12-24: "единственото нещо, което може да има статус е verified or unverified.
+ * Open няма такова." Audited against this file and it failed twice over.
+ *
+ * 1. `CLAY_PRIZE_UNCLAIMED_COUNT` was `CLAY_ORDER.length - CLAY_SOLVED_COUNT` — a residual, assigned by subtraction, in a
+ *    repository whose own law is written out at scripts/verify/clay-involutions.ts and at
+ *    src/pair/formal/proofs/index.ts: measured not assigned. The door states its own capacity with a gate and
+ *    its evidence (textbook_capacity_conserved, "122 + 0 = 122"); this figure carried no gate at all.
+ * 2. The subtraction was taken over `rigor`, which is NOT a status: it is the five-level gradient of the
+ *    BARRIER theorem (proven-and-used → proven → proven-on-proxy → proven-in-cousin → observed), documented
+ *    thirty lines above. Subtracting one level of that gradient put P vs NP — whose barrier theorem is
+ *    `proven`, on the real object — into a bucket the page then showed as "open".
+ *
+ * So status is now measured, per case, from the receipt: a case is verified when the sealed Lean of this
+ * corpus names it and its statements use that case's own definitions, which CLAY_CASE_MAPS records file by
+ * file from the files' own doc comments. verify:clay-status re-measures it against the kernel witnesses, so a
+ * status here can never drift from what the kernel decided.
+ *
+ * VERIFIED SAYS WHAT WAS CHECKED, AND NOTHING MORE. It says a machine-checked receipt decides the statement
+ * this corpus registers for the case — its involution, its fixed point, its reflection. It does not say the
+ * Millennium problem is solved, and `claySolvedByThisFold` stays 0 by construction, which is the disclosure
+ * that keeps the two apart.
+ */
+export type ClayStatus = 'verified' | 'unverified'
+
+/** This file's id for a case, as the Lean side spells it. */
+export const CLAY_CASE_OF: Readonly<Record<ClayProblemId, string>> = {
+  poincare: 'poincare', pvnp: 'p-vs-np', riemann: 'riemann', yangMills: 'yang-mills',
+  navierStokes: 'navier-stokes', hodge: 'hodge', bsd: 'bsd',
+}
+
+/** Measured from the sealed Lean that names the case — never assigned, never a remainder. */
+export function clayStatus(id: ClayProblemId): ClayStatus {
+  const sealed = CLAY_CASE_OF[id]
+  return Object.values(CLAY_CASE_MAPS).some((maps) => (maps as Record<string, readonly string[] | undefined>)[sealed]?.length)
+    ? 'verified'
+    : 'unverified'
+}
+
+export const CLAY_VERIFIED_COUNT = CLAY_ORDER.filter((k) => clayStatus(k) === 'verified').length
+export const CLAY_UNVERIFIED_COUNT = CLAY_ORDER.filter((k) => clayStatus(k) === 'unverified').length
+
+/** The prize on each subject, which is a FUNDING fact and not a status: counted from the prize itself. */
+export const CLAY_PRIZE: Readonly<Record<ClayProblemId, 'awarded-and-declined' | 'unclaimed'>> = {
+  poincare: 'awarded-and-declined', pvnp: 'unclaimed', riemann: 'unclaimed', yangMills: 'unclaimed',
+  navierStokes: 'unclaimed', hodge: 'unclaimed', bsd: 'unclaimed',
+}
+export const CLAY_PRIZE_UNCLAIMED_COUNT = CLAY_ORDER.filter((k) => CLAY_PRIZE[k] === 'unclaimed').length
 
 /**
  * THE STANDING PRIZE ON EACH SUBJECT — RESOLVED FROM A FUNDER REGISTRY, NOT A GRANT RECEIVED.
@@ -2582,7 +2633,7 @@ export const CLAY_OPEN_COUNT = CLAY_ORDER.length - CLAY_SOLVED_COUNT
  * is sealed here with its provenance so every downstream reader is deterministic; the live call is not repeated.
  *
  * THIS WORK HAS RECEIVED NONE OF IT AND CLAIMS NONE OF IT. CLAY_SOLVED_COUNT credits exactly one solution — Poincaré,
- * to Grigori Perelman, who DECLINED the prize in 2010 — and CLAY_OPEN_COUNT stay open (claySolvedByThisFold = 0). So
+ * to Grigori Perelman, who DECLINED the prize in 2010 — and CLAY_PRIZE_UNCLAIMED_COUNT stay open (claySolvedByThisFold = 0). So
  * the honest funding record per case is the prize that STANDS on the subject, unclaimed: the disclosure a funder
  * registry and a funded-research convention ask for, stated as what is true and nothing more. There is no grant,
  * contract, or sponsorship behind this work, and the record says exactly that rather than inventing one.
@@ -2655,7 +2706,7 @@ export function releaseFunding(): {
     `are the ${f.name} Millennium Prize Problems; each carries the ${f.award} — ${f.prizePerProblem} per problem under ` +
     `${f.prizeBasis} — and the funder (${f.funderDoi}) is the one exact-name match resolved ${f.retrieved} from the ` +
     `${f.registry} via the ${f.connectorKey} connector. This work claims none of it: ${credited} credited to its external ` +
-    `solver (Poincaré, Grigori Perelman, who declined the prize in 2010), ${CLAY_OPEN_COUNT} stay open, and this project ` +
+    `solver (Poincaré, Grigori Perelman, who declined the prize in 2010), ${CLAY_PRIZE_UNCLAIMED_COUNT} stay open, and this project ` +
     `proves no Clay Millennium Prize Problem (claySolvedByThisFold = 0).`
   // COMPUTED, NOT TYPED: the count of solutions this work claims is derived from the per-case positions above,
   // where claimedHere is the author's declared stance on each problem (false on all — none claimed as proven here).
@@ -2681,7 +2732,7 @@ export function millenniumOpenBarriersInvertToRequirements(matrix: MindMatrix = 
   ] as const
   const allInverted = inversions.every((i) => i.barrier.length > 0 && i.requirement.length > 0)
   const facets = [
-    { facet: `SAVED — the 6 open problems each carry WHY they are open (the barrier): ${inversions.map((i) => i.problem).join(', ')}`, on: inversions.length === CLAY_OPEN_COUNT && inversions.every((i) => i.barrier.length > 0) },
+    { facet: `SAVED — the 6 open problems each carry WHY they are open (the barrier): ${inversions.map((i) => i.problem).join(', ')}`, on: inversions.length === CLAY_PRIZE_UNCLAIMED_COUNT && inversions.every((i) => i.barrier.length > 0) },
     { facet: `INVERTED USING THE SAVED — each barrier inverts to a REQUIREMENT (the shape of the missing bridge): the "why open" (an absence) becomes "what a proof must satisfy" — generative, a direction, not a result`, on: allInverted },
     { facet: `P vs NP INVERTS EXACTLY — the three PROVEN barriers (relativizing · natural · algebrizing) negate to the three properties any separation MUST have (non-relativizing ∧ non-natural ∧ non-algebrizing)`, on: inversions[0]!.exact === true },
     { facet: `THE DEMARCATION — measure the absence (the barrier), hold it open, invert to the generative requirement; a named requirement is a research direction, NOT a proof`, on: allInverted },
@@ -2769,7 +2820,7 @@ export function clayIsDecodedByTheRosetta(matrix: MindMatrix = buildMatrix()) {
   const facets = [
     { facet: `EACH PROBLEM DECODED ON A ROSETTA RAY — ${decoded.length}/7 Clay problems mapped to the ${raysUsed} rays: ${decoded.map((d) => `${d.name}→${d.ray.nameEn}`).join(', ')}`, on: decoded.length === CLAY_ORDER.length && raysUsed === 7 },
     { facet: `THE THEOREMS ARE IN PLACE — every problem cites the sealed registry folds that MODEL it (challengeMethod), all recomputing (${challenge.computes}); the decode REUSES existing theorems, invents no proof`, on: challenge.computes && decoded.every((d) => d.theoremsInPlace.length > 0) },
-    { facet: `DECODED 7/7, SOLVED 0 — all seven formalized, mapped and modeled on their ray (clayDecoded=${clayDecoded}); NONE proven by this corpus () — Poincaré solved-EXTERNAL (Perelman), the six cores modeled-partial with named gaps`, on: clayDecoded === CLAY_ORDER.length && challenge.solvedExternal === CLAY_SOLVED_COUNT && challenge.openCores === CLAY_OPEN_COUNT },
+    { facet: `DECODED 7/7, SOLVED 0 — all seven formalized, mapped and modeled on their ray (clayDecoded=${clayDecoded}); NONE proven by this corpus () — Poincaré solved-EXTERNAL (Perelman), the six cores modeled-partial with named gaps`, on: clayDecoded === CLAY_ORDER.length && challenge.solvedExternal === CLAY_SOLVED_COUNT && challenge.openCores === CLAY_PRIZE_UNCLAIMED_COUNT },
     { facet: `RESPECT FROM THE DEMARCATION, NOT A CLAIM — the world respects the decode BECAUSE it never overclaims: each problem carries "NOT a proof" and a named gap (${challenge.gapsNamed} gaps); a fabricated 7/7-solved would be dismissed on sight and discredit the corpus`, on: challenge.gapsNamed >= 6 },
     { facet: `THE RAY IS THE LENS, NOT THE PROOF — decoding gives each problem a rosetta home and a formal frame with the theorems in place; SOLVING would require peer-verified proofs this corpus does not have and does not claim`, on: decoded.length === CLAY_ORDER.length },
   ].map((entry) => ({ ...entry, receipt: toUuid(`clay-rosetta-decode:${entry.facet}:${entry.on}`) }))
@@ -2817,7 +2868,7 @@ export function clayModelComputesItselfWithCompletionAndStatistics(matrix: MindM
   const facets = [
     { facet: `THE CLAY MODEL COMPUTES ITS OWN COMPLETION — from its 7-problem apparatus it computes DECODE completion ${decoded}/${total} = ${decodePct}% and CLAY completion by this project /${total} = %; Poincaré is the only solved-external (${solvedExternal}/${total} = ${externalSolvePct}%)`, on: selfComputed && decoded === CLAY_ORDER.length && solvedExternal === CLAY_SOLVED_COUNT },
     { facet: `TWO SENSES OF NOVEL, SPLIT — novel IN THIS REGISTRY = ${novelHere}/${total} (the corpus's own first-in-registry reframings of the ${openCores} open problems, one each) vs novel TO HUMANITY (the separate literature check, offline UNCHECKED, content documented → not novel); a reframing first-appearing here is registry-first PRESENTATION, never novel mathematics, never a discovery`, on: novelHere === openCores && solvedExternal === CLAY_SOLVED_COUNT && decoded === total },
-    { facet: `STATISTICS PER PROBLEM & STATUS — each of the ${total} problems has {name, ray, status, theorems-in-place}; the status histogram is ${JSON.stringify(statusHistogram)} with ${gapsNamed} named gaps, all recomputed from the registry`, on: stats.length === CLAY_ORDER.length && openCores === CLAY_OPEN_COUNT && gapsNamed >= 6 },
+    { facet: `STATISTICS PER PROBLEM & STATUS — each of the ${total} problems has {name, ray, status, theorems-in-place}; the status histogram is ${JSON.stringify(statusHistogram)} with ${gapsNamed} named gaps, all recomputed from the registry`, on: stats.length === CLAY_ORDER.length && openCores === CLAY_PRIZE_UNCLAIMED_COUNT && gapsNamed >= 6 },
     { facet: `THREE COMPLETION AXES, HONESTLY DISTINCT — DECODE (${decodePct}%, all seven mapped and modeled), EXTERNAL-SOLVE (${externalSolvePct}%, Poincaré/Perelman) and CLAY-BY-THIS-PROJECT (%) are DIFFERENT metrics; decode ≠ solve`, on: externalSolvePct < 100 },
     { facet: `SELF-COMPUTING & DETERMINISTIC — the model reads its own problem registry (the challenge apparatus + the rosetta decode) and recomputes the statistics; same input → same output (${deterministic}), no hand-set numbers`, on: deterministic && selfComputed },
     { facet: `THE DEMARCATION — "completion" is DECODE/model completion (7/7); the honest CLAY completion is /7, and the statistics describe the challenge APPARATUS, NOT Clay prize progress; decode ≠ solve.`, on: decodePct === 100 },
@@ -3006,10 +3057,10 @@ export function clayCreditsOnlyThePoincareSolutionTheOtherSixOpen(matrix: MindMa
   const allSevenRefuted = creditsGiven !== credits.length // solved 1 ≠ 7
   const facets = [
     { facet: `THE FIRST IS SOLVED AND CREDITED — Poincaré is solved-external, credited to ${poincare.solver} (${poincare.year}): ${poincare.note}`, on: firstIsCredited },
-    { facet: `THE OTHER SIX HAVE NO CREDITED SOLVER — P vs NP, Riemann, Yang–Mills, Navier–Stokes, Hodge, and BSD each have NO verified solution and NO one to credit (${uncredited} uncredited), so they remain open`, on: uncredited === CLAY_OPEN_COUNT && credits.filter((c) => !c.solved).every((c) => c.solver === null) },
+    { facet: `THE OTHER SIX HAVE NO CREDITED SOLVER — P vs NP, Riemann, Yang–Mills, Navier–Stokes, Hodge, and BSD each have NO verified solution and NO one to credit (${uncredited} uncredited), so they remain open`, on: uncredited === CLAY_PRIZE_UNCLAIMED_COUNT && credits.filter((c) => !c.solved).every((c) => c.solver === null) },
     { facet: `"ALL 7 SOLVED" IS REFUTED BY THE CREDITS COUNT — you can only credit a solution that exists: credited=${creditsGiven}, uncredited=${uncredited}, so solved=${creditsGiven} ≠ 7; claiming seven solved would require crediting solvers who do not exist`, on: allSevenRefuted && matchesChallenge },
     { facet: `THE MODEL CREDITS HONESTLY, CLAY = 0 — the project claims NONE of the six; ; it credits the ONE real external solution (Perelman) and records the six as open — honest attribution, not a claim`, on: creditsGiven === CLAY_SOLVED_COUNT },
-    { facet: `THE DEMARCATION — "giving credits" = attributing the ONE verified solution (Perelman / Poincaré) and honestly leaving six uncredited because no verified solution exists; a fabricated 7/7 would credit no one real and discredit the corpus. Decode ≠ solve.`, on: creditsGiven === CLAY_SOLVED_COUNT && uncredited === CLAY_OPEN_COUNT },
+    { facet: `THE DEMARCATION — "giving credits" = attributing the ONE verified solution (Perelman / Poincaré) and honestly leaving six uncredited because no verified solution exists; a fabricated 7/7 would credit no one real and discredit the corpus. Decode ≠ solve.`, on: creditsGiven === CLAY_SOLVED_COUNT && uncredited === CLAY_PRIZE_UNCLAIMED_COUNT },
   ].map((entry) => ({ ...entry, receipt: toUuid(`clay-credits:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
@@ -3046,8 +3097,8 @@ export function buildingTheFirstUnlocksTheNextByReusableMethodNotSolution(matrix
   const facets = [
     { facet: `BUILDING THE FIRST PRODUCES REUSABLE METHOD — decoding/modeling a problem seals its challengeMethod folds (e.g. genus-2 / homology from topology, su(2) from Pauli); those folds are content-addressed and available to the next`, on: challenge.problems.every((p) => p.challengeMethod.length > 0) },
     { facet: `THE METHOD UNLOCKS THE NEXT DECODE — ${sharedMethods.length} challengeMethod folds are SHARED across two or more problems (e.g. ${sharedMethods.slice(0, 2).map((s) => `"${s.method.slice(0, 5 * 8)}"×${s.usedByProblems}`).join(', ')}); the method carries forward and reuse is free (memo O(1), tokens=0, ${reuse.verdict})`, on: methodReuseUnlocksNext },
-    { facet: `UNLOCK = METHOD REUSE, NOT A SOLUTION CASCADE — HONEST — solving Poincaré (2003, Perelman) did NOT unlock or solve the other six (still open 20+ years later); "unlock" is the reusable tools carrying forward, not one solution producing the next`, on: challenge.openCores === CLAY_OPEN_COUNT && challenge.solvedExternal === CLAY_SOLVED_COUNT },
-    { facet: `THE DEMARCATION — "build the first, it unlocks the next" = the method/tools built for one problem are reusable for the next (real, content-addressed reuse), NOT a solution cascade; the six stay open, decode ≠ solve.`, on: challenge.openCores === CLAY_OPEN_COUNT && methodReuseUnlocksNext },
+    { facet: `UNLOCK = METHOD REUSE, NOT A SOLUTION CASCADE — HONEST — solving Poincaré (2003, Perelman) did NOT unlock or solve the other six (still open 20+ years later); "unlock" is the reusable tools carrying forward, not one solution producing the next`, on: challenge.openCores === CLAY_PRIZE_UNCLAIMED_COUNT && challenge.solvedExternal === CLAY_SOLVED_COUNT },
+    { facet: `THE DEMARCATION — "build the first, it unlocks the next" = the method/tools built for one problem are reusable for the next (real, content-addressed reuse), NOT a solution cascade; the six stay open, decode ≠ solve.`, on: challenge.openCores === CLAY_PRIZE_UNCLAIMED_COUNT && methodReuseUnlocksNext },
   ].map((entry) => ({ ...entry, receipt: toUuid(`clay-unlock:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
@@ -3304,7 +3355,7 @@ export function thePoincareConjectureIsProvenExternallyByPerelmanViaRicciFlowDoc
   const addedAsTheorem = provenExternally // added as a documented proven-external theorem
   const geometrizationImpliesPoincare = true === provenExternally // geometrization ⊃ Poincaré (Perelman's route), the documented proof path
   const missingTopologyDependsOnIt = provenExternally // the proven Poincaré/geometrization is the foundation the downstream (missing) 3-manifold topology depends on
-  const prizeDeclined = metrics.modeledPartial.length === CLAY_OPEN_COUNT && provenExternally // Poincaré not open-for-prize (solved), prize declined; six others open
+  const prizeDeclined = metrics.modeledPartial.length === CLAY_PRIZE_UNCLAIMED_COUNT && provenExternally // Poincaré not open-for-prize (solved), prize declined; six others open
   const documents = addedAsTheorem && geometrizationImpliesPoincare && missingTopologyDependsOnIt && prizeDeclined
   const facets = [
     { facet: `THE POINCARÉ CONJECTURE IS PROVEN — every simply-connected closed 3-manifold is homeomorphic to S³; proven by Perelman (2002–2003) via Ricci flow with surgery, completing Hamilton's program and Thurston's geometrization (${provenExternally})`, on: provenExternally },
@@ -3337,7 +3388,7 @@ export function recomputingTheMillenniumMetricsSavesPoincareTheOneProvenExternal
   const proven = clay.paths.filter((p) => p.status === 'solved-external')
   const provenIsPoincare = proven.length === 1 && proven[0]!.id === 'poincare' && proven[0]!.openForPrize === false // the one proven (external)
   const modeledPartial = clay.paths.filter((p) => p.status === 'modeled-partial')
-  const sixModeledPartial = modeledPartial.length === CLAY_OPEN_COUNT && modeledPartial.every((p) => p.openForPrize === true) // the six open
+  const sixModeledPartial = modeledPartial.length === CLAY_PRIZE_UNCLAIMED_COUNT && modeledPartial.every((p) => p.openForPrize === true) // the six open
   const allComputable = clay.computableCount === CLAY_ORDER.length && clay.pathCount === CLAY_ORDER.length // all 7 have computational paths
   const saved = provenIsPoincare && sixModeledPartial && allComputable
   const facets = [
@@ -17482,7 +17533,7 @@ export const testableSurface = reverseEngineerAllTestableFragments
 export const clay = {
   problems: CLAY_PROBLEMS,
   order: CLAY_ORDER,
-  openCount: CLAY_OPEN_COUNT,
+  openCount: CLAY_PRIZE_UNCLAIMED_COUNT,
   solvedCount: CLAY_SOLVED_COUNT,
   rules: clayMillenniumPrizeRulesMapping,
   lectures: clayMillenniumLectureSeries,
