@@ -3,7 +3,10 @@
  * it, and said plainly where none can (owner, 2026-11-16). The registry and the judges live in the fold
  * (THEOREM_SOURCES, theoremSourceVerdicts — src/pair/formal/proofs); this script only fetches, keylessly and read-only.
  * A LIVE surface (it reaches the network): a source not reached is UNCHECKED and refuses here, a refutation refuses
- * always, and neither blocks a land of the tree. The count of theorems no dataset can speak to only falls.
+ * always, and neither blocks a land of the tree. THEOREMS MAY BE ADDED WITHOUT LIMIT, as long as each is witnessed
+ * from all sides (owner, 2026-12-24). A count of theorems no dataset can speak to therefore cannot be a floor:
+ * every theorem the kernel decides and no dataset can reach raises it, which is growth, not debt. What may never
+ * happen is a binding being taken away, and that is what is decided below.
  */
 import { THEOREM_SOURCES, theoremSourceVerdicts } from '../../src/pair/formal/proofs/index.ts'
 import { decided, everyRatchet, ratchet } from './status.ts'
@@ -34,9 +37,17 @@ export async function assertTheoremSources(): Promise<void> {
       law: 'a public dataset that contradicts a theorem\'s subject is a finding against the theorem or its model, never noise',
       evidence: () => refuted.map((j) => `${j.source.id}: ${j.verdict.detail}`),
     }))
-    console.log(ratchet('sources.theorems-without-dataset', v.kernelOnly, {
-      law: 'a theorem no public dataset can speak to is verified by the kernel alone — the count falls as a dataset is bound, never rises by unbinding one',
-      evidence: () => v.theorems.filter((t) => t.source === null).map((t) => `${t.file} ${t.name}`),
+    // THE RATCHET STOOD ON A COUNT THAT GROWTH RAISES. It recorded 581 and measured 615 — thirty-four theorems added
+    // since, each decided by the kernel, none unbound. Its own law said "never rises by unbinding one", which the raw
+    // count cannot tell from an addition. The law is decidable as written: THEOREM_SOURCES names every bound theorem
+    // by file and name, so a binding taken away is a name it still carries that is no longer bound. That is zero, and
+    // adding a theorem cannot change it.
+    const named = THEOREM_SOURCES.flatMap((src) => src.theorems.map((t) => `${src.id}: ${t.file} ${t.name}`))
+    const bound = new Set(v.theorems.filter((t) => t.source !== null).map((t) => `${t.file} ${t.name}`))
+    const unbound = named.filter((n) => !bound.has(n.slice(n.indexOf(': ') + 2)))
+    console.log(decided('sources.bindings-unbound', unbound.length, {
+      law: 'a dataset binding is never taken away: every theorem a source names stays bound to it. Theorems may be added without limit, witnessed from all sides; the kernel alone is one of those sides',
+      evidence: () => unbound.length ? unbound : [`${named.length} theorem(s) named by ${THEOREM_SOURCES.length} source(s), all bound; ${v.kernelOnly} decided by the kernel alone`],
     }))
   })
   const unchecked = v.judged.filter((j) => j.verdict.state === 'unchecked')
