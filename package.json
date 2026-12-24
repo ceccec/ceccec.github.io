@@ -1026,7 +1026,8 @@
     "sync:readme": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/ops/index.ts runSyncReadmeExit",
     "sync:stylesheet": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/earth/architecture/index.ts runSyncStylesheetExit",
     "movie:port": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/movie-port.ts emitMoviePort",
-    "verify:movie-port": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/movie-port.ts assertMoviePort"
+    "verify:movie-port": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/movie-port.ts assertMoviePort",
+    "citation:cut": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts writeCitationAsCut"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

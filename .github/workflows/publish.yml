@@ -52,7 +52,7 @@ env:
   # repo pins pnpm@11.8.0, which requires Node >= 22.13 — so setup-node died on `No such built-in
   # module: node:sqlite` before a single step of the release ran. The DOI workflow was the only one
   # left behind on 20, and nothing compared them.
-  NODE_VERSION: "24"
+  NODE_VERSION: "26"
   PNPM_VERSION: "11.8.0"
 
 jobs:
@@ -444,7 +444,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           registry-url: 'https://npm.pkg.github.com'
           scope: '@ceccec'
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund
@@ -582,7 +582,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund
       - name: Build the npmjs package from its own build script
