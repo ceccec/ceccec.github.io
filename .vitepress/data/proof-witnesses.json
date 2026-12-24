@@ -803,7 +803,7 @@
   "form": "bars",
   "values": [
    123,
-   19031400,
+   19013400,
    1007620,
    109
   ],
@@ -814,9 +814,9 @@
   "form": "bars",
   "values": [
    262144,
-   154727,
+   154580,
    123,
-   19031400
+   19013400
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -2297,7 +2297,7 @@
  "methods consolidate by gravity — one word attracts, compression adds words, the type holds the meaning": {
   "form": "bars",
   "values": [
-   493,
+   494,
    481,
    187,
    165,
@@ -2363,7 +2363,7 @@
    40
   ],
   "holds": true,
-  "caption": "the first 64 of 1133 numbers methodGravity computes for this theorem ([].pulls), drawn from its own run — no other proof returns them"
+  "caption": "the first 64 of 1134 numbers methodGravity computes for this theorem ([].pulls), drawn from its own run — no other proof returns them"
  },
  "science coverage is sub-linear — the corpus floor is the atom UNION, not the linear sum": {
   "form": "bars",

@@ -31,7 +31,8 @@ import { deviceHardwareVisibleInComputedWidgets } from '../world/index.ts'
 import { holographicFractalArchitecture } from '../../thunder/movie/movievars/index.ts'
 import { allComputed, allComputedNoFiles, allFormsAreTenDimensionalOrPurged, commandsRegistry, componentGraph, componentPages, compression, computedSlugsFoldTheGraph, digitalQuantumProof, equilibrium, everyObjectSameSpinFoldLaw, expansionContractionIsLife, fruitOfLifeFusion, gigabitEncryption64SealSet, historiansFuseHistoryFuture, memoryInSourceAsCrossFolds, noFilesOutsideSrcExceptGeneratedAndRoot, noMirroringOneSourceAndMath, paperRoutes, path, resonanceCatchGapsViolations, runtimeIsTheMonolith, sacredGeometrySeal, sealCube, stateOfTheArtHarmonisedQuantumWidgets, uuidPayloadIsSource, vitepressConfigComputesAll, zeroDivisionTable } from '../../quantum/heaven/mind/index.ts'
 import { doubleTorusCorpusRouting } from '../../water/double/index.ts'
-import { readdirSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export { ICHING_NUMBERS } from '../../0/index.ts'
@@ -2584,136 +2585,26 @@ export function theCrowdThatCarriesSignalIsTheCode(matrix: MindMatrix = buildMat
  */
 export const QPU_SDK_SHA256 = 'b2d671ca7a7c602eaaccddc453743317114b0c96513e31413947ae2168670b4c' as const
 
-export const QPU_SDK_CSS = `@layer ui-sdk;
-:root {
-  --a432-key: 432;
-  --a432-hue: 72;
-  --a432-1: hsl(72 62% 44%);
-  --a432-2: hsl(216 62% 52%);
-  --a432-3: hsl(108 62% 60%);
-  --a432-4: hsl(54 62% 68%);
-  --a432-5: hsl(27 62% 76%);
-  --a432-accent: hsl(72 62% 44%);
-  --qpu-coin: hsl(72 62% 44%);
-  --qpu-coil: hsl(120 62% 44%);
-  --qpu-coil-cmyk: 1 0 1 0;
-  --ui-background: var(--background, oklch(1 0 0));
-  --ui-foreground: var(--foreground, oklch(0.145 0 0));
-  --ui-muted: var(--muted, oklch(0.97 0 0));
-  --ui-muted-foreground: var(--muted-foreground, oklch(0.495 0 0));
-  --ui-border: var(--border, oklch(0.922 0 0));
-  --ui-input: var(--input, oklch(0.922 0 0));
-  --ui-primary: var(--primary, var(--a432-accent));
-  --ui-primary-foreground: var(--primary-foreground, oklch(0.985 0 0));
-  --ui-destructive: var(--destructive, oklch(0.577 0.245 27.325));
-  --ui-ring: var(--ring, var(--a432-accent));
-  --ui-ring-border: var(--ring, var(--a432-accent));
-  --ui-radius: var(--radius, 0.432rem);
-  --ui-spacing: 0.25rem;
-  --ui-font-sans: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
-  --ui-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+/**
+ * The vendored block, read from .vitepress/data/qpu-sdk.json and checked against the hash above.
+ *
+ * It sat in this file as a 20219-byte template literal and brought the fold to 1875 bytes of the monolith
+ * threshold, so the next line added here would have tripped a gate on someone else's stylesheet. The hash stays
+ * in the code and the bytes live in the data: neither can drift without the other objecting, which is what a
+ * cross-check means here — a file that only checks itself cannot catch a stale copy of itself. Checking the
+ * data against its own recorded sha would have been exactly that, and would have decided nothing.
+ */
+export function qpuSdkCss(root: string = process.cwd()): string {
+  const { css } = JSON.parse(readFileSync(join(root, '.vitepress/data/qpu-sdk.json'), 'utf8')) as { css: string }
+  const actual = createHash('sha256').update(css).digest('hex')
+  if (actual !== QPU_SDK_SHA256) {
+    throw new Error(
+      `the vendored QPU stylesheet drifted: ${actual} is not ${QPU_SDK_SHA256} — it is served by the QPU css tool, `
+      + 'not written here, so a change belongs upstream and arrives by being served again',
+    )
+  }
+  return css
 }
-[data-color-scheme="dark"] { color-scheme: dark; }
-[data-color-scheme="light"] { color-scheme: light; }
-[dir="rtl"] { direction: rtl; }
-.qpu-block { border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow: hidden; background: var(--card, var(--ui-background)); color: var(--card-foreground, var(--ui-foreground)); content-visibility: auto; contain-intrinsic-size: auto 240px; }
-.qpu-block [data-status] { --qpu-status: var(--a432-3); border: 1px solid var(--qpu-status); border-radius: var(--radius, var(--ui-radius)); padding: 2px 6px; font-weight: 500; }
-.qpu-block [data-status="pass"] { --qpu-status: var(--a432-1); }
-.qpu-block [data-status="pending"] { --qpu-status: var(--a432-2); }
-.qpu-block [data-status="fail"] { --qpu-status: var(--a432-5); }
-.qpu-hero { display: flex; gap: 2px; height: 2px; border-radius: var(--radius, var(--ui-radius)); overflow: hidden; opacity: 0.35; }
-.qpu-amp { flex: 1 1 0; background: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-span="full"] { grid-column: 1 / -1; }
-[data-density="wide"] { font-size: 12px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; font-variant-numeric: tabular-nums; color: var(--card-foreground, var(--ui-foreground)); }
-[data-density="kpi"] { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; word-break: break-word; color: var(--card-foreground, var(--ui-foreground)); }
-[data-slot="card-group"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 6px; min-width: 0; }
-[data-slot="card"] { background: var(--card, var(--ui-background)); color: var(--card-foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden; }
-[data-slot="card-header"] { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-[data-slot="card-title"] { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--card-foreground, var(--ui-foreground)); margin: 0; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-[data-slot="card-description"] { font-size: 11px; line-height: 1.3; color: var(--muted-foreground, var(--ui-muted-foreground)); margin: 0; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-[data-slot="card-content"] { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-[data-slot="card-footer"] { display: flex; align-items: center; gap: 6px; min-width: 0; }
-[data-slot="card-footer"][data-license] { font-size: 10px; color: var(--muted-foreground, var(--ui-muted-foreground)); border-top: 1px solid var(--border, var(--ui-border)); padding-top: 4px; margin: 0; line-height: 1.25; }
-[data-slot="card-footer"][data-license] a { color: inherit; text-decoration: none; }
-[data-slot="table-container"] { max-height: 180px; overflow: auto; width: 100%; border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); background: var(--card, var(--ui-background)); }
-[data-slot="table"] { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.3; }
-[data-slot="table-header"] { position: sticky; top: 0; background: var(--muted, var(--ui-muted)); }
-[data-slot="table-head"] { text-align: left; color: var(--muted-foreground, var(--ui-muted-foreground)); font-size: 10px; font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--border, var(--ui-border)); line-height: 1.3; }
-[data-slot="table-cell"] { color: var(--foreground, var(--ui-foreground)); font-size: 11px; padding: 4px 8px; border-bottom: 1px solid var(--border, var(--ui-border)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.3; }
-[data-slot="table-row"]:hover { background: var(--muted, var(--ui-muted)); }
-[data-slot="collapsible"] { background: var(--muted, var(--ui-muted)); color: var(--foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 8px; min-width: 0; margin: 0; }
-[data-slot="collapsible-trigger"] { cursor: pointer; list-style: none; user-select: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-slot="collapsible-content"] { margin-top: 4px; display: grid; gap: 4px; }
-[data-slot="badge"] { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid var(--border, var(--ui-border)); background: var(--secondary, var(--ui-muted)); color: var(--secondary-foreground, var(--ui-foreground)); padding: 0 6px; font-size: 10px; line-height: 1.4; font-weight: 500; text-decoration: none; white-space: nowrap; }
-[data-slot="badge"][data-variant="outline"] { background: transparent; color: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-slot="button"] { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 24px; border: 1px solid var(--primary, var(--ui-primary)); border-radius: var(--radius, var(--ui-radius)); background: var(--primary, var(--ui-primary)); color: var(--primary-foreground, var(--ui-primary-foreground)); padding: 2px 8px; font: inherit; font-size: 11px; font-weight: 500; }
-[data-slot="button"][data-variant="outline"] { background: var(--secondary, var(--ui-muted)); color: var(--secondary-foreground, var(--ui-foreground)); border-color: var(--border, var(--ui-border)); }
-[data-slot="button-group"] { display: inline-flex; align-items: center; gap: 4px; }
-[data-slot="alert"] { background: var(--card, var(--ui-background)); color: var(--card-foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 8px; font-size: 11px; line-height: 1.3; }
-[data-slot="alert-dialog"], [data-slot="dialog"], [data-slot="sheet"], [data-slot="drawer"], [data-slot="calendar"], [data-slot="command"], [data-slot="questionnaire"], [data-slot="sidebar"] { background: var(--muted, var(--ui-muted)); color: var(--foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 8px; min-width: 0; font-size: 11px; line-height: 1.3; }
-[data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="drawer-title"], [data-slot="alert-dialog-title"] { font-size: 12px; font-weight: 600; margin: 0; color: var(--foreground, var(--ui-foreground)); }
-[data-slot="empty"] { background: var(--muted, var(--ui-muted)); color: var(--muted-foreground, var(--ui-muted-foreground)); border-radius: var(--radius, var(--ui-radius)); padding: 6px; text-align: center; font-size: 11px; border: 1px dashed var(--border, var(--ui-border)); }
-[data-slot="separator"] { border: 0; border-top: 1px solid var(--border, var(--ui-border)); margin: 0; }
-[data-slot="skeleton"] { height: 3px; width: 100%; border-radius: var(--radius, var(--ui-radius)); background: var(--muted, var(--ui-muted)); }
-[data-slot="spinner"] { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; border: 1.5px solid var(--border, var(--ui-border)); border-top-color: var(--primary, var(--ui-primary)); }
-[data-slot="progress"] { height: 4px; background: var(--muted, var(--ui-muted)); border-radius: var(--radius, var(--ui-radius)); overflow: hidden; }
-[data-slot="progress-indicator"] { width: var(--qpu-progress, 0%); height: 100%; background: var(--primary, var(--ui-primary)); }
-[data-slot="avatar"] { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 9999px; background: var(--accent, var(--ui-muted)); color: var(--accent-foreground, var(--ui-foreground)); font-size: 10px; font-weight: 600; overflow: hidden; }
-[data-slot="avatar-fallback"] { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-[data-slot="tabs"] { display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
-[data-slot="tabs-list"] { display: inline-flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border, var(--ui-border)); padding-bottom: 3px; }
-[data-slot="tabs-trigger"] { cursor: pointer; padding: 2px 6px; border-radius: var(--radius, var(--ui-radius)); border: 1px solid transparent; background: transparent; color: var(--muted-foreground, var(--ui-muted-foreground)); font: inherit; font-size: 11px; }
-[data-slot="tabs-trigger"][data-selected], [data-slot="tabs-trigger"][aria-selected="true"] { border-color: var(--border, var(--ui-border)); background: var(--background, var(--ui-background)); color: var(--foreground, var(--ui-foreground)); font-weight: 600; }
-[data-slot="field-group"] { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-[data-slot="field"] { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
-[data-slot="field-label"], [data-slot="label"] { font-size: 10px; line-height: 1.2; color: var(--muted-foreground, var(--ui-muted-foreground)); font-weight: 500; }
-[data-slot="input-group"] { display: flex; flex: 1; align-items: center; gap: 4px; min-width: 0; }
-[data-slot="input"], [data-slot="input-group-input"], [data-slot="native-select"] { flex: 1; min-width: 0; border: 1px solid var(--input, var(--ui-input)); border-radius: var(--radius, var(--ui-radius)); background: var(--background, var(--ui-background)); color: var(--foreground, var(--ui-foreground)); padding: 2px 6px; font: inherit; font-size: 11px; }
-[data-slot="textarea"] { background: var(--muted, var(--ui-muted)); color: var(--foreground, var(--ui-foreground)); border: 1px solid var(--input, var(--ui-input)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 6px; font-size: 11px; line-height: 1.3; white-space: pre-wrap; word-break: break-word; }
-[data-slot="menubar"] { background: var(--muted, var(--ui-muted)); color: var(--foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; line-height: 1.3; }
-[data-slot="navigation-menu"], [data-slot="dropdown-menu"], [data-slot="breadcrumb"] { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 11px; line-height: 1.3; }
-[data-slot="pagination"] { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-slot="scroll-area"] { overflow-x: auto; width: 100%; min-width: 0; }
-[data-slot="accordion"], [data-slot="resizable"], [data-slot="chart"], [data-slot="item"] { display: grid; gap: 4px; min-width: 0; font-size: 11px; line-height: 1.3; }
-[data-slot="carousel"] { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
-[data-slot="form"] { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-[data-slot="direction"] { font-family: var(--font-sans, var(--ui-font-sans)); color: var(--foreground, var(--ui-foreground)); display: grid; gap: 6px; min-width: 0; }
-[data-slot="aspect-ratio"] { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius, var(--ui-radius)); border: 1px solid var(--border, var(--ui-border)); }
-[data-slot="input-otp"] { display: inline-flex; gap: 2px; font-family: var(--font-mono, var(--ui-font-mono)); font-size: 11px; }
-[data-slot="kbd"] { border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); background: var(--muted, var(--ui-muted)); padding: 0 4px; font-family: var(--font-mono, var(--ui-font-mono)); font-size: 10px; }
-[data-slot="checkbox"], [data-slot="combobox"], [data-slot="popover"], [data-slot="select"], [data-slot="switch"], [data-slot="toast"], [data-slot="toggle"], [data-slot="attachment"], [data-slot="radio-group-item"] { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); background: var(--secondary, var(--ui-muted)); color: var(--secondary-foreground, var(--ui-foreground)); padding: 1px 6px; font-size: 11px; line-height: 1.3; }
-[data-slot="radio-group"], [data-slot="toggle-group"] { display: inline-flex; flex-wrap: wrap; gap: 4px; font-size: 11px; }
-[data-slot="hover-card"] { background: var(--card, var(--ui-background)); color: var(--card-foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 6px; font-size: 11px; line-height: 1.3; }
-[data-slot="context-menu"], [data-slot="sonner"], [data-slot="tooltip"] { font-size: 11px; line-height: 1.3; color: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-slot="slider"] { display: flex; align-items: center; gap: 4px; font-size: 11px; }
-[data-slot="marker"] { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted-foreground, var(--ui-muted-foreground)); }
-[data-slot="message-scroller-provider"] { display: flex; flex-direction: column; min-width: 0; }
-[data-slot="message-scroller"] { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-[data-slot="message-scroller-viewport"] { max-height: 200px; overflow-y: auto; min-width: 0; }
-[data-slot="message-scroller-content"] { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-[data-slot="message-scroller-item"] { display: block; min-width: 0; }
-[data-slot="message"] { display: grid; gap: 2px; min-width: 0; }
-[data-slot="message-content"] { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-[data-slot="bubble"] { background: var(--card, var(--ui-background)); color: var(--card-foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 6px; font-size: 11px; line-height: 1.3; }
-[data-slot="bubble-content"] { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-[data-slot="trace"], [data-slot="trace-collapsible"] { display: grid; gap: 2px; background: var(--muted, var(--ui-muted)); color: var(--muted-foreground, var(--ui-muted-foreground)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 6px; font-family: var(--font-mono, var(--ui-font-mono)); font-size: 11px; line-height: 1.3; }
-[data-slot="trace-line"] { display: flex; align-items: center; gap: 4px; }
-[data-slot="code-block"] { background: var(--muted, var(--ui-muted)); color: var(--foreground, var(--ui-foreground)); border: 1px solid var(--border, var(--ui-border)); border-radius: var(--radius, var(--ui-radius)); padding: 4px 6px; font-family: var(--font-mono, var(--ui-font-mono)); font-size: 11px; line-height: 1.3; margin: 0; overflow: auto; max-height: 140px; }
-.qpu-block::before { content: ''; display: block; height: 3px; margin-bottom: var(--gap-sm, 6px); background: conic-gradient(from calc(var(--qpu-angle, 0) * 1deg) at 50% 120%, var(--qpu-accent, var(--a432-accent)), var(--qpu-tail, var(--a432-2)), var(--qpu-accent, var(--a432-accent))); }
-@media (prefers-reduced-motion: no-preference) { .qpu-block::before { animation: qpu-vortex var(--qpu-period, 3888ms) linear infinite; } @keyframes qpu-vortex { to { filter: hue-rotate(360deg); } } .qpu-block :is([data-status="pending"], [data-status="fail"]) { animation: qpu-status var(--qpu-period, 3888ms) ease-in-out infinite alternate; } .qpu-block [data-status="fail"] { animation-duration: calc(var(--qpu-period, 3888ms) / 2); } @keyframes qpu-status { to { border-color: var(--qpu-accent, var(--a432-accent)); outline-color: var(--qpu-accent, var(--a432-accent)); } } }
-@media (prefers-color-scheme: dark) { .qpu-block { background: linear-gradient(90deg, color-mix(in oklab, var(--qpu-accent, var(--a432-accent)) 12%, transparent), transparent 60%); } }
-.qpu-hero { display: flex; align-items: flex-end; gap: var(--qpu-gap); height: calc(var(--qpu-gap) * var(--qpu-amps, 1)); } .qpu-amp { flex: 1 1 0; background: var(--qpu-accent); height: calc(var(--qpu-amp, 0) * 100%); } .qpu-type { color: var(--qpu-ink, currentColor); margin-right: var(--qpu-gap); }
-@media (prefers-reduced-motion: no-preference) { .qpu-amp { animation: qpu-superposition var(--qpu-period) ease-in-out infinite alternate; animation-delay: calc(var(--qpu-amp-at, 0) / var(--qpu-amps, 1) * var(--qpu-period) * -1); } @keyframes qpu-superposition { to { height: calc(var(--qpu-amp-to, 1) * 100%); } } }
-@media print { .qpu-block::before, .qpu-block [data-status], .qpu-amp { animation: none; } } :root[data-power="battery"] .qpu-block::before, :root[data-power="battery"] .qpu-block [data-status], :root[data-power="battery"] .qpu-amp { animation: none; }
-.qpu-program { background: var(--qpu-program); border-radius: 50%; aspect-ratio: 1; width: 3em; transform: rotate(calc(var(--qpu-shift, 0) * 1deg)); }
-.qpu-scan { background-image: var(--qpu-frames); background-size: 3600% 100%; background-repeat: no-repeat; animation: qpu-scan var(--qpu-period, 3888ms) steps(36, end) infinite; min-height: 1.5em; } @keyframes qpu-scan { to { background-position: 100% 0; } }
-@supports (animation-delay: random(0ms, 1ms)) { .qpu-block::before, .qpu-scan { animation-delay: random(0ms, 3888ms); } }
-.qpu-block[data-phase]::before, .qpu-scan[data-phase] { animation-delay: calc(var(--qpu-phase, 0) * -1ms); }
-.qpu-block[data-coil] { --qpu-accent: var(--qpu-coil) !important; } .qpu-block[data-coin] { --qpu-accent: var(--qpu-coin) !important; }
-.qpu-rays { background: conic-gradient(from calc(var(--qpu-angle, 0) * 1deg), var(--qpu-accent, var(--a432-accent)) 0deg 6deg, transparent 6deg 60deg, var(--qpu-accent, var(--a432-accent)) 60deg 66deg, transparent 66deg 120deg, var(--qpu-accent, var(--a432-accent)) 120deg 126deg, transparent 126deg 180deg, var(--qpu-accent, var(--a432-accent)) 180deg 186deg, transparent 186deg 240deg, var(--qpu-accent, var(--a432-accent)) 240deg 246deg, transparent 246deg 300deg, var(--qpu-accent, var(--a432-accent)) 300deg 306deg, transparent 306deg 360deg); }
-.qpu-rays::after, .qpu-block[data-rays]::after { content: var(--qpu-signal, '') ' ' var(--qpu-signal-reflected, '') ' · ' var(--qpu-signal-digits, ''); font-family: serif; letter-spacing: 0.1em; }
-.qpu-gateways { background: conic-gradient(from calc(var(--qpu-angle, 0) * 1deg), var(--qpu-ink, currentColor) 0deg 3deg, transparent 3deg 90deg, var(--qpu-ink, currentColor) 90deg 93deg, transparent 93deg 180deg, var(--qpu-ink, currentColor) 180deg 183deg, transparent 183deg 270deg, var(--qpu-ink, currentColor) 270deg 273deg, transparent 273deg 360deg); }
-`
 
 /** The body, relocated byte for byte from src/render/ui/style.css. Policed by scanCssForHardcoded(). */
 export const UI_BODY_CSS = `/* shadcn graph — ui-* BEM styled from --ich-* / --vp-* only. Proven by scanCssForHardcoded(). */
@@ -3444,7 +3335,26 @@ export const UI_THEME_CSS = `/* Computed movie design — transparent surfaces; 
 }
 `
 
+/**
+ * Write it. The stylesheet had a drift gate and no way to satisfy it: css.tokens-drift would fail the commit
+ * and the only generator was a one-off script in a scratch directory, which is how README.md spent this session
+ * drifted — a generated file whose generator nobody could name. One entry, `npm run sync:stylesheet`, and the
+ * gate that refuses the commit names it.
+ */
+export function writeUiStylesheet(root: string = process.cwd()): { bytes: number } {
+  const css = renderUiStylesheet(root)
+  writeFileSync(join(root, 'src/render/ui/style.css'), css)
+  return { bytes: Buffer.byteLength(css) }
+}
+
 /** The whole stylesheet the site loads, in the order the five import lines used to load it. */
-export function renderUiStylesheet(): string {
-  return [ichingTokensCss(), UI_BODY_CSS, UI_THEME_CSS, QPU_SDK_CSS].join('\n')
+export function renderUiStylesheet(root: string = process.cwd()): string {
+  return [ichingTokensCss(), UI_BODY_CSS, UI_THEME_CSS, qpuSdkCss(root)].join('\n')
+}
+
+/** CLI: npm run sync:stylesheet — emit the one stylesheet the site loads. */
+export function runSyncStylesheetExit(root: string = process.cwd()): number {
+  const { bytes } = writeUiStylesheet(root)
+  process.stdout.write(`✓ stylesheet sync — src/render/ui/style.css ${bytes} bytes (tokens + body + theme + vendored QPU)\n`)
+  return 0
 }

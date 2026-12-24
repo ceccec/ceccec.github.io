@@ -145,9 +145,9 @@ export function assertNoPhantomTokens(): void {
  * only checks itself cannot catch a stale copy of itself.
  */
 export function tokensCssDrift(root: string = process.cwd()): string[] {
-  const rel = 'src/render/ui/style.css'
+  const rel = 'src/render/ui/style.css'  // regenerate with `npm run sync:stylesheet`
   let committed = ''
-  try { committed = readFileSync(join(root, rel), 'utf8') } catch { return [`${rel} — the generated stylesheet is missing entirely`] }
+  try { committed = readFileSync(join(root, rel), 'utf8') } catch { return [`${rel} — the generated stylesheet is missing entirely; run \`npm run sync:stylesheet\``] }
   const emitted = renderUiStylesheet()
   if (committed.trimEnd() === emitted.trimEnd()) return []
   const a = committed.trimEnd().split('\n'), b = emitted.trimEnd().split('\n')
