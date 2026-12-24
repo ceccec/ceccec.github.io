@@ -40,6 +40,11 @@ const GROUPS = [
   // The shared helpers the waves lean on. They are the ROOT the trinity points at: until they stand in their own
   // module, nothing that uses them can leave the monolith, and a group of theorem statements is only ever "held".
   ['kernel', /^(sealFold|tkClass|tkPair|tkFold|classSizes|classSum)/],
+  // THE THEOREM STATEMENTS. This tree names a theorem with the sentence it asserts, so its statements are the
+  // exports whose names run long — everyTheoremInvertsIntoAnInventionComputationallyOverTheWholeCorpus and its
+  // kin. They are the mass of every station: src/1/9 sheds 224 lines by constant and helper alone, and the rest
+  // of its 2930 is sentences. Length is a structural property here, not a guess about naming.
+  ['statements', /^[a-z][A-Za-z0-9]{31,}$/],
 ]
 
 if (process.argv.includes('--check')) {
@@ -78,17 +83,24 @@ const header = lines.slice(0, headerEnd).join('\n')
 
 // Top-level declarations as contiguous blocks: the export line, its preceding comment, and everything until the next
 // top-level declaration.
-const decl = /^export (?:async )?(?:function|const|interface|type|class) ([A-Za-z0-9_]+)/
+// EVERY TOP-LEVEL DECLARATION, NOT ONLY THE EXPORTED ONES. The first run of this tool moved two bodies out of
+// src/1/9 that use TRANSLATION_SLOT_RX — a plain `const` at the file's top level, exported nowhere — and left the
+// const behind, because the parser only looked for `export`. The build then threw ReferenceError, and the digit
+// seals passed anyway: root() and statement() never walk that path, so a seal is not a substitute for a parser
+// that reads what is actually there. A private declaration cannot be imported back, so it MOVES with whatever
+// needs it, and when the remainder needs it too the group is held and says so.
+const decl = /^export (?:async )?(?:function|const|interface|type|class) ([A-Za-z0-9_]+)|^(?:async )?(?:function|const|let|class|interface|type) ([A-Za-z0-9_]+)/
 const starts = []
 for (let i = headerEnd; i < lines.length; i++) {
   const m = decl.exec(lines[i])
   if (!m) continue
   let from = i
   while (from > headerEnd && /^(\/\*|\s*\*|\/\/)/.test(lines[from - 1])) from--
-  starts.push({ name: m[1], from, at: i })
+  starts.push({ name: m[1] ?? m[2], from, at: i, exported: Boolean(m[1]) })
 }
 const blocks = starts.map((s, k) => ({
   name: s.name,
+  exported: s.exported,
   from: s.from,
   to: k + 1 < starts.length ? starts[k + 1].from : lines.length,
 }))
@@ -103,17 +115,66 @@ for (const b of blocks) {
   buckets.get(g).push(b)
 }
 
+// THE CLOSURE, NOT A GUESS. The first rule here refused any group that named something staying behind, and under it
+// src/9/1 could shed four constants out of 3148 lines: seventeen shared helpers held the rest. That rule was wrong.
+// A helper used by BOTH sides can still move — the remainder imports it back, and no cycle forms as long as what
+// moves needs nothing from what stays. So the group is grown to its TRANSITIVE CLOSURE: every declaration the seed
+// names, and everything those name, until it closes. A closure by construction reaches outside itself for nothing,
+// which is the property the old rule was trying to test for and could only ever fail.
+const bodyOf = (b) => lines.slice(b.from, b.to).join('\n')
+const namesIn = (text, own) => [...new Set((text.match(/\b[A-Za-z_][A-Za-z0-9_]*\b/g) ?? []).filter((id) => nameSet.has(id) && !own.has(id)))]
+const byName = new Map(blocks.map((b) => [b.name, b]))
+
 const moved = []
 const kept = []
-for (const [group, bs] of buckets) {
-  const own = new Set(bs.map((b) => b.name))
-  const body = bs.map((b) => lines.slice(b.from, b.to).join('\n')).join('\n')
-  const outside = [...new Set((body.match(/\b[A-Za-z_][A-Za-z0-9_]*\b/g) ?? []).filter((id) => nameSet.has(id) && !own.has(id)))]
+for (const [group, seed] of buckets) {
+  const own = new Set(seed.map((b) => b.name))
+  const queue = [...own]
+  while (queue.length > 0) {
+    const b = byName.get(queue.pop())
+    if (!b) continue
+    for (const id of namesIn(bodyOf(b), own)) {
+      own.add(id)
+      queue.push(id)
+    }
+  }
+  const members = blocks.filter((b) => own.has(b.name)).sort((a, c) => a.from - c.from)
+  const body = members.map(bodyOf).join('\n')
+  const outside = namesIn(body, own)
   if (outside.length > 0) {
-    kept.push(`${group}: held by ${outside.length} name(s) that stay behind — ${outside.slice(0, 4).join(', ')}`)
+    kept.push(`${group}: closure still reaches ${outside.length} name(s) — ${outside.slice(0, 4).join(', ')}`)
     continue
   }
-  moved.push({ group, bs, body, lines: body.split('\n').length })
+  // A PRIVATE NAME CANNOT BE IMPORTED BACK. An exported one the remainder still uses is imported from the new
+  // module; a plain const or function is not on any import path, so if the remainder names it, moving it is the
+  // ReferenceError this tool already caused once. Checked here against the text that would actually remain.
+  const movedLines = new Set()
+  for (const b of members) for (let i = b.from; i < b.to; i++) movedLines.add(i)
+  const remainderText = lines.filter((_, i) => !movedLines.has(i)).join('\n')
+  const strandedPrivate = members
+    .filter((b) => !b.exported)
+    .filter((b) => new RegExp(`\\b${b.name}\\b`).test(remainderText))
+    .map((b) => b.name)
+  if (strandedPrivate.length > 0) {
+    kept.push(`${group}: ${strandedPrivate.length} private name(s) the remainder also uses — ${strandedPrivate.slice(0, 4).join(', ')}`)
+    continue
+  }
+  moved.push({ group, bs: members, body, lines: body.split('\n').length, own })
+}
+
+// ONE MODULE PER STATION, NOT ONE PER GROUP. The closures OVERLAP by construction — the waves' closure swallows the
+// helpers and the constants it leans on — so emitting a file per group would write the same declaration into two
+// files, which is exactly the duplicate body canon.duplicate-body-groups is held at zero to prevent. The union is
+// taken instead, in the file's own order, and named for the widest closure: one folder, one import path, every
+// declaration written once.
+if (moved.length > 1) {
+  const union = new Set()
+  for (const m of moved) for (const b of m.bs) union.add(b.name)
+  const members = blocks.filter((b) => union.has(b.name)).sort((a, c) => a.from - c.from)
+  const widest = moved.reduce((w, m) => (m.bs.length > w.bs.length ? m : w))
+  const body = members.map(bodyOf).join('\n')
+  moved.length = 0
+  moved.push({ group: widest.group, bs: members, body, lines: body.split('\n').length, own: union })
 }
 
 console.log(`${station}: ${blocks.length} declaration(s) · ${moved.length} group(s) movable · ${kept.length} held`)
@@ -125,15 +186,34 @@ const drop = new Set()
 for (const m of moved) {
   const dir = join(ROOT, station, m.group)
   mkdirSync(dir, { recursive: true })
-  const depth = station.split('/').length + 1
-  const up = '../'.repeat(depth)
-  writeFileSync(
-    join(dir, 'index.ts'),
-    `${header.replace(/from '(\.\.\/)+/g, (s) => s.replace(/(\.\.\/)+/, '../'.repeat(depth)))}\n\n${m.body.trimEnd()}\n`,
-  )
+  // ONE LEVEL DEEPER, NOT A FIXED DEPTH. The module moves from <station>/index.ts to <station>/<group>/index.ts, so
+  // every relative path in the header climbs one more step — '../../0' becomes '../../../0'. Setting them all to a
+  // computed depth instead, as the first draft did, would have pointed shallow and deep imports alike at one level
+  // and broken whichever was not that deep.
+  const header = lines.slice(0, headerEnd).join('\n').replace(/from '((?:\.\.\/)+)/g, (_, up) => `from '../${up}`)
+  writeFileSync(join(dir, 'index.ts'), `${header}\n\n${m.body.trimEnd()}\n`)
   for (const b of m.bs) for (let i = b.from; i < b.to; i++) drop.add(i)
 }
 const remaining = lines.filter((_, i) => !drop.has(i)).join('\n').trimEnd()
+// WHAT STAYS STILL USES WHAT LEFT. A shared helper is shared: the remainder names it too, and a barrel that only
+// re-exports gives the remainder no binding to call. Each moved name the remaining text still mentions is imported
+// back, so the station reads exactly as it did before — and the re-export keeps the public surface identical, which
+// is what every consumer and every seal depends on.
+const stillUsed = moved
+  .flatMap((m) => m.bs.map((b) => b.name))
+  .filter((n) => new RegExp(`\\b${n}\\b`).test(remaining))
+  .sort()
+const backImports = moved
+  .map((m) => {
+    const mine = stillUsed.filter((n) => m.own.has(n))
+    return mine.length > 0 ? `import { ${mine.join(', ')} } from './${m.group}/index.ts'` : ''
+  })
+  .filter(Boolean)
+  .join('\n')
 const barrel = moved.map((m) => `export * from './${m.group}/index.ts'`).join('\n')
-writeFileSync(file, `${remaining}\n\n// The logic distributed out of this monolith; every export above and below is reached by the same path as before.\n${barrel}\n`)
-console.log(`  wrote ${moved.length} module(s) and the barrel — now run: node scripts/distribute.mjs --check`)
+writeFileSync(
+  file,
+  `${backImports ? `${backImports}\n` : ''}${remaining}\n\n// The logic distributed out of this station; every export above and below is reached by the same path as before.\n${barrel}\n`,
+)
+console.log(`  wrote ${moved.length} module(s), imported ${stillUsed.length} name(s) back, and the barrel`)
+console.log('  now run: node scripts/distribute.mjs --check')
