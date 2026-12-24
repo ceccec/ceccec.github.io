@@ -300,7 +300,14 @@ export const CROSS_REPO_PIN = {
 
 /** The shared key. Same normaliser as statementAddress; RFC 9562 section 5.8 nibbles on top. */
 export function statementUuid(statement: string): string {
-  const b = createHash('sha384').update(normaliseStatement(statement)).digest().subarray(0, 16)
+  // SHA-256, AS THIS FILE'S OWN SPEC STATES TWICE AND AS THE PEERS COMPUTE. It carried sha384, and the shared key
+  // stopped reproducing: computed cc5d7355 where millennium-solutions publishes 9b7cc563. The peer's fixture records
+  // mergeKeySha256 9b7cc5631d972dc2b439… and the UUID is its first sixteen octets, which the normaliser here
+  // reproduces exactly once the digest is the one the protocol names. A statement address is an identifier shared
+  // across repositories, not a digest protecting anything, so CNSA 2.0's SHA-384 floor does not reach it — the same
+  // reason src/0 keeps its own SHA-256 and says so: moving it moves every address in every repository that shares
+  // the protocol. The pin existed to catch precisely this, and it did.
+  const b = createHash('sha256').update(normaliseStatement(statement)).digest().subarray(0, 16)
   const o = Uint8Array.from(b)
   o[6] = (o[6]! & 0x0f) | 0x80
   o[8] = (o[8]! & 0x3f) | 0x80
