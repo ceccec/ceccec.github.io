@@ -1,5 +1,6 @@
 // Background movie canvas folds — auto · endless · background.
 import { phase } from '../../../6/4/index.ts'
+import { createAnimationEngine } from '../../../0/index.ts'
 import type { MindMatrix } from '../../../types/index.ts'
 import { buildMatrix } from '../../../heaven/compute/index.ts'
 import { VORTEX_SEQUENCE, abs, floor, foldPair, isUuid, max, memoByRoot, merkleFold, round, sealFacets, toUuid } from '../../../0/index.ts'
@@ -824,7 +825,6 @@ export function mountBackgroundMovie(canvas: HTMLCanvasElement, p: MovieMountPar
   if (!ctx) throw new Error('mountBackgroundMovie: the canvas has no 2d context')
   const root = typeof document === 'undefined' ? null : document.documentElement
   let inkKey = ''
-  let raf = 0
   let stopped = false
 
   const paint = (atMs: number): void => {
@@ -844,21 +844,23 @@ export function mountBackgroundMovie(canvas: HTMLCanvasElement, p: MovieMountPar
     }
   }
 
-  const tick = (): void => {
-    if (stopped) return
-    paint(Date.now() % HERO_CYCLE_MS)
-    raf = requestAnimationFrame(tick)
-  }
+  // THE ONE CLOCK, NOT A SECOND ONE. This mount hand-rolled its own requestAnimationFrame driver — a raf handle, a
+  // stopped flag, a tick that re-arms itself — which is the exact duplication src/0 was written to end: "components
+  // each hand-rolled the SAME requestAnimationFrame driver". verify:power counts the FILES that start an animation
+  // frame and holds that number at one, so the second driver refused the deploy, correctly: two clocks for one Movie
+  // are two times. createAnimationEngine is that one driver, it is safe under SSR, and both the site and a mounting
+  // site now take their frames from it.
+  const engine = createAnimationEngine(() => { if (!stopped) paint(Date.now() % HERO_CYCLE_MS) })
 
   const onResize = (): void => { if (!stopped) paint(p.reduce ? 0 : Date.now() % HERO_CYCLE_MS) }
   if (typeof addEventListener === 'function') addEventListener('resize', onResize)
 
   if (p.reduce) paint(0)
-  else raf = requestAnimationFrame(tick)
+  else engine.start()
 
   return () => {
     stopped = true
-    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf)
+    engine.stop()
     if (typeof removeEventListener === 'function') removeEventListener('resize', onResize)
   }
 }
