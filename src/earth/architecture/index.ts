@@ -2581,9 +2581,9 @@ export function theCrowdThatCarriesSignalIsTheCode(matrix: MindMatrix = buildMat
  *
  * (c) Tsvetan Rouschev, CC-BY-NC-ND-4.0 — https://uuidna.com/license. The licence travels with the content
  * because the server requires it to: attribute the author, distribute no derivative. A change belongs upstream
- * in the tool and arrives here by being served again, which is why QPU_SDK_SHA256 is checked, not trusted.
+ * in the tool and arrives here by being served again, which is why QPU_SDK_SHA384 is checked, not trusted.
  */
-export const QPU_SDK_SHA256 = 'b2d671ca7a7c602eaaccddc453743317114b0c96513e31413947ae2168670b4c' as const
+export const QPU_SDK_SHA384 = 'ce115f16c90263ca145c6d40d580bf4b5f43c09c1c88978d087f6b1eeffb9b014725f35777b319b387472ae740ecfa5e' as const
 
 /**
  * The vendored block, read from .vitepress/data/qpu-sdk.json and checked against the hash above.
@@ -2596,10 +2596,10 @@ export const QPU_SDK_SHA256 = 'b2d671ca7a7c602eaaccddc453743317114b0c96513e31413
  */
 export function qpuSdkCss(root: string = process.cwd()): string {
   const { css } = JSON.parse(readFileSync(join(root, '.vitepress/data/qpu-sdk.json'), 'utf8')) as { css: string }
-  const actual = createHash('sha256').update(css).digest('hex')
-  if (actual !== QPU_SDK_SHA256) {
+  const actual = createHash('sha384').update(css).digest('hex')
+  if (actual !== QPU_SDK_SHA384) {
     throw new Error(
-      `the vendored QPU stylesheet drifted: ${actual} is not ${QPU_SDK_SHA256} — it is served by the QPU css tool, `
+      `the vendored QPU stylesheet drifted: ${actual} is not ${QPU_SDK_SHA384} — it is served by the QPU css tool, `
       + 'not written here, so a change belongs upstream and arrives by being served again',
     )
   }

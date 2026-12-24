@@ -26,10 +26,6 @@
       "rule": "uses-unapproved"
     },
     {
-      "subject": "sha256 at src/earth/architecture/index.ts:2599",
-      "rule": "uses-unapproved"
-    },
-    {
       "subject": "SLH-DSA-256",
       "rule": "unpublished"
     },
@@ -136,14 +132,13 @@
     }
   ],
   "uses": 43,
-  "usesUnapproved": 2,
+  "usesUnapproved": 1,
   "usesByCall": [
     "SHA-256",
     "SHA-384",
     "aes-256-gcm",
     "ml-dsa-87",
     "ml-kem-1024",
-    "sha256",
     "sha384",
     "sha512"
   ],
