@@ -1382,7 +1382,11 @@ function texLeanLines(text: string): string {
     const lead = (/^ */.exec(line)?.[0] ?? '').length
     // a SOFT WRAP for lines wider than the page: a break is allowed after _ . , and opening brackets — the text is unchanged
     return `${'\\ '.repeat(lead)}${texEscape(line.slice(lead)).replace(/(\\_|[.,(\[⟨])/g, '$1\\allowbreak{}').replace(/(\d)(?=\d)/g, '$1\\allowbreak{}')}`
-  }).map((line) => (line.length ? line : '\\mbox{}')).join('\\\\\n')
+  }).map((line) => (line.length ? line : '\\mbox{}'))
+    // `\\` SCANS FOR AN OPTIONAL [dimension]. A Lean line that starts with a list — `[0, 0, 0]` — was read as
+    // that argument and XeTeX stopped at "Missing number, treated as zero" (doc0.tex:1598, busy_beaver_two).
+    // The empty group ends the scan. Invisible in the output, and the only character the break needs.
+    .join('\\\\{}\n')
 }
 
 function texEscape(text: string): string {
