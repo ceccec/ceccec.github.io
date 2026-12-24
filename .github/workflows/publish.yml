@@ -563,8 +563,14 @@ jobs:
   # trust relationship is a thing to configure once, not a reason to paste a long-lived token into a secret.
   #
   # CONFIGURE ONCE, ON npmjs.com: package @ceccec/double-torus → Settings → Trusted publishers → add this
-  # repository (ceccec/ceccec.github.io) and this workflow file (publish-package.yml). Until then this job
-  # refuses and the version stays manual, which the release readiness matrix already reports as manual.
+  # repository (ceccec/ceccec.github.io) and this workflow file — publish.yml, the name of THIS file. That
+  # line read publish-package.yml until 2026-12-24 and no such file has ever existed in .github/workflows,
+  # which holds deploy.yml, publish.yml, release-on-main.yml, rules.yml and waves-after-push.yml. A trust
+  # relationship configured from the old line names a workflow npm never sees, and the publish then answers
+  # 404 Not Found on PUT for a package that exists — how the registry refuses an identity it does not know,
+  # rather than saying so. v1.5.1 failed there on 2026-12-05 with every other step of the fan-out green.
+  # Until the trust is configured this job refuses and the version stays manual, which the release readiness
+  # matrix already reports as manual.
   npmjs-publish:
     name: Publish @ceccec/double-torus to npmjs
     needs: prepare
