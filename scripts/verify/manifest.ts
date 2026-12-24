@@ -214,7 +214,7 @@ export function readmeDrift(): void {
   const computed = readmeMarkdown()
   const ok = committed === computed
   console.log(`README.md: computed=${toUuid(computed).slice(0, 8)} committed=${toUuid(committed).slice(0, 8)} ${ok ? 'IN SYNC' : 'DRIFTED'} (${computed.length} bytes)`)
-  if (!ok) throw new Error('README.md has drifted from readmeMarkdown() — run the readme sync; it is generated, not written')
+  if (!ok) throw new Error('README.md has drifted from readmeMarkdown() — run `npm run sync:readme`; it is generated, not written. That entry exists because this message once said only "run the readme sync" and the sync had no npm entry at all: it is runSyncReadmeExit in src/pair/enforcement/ops, which took three files to find while this gate failed the commit without naming it')
   assertReadmeMatchesLean(committed)
   assertReadmeRepoLinksExist(committed)
   assertReadmeLicenceMatchesLicenseFile(committed)
