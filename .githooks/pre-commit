@@ -1,0 +1,22 @@
+#!/bin/sh
+# Pre-commit sanity: the cheap checks run before the cluster gate (minutes), the same order the commit-msg hook
+# already keeps for the message. Measured: the staged-file check 17 ms, the polygraph 616 ms.
+set -e
+
+# Two commits were refused tonight by manifest:check, at 23 860 ms and 48 301 ms, for one cause: package.json was
+# edited after the generators that derive from it last ran. The first version of this check asked whether the
+# derived files were STAGED, and refused a commit where they were simply already in sync and so had nothing to
+# stage — "not staged" is not "not generated". What is decidable in milliseconds is whether each derived file is at
+# least as new as the manifest it is derived from.
+if git diff --cached --name-only | grep -qx 'package.json'; then
+  for derived in README.md MANIFEST.md; do
+    if [ "package.json" -nt "$derived" ]; then
+      echo "✗ pre-commit: package.json is newer than $derived — the generators run last"
+      echo "  npm run manifest && npm run sync:readme && npm run receipt && git add -A"
+      exit 1
+    fi
+  done
+fi
+
+# src/heaven/core/index.ts:1622 — the prose and the statements this tree publishes, read by its own polygraph.
+exec npm run --silent verify:polygraph

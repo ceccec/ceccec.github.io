@@ -43,7 +43,7 @@ export function assertPackageIsWhatItPromises(root: string = process.cwd()): voi
     })
   decided('package.promised-paths-exist', absent.length, {
     evidence: () => absent.map((p) => `packages/double-torus/${p} — promised by files or exports, absent or empty`),
-    law: 'A PATH IN THE EXPORTS MAP IS A PROMISE TO A STRANGER. The published 1.5.0 exposes only "." while this manifest also names "./kernel" and "./double-torus.scss"; a build that forgets one of them publishes a package that throws ERR_MODULE_NOT_FOUND on an import the manifest invited.',
+    law: 'packages/double-torus/package.json exports · npm registry @ceccec/double-torus@1.5.0',
     fix: 'npm run build --prefix packages/double-torus',
     root,
   })
@@ -53,7 +53,7 @@ export function assertPackageIsWhatItPromises(root: string = process.cwd()): voi
   const splitStated = /core math FREE FOR ALL/.test(wf)
   decided('package.publish-jobs-agree', splitStated ? 0 : 1, {
     evidence: () => ['publish.yml publishes two different trees under one name and version without saying why'],
-    law: 'TWO REGISTRIES, ONE COORDINATE. publish.yml publishes the repository root to GitHub Packages and packages/double-torus to npmjs. That is deliberate — the root ships only the src/0 kernel, which the step names core math FREE FOR ALL — and this gate holds the workflow to saying so, so the split stays a decision and never becomes a surprise.',
+    law: '.github/workflows/publish.yml:435 · .github/workflows/publish.yml:574',
     fix: 'say which tree each job publishes, in the job that publishes it',
     root,
   })

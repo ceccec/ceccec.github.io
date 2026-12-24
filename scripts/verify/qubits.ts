@@ -40,7 +40,7 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (r.gateway !== 2) arithmetic.push(`the variant class spends ${r.gateway} bits, not 2`)
   decided('qubits.register-is-122', arithmetic.length, {
     evidence: () => arithmetic,
-    law: 'src/0/index.ts:2619, verbatim — \"The register an address of `width` qubits per hex digit holds: reg(w) = 32w - w - 2. The version digit and the variant pair are decided, not free. At width 4 it is the 122 free bits of the address itself.\"',
+    law: 'src/0/index.ts:2619',
     fix: 'src/0 uuidRegister — the arithmetic, not the constant',
     root,
   })
@@ -51,7 +51,7 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (minimalRegisterWidth(123) === 4) inverse.push('width 4 is claimed to hold 123 bits, which is one more than it has')
   decided('qubits.width-inverts-the-register', inverse.length, {
     evidence: () => inverse,
-    law: 'src/0/index.ts:2627, verbatim — \"The least width whose register holds `bits`: ceil((bits + 2) / 31). The thousand-bit case needs width 33.\"',
+    law: 'src/0/index.ts:2627',
     fix: 'src/0 minimalRegisterWidth',
     root,
   })
@@ -66,7 +66,7 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
     .map(({ seed, uuid, read }) => `toUuid(${JSON.stringify(seed)}) = ${uuid} reads version ${read.version} variant ${read.variant}`)
   decided('qubits.every-address-spends-exactly-six', malformed.length, {
     evidence: () => malformed,
-    law: 'src/0/index.ts:2323, verbatim — \"The honest bit-budget of the 128-bit content-address. toUuid masks 6 bits - the UUID version nibble in byte 6 and the 2 variant bits in byte 8 - so its EFFECTIVE width is 122 bits and its birthday-collision bound is ~2^61, not 2^64 and emphatically not the 2^128 a cryptographic hash gives. Bit-WIDTH is not security strength.\" RFC 9562 fixes which six those are.',
+    law: 'src/0/index.ts:2323 · RFC 9562',
     fix: 'src/0 toUuid — the RFC 9562 masks',
     root,
   })
@@ -80,7 +80,7 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   else if (parseInt(hex[0]!, 16) >> 2 !== 0) spill.push(`the leading digit ${hex[0]} spills into bit 123 or 124 — the register holds 122`)
   decided('qubits.receipt-register-does-not-spill', spill.length, {
     evidence: () => spill,
-    law: 'src/0/index.ts:2619 again, on the free bits the receipt publishes, sealed under FIPS 180-4 SHA-384 as PSG-QUANTUM-CERT-V1 requires. Thirty-one hex digits carry 124 bits and the register holds 122, so the leading two are not for the receipt to claim.',
+    law: 'src/0/index.ts:2619 · FIPS 180-4',
     fix: 'npm run receipt',
     root,
   })
@@ -104,7 +104,7 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (costs.collision.classical !== entropy.birthdayLog2) outside.push(`classical collision 2^${costs.collision.classical} ≠ the birthday bound 2^${entropy.birthdayLog2}`)
   decided('qubits.nothing-outside-the-register', outside.length, {
     evidence: () => outside,
-    law: 'src/earth/iching/index.ts:464, verbatim — \"Not hardware supremacy. The advantage named in corpus.lean is verify_beats_recompute_by_magnitudes: re-deriving a result costs O(N), checking a Merkle receipt costs the depth of one path, log2 N.\" The costs checked here are the cited ones src/0 carries: Grover 1996, arXiv:quant-ph/9605043, and Brassard, Hoyer, Tapp 1998, arXiv:quant-ph/9705002.',
+    law: 'src/earth/iching/index.ts:464 · corpus.lean verify_beats_recompute_by_magnitudes · arXiv:quant-ph/9605043 · arXiv:quant-ph/9705002',
     fix: 'src/0 — uuidRegister, addressEntropyBits and addressSearchCostsLog2 are one capacity seen three ways',
     root,
   })

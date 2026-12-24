@@ -154,7 +154,7 @@ export function verifyReceipt(root: string = process.cwd()): void {
   console.log(`  receipt: ${r.uuid} · ${r.particleCount} particles on ${r.shellCount} shells · sha384 ${r.certificateSha384.slice(0, 16)}…`)
   decided('receipt.matches-the-build', counterexamples.length, {
     evidence: () => counterexamples,
-    law: 'THE PUBLISHED RECEIPT IS THE ONE THIS TREE COMPUTES, AND THE README CARRIES IT. A receipt that outlives the build it describes is a claim with nothing behind it; PSG-QUANTUM-CERT-V1 is a deterministic digest over the register, so it is recomputed here and refused when it no longer matches.',
+    law: 'PSG docs/verification-receipt-specification · .vitepress/data/proof-witnesses.json',
     fix: 'npm run receipt',
     root,
   })
