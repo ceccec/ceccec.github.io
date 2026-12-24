@@ -1,0 +1,18 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "0301222ef13fb979.o",
+ "log":
+ [{"message":
+   ".> /Users/ceci/.elan/toolchains/leanprover--lean4---v4.32.1/bin/clang -c -o /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/compute/.lake/build/ir/Main.c.o.export /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/compute/.lake/build/ir/Main.c -I /Users/ceci/.elan/toolchains/leanprover--lean4---v4.32.1/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /Users/ceci/.elan/toolchains/leanprover--lean4---v4.32.1 -nostdinc -isystem /Users/ceci/.elan/toolchains/leanprover--lean4---v4.32.1/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING",
+   "level": "trace"}],
+ "inputs":
+ [["Main:c",
+   [["/Users/ceci/github/ceccec/ceccec.github.io/src/heaven/compute/.lake/build/ir/Main.c",
+     "f6e110d3dbda00ca"],
+    ["Lean 4.32.1, commit f054605aea4b840552cca2e725580bffd1e1b704",
+     "4ce1780d8d26fd00"]]],
+  ["Lean 4.32.1, commit f054605aea4b840552cca2e725580bffd1e1b704",
+   "4ce1780d8d26fd00"],
+  ["traceArgs: #[-O3, -DNDEBUG, -DLEAN_EXPORTING]", "c1efb66122fb2b9a"],
+  ["arm64-apple-darwin24.6.0", "77c16133d139df5a"]],
+ "depHash": "ad5e811d8e2e85dd"}

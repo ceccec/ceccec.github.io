@@ -1,4 +1,6 @@
 import type { MindMatrix } from '../../../types/index.ts';
+import { type KernelTheoremRecord } from '../../../quantum/wind/geometry/index.ts';
+import { type SharedHeroCopy } from '../../../quantum/index.ts';
 export declare function autoMovies8k(matrix?: MindMatrix): {
     generating: boolean;
     targetWidth: number;
@@ -594,3 +596,38 @@ export declare function theMoviePartsDissolveLikeLiquid(matrix?: MindMatrix): {
     statement: string;
     boundary: string;
 };
+/**
+ * THE ONE FRAME, AND THE ONE MOUNT OVER IT (ceccec/ceccec.github.io#225).
+ *
+ * This composition was logic living in a mount: .vitepress/theme/components/BackgroundMovie.vue held the only copy of
+ * how a frame is made, while this repository's law puts logic in src and keeps .vitepress thin. A second site asked to
+ * paint the same frame, which cannot be answered by writing the composition again — two copies of one thing drift by
+ * construction, and the law in lean/Qpu/General/Movie says the movie stays one however many sites mount it. So it is
+ * here, once, and both the Vue component and the framework-free mount call it.
+ *
+ * paintMovieFrame is deterministic in its arguments: the same atMs and the same params paint the same frame, which is
+ * what lets another site's test compare its canvas with this site's instead of trusting that they agree.
+ */
+export type MovieMountParams = {
+    /** The route the field is computed for — the program, as the hero clock names it. */
+    readonly program: string;
+    readonly copy: SharedHeroCopy;
+    readonly dark: boolean;
+    readonly reduce: boolean;
+    /** Defaults to the program: the observer's route and the painted program are the same page unless a mount says otherwise. */
+    readonly route?: string;
+    readonly idle?: boolean;
+    readonly visible?: boolean;
+    readonly watchMs?: number;
+    readonly kernelTheorems?: KernelTheoremRecord;
+};
+/** The frame the site paints, in the order it paints it. Returns the field hue, which is the page ink. */
+export declare function paintMovieFrame(ctx: CanvasRenderingContext2D, w: number, h: number, atMs: number, p: MovieMountParams): {
+    readonly hue: number;
+};
+/**
+ * Mounts the movie on a canvas the caller owns and returns the stop. No Vue, no VitePress, no framework: a mount that
+ * needs one cannot be served to another site. Reduced motion paints one still frame and starts no clock, as the site
+ * does. The page ink is written only when the integer hue or the polarity changes, on the same tick that paints.
+ */
+export declare function mountBackgroundMovie(canvas: HTMLCanvasElement, p: MovieMountParams): () => void;

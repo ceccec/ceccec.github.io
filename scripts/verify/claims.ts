@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 /**
  * DOES THE FACET TEST WHAT ITS LABEL SAYS?
  *
@@ -274,4 +275,35 @@ export function assertClaimsMatchEvidence(): void {
     for (const c of trial.untried.slice(0, 8)) console.log(`  [untried] ${c.file}:${c.line}  ${c.fold}\n      ${c.claim}`)
     console.log(ratchet('claims.untried-published', trial.untried.length, { evidence: () => trial.untried.map((c) => `${c.file}:${c.line}  ${c.fold}  ${c.claim}`) }))
   })
+}
+
+/**
+ * verify:claims — ONE DOOR FOR EVERY PURGE, SO NONE CAN BE SKIPPED.
+ *
+ * Four checks guarded the same thing from four names, and two of those names — quantum:overclaim-computes and
+ * quantum:overclaim-compute — dispatched to one identical function, so the roster counted a check twice and a reader
+ * had to know which of the two to run. A purge that can be reached by one name and missed by another is not a purge;
+ * it is a habit. This runs every one of them, in the repository's own dispatch form, and refuses if any refuses. The
+ * gates it calls export only their Exit forms, which end the process when they decide, so each runs as its own child
+ * and its verdict is read from its exit code rather than from a function that never returns.
+ */
+export function assertEveryPurge(root: string = process.cwd()): void {
+  const gates: readonly (readonly [string, string, string])[] = [
+    ['claim audit', 'src/pair/enforcement/gates/index.ts', 'runClaimAuditExit'],
+    ['overclaim computes', 'src/pair/enforcement/gates/index.ts', 'runOverclaimComputesExit'],
+    ['dead gateway', 'src/wind/routes/corpus/index.ts', 'runDeadGatewayExit'],
+  ]
+  const refused: string[] = []
+  for (const [name, file, fn] of gates) {
+    const r = spawnSync(
+      'node',
+      ['--experimental-strip-types', 'src/pair/enforcement/script/cli/bootstrap/index.ts', 'run', file, fn],
+      { cwd: root, encoding: 'utf8' },
+    )
+    const verdict = (r.stdout ?? '').trim().split('\n').filter(Boolean).pop() ?? ''
+    console.log(`  ${r.status === 0 ? '✓' : '✗'} ${name}: ${verdict.slice(0, 120)}`)
+    if (r.status !== 0) refused.push(name)
+  }
+  if (refused.length > 0) throw new Error(`${refused.length} purge(s) refused: ${refused.join(', ')}`)
+  assertClaimsMatchEvidence(root)
 }

@@ -210,7 +210,17 @@ export function assertReadmeMatchesLean(committed: string): void {
 
 export function readmeDrift(): void {
   const path = join(process.cwd(), 'README.md')
-  const committed = existsSync(path) ? readFileSync(path, 'utf8') : ''
+  const onDisk = existsSync(path) ? readFileSync(path, 'utf8') : ''
+  // THE RECEIPT IS SIGNED ONTO THE FOOT, NOT GENERATED INTO THE BODY. readmeMarkdown() imports nothing but src and
+  // must stay that way — it is the reason the README is recomputable from source alone — so it cannot read the
+  // receipt file, and `npm run receipt` appends the block after `npm run sync:readme` has written the body. The
+  // comparison therefore reads the body WITHOUT that block; the block itself is not unchecked, because
+  // verify:receipt recomputes it from the sealed witnesses and refuses a README whose foot does not carry it.
+  const START = '<!-- quantum-receipt:start -->'
+  const END = '<!-- quantum-receipt:end -->'
+  const from = onDisk.indexOf(START)
+  const to = onDisk.indexOf(END)
+  const committed = from !== -1 && to > from ? `${onDisk.slice(0, from)}${onDisk.slice(to + END.length)}`.trimEnd() + '\n' : onDisk
   const computed = readmeMarkdown()
   const ok = committed === computed
   console.log(`README.md: computed=${toUuid(computed).slice(0, 8)} committed=${toUuid(committed).slice(0, 8)} ${ok ? 'IN SYNC' : 'DRIFTED'} (${computed.length} bytes)`)

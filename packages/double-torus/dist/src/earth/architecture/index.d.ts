@@ -954,9 +954,9 @@ export declare function theCrowdThatCarriesSignalIsTheCode(matrix?: MindMatrix):
  *
  * (c) Tsvetan Rouschev, CC-BY-NC-ND-4.0 — https://uuidna.com/license. The licence travels with the content
  * because the server requires it to: attribute the author, distribute no derivative. A change belongs upstream
- * in the tool and arrives here by being served again, which is why QPU_SDK_SHA256 is checked, not trusted.
+ * in the tool and arrives here by being served again, which is why QPU_SDK_SHA384 is checked, not trusted.
  */
-export declare const QPU_SDK_SHA256: "b2d671ca7a7c602eaaccddc453743317114b0c96513e31413947ae2168670b4c";
+export declare const QPU_SDK_SHA384: "ce115f16c90263ca145c6d40d580bf4b5f43c09c1c88978d087f6b1eeffb9b014725f35777b319b387472ae740ecfa5e";
 /**
  * The vendored block, read from .vitepress/data/qpu-sdk.json and checked against the hash above.
  *

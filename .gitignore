@@ -32,5 +32,9 @@
 # would dirty the tree on every run; the verdict it carries belongs in the commit message.
 scripts/verify/receipts/
 
-# Lake build output of the Sparkle ALU package (src/heaven/compute) — rebuilt by verify:sparkle, never source.
-**/.lake/**
+# The Lake build of the Sparkle ALU package (src/heaven/compute) is TRACKED: the owner's ruling, 2026-12-24 — the
+# build output is part of the proof, not a by-product, so the tree carries it and anybody can check it without
+# rebuilding. The one thing git cannot carry is the vendored package's own .git directory, which is another
+# repository's history and not evidence of this one.
+src/heaven/compute/.lake/packages/sparkle/.git/
+src/heaven/compute/.lake/packages/LSpec/.git/

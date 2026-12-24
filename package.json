@@ -495,7 +495,6 @@
     "quantum:sandbox-tool": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/strict/scan/index.ts runSandboxExit",
     "quantum:resource-leak": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/strict/scan/index.ts runResourceLeakExit",
     "quantum:overclaim-computes": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/index.ts runOverclaimComputesExit",
-    "quantum:overclaim-compute": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/index.ts runOverclaimComputesExit",
     "quantum:reasoning-edge": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/index.ts runReasoningEdgeExit",
     "quantum:trinity-speed": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/pair/enforcement/gates/index.ts runTrinitySpeedExit",
     "quantum:link-proof": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/4/6/index.ts runLinkProofExit",
@@ -985,7 +984,7 @@
     "verify:lean-corpus": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-corpus.ts assertLeanCorpusFresh",
     "verify:lean-registry": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-registry.ts assertRegistrySealed",
     "fold-bounds": "node --experimental-strip-types scripts/verify/fold-bounds.ts",
-    "verify:claims": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/claims.ts assertClaimsMatchEvidence",
+    "verify:claims": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/claims.ts assertEveryPurge",
     "verify:cross": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cross.ts assertTheoremsAreCrossed",
     "zenodo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/zenodo.ts writeZenodoJson",
     "release:notes": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-notes.ts writeReleaseNotes",
@@ -1027,7 +1026,10 @@
     "sync:stylesheet": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run src/earth/architecture/index.ts runSyncStylesheetExit",
     "movie:port": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/movie-port.ts emitMoviePort",
     "verify:movie-port": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/movie-port.ts assertMoviePort",
-    "citation:cut": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts writeCitationAsCut"
+    "citation:cut": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts writeCitationAsCut",
+    "receipt": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/receipt.ts writeReceipt",
+    "verify:receipt": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/receipt.ts verifyReceipt",
+    "verify:package": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/package.ts assertPackageIsWhatItPromises"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

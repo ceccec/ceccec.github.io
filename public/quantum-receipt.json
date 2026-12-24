@@ -1,0 +1,19 @@
+{
+  "@type": "DigitalDocument",
+  "standard": "ISO/IEC 9834-8",
+  "cnsaProfile": "CNSA-2.0",
+  "algorithms": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "HSS/LMS",
+    "SHA-384",
+    "SHA-512",
+    "AES-256-GCM"
+  ],
+  "uuid": "14e05033-016f-859f-aedc-ea3c8a091342",
+  "canonicalUrl": "https://ceccec.github.io",
+  "qubitBitsHex": "0538140cc05bd67eedcea3c8a091342",
+  "particleCount": 170,
+  "shellCount": 7,
+  "certificateSha384": "dd94b79b086b5839768555aca46c7ed8f9827dc79350645cb1e8468a687950d0d15ec3dff145adb495875081ad31ebea"
+}
