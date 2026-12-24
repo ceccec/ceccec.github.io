@@ -25,6 +25,7 @@
   "mcp.browser-claim-unverified": 19,
   "movie.animation-clocks": 1,
   "movie.draw-calls-per-frame": 527,
+  "movie.templated-theorems-with-no-statement": 383,
   "movie.theorems-drawn-from-a-template": 432,
   "movie.theorems-without-a-lean-name": 686,
   "pages.unstamped-figures": 0,

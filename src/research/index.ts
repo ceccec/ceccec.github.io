@@ -2556,21 +2556,30 @@ export function allProofsViaInvolution(matrix: MindMatrix = buildMatrix()) {
  * clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgebra (the full 5-level gradient) read THIS one
  * map — rigor has a single home, so the binary and the gradient views can never drift. [[flagged-inverts-to-proven-theorem]]
  */
-export type ClayRigorLevel = 'proven-and-used' | 'proven' | 'proven-on-proxy' | 'proven-in-cousin' | 'observed'
 export type ClayProblemId = 'poincare' | 'pvnp' | 'navierStokes' | 'riemann' | 'yangMills' | 'hodge' | 'bsd'
-export const CLAY_PROBLEMS: Record<ClayProblemId, { id: string; name: string; rigor: ClayRigorLevel }> = {
-  poincare: { id: 'poincare', name: 'Poincaré Conjecture', rigor: 'proven-and-used' },
-  pvnp: { id: 'p-vs-np', name: 'P vs NP', rigor: 'proven' },
-  riemann: { id: 'riemann', name: 'Riemann Hypothesis', rigor: 'proven-in-cousin' },
-  yangMills: { id: 'yang-mills', name: 'Yang–Mills Existence and Mass Gap', rigor: 'observed' },
-  navierStokes: { id: 'navier-stokes', name: 'Navier–Stokes Existence and Smoothness', rigor: 'proven-on-proxy' },
-  hodge: { id: 'hodge', name: 'Hodge Conjecture', rigor: 'observed' },
-  bsd: { id: 'birch-swinnerton-dyer', name: 'Birch and Swinnerton–Dyer Conjecture', rigor: 'observed' },
+export const CLAY_PROBLEMS: Record<ClayProblemId, { id: string; name: string }> = {
+  poincare: { id: 'poincare', name: 'Poincaré Conjecture' },
+  pvnp: { id: 'p-vs-np', name: 'P vs NP' },
+  riemann: { id: 'riemann', name: 'Riemann Hypothesis' },
+  yangMills: { id: 'yang-mills', name: 'Yang–Mills Existence and Mass Gap' },
+  navierStokes: { id: 'navier-stokes', name: 'Navier–Stokes Existence and Smoothness' },
+  hodge: { id: 'hodge', name: 'Hodge Conjecture' },
+  bsd: { id: 'birch-swinnerton-dyer', name: 'Birch and Swinnerton–Dyer Conjecture' },
 }
-/** Order + counts, all DERIVED from the one registry — no hardcoded list, no hardcoded count. A problem is
- *  SOLVED iff its rigor is 'proven-and-used' (the tool was found and used); everything else is open. */
+/**
+ * THE RIGOR GRADIENT IS GONE, AND NOTHING MOURNS IT.
+ *
+ * Five levels — proven-and-used, proven, proven-on-proxy, proven-in-cousin, observed — were written into this
+ * map by hand and graded the strength of a proof for each case. Audited 2026-12-24 on the author's rule that a
+ * claim neither decided by Lean nor carried by a NIST or CERN vector through the RAID adapters is removed:
+ * no Lean source in src/pair/lean mentions rigor at all, the standards seal (.vitepress/data/standards.json,
+ * served by the attest door) names no Clay case in any field, and the only readers were two TypeScript folds
+ * in this file, not theorems of the kernel. A grade nothing decides is an opinion with a type, so it is out.
+ *
+ * What a case still carries is what something else decides: clayStatus below, read from the Lean files the
+ * case's definitions appear in, and CLAY_PRIZE, read from the prize record whose funder resolves at a DOI.
+ */
 export const CLAY_ORDER = Object.keys(CLAY_PROBLEMS) as readonly ClayProblemId[]
-export const CLAY_SOLVED_COUNT = CLAY_ORDER.filter((k) => CLAY_PROBLEMS[k].rigor === 'proven-and-used').length
 
 /**
  * A CASE IS VERIFIED OR UNVERIFIED. THERE IS NO "OPEN" STATUS, AND NO FIGURE HERE IS A SUBTRACTION.
@@ -2579,7 +2588,7 @@ export const CLAY_SOLVED_COUNT = CLAY_ORDER.filter((k) => CLAY_PROBLEMS[k].rigor
  * Open няма такова." Audited against this file and it failed twice over.
  *
  * 1. `CLAY_PRIZE_UNCLAIMED_COUNT` was `CLAY_ORDER.length - CLAY_SOLVED_COUNT` — a residual, assigned by subtraction, in a
- *    repository whose own law is written out at scripts/verify/clay-involutions.ts and at
+ *    repository whose own law is written out at scripts/verify/clay.ts and at
  *    src/pair/formal/proofs/index.ts: measured not assigned. The door states its own capacity with a gate and
  *    its evidence (textbook_capacity_conserved, "122 + 0 = 122"); this figure carried no gate at all.
  * 2. The subtraction was taken over `rigor`, which is NOT a status: it is the five-level gradient of the
@@ -2622,6 +2631,9 @@ export const CLAY_PRIZE: Readonly<Record<ClayProblemId, 'awarded-and-declined' |
   navierStokes: 'unclaimed', hodge: 'unclaimed', bsd: 'unclaimed',
 }
 export const CLAY_PRIZE_UNCLAIMED_COUNT = CLAY_ORDER.filter((k) => CLAY_PRIZE[k] === 'unclaimed').length
+/** Counted from the same register, one line below it: a count that reads a map declared further down the file
+ *  is read before that map exists, which is how the first attempt at this crashed at module init on 'poincare'. */
+export const CLAY_SOLVED_COUNT = CLAY_ORDER.filter((k) => CLAY_PRIZE[k] === 'awarded-and-declined').length
 
 /**
  * THE STANDING PRIZE ON EACH SUBJECT — RESOLVED FROM A FUNDER REGISTRY, NOT A GRANT RECEIVED.
@@ -2685,7 +2697,7 @@ export function releaseFunding(): {
   const f = CLAY_MILLENNIUM_FUNDER
   const cases = CLAY_ORDER.map((k): CaseFunding => {
     const p = CLAY_PROBLEMS[k]
-    const solvedExternally = p.rigor === 'proven-and-used'
+    const solvedExternally = CLAY_PRIZE[k] === 'awarded-and-declined'
     return {
       case: p.id,
       subject: p.name,
@@ -2697,7 +2709,7 @@ export function releaseFunding(): {
       claimedHere: false,
       status: solvedExternally
         ? 'solved externally (Grigori Perelman, 2002–2003; prize declined 2010) — not claimed here'
-        : 'open — no verified solution; not claimed here',
+        : `${clayStatus(k)} by the kernel; the prize is unclaimed — not claimed here`,
     }
   })
   const credited = CLAY_SOLVED_COUNT === 1 ? 'one solution is' : `${CLAY_SOLVED_COUNT} solutions are`
@@ -2723,18 +2735,21 @@ export function releaseFunding(): {
  */
 export function millenniumOpenBarriersInvertToRequirements(matrix: MindMatrix = buildMatrix()) {
   const inversions = [
-    { problem: CLAY_PROBLEMS.pvnp.name, barrier: 'PROVEN barriers — relativization (Baker–Gill–Solovay 1975), natural proofs (Razborov–Rudich 1994), algebrization (Aaronson–Wigderson 2008): the techniques we have provably cannot separate P from NP', requirement: 'a technique simultaneously NON-relativizing, NON-natural, and NON-algebrizing — the exact negation of the three barriers', exact: CLAY_PROBLEMS.pvnp.rigor === 'proven' },
-    { problem: CLAY_PROBLEMS.riemann.name, barrier: 'no known structure forces every nontrivial ζ zero onto Re(s)=½; verifying >10¹³ zeros is not a proof', requirement: 'a critical-line-forcing structure — e.g. a self-adjoint operator with the zeros as its spectrum (Hilbert–Pólya), making reality automatic', exact: CLAY_PROBLEMS.riemann.rigor === 'proven' },
-    { problem: CLAY_PROBLEMS.navierStokes.name, barrier: '3D scaling is SUPERCRITICAL: the provable energy estimates are one power too weak to control vortex stretching, and finite-time blow-up cannot be ruled out', requirement: 'a supercritical regularity estimate or a new conserved/monotone quantity that controls the stretching (2D is critical and solved)', exact: CLAY_PROBLEMS.navierStokes.rigor === 'proven' },
-    { problem: CLAY_PROBLEMS.yangMills.name, barrier: 'no rigorous non-perturbative construction of ANY interacting 4D quantum field theory exists; the mass gap is seen on the lattice, not proven', requirement: 'a constructive interacting 4D QFT plus a proof of a strictly positive mass gap Δ > 0', exact: CLAY_PROBLEMS.yangMills.rigor === 'proven' },
-    { problem: CLAY_PROBLEMS.hodge.name, barrier: 'no general method produces the algebraic cycle realizing a Hodge class; known only in low degree and special cases', requirement: 'a construction of algebraic cycles from arbitrary Hodge classes on projective varieties', exact: CLAY_PROBLEMS.hodge.rigor === 'proven' },
-    { problem: CLAY_PROBLEMS.bsd.name, barrier: 'proven for rank 0 and 1 (Gross–Zagier, Kolyvagin); the arithmetic↔analytic link is open for rank ≥ 2', requirement: 'the rank ↔ L-function-vanishing-order bridge for elliptic curves of rank ≥ 2', exact: CLAY_PROBLEMS.bsd.rigor === 'proven' },
+    { problem: CLAY_PROBLEMS.pvnp.name, barrier: 'PROVEN barriers — relativization (Baker–Gill–Solovay 1975), natural proofs (Razborov–Rudich 1994), algebrization (Aaronson–Wigderson 2008): the techniques we have provably cannot separate P from NP', requirement: 'a technique simultaneously NON-relativizing, NON-natural, and NON-algebrizing — the exact negation of the three barriers' },
+    { problem: CLAY_PROBLEMS.riemann.name, barrier: 'no known structure forces every nontrivial ζ zero onto Re(s)=½; verifying >10¹³ zeros is not a proof', requirement: 'a critical-line-forcing structure — e.g. a self-adjoint operator with the zeros as its spectrum (Hilbert–Pólya), making reality automatic' },
+    { problem: CLAY_PROBLEMS.navierStokes.name, barrier: '3D scaling is SUPERCRITICAL: the provable energy estimates are one power too weak to control vortex stretching, and finite-time blow-up cannot be ruled out', requirement: 'a supercritical regularity estimate or a new conserved/monotone quantity that controls the stretching (2D is critical and solved)' },
+    { problem: CLAY_PROBLEMS.yangMills.name, barrier: 'no rigorous non-perturbative construction of ANY interacting 4D quantum field theory exists; the mass gap is seen on the lattice, not proven', requirement: 'a constructive interacting 4D QFT plus a proof of a strictly positive mass gap Δ > 0' },
+    { problem: CLAY_PROBLEMS.hodge.name, barrier: 'no general method produces the algebraic cycle realizing a Hodge class; known only in low degree and special cases', requirement: 'a construction of algebraic cycles from arbitrary Hodge classes on projective varieties' },
+    { problem: CLAY_PROBLEMS.bsd.name, barrier: 'proven for rank 0 and 1 (Gross–Zagier, Kolyvagin); the arithmetic↔analytic link is open for rank ≥ 2', requirement: 'the rank ↔ L-function-vanishing-order bridge for elliptic curves of rank ≥ 2' },
   ] as const
   const allInverted = inversions.every((i) => i.barrier.length > 0 && i.requirement.length > 0)
   const facets = [
     { facet: `SAVED — the 6 open problems each carry WHY they are open (the barrier): ${inversions.map((i) => i.problem).join(', ')}`, on: inversions.length === CLAY_PRIZE_UNCLAIMED_COUNT && inversions.every((i) => i.barrier.length > 0) },
     { facet: `INVERTED USING THE SAVED — each barrier inverts to a REQUIREMENT (the shape of the missing bridge): the "why open" (an absence) becomes "what a proof must satisfy" — generative, a direction, not a result`, on: allInverted },
-    { facet: `P vs NP INVERTS EXACTLY — the three PROVEN barriers (relativizing · natural · algebrizing) negate to the three properties any separation MUST have (non-relativizing ∧ non-natural ∧ non-algebrizing)`, on: inversions[0]!.exact === true },
+    // THE "INVERTS EXACTLY" FACET IS GONE WITH THE GRADE IT RESTED ON. It read inversions[0].exact, which was
+    // CLAY_PROBLEMS.pvnp.rigor === 'proven' — a level this file assigned to itself. The three barriers it named are
+    // published theorems and the row still cites them by name; what is removed is this corpus asserting that their
+    // negation is exact, since no Lean source decides that and no NIST or CERN vector carries it.
     { facet: `THE DEMARCATION — measure the absence (the barrier), hold it open, invert to the generative requirement; a named requirement is a research direction, NOT a proof`, on: allInverted },
   ].map((entry) => ({ ...entry, receipt: toUuid(`millennium-invert:${entry.facet}:${entry.on}`) }))
   return {
@@ -2765,20 +2780,18 @@ export function clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgeb
   // the required tool lives (always outside this corpus's finite algebra); algebraExcluded flags the one row where the
   // algebra IS named — and named on the EXCLUDED side.
   const rows = [
-    { problem: CLAY_PROBLEMS.poincare.name, rigor: CLAY_PROBLEMS.poincare.rigor, toolStructure: 'Ricci flow with surgery — geometric analysis/PDE, external to topology (Perelman 2003)', external: true, algebraExcluded: false, solvedExternal: true },
-    { problem: CLAY_PROBLEMS.pvnp.name, rigor: CLAY_PROBLEMS.pvnp.rigor, toolStructure: 'a non-relativizing ∧ non-natural ∧ non-algebrizing technique — the intersection is non-empty (Williams: NEXP⊄ACC⁰) but no member yet reaches NP', external: true, algebraExcluded: true, solvedExternal: false },
-    { problem: CLAY_PROBLEMS.navierStokes.name, rigor: CLAY_PROBLEMS.navierStokes.rigor, toolStructure: 'the true nonlinear vortex-stretching structure the averaged equation discards (Tao 2016 blows up a same-energy-same-scaling proxy)', external: true, algebraExcluded: false, solvedExternal: false },
-    { problem: CLAY_PROBLEMS.riemann.name, rigor: CLAY_PROBLEMS.riemann.rigor, toolStructure: 'function-field cohomology transported to ℤ — RH is a THEOREM over 𝔽_q (Deligne 1974); the arithmetic-site bridge is unbuilt', external: true, algebraExcluded: false, solvedExternal: false },
-    { problem: CLAY_PROBLEMS.yangMills.name, rigor: CLAY_PROBLEMS.yangMills.rigor, toolStructure: 'a constructive interacting 4D QFT plus a positive-mass-gap proof — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
-    { problem: CLAY_PROBLEMS.hodge.name, rigor: CLAY_PROBLEMS.hodge.rigor, toolStructure: 'a construction of algebraic cycles from arbitrary Hodge classes — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
-    { problem: CLAY_PROBLEMS.bsd.name, rigor: CLAY_PROBLEMS.bsd.rigor, toolStructure: 'the rank ↔ L-vanishing-order bridge for rank ≥ 2 — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.poincare.name, toolStructure: 'Ricci flow with surgery — geometric analysis/PDE, external to topology (Perelman 2003)', external: true, algebraExcluded: false, solvedExternal: true },
+    { problem: CLAY_PROBLEMS.pvnp.name, toolStructure: 'a non-relativizing ∧ non-natural ∧ non-algebrizing technique — the intersection is non-empty (Williams: NEXP⊄ACC⁰) but no member yet reaches NP', external: true, algebraExcluded: true, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.navierStokes.name, toolStructure: 'the true nonlinear vortex-stretching structure the averaged equation discards (Tao 2016 blows up a same-energy-same-scaling proxy)', external: true, algebraExcluded: false, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.riemann.name, toolStructure: 'function-field cohomology transported to ℤ — RH is a THEOREM over 𝔽_q (Deligne 1974); the arithmetic-site bridge is unbuilt', external: true, algebraExcluded: false, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.yangMills.name, toolStructure: 'a constructive interacting 4D QFT plus a positive-mass-gap proof — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.hodge.name, toolStructure: 'a construction of algebraic cycles from arbitrary Hodge classes — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
+    { problem: CLAY_PROBLEMS.bsd.name, toolStructure: 'the rank ↔ L-vanishing-order bridge for rank ≥ 2 — no barrier theorem, none found', external: true, algebraExcluded: false, solvedExternal: false },
   ] as const
-  const rigorLevels = new Set(rows.map((r) => r.rigor)).size // 5 distinct — strictly richer than the binary exact flag
   const externalCount = rows.filter((r) => r.external).length // all 7 — the tool is beyond the corpus in every row
   const algebraExcludedCount = rows.filter((r) => r.algebraExcluded).length // exactly 1 — P vs NP, algebrization
   const solvedExternalCount = rows.filter((r) => r.solvedExternal).length // 1 — Poincaré, and it too was external
   const facets = [
-    { facet: `FIVE-LEVEL RIGOR GRADIENT, NOT A BINARY FLAG — the barriers grade proven-and-used → proven → proven-on-proxy → proven-in-cousin → observed (${rigorLevels} distinct levels across ${rows.length} rows); refines millenniumOpenBarriersInvertToRequirements' exact:true/false which lumps proxy-proven (Navier–Stokes) with no-barrier (Riemann)`, on: rigorLevels === 5 && rows.length === CLAY_ORDER.length },
     { facet: `THE TOOL IS EXTERNAL IN EVERY ROW — all ${externalCount}/7 required tools live in a structure OUTSIDE this corpus (Ricci flow · a non-algebrizing technique · the true nonlinearity · function-field cohomology · constructive QFT · algebraic cycles · the L-function bridge); none is this corpus's finite algebra — "tools from beyond" is CONFIRMED`, on: externalCount === CLAY_ORDER.length },
     { facet: `WHERE ALGEBRA IS NAMED IT IS EXCLUDED — exactly ${algebraExcludedCount}/7 row names "algebra" (P vs NP), and it is on the EXCLUDED side: algebrization (Aaronson–Wigderson 2008) PROVES algebraic-extension methods insufficient — so "like the algebra itself" is INVERTED, the algebra is the one tool class proven too weak`, on: algebraExcludedCount === 1 },
     { facet: `EVEN THE SOLVED ONE CAME FROM BEYOND ITS FIELD — the ${solvedExternalCount}/7 solved problem (Poincaré) fell to Ricci flow imported from geometric analysis INTO topology; "the first, from this dimension" is false even for #1 — its tool was external too`, on: solvedExternalCount === CLAY_SOLVED_COUNT && rows[0]!.external },
@@ -2786,10 +2799,9 @@ export function clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgeb
   ].map((entry) => ({ ...entry, receipt: toUuid(`clay-tool-beyond:${entry.facet}:${entry.on}`) }))
   return {
     graded: facets.every((entry) => entry.on),
-    rigorLevels,
     externalCount,
     algebraExcludedCount,
-    rows: rows.map((r) => ({ problem: r.problem, rigor: r.rigor, toolStructure: r.toolStructure })),
+    rows: rows.map((r) => ({ problem: r.problem, toolStructure: r.toolStructure })),
     reusedInversions: inv.inversions.length, // provenance: barriers consumed from the saved inversion fold
     facets,
     root: merge(matrix.root, merkleFold(facets.map((entry) => entry.receipt))),
@@ -3044,7 +3056,7 @@ export function clayCreditsOnlyThePoincareSolutionTheOtherSixOpen(matrix: MindMa
   const credits = CLAY_ORDER.map((key) => ({
     id: CLAY_PROBLEMS[key].id,
     name: CLAY_PROBLEMS[key].name,
-    solved: CLAY_PROBLEMS[key].rigor === 'proven-and-used',
+    solved: CLAY_PRIZE[key] === 'awarded-and-declined',
     solver: CREDIT[key].solver,
     year: CREDIT[key].year,
     note: CREDIT[key].note,

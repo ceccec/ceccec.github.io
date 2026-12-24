@@ -790,7 +790,7 @@
   "form": "bars",
   "values": [
    123,
-   18977200,
+   18977000,
    1007620,
    109
   ],
@@ -801,9 +801,9 @@
   "form": "bars",
   "values": [
    262144,
-   154286,
+   154285,
    123,
-   18977200
+   18977000
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
@@ -2490,13 +2490,12 @@
  "the tool from beyond lives in an external structure, never this corpus's algebra — 5-level rigor gradient, ": {
   "form": "bars",
   "values": [
-   5,
    7,
    1,
    6
   ],
   "holds": true,
-  "caption": "the quantities clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgebra computes for this theorem (rigorLevels, externalCount, algebraExcludedCount, reusedInversions), drawn from its own run — no other proof returns them"
+  "caption": "the quantities clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgebra computes for this theorem (externalCount, algebraExcludedCount, reusedInversions), drawn from its own run — no other proof returns them"
  },
  "the chat develops itself by chatting with itself — a deterministic self-conversation that collides and fills its gaps": {
   "form": "bars",

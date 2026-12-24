@@ -9,7 +9,7 @@ import { leanBlockCommentLines } from '../../../pair/formal/proofs/index.ts'
 import { pageRank } from '../../decode/index.ts'
 import { reviewEuPatents } from '../../../heaven/laws/index.ts'
 import { DOUBLE_TORUS_PERSPECTIVES } from '../../../water/double/index.ts'
-import { CLAY_ORDER, CLAY_PROBLEMS } from '../../../research/index.ts'
+import { CLAY_ORDER, CLAY_PRIZE, CLAY_PROBLEMS } from '../../../research/index.ts'
 import { EARTH_RADIUS_KM, TAU, claySolvedByFormulas, earned, physicalFtlByFormulas } from '../../../3/7/index.ts'
 import { greatCircleKm } from '../../../5/5/index.ts'
 import { HERO_CYCLE_MS } from '../../../fire/plasma/ball/index.ts'
@@ -1655,7 +1655,7 @@ export function clayCrossDiscovery(fetched: Readonly<Record<string, string | nul
     const coil = coilOf(r)
     const tag: 'crossed' | 'refuted' | 'overclaim' | 'open' = verdict.state === 'refuted' ? 'refuted' : verdict.state === 'held' || coil.closed ? 'crossed' : overclaims > 0 ? 'overclaim' : 'open'
     const effort = `${reached.length} perspective(s) reached; coil ${coil.closed ? 'closed' : 'broken'} (${coil.class} at ${coil.reverse} ← ${coil.scale} → ${coil.forward}); ${verdict.detail}`
-    return { id: r.id, clay: clay ?? null, rigor: clay ? CLAY_PROBLEMS[clay].rigor : null, status: r.status, kind: r.kind, sigmaClass: sigmaClass(r), perspectives: reached, dataset: ds?.connector ?? (through ? `through ${through.id}` : null), verdict, tag, overclaims, effort, coil }
+    return { id: r.id, clay: clay ?? null, status: r.status, kind: r.kind, sigmaClass: sigmaClass(r), perspectives: reached, dataset: ds?.connector ?? (through ? `through ${through.id}` : null), verdict, tag, overclaims, effort, coil }
   })
   // THE PERSPECTIVE LAWS, decided in the perspective's own algebra from the digit primitives.
   const orbit = VORTEX_SEQUENCE.slice(0, 6)
@@ -1673,7 +1673,7 @@ export function clayCrossDiscovery(fetched: Readonly<Record<string, string | nul
     { facet: `no lead remains untagged and none is an overclaim: ${tagged.crossed} crossed, ${tagged.open} open (honest, effort recorded), ${tagged.overclaim} overclaims, ${tagged.refuted} refuted — a statement that claims a solution or physical FTL is tagged by the honesty formulas`, on: tagged.overclaim === 0 && tagged.crossed + tagged.open + tagged.overclaim + tagged.refuted === rows.length },
     { facet: `every Clay problem has a catalogue row: ${clayRows.length} of ${CLAY_ORDER.length}`, on: CLAY_ORDER.every((k) => clayRows.some((r) => r.clay === k)) },
     { facet: `no public dataset refutes a formula: ${rows.filter((r) => r.verdict.state === 'held').length} held, ${rows.filter((r) => r.verdict.state === 'unchecked').length} unchecked (each with its reason), ${rows.filter((r) => r.verdict.state === 'refuted').length} refuted`, on: rows.filter((r) => r.verdict.state === 'refuted').length === 0 },
-    { facet: 'the rows the catalogue calls proved are exactly the ones the rigor map calls proven-and-used — one map, two readers', on: clayRows.every((r) => (r.status === 'proved') === (r.rigor === 'proven-and-used')) },
+    { facet: 'the rows the catalogue calls proved are exactly the ones the prize record calls awarded — one register, two readers (the rigor grade this read before was assigned by hand and no Lean source decided it)', on: clayRows.every((r) => (r.status === 'proved') === (r.clay !== null && CLAY_PRIZE[r.clay] === 'awarded-and-declined')) },
   ]
   return {
     computes: facets.every((f) => f.on),
@@ -1781,7 +1781,7 @@ export function clayCasesCrossInLean(root: string = typeof process !== 'undefine
     { facet: `each involution row's σ-class, computed from its samples, is the cluster theorem that names its map (${rows.filter((row) => row.classTheorem).map((row) => `${row.map} ∈ ${row.classTheorem}`).join(', ')})`, on: rows.every((row) => row.classProved) },
     { facet: `the one law, odd_cancels, is applied to the involution proof of exactly the rows whose map is an involution: ${rows.filter((row) => row.lawHeard).map((row) => row.map).join(', ')} hear it, ${rows.filter((row) => !row.lawHeard).map((row) => row.map).join(', ') || 'none'} do not`, on: rows.every((row) => row.lawHeard === (row.kind === 'involution')) },
     { facet: `rows of one σ-class share their cluster theorem in their spreads: ${[...byClass].map(([cls, members]) => `${cls} {${members.map((m) => m.map).join(', ')}}`).join(' · ')}`, on: [...byClass].every(([cls, members]) => members.every((m) => m.cluster.includes(`the_${cls}_cluster`))) },
-    { facet: `open stays open: the rows the catalogue calls open are ${rows.filter((row) => row.status === 'open').map((row) => row.clay).join(', ')} — the Lean proves their symmetries and fixed sets, and no theorem in it states a conjecture`, on: rows.every((row) => row.status === 'proved' ? CLAY_PROBLEMS[row.clay].rigor === 'proven-and-used' : CLAY_PROBLEMS[row.clay].rigor !== 'proven-and-used') },
+    { facet: `open stays open: the rows the catalogue calls open are ${rows.filter((row) => row.status === 'open').map((row) => row.clay).join(', ')} — the Lean proves their symmetries and fixed sets, and no theorem in it states a conjecture`, on: rows.every((row) => row.status === 'proved' ? CLAY_PRIZE[row.clay] === 'awarded-and-declined' : CLAY_PRIZE[row.clay] !== 'awarded-and-declined') },
   ]
   return {
     computes: facets.every((f) => f.on),
