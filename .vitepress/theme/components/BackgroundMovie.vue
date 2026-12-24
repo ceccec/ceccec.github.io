@@ -2,12 +2,10 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import {
-  drawHeroMovieFrame,
   heroInkColor,
   HERO_CYCLE_MS,
   quantumModelSnapshot,
   selfResearchTheorems,
-  sharedHeroAt,
 } from '@vp-lib/hero-movie-paint'
 import {
   prefersReducedMotion,
@@ -17,7 +15,7 @@ import {
 } from '@vp-lib/movie-canvas'
 import { useHeroCopy } from '../../lib/hero-copy'
 import { proveAllDeterministicCore, proveAllDeterministicCoreBeatAt } from '../../render'
-import { harmonizeField, type ObserverContext } from '../../render'
+import { paintMovieFrame } from '../../render'
 // Every theorem the Lean kernel recorded, with what each rests on — the movie's streams carry them all over one cycle.
 import kernelTheorems from '../../data/lean-axioms.json'
 
@@ -69,22 +67,21 @@ const { repaint } = useVisibleMovieCanvas({
     // The page field centre is FIXED (scroll 0 ⇒ h/2): the background movie does not scroll. The
     // CARD movies pan their mini-fields (cardFieldScroll) to MEET this centre as they cross — the
     // meet is the fusion; the one algebra, two frames of reference.
-    const shared = sharedHeroAt(program.value, copy.value, atMs, w, reduce, isDark.value, 0, undefined, kernelTheorems)
-    const observer: ObserverContext = {
-      route: route.path,
-      at: atMs,
-      p: shared.p,
-      reduce,
-      cssWidth: w,
+    // THE COMPOSITION IS NOT HERE ANY MORE (#225). It is paintMovieFrame in src/thunder/movie/canvas, so that the
+    // framework-free mount served at /movie.js paints this frame and not a second one written to look like it.
+    // Always-on harmonization — every page, one clock. Modeled neuroscience field; not brain measurement.
+    const { hue } = paintMovieFrame(ctx, w, h, atMs, {
+      program: program.value,
+      copy: copy.value,
       dark: isDark.value,
+      reduce,
+      route: route.path,
       idle: idle.value,
       visible: visible.value,
       watchMs: watchMs.value,
-    }
-    // Always-on harmonization — every page, one clock. Modeled neuroscience field; not brain measurement.
-    const field = harmonizeField(observer, shared)
-    syncHeroInk(field.hue)
-    drawHeroMovieFrame(ctx, w, h, field)
+      kernelTheorems,
+    })
+    syncHeroInk(hue)
   },
 })
 

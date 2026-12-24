@@ -303,6 +303,8 @@ export function collectEnforcementFacts(root: string): EnforcementFacts {
       '.vitepress/lib/register-components.ts',
       '.vitepress/lib/mounts.ts',
       '.vitepress/lib/movie-canvas.ts',
+      // The served mount's entry (#225): emitted to public/movie.js, so another site paints this Movie and not a copy.
+      '.vitepress/lib/movie-global.ts',
       '.vitepress/lib/universal-route-path.ts',
       '.vitepress/lib/vitepress-seo.ts',
       '.vitepress/lib/site-locale.ts',

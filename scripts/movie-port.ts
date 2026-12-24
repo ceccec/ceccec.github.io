@@ -21,8 +21,9 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
-export const MOVIE_PORT_FILES = ['movie.css'] as const
+export const MOVIE_PORT_FILES = ['movie.css', 'movie.js'] as const
 
 /** The emitted stylesheet, composed exactly as the theme composes it. Pure: it reads, it does not write. */
 export function movieSheet(root: string): string {
@@ -32,20 +33,112 @@ export function movieSheet(root: string): string {
   return `${sheet.trimEnd()}\n\n${compiled.trimEnd()}\n`
 }
 
-export function moviePortManifest(root: string): { emitted: string; files: Record<string, string>; bytes: Record<string, number> } {
+/**
+ * THE PORT STATES BOTH ALPHABETS OF ONE DIGEST. `files` is hex, which is what a byte-for-byte comparison wants;
+ * `sri` is the ready attribute value, `sha384-` and the SAME digest in base64, which is the only form Subresource
+ * Integrity accepts. A site handed only the hex would put it in integrity= and the browser would refuse the file for
+ * its shape, which reads exactly like drift and is not.
+ */
+export function moviePortManifest(root: string): {
+  emitted: string
+  files: Record<string, string>
+  sri: Record<string, string>
+  bytes: Record<string, number>
+  contract: Record<string, unknown>
+} {
   const files: Record<string, string> = {}
+  const sri: Record<string, string> = {}
   const bytes: Record<string, number> = {}
-  const sheet = movieSheet(root)
-  files['movie.css'] = createHash('sha384').update(sheet).digest('hex')
-  bytes['movie.css'] = Buffer.byteLength(sheet)
-  return { emitted: 'ceccec/ceccec.github.io', files, bytes }
+  for (const name of MOVIE_PORT_FILES) {
+    const body = name === 'movie.css' ? Buffer.from(movieSheet(root)) : readFileSync(join(root, 'public', name))
+    const digest = createHash('sha384').update(body).digest()
+    files[name] = digest.toString('hex')
+    sri[name] = `sha384-${digest.toString('base64')}`
+    bytes[name] = body.byteLength
+  }
+  return {
+    emitted: 'ceccec/ceccec.github.io',
+    files,
+    sri,
+    bytes,
+    // THE CONTRACT IS READ, NOT TYPED. A mounting site takes these names from here; nothing about them is agreed in
+    // a message, because a message is a second place for one truth to live.
+    contract: {
+      load: '<script type="module" src="…/movie.js" integrity="…sri.movie-js…" crossorigin="anonymous">',
+      global: 'doubleTorusMovie',
+      event: 'double-torus-movie:ready',
+      call: 'doubleTorusMovie.mount(canvas, params) → stop()',
+      params: ['program', 'copy', 'dark', 'reduce', 'route?', 'idle?', 'visible?', 'watchMs?'],
+      reparameterise: 'call stop(), then mount() again — the module body runs once per load',
+      sheet: '<link rel="stylesheet" href="…/movie.css" integrity="…sri.movie-css…" crossorigin="anonymous">',
+    },
+  }
 }
 
-export function emitMoviePort(root: string = process.cwd()): void {
+/**
+ * The browser stand-ins the site's own build uses, read out of .vitepress/config.mts. Node cannot import that file —
+ * it reaches directory imports Node refuses — and a copy of the map here would be a second thing to drift, which is
+ * the subject of this whole port. So the object literal is matched in the text, brace by brace, with template
+ * literals skipped: the shim sources are template strings carrying braces of their own, and a naive scan that stopped
+ * at the first line beginning with } cut one in half and broke the config.
+ */
+export function readConfigShims(root: string): Record<string, string> {
+  const text = readFileSync(join(root, '.vitepress/config.mts'), 'utf8')
+  const head = text.indexOf('const shims: Record<string, string> = {')
+  if (head < 0) throw new Error('.vitepress/config.mts no longer declares the shim map this emitter reads')
+  const open = text.indexOf('{', head)
+  let depth = 0
+  let i = open
+  for (; i < text.length; i++) {
+    const c = text[i]!
+    if (c === '`' || c === "'" || c === '"') {
+      const quote = c
+      i += 1
+      while (i < text.length && text[i] !== quote) i += text[i] === '\\' ? 2 : 1
+      continue
+    }
+    if (c === '{') depth += 1
+    else if (c === '}') { depth -= 1; if (depth === 0) break }
+  }
+  if (depth !== 0) throw new Error('the shim map in .vitepress/config.mts does not close')
+  // eslint-disable-next-line no-eval -- this repository own source, read at emit time; never input
+  const shims = eval('(' + text.slice(open, i + 1) + ')') as Record<string, string>
+  if (!shims['node:crypto']?.includes('createHash')) throw new Error('the shim map was read but carries no createHash, which the painters need at load')
+  return shims
+}
+
+export async function emitMoviePort(root: string = process.cwd()): Promise<void> {
   const sheet = movieSheet(root)
   writeFileSync(join(root, 'public/movie.css'), sheet)
+
+  // THE MODULE COMES OUT OF THIS BUILD, WITH THIS BUILD'S STAND-INS — MEASURED, NOT ASSUMED.
+  // The painters call node:crypto's createHash while they load. The render harness stubs it with a function that
+  // THROWS, and served as a module that dies at load with "createHash is not available to a painter" — measured in a
+  // browser, after a bundle built that way had already been called a faithful port without once being loaded.
+  // .vitepress/config.mts answers it with a chainable stub that survives, and that map is the one used here: read out
+  // of the config by matching its braces while skipping template literals, never copied, so a change to the site's
+  // stand-ins reaches the served module.
+  const fromRepo = createRequire(join(root, 'package.json'))
+  const { build } = fromRepo('esbuild') as typeof import('esbuild')
+  const shims = readConfigShims(root)
+  await build({
+    entryPoints: [join(root, '.vitepress/lib/movie-global.ts')],
+    bundle: true, format: 'esm', platform: 'browser', target: 'es2022', minify: true,
+    outfile: join(root, 'public/movie.js'), logLevel: 'error', legalComments: 'none',
+    define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{}' }, loader: { '.vue': 'empty' },
+    plugins: [{ name: 'config-node-shims', setup(b) {
+      b.onResolve({ filter: /^node:|^(fs|path|os|crypto|child_process|module|url|util|zlib|readline|worker_threads|stream|events|net|http|https)$/ }, (a) => {
+        const key = a.path.startsWith('node:') ? a.path : 'node:' + a.path
+        return { path: key in shims ? key : 'node:void', namespace: 'node-shim' }
+      })
+      b.onLoad({ filter: /.*/, namespace: 'node-shim' }, (a) => ({ contents: shims[a.path] ?? 'export default {}', loader: 'js' }))
+    } }],
+  })
+
   const manifest = moviePortManifest(root)
   writeFileSync(join(root, 'public/movie-port.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  console.log(`movie port: public/movie.css ${manifest.bytes['movie.css']} bytes · sha384 ${manifest.files['movie.css']!.slice(0, 24)}`)
-  console.log(`movie port: public/movie-port.json names ${Object.keys(manifest.files).length} file(s) for any site that serves a copy`)
+  for (const name of MOVIE_PORT_FILES) {
+    console.log(`movie port: public/${name} ${manifest.bytes[name]} bytes · ${manifest.sri[name]}`)
+  }
+  console.log(`movie port: public/movie-port.json states the contract and both alphabets of each digest`)
 }

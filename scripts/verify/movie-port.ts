@@ -12,6 +12,35 @@ import { join } from 'node:path'
 import { MOVIE_PORT_FILES, movieSheet, moviePortManifest } from '../movie-port.ts'
 import { decided } from './status.ts'
 
+/**
+ * The module's code with every string, template and comment removed. A SUBSTRING SCAN ACCUSES PROSE: the emitted
+ * bundle carries the facet "import(export(tool)) round-trips payloadRoot for every tool" inside a string, and a
+ * grep for "import(" reports a dynamic import that is not there — the same failure as an instrument that reported
+ * eight printing ratchets as silent. What a mounting site's script-src forbids is code, so code is what is read.
+ */
+export function codeWithoutLiterals(text: string): string {
+  const out: string[] = []
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!
+    if (c === '/' && text[i + 1] === '/') { while (i < text.length && text[i] !== '\n') i++; continue }
+    if (c === '/' && text[i + 1] === '*') { i += 2; while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++; i++; continue }
+    if (c === '`' || c === "'" || c === '"') {
+      const quote = c
+      i++
+      while (i < text.length && text[i] !== quote) i += text[i] === '\\' ? 2 : 1
+      out.push('""')
+      continue
+    }
+    out.push(c)
+  }
+  return out.join('')
+}
+
+/** What the mounting site's Content-Security-Policy admits: one file, nothing fetched, nothing compiled at run time. */
+export const FORBIDDEN_IN_SERVED_MODULE = [
+  'import(', 'require(', 'eval(', 'new Function', 'WebAssembly', 'new Worker', 'importScripts', 'fetch(', 'XMLHttpRequest',
+] as const
+
 export function assertMoviePort(root: string = process.cwd()): void {
   const drift: string[] = []
   const sheet = movieSheet(root)
@@ -35,6 +64,28 @@ export function assertMoviePort(root: string = process.cwd()): void {
       }
     }
   }
+
+  // THE SERVED MODULE OBEYS THE MOUNTING SITE'S POLICY, READ OFF ITS BYTES. psg.bg admits this one URL on its
+  // script-src and nothing else on this host: no second chunk, no import at run time, no worker, no eval, no
+  // WebAssembly compile, and no network of its own — data it needs is inside the file. Intending that is not
+  // knowing it; the bytes are read.
+  const modulePath = join(root, 'public/movie.js')
+  const policy: string[] = []
+  if (!existsSync(modulePath)) policy.push('public/movie.js is missing')
+  else {
+    const code = codeWithoutLiterals(readFileSync(modulePath, 'utf8'))
+    for (const token of FORBIDDEN_IN_SERVED_MODULE) {
+      const n = code.split(token).length - 1
+      if (n) policy.push(`public/movie.js uses ${token} ${n} time(s) in code — a mounting site's script-src refuses it`)
+    }
+    if (/^\s*import[\s{'"]/m.test(code)) policy.push('public/movie.js carries a static import — it is not one self-contained file')
+  }
+
+  console.log(decided('movie-port.policy', policy.length, {
+    law: 'the served module is one self-contained file that compiles nothing and fetches nothing: a mounting site admits one URL and pins it by digest, and a second request is a thing no digest covers',
+    evidence: () => policy.length ? policy : [`public/movie.js carries none of the ${FORBIDDEN_IN_SERVED_MODULE.length} constructs a mounting site forbids`],
+    fix: 'npm run movie:port',
+  }))
 
   console.log(decided('movie-port.drift', drift.length, {
     law: 'the names a mounting site reads are the bytes this repository emits; a copy is never edited to fit, it is re-emitted',

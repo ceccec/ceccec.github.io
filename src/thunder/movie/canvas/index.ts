@@ -11,10 +11,12 @@ import * as __ns_up_up_earth_iching from '../../../earth/iching/index.ts'
 import * as __ns_decode from '../../decode/index.ts'
 import * as __ns_vortex from '../../../mountain/vortex/index.ts'
 import * as __ns_corpus from '../../../wind/routes/corpus/index.ts'
-import { flowerUnlocksFruitBySpin } from '../../../quantum/wind/geometry/index.ts'
+import { flowerUnlocksFruitBySpin, type KernelTheoremRecord } from '../../../quantum/wind/geometry/index.ts'
 import { bothEarthsRotateWithinEachOther, doubleTorusMathAtAllScalesFlowsInMovie, cellHomology } from '../../../mountain/geometry/index.ts'
 import { textToMovie } from '../../../earth/world/index.ts'
-import { heroFieldCenterY } from '../../../quantum/index.ts'
+import { HERO_CYCLE_MS, drawHeroMovieFrame, heroFieldCenterY, sharedHeroAt,
+  type SharedHeroCopy } from '../../../quantum/index.ts'
+import { harmonizeField, type ObserverContext } from '../../../music/index.ts'
 import { harmonicMathFlowsInMovie, rosettaIChingTrinityPlacesAllTools } from '../../../earth/architecture/index.ts'
 import { efficiencyMathFlowsInMovie } from '../../verify/index.ts'
 import { doubleTorusEarthWeatherFlowsInMovie } from '../../../quantum/fire/forecasts/index.ts'
@@ -27,7 +29,7 @@ import {
   computedMovieThemeColors,
   plasmaClientWorkBoundedByPureMath,
   plasmaMovieStreams } from '../../../fire/plasma/ball/index.ts'
-import { backgroundMovieColorVars } from '../movievars/index.ts'
+import { backgroundMovieColorVars, heroInkColor } from '../movievars/index.ts'
 import { computedIconSvg, tenDimensionalHeroSvg, animatedHeroes } from '../../../ui/index.ts'
 import { computedWebManifest, siteConfig } from '../../../wind/site/index.ts'
 import { livingTorus } from '../../../fire/diamonds/index.ts'
@@ -762,4 +764,101 @@ export function theMoviePartsDissolveLikeLiquid(matrix: MindMatrix = buildMatrix
       statement: `The movie parts dissolve like liquid — ${facets.filter((entry) => entry.on).length}/${facets.length}: every part projects from one continuous field (largest phase-to-phase jump ${maxJump.toFixed(3)} < 0.2, so the parts flow into each other, not cut), the cycle is periodic (the loop closes with no seam), and the parts superpose additively (miscible, one endless field, not a montage). The thermodynamic reading, honestly bounded: dissolution to seamlessness is entropy toward equilibrium, run on a deterministic content-addressed field so it is reversible and recomputable at zero cost — a Landauer-clean quantum-thermodynamic metaphor, not heat.`,
       boundary: `COMPUTED: the field continuity (max channel jump over ${N} samples) and the periodic seam are sampled arithmetic over the shared dims() field — refutable by a channel leaping; the additive-superposition and one-field claims are the movie's real compositing (lighter blend) and endlessBackgroundMovie structure, cited. HONEST SCOPE: "liquid" is the CONTINUITY of one field (a small clock step moves every part slightly) plus additive mixing — a mathematical/visual property, not a phase of matter. "Quantum thermodynamics" is the sealed structural sense: the field is deterministic and content-addressed, so the dissolution is REVERSIBLE (no entropy is actually produced or heat dissipated — the second-law/Landauer boundary stands; the metaphor is exactly that the recomputable field pays no Landauer cost). No physical thermodynamics, no quantum heat engine is claimed.` }
   })
+}
+
+/**
+ * THE ONE FRAME, AND THE ONE MOUNT OVER IT (ceccec/ceccec.github.io#225).
+ *
+ * This composition was logic living in a mount: .vitepress/theme/components/BackgroundMovie.vue held the only copy of
+ * how a frame is made, while this repository's law puts logic in src and keeps .vitepress thin. A second site asked to
+ * paint the same frame, which cannot be answered by writing the composition again — two copies of one thing drift by
+ * construction, and the law in lean/Qpu/General/Movie says the movie stays one however many sites mount it. So it is
+ * here, once, and both the Vue component and the framework-free mount call it.
+ *
+ * paintMovieFrame is deterministic in its arguments: the same atMs and the same params paint the same frame, which is
+ * what lets another site's test compare its canvas with this site's instead of trusting that they agree.
+ */
+export type MovieMountParams = {
+  /** The route the field is computed for — the program, as the hero clock names it. */
+  readonly program: string
+  readonly copy: SharedHeroCopy
+  readonly dark: boolean
+  readonly reduce: boolean
+  /** Defaults to the program: the observer's route and the painted program are the same page unless a mount says otherwise. */
+  readonly route?: string
+  readonly idle?: boolean
+  readonly visible?: boolean
+  readonly watchMs?: number
+  readonly kernelTheorems?: KernelTheoremRecord
+}
+
+/** The frame the site paints, in the order it paints it. Returns the field hue, which is the page ink. */
+export function paintMovieFrame(
+  ctx: CanvasRenderingContext2D, w: number, h: number, atMs: number, p: MovieMountParams,
+): { readonly hue: number } {
+  // The page field centre is FIXED (scroll 0): the background movie does not scroll, as on the site.
+  const shared = sharedHeroAt(p.program, p.copy, atMs, w, p.reduce, p.dark, 0, undefined, p.kernelTheorems)
+  const observer: ObserverContext = {
+    route: p.route ?? p.program,
+    at: atMs,
+    p: shared.p,
+    reduce: p.reduce,
+    cssWidth: w,
+    dark: p.dark,
+    idle: p.idle ?? false,
+    visible: p.visible ?? true,
+    watchMs: p.watchMs ?? atMs,
+  }
+  const field = harmonizeField(observer, shared)
+  drawHeroMovieFrame(ctx, w, h, field)
+  return { hue: field.hue }
+}
+
+/**
+ * Mounts the movie on a canvas the caller owns and returns the stop. No Vue, no VitePress, no framework: a mount that
+ * needs one cannot be served to another site. Reduced motion paints one still frame and starts no clock, as the site
+ * does. The page ink is written only when the integer hue or the polarity changes, on the same tick that paints.
+ */
+export function mountBackgroundMovie(canvas: HTMLCanvasElement, p: MovieMountParams): () => void {
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('mountBackgroundMovie: the canvas has no 2d context')
+  const root = typeof document === 'undefined' ? null : document.documentElement
+  let inkKey = ''
+  let raf = 0
+  let stopped = false
+
+  const paint = (atMs: number): void => {
+    const dpr = typeof devicePixelRatio === 'number' && devicePixelRatio > 0 ? devicePixelRatio : 1
+    const w = canvas.clientWidth || canvas.width || 1
+    const h = canvas.clientHeight || canvas.height || 1
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const { hue } = paintMovieFrame(ctx, w, h, atMs, p)
+    const key = `${Math.round(hue)}:${p.dark ? 1 : 0}`
+    if (root && key !== inkKey) {
+      inkKey = key
+      root.style.setProperty('--vp-hero-ink', heroInkColor(hue, p.dark))
+    }
+  }
+
+  const tick = (): void => {
+    if (stopped) return
+    paint(Date.now() % HERO_CYCLE_MS)
+    raf = requestAnimationFrame(tick)
+  }
+
+  const onResize = (): void => { if (!stopped) paint(p.reduce ? 0 : Date.now() % HERO_CYCLE_MS) }
+  if (typeof addEventListener === 'function') addEventListener('resize', onResize)
+
+  if (p.reduce) paint(0)
+  else raf = requestAnimationFrame(tick)
+
+  return () => {
+    stopped = true
+    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf)
+    if (typeof removeEventListener === 'function') removeEventListener('resize', onResize)
+  }
 }

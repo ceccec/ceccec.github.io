@@ -1,9 +1,33 @@
 {
   "emitted": "ceccec/ceccec.github.io",
   "files": {
-    "movie.css": "d71cbf06d6e8e39d4aa833770b26c89c91e24a50bc611a3f36562fa1d152671d163ad5ec678d9215f036d3fc6d0607ef"
+    "movie.css": "d71cbf06d6e8e39d4aa833770b26c89c91e24a50bc611a3f36562fa1d152671d163ad5ec678d9215f036d3fc6d0607ef",
+    "movie.js": "7c0e7a6dc97a25fe01a44e8f794539f027c8f7061f1a8615c76d91ce4d5bbd382403934dbf5af871a6bb6bf735adbb85"
+  },
+  "sri": {
+    "movie.css": "sha384-1xy/Btbo451KqDN3CybInJHiSlC8YRo/NlYvodFSZx0WOtXsZ42SFfA20/xtBgfv",
+    "movie.js": "sha384-fA56bcl6Jf4BpE6PeUU58CfI9wYfGoYVx22Rzk1bvTgkA5NNv1r4caa7a/c1rbuF"
   },
   "bytes": {
-    "movie.css": 89301
+    "movie.css": 89301,
+    "movie.js": 3085641
+  },
+  "contract": {
+    "load": "<script type=\"module\" src=\"…/movie.js\" integrity=\"…sri.movie-js…\" crossorigin=\"anonymous\">",
+    "global": "doubleTorusMovie",
+    "event": "double-torus-movie:ready",
+    "call": "doubleTorusMovie.mount(canvas, params) → stop()",
+    "params": [
+      "program",
+      "copy",
+      "dark",
+      "reduce",
+      "route?",
+      "idle?",
+      "visible?",
+      "watchMs?"
+    ],
+    "reparameterise": "call stop(), then mount() again — the module body runs once per load",
+    "sheet": "<link rel=\"stylesheet\" href=\"…/movie.css\" integrity=\"…sri.movie-css…\" crossorigin=\"anonymous\">"
   }
 }
