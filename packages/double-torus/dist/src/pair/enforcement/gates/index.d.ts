@@ -474,16 +474,10 @@ export declare function srcFoldersOnlyIndexMayExist(root?: string, facts?: Enfor
     found: number;
     fixed: 0;
     remaining: number;
-    residualNonCode: ({
+    residualNonCode: {
         file: string;
-        kind: "vault-doc";
-    } | {
-        file: string;
-        kind: "token-css";
-    } | {
-        file: string;
-        kind: "style-css";
-    })[];
+        kind: "paper" | "lean-theorem" | "vault-doc" | "stylesheet" | "hardware-source" | "trace-data" | "lean-build" | "unclassified";
+    }[];
     census: {
         unfolded: number;
         folded: number;

@@ -351,7 +351,6 @@ export declare function fusionReactorPartsDeepResearched(matrix?: MindMatrix): {
         rows: number;
         word: string;
         root: string;
-        statement: string;
         boundary: string;
     };
     facets: {
@@ -398,7 +397,6 @@ export declare function fusionReactorResearchedInWaves(matrix?: MindMatrix): {
             rows: number;
             word: string;
             root: string;
-            statement: string;
             boundary: string;
         };
         facets: {
@@ -550,7 +548,6 @@ export declare function fusionResearchedInWaves(matrix?: MindMatrix): {
                 rows: number;
                 word: string;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             facets: {
@@ -592,7 +589,6 @@ export declare function fusionResearchedInWaves(matrix?: MindMatrix): {
             rows: number;
             word: string;
             root: string;
-            statement: string;
             boundary: string;
         };
         facets: {
@@ -15991,7 +15987,6 @@ export declare function allComputedAndUsedInComputations(matrix?: MindMatrix): {
                         receipt: string;
                     }[];
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 entropyGate: {
@@ -31873,7 +31868,6 @@ export declare function allIsFusedComputes(matrix?: MindMatrix): {
                         receipt: string;
                     }[];
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 entropyGate: {
@@ -52656,7 +52650,6 @@ export declare function allIsFusedComputes(matrix?: MindMatrix): {
                     normalized: boolean;
                     entangled: boolean;
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 tenD: {

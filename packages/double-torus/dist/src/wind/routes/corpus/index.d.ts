@@ -561,7 +561,14 @@ export type FormulaRow = {
     readonly formula: string;
     readonly theorem: string;
     readonly home: string;
-    readonly source: 'curated' | 'extracted';
+    readonly source: 'curated' | 'extracted' | 'lean';
+    /** The sealed Lean theorem that states this claim, where the registry names one: its theorem names and the
+     *  proposition the kernel checked. Present whether or not it supplied the formula, so a reader can always
+     *  see what was machine-checked beside what is written. */
+    readonly stated?: {
+        readonly names: readonly string[];
+        readonly proposition: string;
+    };
     readonly relations: readonly string[];
     readonly theoremSlug: string;
     readonly tags: readonly string[];
@@ -573,18 +580,6 @@ export type FormulaTagGroup = {
     count: number;
     formulas: FormulaRow[];
 };
-/**
- * EVERY FORMULA THE REGISTRY CARRIES, AS ROWS — the collection /formulas filters.
- *
- * A theorem resolves to a formula through one chain: a curated algebraicStatement, else a relation
- * EXTRACTED verbatim from its own states text. theFormulaCensusPerWing counts where that chain comes
- * up empty; this is the other half — the formulas it does yield, each carrying the theorem it belongs
- * to, the wing it lives in, which step of the chain produced it, and the relation symbols it contains.
- *
- * Extraction is verbatim by construction, so a row here is a substring of the corpus and never a
- * generated sentence. That is what makes the collection citable: every formula shown can be found in
- * the theorem it came from.
- */
 export declare function formulaRows(matrix?: MindMatrix): readonly FormulaRow[];
 /** The formulas organised BY TAG — wing, source and relation, largest group first, mirroring theoremTagIndex. */
 export declare function formulaTagIndex(matrix?: MindMatrix): FormulaTagGroup[];

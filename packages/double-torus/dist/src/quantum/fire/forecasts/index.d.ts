@@ -169,13 +169,19 @@ export declare function weatherForecastFromDoubleTorusEarthPerspective(at?: Weat
 };
 export declare function doubleTorusSolutionsProvenByMath(matrix?: MindMatrix): {
     proven: boolean;
-    solutions: {
+    solutions: ({
         id: string;
         domain: string;
         on: boolean;
         receipt: string;
         statement: string;
-    }[];
+    } | {
+        id: string;
+        domain: string;
+        on: boolean;
+        receipt: string;
+        statement?: undefined;
+    })[];
     facets: {
         receipt: string;
         facet: string;
@@ -212,13 +218,19 @@ export declare function doubleTorusSolutionsDeepResearched(matrix?: MindMatrix):
     isomorphism: number;
     catalog: {
         proven: boolean;
-        solutions: {
+        solutions: ({
             id: string;
             domain: string;
             on: boolean;
             receipt: string;
             statement: string;
-        }[];
+        } | {
+            id: string;
+            domain: string;
+            on: boolean;
+            receipt: string;
+            statement?: undefined;
+        })[];
         facets: {
             receipt: string;
             facet: string;

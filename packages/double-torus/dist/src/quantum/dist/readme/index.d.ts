@@ -17,7 +17,7 @@ export declare function readmeSignatureValid(committed: string, matrix?: MindMat
 export declare function sequenceDiscoveryRealisedForHome(matrix?: MindMatrix): {
     computes: boolean;
     qpuRequired: false;
-    qualifiesAsProposedSolution: false;
+    qualifiesAsProposedSolution: boolean;
     heading: string;
     anchor: string;
     statement: string;
@@ -152,6 +152,18 @@ export declare const PUBLICATION_ABSTRACT_SURFACES: readonly ["packages/double-t
 /** The file with its abstract replaced: the folded `abstract: >-` block of a .cff, or the marked block under a markdown
  *  title (inserted after the first paragraph break the first time). Anything the splice cannot place is returned as is. */
 export declare function withPublicationAbstract(path: string, text: string, abstract: string): string;
+/** THE STANDARDS THIS TREE CHECKS ITSELF AGAINST — one row per standard that a check in src runs, the clause that
+ *  check reproduces (each read from the standard's own text: RFC 4231 and RFC 9562 from rfc-editor.org; FIPS 180-4,
+ *  FIPS 197, FIPS 203, 204 and 205 from nvlpubs.nist.gov) and the verdict computed now. A standard with no row here is
+ *  not named in the README: scripts/verify/manifest.ts refuses it. */
+export declare function readmeStandardsConformance(matrix?: MindMatrix): {
+    standard: string;
+    clause: string;
+    check: string;
+    passed: number;
+    total: number;
+    holds: boolean;
+}[];
 export declare function readmeMarkdown(matrix?: MindMatrix): string;
 /** The VitePress home body — the SAME theorem monograph, projected for the site: computed frontmatter
  *  (the abstract as description, siteConfig keywords), page-route links instead of source permalinks.

@@ -1,4 +1,4 @@
-import type { Theorem } from '../index.ts';
+import type { InvolutionShape } from '../index.ts';
 interface TheoremPattern {
     name: string;
     σStructure: string;
@@ -9,13 +9,13 @@ interface TheoremPattern {
 interface InvolutionPattern {
     type: 'fixed-point' | 'duality' | 'symmetry' | 'inversion' | 'reflection';
     description: string;
-    theorems: Theorem[];
+    theorems: InvolutionShape[];
     identity: string;
 }
 export declare function discoverInvolutionPatterns(): InvolutionPattern[];
 export declare function identifyGapPatterns(): TheoremPattern[];
 export declare function predictNextProof(): {
-    nextTheorem: Theorem | null;
+    nextTheorem: InvolutionShape | null;
     whyItMatters: string;
     suggestedApproach: string;
 };

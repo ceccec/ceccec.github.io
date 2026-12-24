@@ -78,7 +78,9 @@ export declare function localizedLeanPagePaths(locale: LocaleName): {
     };
 }[];
 /** Each monograph's page params: its title, its posts, and — for a Clay case — the problem as officially stated (the
- *  domain-proof catalogue's officialStatement, matched by the case's own name). The page says the problem is open. */
+ *  domain-proof catalogue's officialStatement, matched by the case's own name). The description is the count alone, for
+ *  both kinds: "open … from every file that formalises one of its symmetries" was hand-written and did not hold for the
+ *  posts it described. */
 export declare function leanMonographPaths(): {
     params: {
         monograph: string;
@@ -90,9 +92,6 @@ export declare function leanMonographPaths(): {
         uuid: string;
     };
 }[];
-/** THE BLOG'S NAVIGATION, COMPUTED FROM THE MONOGRAPHS: the feed, the Clay cases, the subjects — the same three groups in nav,
- *  sidebar and footer, every link a page that exists (a monograph, or the feed). Nothing is listed by hand. The Glagolitic
- *  edition's links lead to its own feed and to the shared monographs. */
 export declare function leanBlogNavigation(locale?: LocaleName, base?: string): {
     nav: ({
         text: string;
@@ -123,15 +122,15 @@ export declare function leanBlogNavigation(locale?: LocaleName, base?: string): 
         copyright: string;
     };
 };
-/** THE BLOG'S DESTINATIONS: every distinct link its navigation carries — the feed, then each monograph — once, with the
- *  position of the nav entry it sits under (1 = the feed). */
+/** THE BLOG'S DESTINATIONS: every distinct internal link its navigation carries — the feed, then each monograph — once, with the
+ *  position of the nav entry it sits under (1 = the feed). External companion links are excluded here so internal route consumers stay internal. */
 export declare function leanBlogDestinations(locale?: LocaleName): {
     text: string;
     link: string;
     entry: number;
 }[];
-/** THE BLOG'S NAVIGATION, CHECKED: every link is the feed or a monograph that exists, every monograph is listed, none twice;
- *  the sidebar's groups are the nav's, link for link; the footer carries the feed and every Clay case. Each part refutable. */
+/** THE BLOG'S NAVIGATION, CHECKED: every internal link is the feed or a monograph that exists, every monograph is listed, none twice;
+ *  the sidebar's groups are the nav's, link for link; the footer carries the feed and every Clay case; and companion links resolve to Millennium Solutions. */
 export declare function leanBlogNavigationHolds(locale?: LocaleName): {
     computes: boolean;
     destinations: number;
@@ -141,6 +140,7 @@ export declare function leanBlogNavigationHolds(locale?: LocaleName): {
     noneTwice: boolean;
     sidebarIsNav: boolean;
     footerCarriesClay: boolean;
+    companionLinked: boolean;
 };
 /** THE ONE ALIAS READER: the slug an alias stands for, from either alias table — ROUTE_ALIASES and each domain's own
  * aliases in SITE_DOMAIN_SEED — or null when the slug is no alias. The router mounts aliases from these same two tables;
@@ -247,9 +247,19 @@ export declare function decodeStandardsIntoUiImprovementWaves(matrix?: MindMatri
     boundary: string;
 };
 /** dryCleanVitepressComputedByMetrics — the VitePress DRY state is a MEASURED metric, not asserted (user, 2026-07-25:
- * "dry clean vitepress computed by metrics"). The DRY ratio is single-source means / total; at 100% no VitePress
- * mechanism has a duplicated source, so a change in src regenerates every surface once. Computed and deterministic:
- * a regression (a duplicated source) drops the metric and is caught, and the surface also passes the animation gate. */
+ * "dry clean vitepress computed by metrics"). The DRY ratio is single-source means / total.
+ *
+ * WHAT THE RATIO SAID AND WHAT THIS FOLD USED TO CLAIM. Four of its five facets hinged on `metricClean`, the ratio
+ * being exactly 1, and published "100% METRIC — NO DUPLICATED CONFIG — every VitePress mechanism has ONE source".
+ * The ratio is 6/7. The fold therefore refuted itself on every run, and the difference between the two was not an
+ * error to delete: it is the mechanism that still has work in it. `themeConfig nav & sidebar` draws from
+ * siteDomainRegistry and does not compute, so six mechanisms regenerate from src and the seventh does not. That is
+ * the smaller statement, it is true, and it is now what the facets say — with the remaining mechanism NAMED, because
+ * a gap whose source nobody can point at is a gap nobody can close.
+ *
+ * `deterministic` ALSO CARRIED THE JUDGMENT. It read `means.length === total && singleSource === total`, so a
+ * recomputation that agreed perfectly still reported false while one mechanism was open: the name promised that the
+ * metric recomputes, and the body demanded that it recompute to 1. Determinism is now only agreement between runs. */
 export declare function dryCleanVitepressComputedByMetrics(matrix?: MindMatrix): {
     computes: boolean;
     dryRatio: number;

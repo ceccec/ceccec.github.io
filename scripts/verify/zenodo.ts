@@ -169,7 +169,7 @@ export function assertZenodoFresh(root: string = process.cwd()): void {
     }
   }
   for (const d of drift) console.log(`  ${d}`)
-  console.log(decided('zenodo.metadata-drift', drift.length, { evidence: () => drift }))
+  console.log(decided('zenodo.metadata-drift', drift.length, { evidence: () => drift, fix: 'npm run zenodo' }))
   // what the integration will be handed is the committed file, so that is what Zenodo's schema must accept
   const gaps = zenodoSchemaGaps(JSON.parse(committed) as Record<string, unknown>)
   for (const g of gaps) console.log(`  ${OUT} — ${g}`)

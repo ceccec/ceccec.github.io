@@ -1429,7 +1429,7 @@ export declare function runAnimationFoldExit(root: string, argv: readonly string
  * linkProof — USER LAW (2026-07-24): statements proven by LINKS speed up quantumisation at scale. A
  * statement proven by a link is a MERKLE INCLUSION PROOF: its membership in the sealed set of N is
  * verified by an O(log N) path of hashes, NOT by re-scanning all N. Measured over the 442 theorem
- * addresses with the real sha256MerkleProof (src/0): the inclusion path length equals ⌈log₂ N⌉, and
+ * addresses with the real sha384MerkleProof (src/0): the inclusion path length equals ⌈log₂ N⌉, and
  * verifying-by-link costs O(log N) against O(N) for a full re-check — a ratio N/log₂N whose order grows
  * with N. The speedup is quantumisation itself: the link (content-address) is the proof, followed once.
  * DEMARCATION: this is algorithmic (hash-tree verification), not physical; the link proves MEMBERSHIP/

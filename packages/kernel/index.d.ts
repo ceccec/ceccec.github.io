@@ -1112,9 +1112,11 @@ export declare function pointerInteraction(seed: string, px: number, py: number,
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
 export declare function sha256(text: string): Promise<string>;
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export declare function sha256MerkleRoot(leaves: readonly string[]): Promise<string>;
+export declare function sha384(text: string): Promise<string>;
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export declare function sha256MerkleProof(leaves: readonly string[], index: number): Promise<{
+export declare function sha384MerkleRoot(leaves: readonly string[]): Promise<string>;
+/** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
+export declare function sha384MerkleProof(leaves: readonly string[], index: number): Promise<{
     leaf: string;
     path: {
         hash: string;
@@ -1123,7 +1125,7 @@ export declare function sha256MerkleProof(leaves: readonly string[], index: numb
     root: string;
 }>;
 /** @rosetta ✦₄ · Earth · receptive (the primitive kernel — imports nothing, exports everything foundational) */
-export declare function verifySha256Proof(leafHash: string, path: readonly {
+export declare function verifySha384Proof(leafHash: string, path: readonly {
     hash: string;
     right: boolean;
 }[], root: string): Promise<boolean>;

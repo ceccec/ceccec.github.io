@@ -1462,21 +1462,26 @@ async function sha256(text) {
   if (!subtle) throw new Error("Web Crypto (crypto.subtle) unavailable in this runtime");
   return toHex(await subtle.digest("SHA-256", toBytes(text)));
 }
-async function sha256Pair(left, right) {
-  return sha256(`${left}:${right}`);
+async function sha384(text) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error("Web Crypto (crypto.subtle) unavailable in this runtime");
+  return toHex(await subtle.digest("SHA-384", toBytes(text)));
 }
-async function sha256MerkleRoot(leaves) {
-  if (leaves.length === 0) return sha256("empty");
-  let layer = await Promise.all(leaves.map((leaf) => sha256(leaf)));
+async function sha384Pair(left, right) {
+  return sha384(`${left}:${right}`);
+}
+async function sha384MerkleRoot(leaves) {
+  if (leaves.length === 0) return sha384("empty");
+  let layer = await Promise.all(leaves.map((leaf) => sha384(leaf)));
   while (layer.length > 1) {
     const next = [];
-    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha256Pair(layer[i], layer[i + 1]) : layer[i]);
+    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha384Pair(layer[i], layer[i + 1]) : layer[i]);
     layer = next;
   }
   return layer[0];
 }
-async function sha256MerkleProof(leaves, index) {
-  let layer = await Promise.all(leaves.map((leaf2) => sha256(leaf2)));
+async function sha384MerkleProof(leaves, index) {
+  let layer = await Promise.all(leaves.map((leaf2) => sha384(leaf2)));
   const leaf = layer[index];
   const path = [];
   let idx = index;
@@ -1484,15 +1489,15 @@ async function sha256MerkleProof(leaves, index) {
     const sib = idx ^ 1;
     if (sib < layer.length) path.push({ hash: layer[sib], right: idx % 2 === 0 });
     const next = [];
-    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha256Pair(layer[i], layer[i + 1]) : layer[i]);
+    for (let i = 0; i < layer.length; i += 2) next.push(i + 1 < layer.length ? await sha384Pair(layer[i], layer[i + 1]) : layer[i]);
     idx = Math.floor(idx / 2);
     layer = next;
   }
   return { leaf, path, root: layer[0] };
 }
-async function verifySha256Proof(leafHash, path, root) {
+async function verifySha384Proof(leafHash, path, root) {
   let h = leafHash;
-  for (const step of path) h = step.right ? await sha256Pair(h, step.hash) : await sha256Pair(step.hash, h);
+  for (const step of path) h = step.right ? await sha384Pair(h, step.hash) : await sha384Pair(step.hash, h);
   return h === root;
 }
 async function ed25519Keypair() {
@@ -1508,13 +1513,13 @@ async function ed25519Verify(publicKey, message, signatureHex) {
   return globalThis.crypto.subtle.verify({ name: "Ed25519" }, publicKey, sig, toBytes(message));
 }
 async function transparencyLogRoot(entries) {
-  return sha256MerkleRoot(entries);
+  return sha384MerkleRoot(entries);
 }
 async function logInclusion(entries, index) {
-  return sha256MerkleProof(entries, index);
+  return sha384MerkleProof(entries, index);
 }
 async function logConsistent(oldRoot, entries, oldSize) {
-  return await sha256MerkleRoot(entries.slice(0, oldSize)) === oldRoot;
+  return await sha384MerkleRoot(entries.slice(0, oldSize)) === oldRoot;
 }
 function sha256Sync(text) {
   return [...sha256Bytes(new TextEncoder().encode(text))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -1982,9 +1987,10 @@ export {
   sequenceCoverage,
   sha256,
   sha256Bytes,
-  sha256MerkleProof,
-  sha256MerkleRoot,
   sha256Sync,
+  sha384,
+  sha384MerkleProof,
+  sha384MerkleRoot,
   sign,
   sin,
   sinc,
@@ -2014,7 +2020,7 @@ export {
   uuidRegister,
   uuidStamp,
   uuidSuffix,
-  verifySha256Proof,
+  verifySha384Proof,
   verifyUuid,
   vortexNext,
   vortexPrev

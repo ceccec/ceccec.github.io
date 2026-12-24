@@ -60,7 +60,6 @@ export declare function quantumComputedUi(matrix?: MindMatrix): {
 };
 export declare function quantumVsDigitalEncryption(matrix?: MindMatrix): {
     compared: boolean;
-    cipher: string;
     count: number;
     rows: {
         receipt: string;

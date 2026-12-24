@@ -948,7 +948,7 @@ export declare function theNoAssumptionGateCatchesImportedConstantsTheCrackGateM
 };
 export declare function importExportOrganisedByTheRosettaAndIChingIsADagChaosIsACycle(matrix?: MindMatrix): {
     computes: boolean;
-    trigrams: number;
+    trigrams: 8;
     hexagrams: number;
     organisedIsDAG: boolean;
     chaoticHasCycle: boolean;

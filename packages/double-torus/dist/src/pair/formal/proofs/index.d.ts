@@ -611,6 +611,26 @@ export declare function leanRegistryTheoremsForLatex(root?: string): readonly Le
  *  `{}` reads as "measured, and nothing rests on anything", the second because a null says nothing a caller can tell
  *  from a value. The fallback names what it is. */
 export declare const LEAN_AXIOMS_RECORD = ".vitepress/data/lean-axioms.json";
+/**
+ * THE PRODUCT SENTENCE — the one reader of a product's text. A product is a theorem qpu's kernel accepts; its text is
+ * the textbook `says` (verbatim) or, for a kernel theorem, its Lean doc. Both come from the pinned answer of
+ * textbook { theorems: true } that `npm run catalog` writes and verify:catalog seals. No fold writes its own sentence:
+ * it names a product key and publishes what this returns. A key the catalogue does not hold, or no catalogue, SAYS
+ * SO — source: 'absent', text: null — never an empty string.
+ */
+export declare const PRODUCT_CATALOG = ".vitepress/data/catalog.json";
+export type ProductSentence = {
+    readonly key: string;
+    readonly source: 'textbook' | 'kernel';
+    readonly module: string | null;
+    readonly text: string;
+} | {
+    readonly key: string;
+    readonly source: 'absent';
+    readonly module: null;
+    readonly text: null;
+};
+export declare function productSentence(key: string, root?: string): ProductSentence;
 /** One sentence per theorem, in the three states the record has. Plain text; the LaTeX and the page wrap the names. */
 export declare function leanAxiomSentence(axioms: readonly string[] | null, code?: (name: string) => string): string;
 /**
@@ -719,6 +739,19 @@ export type LeanPageRow = {
     readonly tags: readonly string[];
     /** The Clay cases this theorem is bonded to (clayCasesOf) — empty for a theorem whose subject is not a Clay case. */
     readonly cases: readonly ClayCase[];
+    /** THE THEOREMS THIS ONE COMPUTES WITH, AS REAL LINKS. The author, on the call of 2026-12-23: use the Lean
+     *  relations to tie the site together as real links, for full SEO coverage — and the meaning of every number
+     *  comes from its first source, Lean itself, "без право на никакви свободни вариации", so a link carries the
+     *  TARGET'S OWN Lean prose as its text and nothing composed here. A relation is an identifier, never a shared
+     *  word: this theorem's statement or proof names that theorem by name, which is a reference and not a
+     *  resemblance. Before this the only tie between posts was the file they share, so a theorem used by a proof
+     *  three files away was reachable from nothing that mentions it. */
+    readonly relations: readonly {
+        readonly slug: string;
+        readonly name: string;
+        readonly title: string;
+        readonly via: string;
+    }[];
     /** THE PROGRAM'S ADDRESS: a uuid over the source path, the name, the statement and the whole proof — what the post IS,
      *  not what it is called. Its animation and colour are drawn from this hex (owner, 2026-11-16: "the live representation
      *  of the uuid program hex meaning not name"). Change one character of the proof and the post animates differently. */
@@ -864,6 +897,23 @@ export declare const clayLeanSolvedOf: (theorems: readonly {
  */
 export declare function clayLeanSolvedCount(root?: string): number;
 /**
+ * readmeFigureVariants — the figures two READMEs state, each one variant checked against the code it describes.
+ * The harmonic README's zero-argument confidence functions are called and their stated value compared; a hand-set ✓
+ * and a `> 0 ? confidenceProven()` collapse are refused; the SDK README's tool counts, census and tool names are read
+ * against the package's own QUANTUM_DEV_STDIO_TOOL_IDS and the census UNFOLDED_CENSUS.
+ */
+export declare function readmeFigureVariants(root?: string): readonly {
+    readonly variant: string;
+    readonly on: boolean;
+    readonly detail: string;
+}[];
+/**
+ * runReadmeFiguresSpecExit — one test over the README figures, each a variant (readmeFigureVariants).
+ * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
+ *   src/pair/formal/proofs/index.ts runReadmeFiguresSpecExit
+ */
+export declare function runReadmeFiguresSpecExit(root?: string, _argv?: readonly string[]): number;
+/**
  * runClayLeanSolvedCountSpecExit — clayLeanSolvedCount reads the kernel's own propositions, and the classifier it reuses is
  * refutable: a solution-asserting proposition scores, an involution does not, and the real corpus counts 0.
  * Run: node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run \
@@ -900,7 +950,60 @@ export declare function clayInvolutionWitnesses(root?: string): readonly ClayInv
 /** THE HOME IS THE LEAN FEED (owner, 2026-11-15: 'consolidate all around lean feed so vitepress becomes lean blog'). Every
  *  locale home loads this body: a heading and the feed component, which reads the posts' own rows and tags. The heading is
  *  passed in already translated by the caller's locale transform, so this stays one generator for all three homes. */
+/**
+ * THE BREAKTHROUGH, AND ONLY THE BREAKTHROUGH (user, 2026-12-23: "on homepage surface only breakthrough").
+ *
+ * Each answer qpu serves and scripts/verify/catalog.ts pins — the 1000-bit Clay census (clay { thousand: true }) and
+ * the Google Quantum AI challenges (google { challenges: true }) — reports as its OWN sealed sentence and nothing
+ * more. The 22 family formulas, the 121 numbers more than one formula reaches and the 14 challenge rows stay at the
+ * door that recomputes them: a surface carries the result, not the register. An absent pin SAYS SO, with the command
+ * that reads it, and is never silently dropped. qpu's content is © Tsvetan Rouschev under CC-BY-NC-ND-4.0 and travels
+ * with its licence. Read at build time, so no byte of a pin ships to the client.
+ */
+export declare const QPU_PINS: readonly {
+    readonly title: string;
+    readonly file: string;
+    readonly read: string;
+}[];
+export declare function qpuBreakthroughLines(root?: string): string[];
 export declare function leanFeedMarkdown(heading?: string): string;
+/** THE STANDARDS THE TREE IS MEASURED AGAINST, as the qpu `attest` door states them — its own id, its own
+ *  name, its own address and what it measured there. Written by scripts/verify/standards.ts (standards:fetch)
+ *  and never by hand: the author's rule of 2026-12-23 is that the meaning comes from its first source with no
+ *  free variation, and an outbound link composed here would be exactly that variation. The tree cited four
+ *  authoritative hosts in all before this; of 647 Lean pages and 764 statements not one named a CODATA
+ *  quantity, so there was nothing to hang a per-theorem link on and nothing is pretended. */
+/** Lean's own statement for a claim stated in prose, or null when no sealed theorem decides that title.
+ *  LEAN_SEALED_REGISTRY already maps a claim's prose title to the theorems that decide it, and each of those
+ *  carries the proposition the kernel checked. That proposition IS the claim's algebraic form, machine-checked
+ *  and already in symbols, so nothing here composes one: a title the registry does not name gets null, and a
+ *  row with no source stays prose. Read live rather than copied beside the claim, so it cannot drift from the
+ *  theorem it came from. */
+export declare function algebraFromRegistry(root: string, title: string): {
+    readonly names: readonly string[];
+    readonly propositions: readonly string[];
+} | null;
+export type ServedStandard = {
+    readonly id: string;
+    readonly name: string;
+    readonly url: string;
+    readonly open: boolean;
+    readonly measured: string;
+};
+/** The door that served the standards, read from the seal — the word a page heads that section with. No door
+ *  serves a heading, so the heading is the door's own name and nothing composed here. */
+export declare function servedStandardsDoor(root: string): string;
+export declare function servedStandards(root: string): readonly ServedStandard[];
+/**
+ * Every definition the Lean corpus DECLARES — the axiom keys a theorem computes with, read from the `def`
+ * and `abbrev` lines of the sources themselves.
+ *
+ * The first version harvested every lowercase identifier out of the statements, which swept up the tactics:
+ * two theorems came out "related via decide" when decide is how all 647 are proved. A key shared by
+ * everything says nothing about anything, which is the same vacuity scripts/verify/figures.ts was written
+ * against. A declaration is the test, and a declaration is in the file.
+ */
+export declare function leanCorpusDefinitions(root: string): readonly string[];
 export declare function leanPageRows(root?: string): readonly LeanPageRow[];
 /** Each Lean page describes itself: its own doc comment, or its name and proposition where it has none — never the
  *  site abstract, which the head fell back to on every one of these pages until the loader passed a description. */

@@ -214,7 +214,7 @@ export declare const HEALING_PAIRS: readonly {
 export declare function makeBurst(xRatio: number, yRatio: number, w: number, h: number, hue: number): Burst;
 export declare function drawBursts(ctx: CanvasRenderingContext2D, w: number, h: number, bursts: Burst[], dark?: boolean): void;
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */
-export declare const VACUUM_PERMITTIVITY = 8.8541878128e-12;
+export declare const VACUUM_PERMITTIVITY = 8.8541878188e-12;
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */
 export declare function waveNumber(wavelengthM: number): number;
 /** @rosetta ✦₁ · Fire · clarity (EM simulators) */

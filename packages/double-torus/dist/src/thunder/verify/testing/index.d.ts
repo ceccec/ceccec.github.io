@@ -577,7 +577,7 @@ export declare function mcpCombinatorsVerify(): {
         facet: string;
         on: boolean;
     }[];
-    families: ("compute" | "quantum" | "meta" | "leads" | "release" | "lean")[];
+    families: ("compute" | "quantum" | "lean" | "meta" | "leads" | "release")[];
     statement: string;
 };
 export type ToolDispatch = {
@@ -743,14 +743,13 @@ export declare function clayCrossDiscovery(fetched: Readonly<Record<string, stri
     rows: {
         id: string;
         clay: import("../../../research/index.ts").ClayProblemId;
-        rigor: import("../../../research/index.ts").ClayRigorLevel;
         status: "open" | "proved";
         kind: InvolutionKind;
         sigmaClass: string;
         perspectives: string[];
         dataset: "odlyzko-zeros" | "lmfdb-ec" | "oeis-bfile" | `through ${string}`;
         verdict: DatasetVerdict;
-        tag: "open" | "overclaim" | "crossed" | "refuted";
+        tag: "open" | "overclaim" | "refuted" | "crossed";
         overclaims: number;
         effort: string;
         coil: {

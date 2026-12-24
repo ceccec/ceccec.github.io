@@ -146,7 +146,9 @@ export declare function frequencyToLight(hz: number): {
     hue: number;
     band: string;
 };
-/** 432 Hz carried up the octaves to visible light → hue 5 (red-orange) — the brand anchor, DERIVED not typed. */
+/** The brand hue — the a432 anchor folded onto the hue circle, 432 % 360 = 72: qpu's textbook_coil_green
+ *  (432 % 360 + 432 / 9 = 120, served verbatim into quantum.lean), the same hue qpu's css door serves as --a432-hue.
+ *  The octave bridge still gives 432 Hz its light, frequencyToLight(432).hue = 5 (red); that is physics, not the brand. */
 export declare const A432_HUE: number;
 /** φ = (1+√5)/2 — golden ratio, the defining radical (not a hand-typed decimal). */
 export declare const PHI: number;

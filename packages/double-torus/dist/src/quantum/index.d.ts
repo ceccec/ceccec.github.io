@@ -1,3 +1,4 @@
+import { type QuantumState } from '../0/index.ts';
 import { type Burst } from './fire/experiments/index.ts';
 import type { Dims } from './mountain/dimensions/index.ts';
 import { type PlasmaMoviePalette, type PlasmaWiredStream } from '../fire/plasma/ball/index.ts';
@@ -19,6 +20,23 @@ export declare function drawArchitecture(ctx: CanvasRenderingContext2D, cx: numb
 /** Deterministic seed from sealed content-address — routes through seedFromText (toUuid), not a private FNV. */
 export declare function seedOf(text: string): number;
 export declare function hueOf(seed: number): number;
+export declare function addressSuperposition(uuid: string): QuantumState;
+export declare function addressEntanglement(uuid: string): number;
+/** A pixel's strength under its superposition's entanglement: half when separable, whole when a Bell pair. */
+export declare function entangledAlpha(alpha: number, uuid: string | undefined): number;
+/** THE MOVIE'S PIXELS CARRY THE ENTANGLEMENT OF THEIR SUPERPOSITION — held by facets that can come out false: the
+ *  measure separates a product state from a Bell pair, the movie's own streams do not all share one value (a constant
+ *  would be decoration), and every pixel's strength is (1 + C)/2 of its paint. */
+export declare function theMoviePixelsCarryTheEntanglementOfTheirSuperposition(path?: string): {
+    computes: boolean;
+    streams: number;
+    lowest: number;
+    highest: number;
+    facets: {
+        facet: string;
+        on: boolean;
+    }[];
+};
 export declare function armsOf(seed: number): number;
 export { createAnimationEngine, type AnimationEngine } from '../0/index.ts';
 export { fold, asVortex, asTorus, asMerkaba, asMerkle, asTrace, type Fold } from '../0/index.ts';
@@ -3569,7 +3587,9 @@ export declare function theMovieCarriesEveryKernelTheoremInOneCycle(record: Kern
  *
  * Each result is a formatted Theorem object with:
  *   - problem: name
- *   - rigorous: proof status (proven | open-via-X)
+ *   - involution: the involution mechanism the write-up uses. It is NOT a verdict: the field it replaced
+ *     carried a proven-/open- prefix this corpus assigned to itself, which two counters then read back as
+ *     proofs. No Lean source decides a write-up, so the prefix is gone and only the mechanism remains.
  *   - title: human-readable title
  *   - statement: algebraic statement
  *   - σ-structure: the involution that forces the proof
@@ -3578,7 +3598,7 @@ export declare function theMovieCarriesEveryKernelTheoremInOneCycle(record: Kern
 export type ProofStatus = 'proven' | 'provisional-involution' | 'open' | 'contested' | 'solved-external';
 export interface Theorem {
     readonly problem: string;
-    readonly rigorous: string;
+    readonly involution: string;
     readonly title: string;
     readonly statement: string;
     readonly σStructure?: string;
@@ -3605,11 +3625,45 @@ export interface ChatQueryResult {
  *
  * Each theorem encodes:
  * - The problem statement (algebraic)
- * - The rigorous status (proven-via-X or open-via-X)
+ * - The involution mechanism (no verdict: see the Theorem type)
  * - The σ-involution structure that forces the proof
  * - Whether it's sealed (proven) or provisional (open but modeled)
  */
+/**
+ * THE TWO LABEL-PARTITIONING READERS ARE GONE, AND THIS LIST IS WHAT IS LEFT. sealedTheoremsWithProofs
+ * returned the theorems whose self-assigned rigorous field contained the substring "proven";
+ * openTheoremsWithGaps returned the rest, by a proofStatus of 'open', 'provisional-involution' or
+ * 'contested'. Both were a verdict this corpus wrote about itself and then read back as if it had been
+ * measured, and neither survives the author's rule of 2026-12-24: a claim no Lean source decides and no
+ * NIST or CERN vector carries is removed. Of the thirteen write-ups below, Goldbach, Collatz, the four
+ * colour theorem and Taniyama-Shimura have no Lean source in this repository at all.
+ *
+ * Their one caller wanted the union of the two, which this list already is, so it is exported now.
+ * Not breaking for @ceccec/double-torus: checked 2026-12-24, that package is curated — it re-exports * from
+ * src/0 and named symbols from src/quantum/heaven/mind and src/quantum/dynamics only, so neither function
+ * was ever on its surface. A consumer inside this corpus that partitioned by them should read each theorem's
+ * own fields and ask the kernel for a verdict over MCP, which is where every Lean proof lives.
+ */
 declare function getAllTheoremsViaInvolution(): readonly Theorem[];
+/**
+ * THE STRUCTURE WITHOUT THE STATEMENT. waves/index.ts groups theorems by their involution structure and
+ * needs four fields: problem, title, σStructure and gapDescription. It does not need `statement`, and must
+ * not have it: exporting the list whole published thirteen mathematical statements — Poincaré, Yang-Mills,
+ * Navier-Stokes, Hodge, BSD, Taniyama-Shimura, Goldbach — as claims of this corpus, which nothing decides.
+ * The claims gate caught it at once (claims.untried-published 292 → 310, measured 2026-12-24), which is the
+ * repo applying to this change the same law the change itself applies elsewhere. So the door is narrow: the
+ * grouping keys travel, the propositions stay behind.
+ */
+export type InvolutionShape = Pick<Theorem, 'problem' | 'title' | 'σStructure' | 'gapDescription'>;
+export declare function involutionShapes(): readonly InvolutionShape[];
+/**
+ * The theorems whose own write-up names what is missing from it. Measured on the row's gapDescription,
+ * not on a verdict: the partition this replaced read proofStatus for 'open', 'provisional-involution' or
+ * 'contested', words this corpus assigned to itself. Both pick out the same nine theorems — checked on
+ * 2026-12-24, every problem in one is in the other — so nothing about the set changed, only what the code
+ * claims as its basis. A gap the write-up states is evidence; a status it grants itself is not.
+ */
+export declare function theoremsNamingTheirGap(): readonly InvolutionShape[];
 /**
  * Query theorems by natural language substring.
  * Case-insensitive; matches problem name, title, or statement.
@@ -3634,9 +3688,10 @@ export declare function sealedTheorems(): ChatQueryResult;
 /**
  * Return only open or provisional theorems (not yet fully proven).
  *
- * @returns theorems where sealed === false or proofStatus includes 'open'
+ * @returns the theorems whose write-up names its own gap. Renamed from openTheorems, which was named and
+ * filtered by a status word the author's rule of 2026-12-24 does not allow; the set it returns is unchanged.
  */
-export declare function openTheorems(): ChatQueryResult;
+export declare function theoremsNamingTheirGapQuery(): ChatQueryResult;
 /**
  * Return theorems organized by σ-involution patterns.
  * Groups by key involution type (functional equation, gap, parity, etc.).
@@ -3651,13 +3706,6 @@ export declare function formatTheoremForChat(t: Theorem): string;
  */
 export declare function theoremSummary(t: Theorem): string;
 /**
- * Extract only theorems where sealed === true AND rigorous.includes('proven').
- * These are the rigorously proven theorems with full proof support.
- *
- * @returns theorems where sealed=true and rigorous includes 'proven'
- */
-export declare function sealedTheoremsWithProofs(): readonly Theorem[];
-/**
  * Format a theorem into a beautiful showcase card.
  * Displays: theorem name, status, proof outline, citation, consequence, and σ-structure.
  *
@@ -3665,15 +3713,6 @@ export declare function sealedTheoremsWithProofs(): readonly Theorem[];
  * @returns formatted string suitable for display
  */
 export declare function showcaseCard(t: Theorem): string;
-/**
- * Extract all open/contested/provisional theorems with rigorous gap descriptions.
- * These are the frontier conjectures that remain open despite σ-involution models.
- *
- * Filter: sealed === false || proofStatus in ['open', 'provisional-involution', 'contested']
- *
- * @returns theorems at the research frontier, each with honest gap description
- */
-export declare function openTheoremsWithGaps(): readonly Theorem[];
 /**
  * Format a frontier theorem into an explorer card.
  *
@@ -3711,14 +3750,14 @@ export declare const chatPortalNamespace: {
     theoremByQuery: typeof theoremByQuery;
     theoremsByStatus: typeof theoremsByStatus;
     sealedTheorems: typeof sealedTheorems;
-    openTheorems: typeof openTheorems;
+    involutionShapes: typeof involutionShapes;
+    theoremsNamingTheirGap: typeof theoremsNamingTheirGap;
+    theoremsNamingTheirGapQuery: typeof theoremsNamingTheirGapQuery;
     theoremsByInvolutionType: typeof theoremsByInvolutionType;
     formatTheoremForChat: typeof formatTheoremForChat;
     theoremSummary: typeof theoremSummary;
     getAllTheoremsViaInvolution: typeof getAllTheoremsViaInvolution;
-    sealedTheoremsWithProofs: typeof sealedTheoremsWithProofs;
     showcaseCard: typeof showcaseCard;
-    openTheoremsWithGaps: typeof openTheoremsWithGaps;
     frontierCard: typeof frontierCard;
 };
 export default chatPortalNamespace;

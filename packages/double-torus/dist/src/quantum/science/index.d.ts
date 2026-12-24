@@ -187,7 +187,6 @@ export declare function quantumScienceComputes(matrix?: MindMatrix, at?: number)
                 normalized: boolean;
                 entangled: boolean;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             tenD: {
@@ -414,7 +413,6 @@ export declare function quantumScienceComputes(matrix?: MindMatrix, at?: number)
                 normalized: boolean;
                 entangled: boolean;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             tsirelson: number;
@@ -657,7 +655,6 @@ export declare function quantumSciencePanelComputes(matrix?: MindMatrix, at?: nu
                     normalized: boolean;
                     entangled: boolean;
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 tenD: {
@@ -884,7 +881,6 @@ export declare function quantumSciencePanelComputes(matrix?: MindMatrix, at?: nu
                     normalized: boolean;
                     entangled: boolean;
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 tsirelson: number;
@@ -1132,6 +1128,8 @@ export declare function resonanceApplications(): {
 };
 export declare function lobeHues(anchor?: number, mode?: 'complement' | 'golden'): [number, number];
 export declare function oklchToHex(L: number, C: number, H: number): string;
+/** Paint `draw` with every colour fused onto the frame's harmonic pair. Synchronous; nests and restores. */
+export declare function paintOnHarmonicAxis<T>(frameHue: number, draw: () => T): T;
 /** Canvas-safe rgba — Canvas2D rejects oklch() in fillStyle; same OKLCH math as scaleColor. */
 export declare function scaleColorRgba(n: number, alpha: number, opts?: {
     dark?: boolean;

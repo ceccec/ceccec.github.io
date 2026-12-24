@@ -894,7 +894,6 @@ export declare function humanAsQuantumComputerAndFusionReactorComputes(matrix?: 
                     receipt: string;
                 }[];
                 root: string;
-                statement: string;
                 boundary: string;
             };
             entropyGate: {
@@ -7112,7 +7111,6 @@ export declare function computeAllWithLocalMath(at?: number, matrix?: MindMatrix
             normalized: boolean;
             entangled: boolean;
             root: string;
-            statement: string;
             boundary: string;
         };
         tenD: {
@@ -29929,7 +29927,6 @@ export declare function localMathComputes(matrix?: MindMatrix, at?: number): {
                 normalized: boolean;
                 entangled: boolean;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             tenD: {
@@ -52824,7 +52821,6 @@ export declare function qpuCpuGpu(matrix?: MindMatrix, at?: number): {
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -56261,7 +56257,6 @@ export declare function apiFuse(matrix?: MindMatrix, at?: number): {
                     ready: boolean;
                     roundTrip: boolean;
                     rsaRoundTrip: boolean;
-                    cipher: string;
                     teaching: {
                         n: number;
                         e: number;

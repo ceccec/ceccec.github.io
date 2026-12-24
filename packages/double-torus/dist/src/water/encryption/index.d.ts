@@ -15,7 +15,6 @@ export declare function encryptionLivesInZero(matrix?: MindMatrix): {
     station: string;
     importsNothing: boolean;
     primitives: string[];
-    externalCipher: string;
     facets: {
         receipt: string;
         facet: string;
@@ -33,7 +32,6 @@ export declare function terabyteEncryptionInMegabyteCodebase(matrix?: MindMatrix
     byteExpansion: number;
     generatedBytes: number;
     terabyteBytes: number;
-    cipher: string;
     math: string;
     root: string;
     statement: string;
@@ -194,13 +192,12 @@ export declare function modeledShorFactorToyModulus(n: number): {
 };
 /**
  * Encrypt ↔ decrypt toolkit — compose sealed key layer + moving-rosetta involution + teaching RSA round-trip.
- * Structural / teaching scope only (AES-256-GCM stays the external bulk cipher).
+ * Structural / teaching scope only (no bulk cipher is implemented here).
  */
 export declare function encryptDecryptQuantumTools(matrix?: MindMatrix): {
     ready: boolean;
     roundTrip: boolean;
     rsaRoundTrip: boolean;
-    cipher: string;
     teaching: {
         n: number;
         e: number;
@@ -381,7 +378,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
         ready: boolean;
         roundTrip: boolean;
         rsaRoundTrip: boolean;
-        cipher: string;
         teaching: {
             n: number;
             e: number;
@@ -755,7 +751,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -1414,7 +1409,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -3104,7 +3098,7 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
         qpuRequired: false;
         wireOneTbitProvedAtCallTime: boolean;
         provenBy: {
-            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named";
+            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem";
             readonly decryptMaxBits: "AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample";
             readonly inverseMaxBits: "DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units";
             readonly reverseMaxBits: "min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus";
@@ -3118,7 +3112,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -4029,7 +4022,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -4969,7 +4961,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
                     ready: boolean;
                     roundTrip: boolean;
                     rsaRoundTrip: boolean;
-                    cipher: string;
                     teaching: {
                         n: number;
                         e: number;
@@ -6369,7 +6360,7 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
             qpuRequired: false;
             wireOneTbitProvedAtCallTime: boolean;
             provenBy: {
-                readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named";
+                readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem";
                 readonly decryptMaxBits: "AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample";
                 readonly inverseMaxBits: "DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units";
                 readonly reverseMaxBits: "min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus";
@@ -6383,7 +6374,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -7146,7 +7136,6 @@ export declare function encryptionPanelComputes(matrix?: MindMatrix, at?: number
         station: string;
         importsNothing: boolean;
         primitives: string[];
-        externalCipher: string;
         facets: {
             receipt: string;
             facet: string;
@@ -7742,7 +7731,6 @@ export declare function runEncryptionToolInBrowser(modulus?: number | null, matr
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -8723,7 +8711,6 @@ export declare function proveLocalNovelEncryptionSecurity(matrix?: MindMatrix): 
         ready: boolean;
         roundTrip: boolean;
         rsaRoundTrip: boolean;
-        cipher: string;
         teaching: {
             n: number;
             e: number;
@@ -9202,7 +9189,6 @@ export declare function agentAssumeNothingMathProvesInTheMoment(matrix?: MindMat
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -10716,7 +10702,6 @@ export declare function localAuditQuantumSpeedEfficiency(matrix?: MindMatrix, at
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -12262,7 +12247,6 @@ export declare function pqcFamily(id: (typeof PQC_STANDARD_FAMILIES)[number]['id
     readonly note: "ISO hedge against structure-specific lattice attacks; pk≈ct, larger than ML-KEM";
     readonly params: PqcParamSet[];
 };
-/** The NIST-standardized families (FIPS 203/204/205), in FIPS order. */
 export declare function pqcFipsFamilies(): ({
     readonly id: "ml-kem";
     readonly family: "lattice-KEM";
@@ -13899,7 +13883,6 @@ export declare function proveLocalEncryptionMagnitudesStrongerThanIsoAllDirectio
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -14839,7 +14822,6 @@ export declare function proveLocalEncryptionMagnitudesStrongerThanIsoAllDirectio
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -15858,7 +15840,6 @@ export declare function isoPqcRequirementsGapFillAllQuantumDirections(matrix?: M
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -16424,7 +16405,7 @@ export declare function maximumBitsEncryptDecryptInverseReverse(matrix?: MindMat
     qpuRequired: false;
     wireOneTbitProvedAtCallTime: boolean;
     provenBy: {
-        readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named";
+        readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem";
         readonly decryptMaxBits: "AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample";
         readonly inverseMaxBits: "DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units";
         readonly reverseMaxBits: "min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus";
@@ -16438,7 +16419,6 @@ export declare function maximumBitsEncryptDecryptInverseReverse(matrix?: MindMat
         ready: boolean;
         roundTrip: boolean;
         rsaRoundTrip: boolean;
-        cipher: string;
         teaching: {
             n: number;
             e: number;
@@ -17150,7 +17130,7 @@ export declare function maxBitsHardwareBoundaryAgree(matrix?: MindMatrix): {
         qpuRequired: false;
         wireOneTbitProvedAtCallTime: boolean;
         provenBy: {
-            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named";
+            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem";
             readonly decryptMaxBits: "AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample";
             readonly inverseMaxBits: "DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units";
             readonly reverseMaxBits: "min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus";
@@ -17164,7 +17144,6 @@ export declare function maxBitsHardwareBoundaryAgree(matrix?: MindMatrix): {
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;
@@ -18744,7 +18723,7 @@ export declare function polesFormCrossSignaturesForPostQuantumEncryptionIncludin
         qpuRequired: false;
         wireOneTbitProvedAtCallTime: boolean;
         provenBy: {
-            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem · fusionCipher AES-256-GCM named";
+            readonly encryptMaxBits: "AES256_CLASSICAL_BITS theorem";
             readonly decryptMaxBits: "AES256_CLASSICAL_BITS theorem · teaching RSA Euler ≤ SEALED_CATALOG_RSA_BIT_CEILING sample";
             readonly inverseMaxBits: "DIGIT_INVERSE_DOMAIN_BITS theorem · directionalTrinity mod-9 units";
             readonly reverseMaxBits: "min(SEALED_CATALOG_RSA_BIT_CEILING sealed-catalog, hardwareReverseCapacityBits) · refuseNonDemoRsaModulus";
@@ -18758,7 +18737,6 @@ export declare function polesFormCrossSignaturesForPostQuantumEncryptionIncludin
             ready: boolean;
             roundTrip: boolean;
             rsaRoundTrip: boolean;
-            cipher: string;
             teaching: {
                 n: number;
                 e: number;

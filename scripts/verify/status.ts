@@ -256,7 +256,7 @@ export function ratchet(
 export function decided(
   name: string,
   counterexamples: number,
-  opts: { evidence: () => readonly string[]; root?: string; law?: string },
+  opts: { evidence: () => readonly string[]; root?: string; law?: string; fix?: string },
 ): string {
   if (typeof opts?.evidence !== 'function') {
     throw new Error(`${name}: decided called with no evidence thunk. A statement that cannot show its counterexamples cannot be acted on when it is false.`)
@@ -268,7 +268,8 @@ export function decided(
     const lines = opts.evidence()
     console.log(`  ${name} — FALSE: ${counterexamples} counterexample(s); all ${lines.length} listed:`)
     for (const l of lines) console.log(`    ${l}`)
-    const refusal = `${name}: FALSE — ${counterexamples} counterexample(s). The statement is that there are none.`
+    const fix = opts.fix ? ` Run \`${opts.fix}\` — the file is generated, not written by hand.` : ''
+    const refusal = `${name}: FALSE — ${counterexamples} counterexample(s). The statement is that there are none.${fix}`
     if (collecting) { collecting.push(refusal); return `${name}: FALSE (${counterexamples} counterexample(s)); held, reported at the end of this gate` }
     throw new Error(refusal)
   }

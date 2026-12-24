@@ -1490,6 +1490,11 @@ declare function scanScriptShellViolations(scripts: readonly ScriptShellScan[]):
 export { scanImportGaps, scanImports, scanIndexOnly, scanScriptShellViolations };
 export declare function scanVitepressIndex(root: string, thinMounts: readonly string[]): StrictVitepressIndexOffender[];
 /** Fold one src walk into the strict snapshot — no re-scans elsewhere. */
+/** The digest the src content merkle is folded with: NSA's table states SHA-384 for all classification levels, and
+ *  verify:cnsa names any call that is not on a row of it. Its hex width is measured from the digest, so a change of
+ *  algorithm carries the width with it and no gate holds a number the tree has left behind. */
+export declare const SRC_MERKLE_ALGORITHM = "sha384";
+export declare const SRC_MERKLE_HEX: number;
 export declare function computeStrictGateSnapshot(root: string, merkle: string, codeFiles: readonly string[], bodies: ReadonlyMap<string, string>, hyphenFolders: readonly StrictHyphenOffender[], nonTs: readonly StrictNonTsOffender[], vitepressIndex: readonly StrictVitepressIndexOffender[], scriptShells: readonly ScriptShellScan[], pairsPaired: boolean): StrictGateSnapshot;
 export declare function strictGatePassed(strict: StrictGateSnapshot): boolean;
 export declare const HARDCODED_CRACK_LAW = "any hardcoded value is a potential crack \u2014 every numeric literal in src must reduce to canonical I Ching numbers or carry ledgered provenance (data \u00B7 unit \u00B7 tuned)";

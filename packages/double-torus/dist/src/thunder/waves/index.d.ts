@@ -797,7 +797,12 @@ export declare function vortexCircuitPiecewiseLaw(): {
 /** The theorem's coordinates from its digit — pure arithmetic on the sealed sequence, never keyed. */
 export declare function proofAnimationCoords(digit: number): ProofAnimationCoords;
 export type ProofWitness = {
-    readonly form: 'bars' | 'walk' | 'grid' | 'graph';
+    readonly form: 'bars' | 'walk' | 'grid' | 'graph' | 'lean';
+    readonly lean?: {
+        readonly file: string;
+        readonly theorems: readonly string[];
+        readonly scope: 'exact' | 'instances';
+    };
     readonly caption: string;
     readonly holds: boolean;
     readonly values?: readonly number[];

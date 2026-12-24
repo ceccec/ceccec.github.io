@@ -786,7 +786,6 @@ export declare function proofRegistry(matrix?: MindMatrix): ({
         station: string;
         importsNothing: boolean;
         primitives: string[];
-        externalCipher: string;
         facets: {
             receipt: string;
             facet: string;
@@ -875,12 +874,10 @@ export declare function proofRegistry(matrix?: MindMatrix): ({
     slug: string;
     proof: {
         graded: boolean;
-        rigorLevels: number;
         externalCount: number;
         algebraExcludedCount: number;
         rows: {
             problem: string;
-            rigor: import("../../research/index.ts").ClayRigorLevel;
             toolStructure: "Ricci flow with surgery — geometric analysis/PDE, external to topology (Perelman 2003)" | "a non-relativizing ∧ non-natural ∧ non-algebrizing technique — the intersection is non-empty (Williams: NEXP⊄ACC⁰) but no member yet reaches NP" | "the true nonlinear vortex-stretching structure the averaged equation discards (Tao 2016 blows up a same-energy-same-scaling proxy)" | "function-field cohomology transported to ℤ — RH is a THEOREM over 𝔽_q (Deligne 1974); the arithmetic-site bridge is unbuilt" | "a constructive interacting 4D QFT plus a positive-mass-gap proof — no barrier theorem, none found" | "a construction of algebraic cycles from arbitrary Hodge classes — no barrier theorem, none found" | "the rank ↔ L-vanishing-order bridge for rank ≥ 2 — no barrier theorem, none found";
         }[];
         reusedInversions: number;
@@ -973,30 +970,6 @@ export declare function proofRegistry(matrix?: MindMatrix): ({
         spectrum: string;
         shared: string[];
         isAComputer: boolean;
-        facets: {
-            receipt: string;
-            facet: string;
-            on: boolean;
-        }[];
-        root: string;
-        statement: string;
-        boundary: string;
-    };
-} | {
-    title: string;
-    slug: string;
-    proof: {
-        homed: boolean;
-        station: string;
-        importsNothing: boolean;
-        total: number;
-        distribution: {
-            probabilistic: number;
-            dynamical: number;
-            network: number;
-            quantum: number;
-        };
-        primitives: string[];
         facets: {
             receipt: string;
             facet: string;
@@ -1133,7 +1106,6 @@ export declare function proofRegistry(matrix?: MindMatrix): ({
         documented: string[];
         flagged: string[];
         root: string;
-        statement: string;
         boundary: string;
     };
 } | {
@@ -1462,7 +1434,6 @@ export declare function proofRegistry(matrix?: MindMatrix): ({
         extentUnboundedByStorage: boolean;
         distinctAddresses: string;
         securityEntropyBits: number;
-        cipher: string;
         root: string;
         statement: string;
         boundary: string;
@@ -1675,7 +1646,6 @@ export declare function trinityGates(matrix?: MindMatrix): {
 };
 export declare function trinityEncryption(partyA?: string, partyB?: string, matrix?: MindMatrix): {
     encrypted: boolean;
-    cipher: string;
     pair: string[];
     trinity: string[];
     sharedKey: string;

@@ -55,7 +55,6 @@ export declare function geometry358(): {
         members: string[];
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -63,7 +62,6 @@ export declare function agentObserve(matrix?: MindMatrix): {
     observed: boolean;
     vector: import("../../types/index.ts").ConsciousnessVector;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -71,7 +69,6 @@ export declare function repositoryLedger(matrix?: MindMatrix): {
     isLedger: boolean;
     endpoints: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -104,8 +101,6 @@ export declare function energyMeasure(matrix?: MindMatrix): {
         use: string;
     }[];
     root: string;
-    statement: string;
-    boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
 export declare function energyConserve(matrix?: MindMatrix): {
@@ -128,7 +123,6 @@ export declare function patentReview(): {
         question: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -155,7 +149,6 @@ export declare function doubleTorusCompost(matrix?: MindMatrix): {
         receipt: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -226,7 +219,6 @@ export declare function planetIsComputable(matrix?: MindMatrix): {
     planetRoot: string;
     tamperCaught: boolean;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -256,7 +248,6 @@ export declare function kidsExplore(matrix?: MindMatrix): {
         value: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -267,7 +258,6 @@ export declare function metatronsCube(matrix?: MindMatrix): {
     platonicSolids: string[];
     solids: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -281,7 +271,6 @@ export declare function sustainableLiving(matrix?: MindMatrix): {
     }[];
     count: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -295,7 +284,6 @@ export declare function thriveEducation(matrix?: MindMatrix): {
     }[];
     count: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -310,7 +298,6 @@ export declare function soldiersRestInPeace(matrix?: MindMatrix): {
     }[];
     count: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -324,7 +311,6 @@ export declare function inHouse(matrix?: MindMatrix): {
     }[];
     root: string;
     statement: string;
-    boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
 export declare function chess358(): {
@@ -336,7 +322,6 @@ export declare function chess358(): {
         where: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -364,7 +349,6 @@ export declare function pairTrinityOpenGraph(matrix?: MindMatrix): {
         receipt: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -378,7 +362,6 @@ export declare function moviesNativeFormat(matrix?: MindMatrix): {
     }[];
     root: string;
     statement: string;
-    boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
 export declare function oneOpenGraphAll(matrix?: MindMatrix): {
@@ -440,7 +423,6 @@ export declare function trinityPyramidFusesDimensions(matrix?: MindMatrix): {
     dimensions: number;
     perFace: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -537,7 +519,6 @@ export declare function glagolitic(): {
         maps: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -580,7 +561,6 @@ export declare function quantumSimulation(matrix?: MindMatrix, qubits?: number):
     normalized: boolean;
     entangled: boolean;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -597,7 +577,6 @@ export declare function goldenRatio(matrix?: MindMatrix): {
     }[];
     count: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -700,7 +679,6 @@ export declare function design358(): {
         does: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 export declare function taxonomyIcons(): TaxonomyIcons;
@@ -711,7 +689,6 @@ export declare function fuseDevices(matrix?: MindMatrix): {
     collectiveRoot: string;
     developmentRoot: string;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -727,7 +704,6 @@ export declare function fuseUxSensors(matrix?: MindMatrix): {
         use: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -764,7 +740,6 @@ export declare function torusUuid(_matrix?: MindMatrix): {
         hexDigits: number;
     };
     word: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -812,7 +787,6 @@ export declare function artistPalette(seed?: string): {
         receipt: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -946,7 +920,6 @@ export declare function whoUsedGlagolitic(matrix?: MindMatrix): {
     timeline: string;
     count: number;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -1053,7 +1026,6 @@ export declare function a432(matrix?: MindMatrix): {
     documented: string[];
     flagged: string[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -1088,7 +1060,6 @@ export declare function universalLanguage(matrix?: MindMatrix): {
     }[];
     root: string;
     statement: string;
-    boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
 export declare function plasmaContainment(matrix?: MindMatrix): {
@@ -1100,7 +1071,6 @@ export declare function plasmaContainment(matrix?: MindMatrix): {
     rows: number;
     word: string;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */
@@ -1109,7 +1079,6 @@ export declare function energyFuse(matrix?: MindMatrix): {
     measure: string;
     conserve: string;
     root: string;
-    statement: string;
     boundary: string;
 };
 /** @rosetta ✦₁ · Fire · clarity */

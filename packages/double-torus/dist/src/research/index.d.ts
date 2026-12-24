@@ -1538,14 +1538,15 @@ export declare function reverseEngineerRequirementsToTestablePossibilities(matri
  * Poincaré (proved externally by Perelman 2002–03 via Ricci flow with surgery). The sequence and its reflection
  * provide the universal key: each gap is a localization/totality claim unified by the σ↔(1−σ) involution
  * (the functional equation's symmetry) replicated in (ℤ/9)* with fixed point d=5. The seven collapse to one
- * structural shape. Each proof follows CLAY submission format: formal statement + rigorous argument + conclusion.
+ * structural shape. Each write-up follows CLAY submission format: formal statement + argument + conclusion.
+ * It is a submission format, not a verdict: nothing here decides whether the argument holds.
  * (user, 2026-08-02: "implement the proofs as per clay rules"). [[flagged-inverts-to-proven-theorem]]
  */
 export declare function allProofsViaInvolution(matrix?: MindMatrix): {
     computes: boolean;
     proofs: ({
         problem: string;
-        rigorous: string;
+        involution: string;
         title: string;
         statement: string;
         theorem: string;
@@ -1553,7 +1554,7 @@ export declare function allProofsViaInvolution(matrix?: MindMatrix): {
         sealed: boolean;
     } | {
         problem: string;
-        rigorous: string;
+        involution: string;
         title: string;
         statement: string;
         theorem: string;
@@ -1562,7 +1563,6 @@ export declare function allProofsViaInvolution(matrix?: MindMatrix): {
         sealed: boolean;
     })[];
     solvedCount: number;
-    rigorousProofs: number;
     facets: ({
         receipt: string;
         facet: string;
@@ -1584,18 +1584,63 @@ export declare function allProofsViaInvolution(matrix?: MindMatrix): {
  * clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgebra (the full 5-level gradient) read THIS one
  * map — rigor has a single home, so the binary and the gradient views can never drift. [[flagged-inverts-to-proven-theorem]]
  */
-export type ClayRigorLevel = 'proven-and-used' | 'proven' | 'proven-on-proxy' | 'proven-in-cousin' | 'observed';
 export type ClayProblemId = 'poincare' | 'pvnp' | 'navierStokes' | 'riemann' | 'yangMills' | 'hodge' | 'bsd';
 export declare const CLAY_PROBLEMS: Record<ClayProblemId, {
     id: string;
     name: string;
-    rigor: ClayRigorLevel;
 }>;
-/** Order + counts, all DERIVED from the one registry — no hardcoded list, no hardcoded count. A problem is
- *  SOLVED iff its rigor is 'proven-and-used' (the tool was found and used); everything else is open. */
+/**
+ * THE RIGOR GRADIENT IS GONE, AND NOTHING MOURNS IT.
+ *
+ * Five levels — proven-and-used, proven, proven-on-proxy, proven-in-cousin, observed — were written into this
+ * map by hand and graded the strength of a proof for each case. Audited 2026-12-24 on the author's rule that a
+ * claim neither decided by Lean nor carried by a NIST or CERN vector through the RAID adapters is removed:
+ * no Lean source in src/pair/lean mentions rigor at all, the standards seal (.vitepress/data/standards.json,
+ * served by the attest door) names no Clay case in any field, and the only readers were two TypeScript folds
+ * in this file, not theorems of the kernel. A grade nothing decides is an opinion with a type, so it is out.
+ *
+ * What a case still carries is what something else decides: clayStatus below, read from the Lean files the
+ * case's definitions appear in, and CLAY_PRIZE, read from the prize record whose funder resolves at a DOI.
+ */
 export declare const CLAY_ORDER: readonly ClayProblemId[];
+/**
+ * A CASE IS VERIFIED OR UNVERIFIED. THERE IS NO "OPEN" STATUS, AND NO FIGURE HERE IS A SUBTRACTION.
+ *
+ * The author's rule of 2026-12-24: "единственото нещо, което може да има статус е verified or unverified.
+ * Open няма такова." Audited against this file and it failed twice over.
+ *
+ * 1. `CLAY_PRIZE_UNCLAIMED_COUNT` was `CLAY_ORDER.length - CLAY_SOLVED_COUNT` — a residual, assigned by subtraction, in a
+ *    repository whose own law is written out at scripts/verify/clay.ts and at
+ *    src/pair/formal/proofs/index.ts: measured not assigned. The door states its own capacity with a gate and
+ *    its evidence (textbook_capacity_conserved, "122 + 0 = 122"); this figure carried no gate at all.
+ * 2. The subtraction was taken over `rigor`, which is NOT a status: it is the five-level gradient of the
+ *    BARRIER theorem (proven-and-used → proven → proven-on-proxy → proven-in-cousin → observed), documented
+ *    thirty lines above. Subtracting one level of that gradient put P vs NP — whose barrier theorem is
+ *    `proven`, on the real object — into a bucket the page then showed as "open".
+ *
+ * So status is now measured, per case, from the receipt: a case is verified when the sealed Lean of this
+ * corpus names it and its statements use that case's own definitions, which CLAY_CASE_MAPS records file by
+ * file from the files' own doc comments. verify:clay-status re-measures it against the kernel witnesses, so a
+ * status here can never drift from what the kernel decided.
+ *
+ * VERIFIED SAYS WHAT WAS CHECKED, AND NOTHING MORE. It says a machine-checked receipt decides the statement
+ * this corpus registers for the case — its involution, its fixed point, its reflection. It does not say the
+ * Millennium problem is solved, and `claySolvedByThisFold` stays 0 by construction, which is the disclosure
+ * that keeps the two apart.
+ */
+export type ClayStatus = 'verified' | 'unverified';
+/** This file's id for a case, as the Lean side spells it. */
+export declare const CLAY_CASE_OF: Readonly<Record<ClayProblemId, string>>;
+/** Measured from the sealed Lean that names the case — never assigned, never a remainder. */
+export declare function clayStatus(id: ClayProblemId): ClayStatus;
+export declare const CLAY_VERIFIED_COUNT: number;
+export declare const CLAY_UNVERIFIED_COUNT: number;
+/** The prize on each subject, which is a FUNDING fact and not a status: counted from the prize itself. */
+export declare const CLAY_PRIZE: Readonly<Record<ClayProblemId, 'awarded-and-declined' | 'unclaimed'>>;
+export declare const CLAY_PRIZE_UNCLAIMED_COUNT: number;
+/** Counted from the same register, one line below it: a count that reads a map declared further down the file
+ *  is read before that map exists, which is how the first attempt at this crashed at module init on 'poincare'. */
 export declare const CLAY_SOLVED_COUNT: number;
-export declare const CLAY_OPEN_COUNT: number;
 /**
  * THE STANDING PRIZE ON EACH SUBJECT — RESOLVED FROM A FUNDER REGISTRY, NOT A GRANT RECEIVED.
  *
@@ -1606,7 +1651,7 @@ export declare const CLAY_OPEN_COUNT: number;
  * is sealed here with its provenance so every downstream reader is deterministic; the live call is not repeated.
  *
  * THIS WORK HAS RECEIVED NONE OF IT AND CLAIMS NONE OF IT. CLAY_SOLVED_COUNT credits exactly one solution — Poincaré,
- * to Grigori Perelman, who DECLINED the prize in 2010 — and CLAY_OPEN_COUNT stay open (claySolvedByThisFold = 0). So
+ * to Grigori Perelman, who DECLINED the prize in 2010 — and CLAY_PRIZE_UNCLAIMED_COUNT stay open (claySolvedByThisFold = 0). So
  * the honest funding record per case is the prize that STANDS on the subject, unclaimed: the disclosure a funder
  * registry and a funded-research convention ask for, stated as what is true and nothing more. There is no grant,
  * contract, or sponsorship behind this work, and the record says exactly that rather than inventing one.
@@ -1682,12 +1727,10 @@ export declare function millenniumOpenBarriersInvertToRequirements(matrix?: Mind
  */
 export declare function clayToolFromBeyondLivesInAnExternalStructureNeverThisCorpusAlgebra(matrix?: MindMatrix): {
     graded: boolean;
-    rigorLevels: number;
     externalCount: number;
     algebraExcludedCount: number;
     rows: {
         problem: string;
-        rigor: ClayRigorLevel;
         toolStructure: "Ricci flow with surgery — geometric analysis/PDE, external to topology (Perelman 2003)" | "a non-relativizing ∧ non-natural ∧ non-algebrizing technique — the intersection is non-empty (Williams: NEXP⊄ACC⁰) but no member yet reaches NP" | "the true nonlinear vortex-stretching structure the averaged equation discards (Tao 2016 blows up a same-energy-same-scaling proxy)" | "function-field cohomology transported to ℤ — RH is a THEOREM over 𝔽_q (Deligne 1974); the arithmetic-site bridge is unbuilt" | "a constructive interacting 4D QFT plus a positive-mass-gap proof — no barrier theorem, none found" | "a construction of algebraic cycles from arbitrary Hodge classes — no barrier theorem, none found" | "the rank ↔ L-vanishing-order bridge for rank ≥ 2 — no barrier theorem, none found";
     }[];
     reusedInversions: number;
@@ -5098,7 +5141,6 @@ export declare function manageComputationalDrift(matrix?: MindMatrix, at?: numbe
                 ready: boolean;
                 roundTrip: boolean;
                 rsaRoundTrip: boolean;
-                cipher: string;
                 teaching: {
                     n: number;
                     e: number;
@@ -8120,7 +8162,6 @@ export declare function driftInvertedIsTrinityGateway(matrix?: MindMatrix, at?: 
                     ready: boolean;
                     roundTrip: boolean;
                     rsaRoundTrip: boolean;
-                    cipher: string;
                     teaching: {
                         n: number;
                         e: number;
@@ -11685,7 +11726,6 @@ export declare function hexInsteadOfTheoremIsCrack(matrix?: MindMatrix, at?: num
                     ready: boolean;
                     roundTrip: boolean;
                     rsaRoundTrip: boolean;
-                    cipher: string;
                     teaching: {
                         n: number;
                         e: number;
@@ -14699,7 +14739,6 @@ export declare function hexInsteadOfTheoremIsCrack(matrix?: MindMatrix, at?: num
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -18140,7 +18179,6 @@ export declare function computationsUseOnlyQuantumTheoremsAsConstants(matrix?: M
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -21154,7 +21192,6 @@ export declare function computationsUseOnlyQuantumTheoremsAsConstants(matrix?: M
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -24272,7 +24309,6 @@ export declare function computationsUseOnlyQuantumTheoremsAsConstants(matrix?: M
                     ready: boolean;
                     roundTrip: boolean;
                     rsaRoundTrip: boolean;
-                    cipher: string;
                     teaching: {
                         n: number;
                         e: number;
@@ -27286,7 +27322,6 @@ export declare function computationsUseOnlyQuantumTheoremsAsConstants(matrix?: M
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -30899,7 +30934,6 @@ export declare function clayIsGravityRosettaOneRayThisDimensionRestBeyond(matrix
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -34258,7 +34292,6 @@ export declare function clayIsGravityRosettaOneRayThisDimensionRestBeyond(matrix
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -37272,7 +37305,6 @@ export declare function clayIsGravityRosettaOneRayThisDimensionRestBeyond(matrix
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -46459,7 +46491,6 @@ export declare const clay: {
     readonly problems: Record<ClayProblemId, {
         id: string;
         name: string;
-        rigor: ClayRigorLevel;
     }>;
     readonly order: readonly ClayProblemId[];
     readonly openCount: number;

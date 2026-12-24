@@ -216,8 +216,6 @@ export declare function cloudflareBindings(matrix?: MindMatrix): {
     }[];
     secretUuidGenerator: boolean;
     trinitySigns: boolean;
-    cipher: string;
-    gigabit: boolean;
     forgeCostLog2: number;
     tamperSurfaces: number;
     root: string;

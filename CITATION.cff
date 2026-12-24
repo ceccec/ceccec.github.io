@@ -21,7 +21,7 @@ authors:
     affiliation: Independent Research
 
 type: software
-date-released: "2026-12-05"
+date-released: "2026-09-25"
 
 identifiers:
   - type: doi
@@ -54,10 +54,9 @@ identifiers:
       Millennium Problems Sealed via Universal σ-Involution" (Tsvetan
       Rouschev, ORCID 0009-0000-7312-9778). Concept DOI
       10.5281/zenodo.21781602, which resolves to the newest version.
-version: 1.5.1
+version: 1.6.0
 repository-code: "https://github.com/ceccec/ceccec.github.io"
 url: "https://ceccec.psg.bg"
-repository-artifact: "https://github.com/ceccec/ceccec.github.io/releases/tag/v1.5.1"
 
 license: "CC-BY-NC-ND-4.0"
 license-url: "https://creativecommons.org/licenses/by-nc-nd/4.0/"

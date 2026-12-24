@@ -405,3 +405,119 @@ export declare function matchingPairsImmediatelyRealiseEntanglementTurn(prompt: 
 export declare function runMatchingPairsImmediatelyRealiseEntanglementExit(_root?: string, _argv?: readonly string[]): number;
 export declare const runMatchWaveExit: typeof runMatchingPairsImmediatelyRealiseEntanglementExit;
 export declare const runWaveMatchExit: typeof runMatchingPairsImmediatelyRealiseEntanglementExit;
+/**
+ * FAILOVER — one name, several candidates.
+ *
+ * Owner, 2026-12-07: "let this be functionality of mcp via the theorems". The rule is proved in
+ * src/pair/lean/proofs/failover.lean on a model this file mirrors, and `verify:failover` holds this file to that model
+ * on the table the Lean kernel decided. A candidate is anything that might answer for one name (a network address for a
+ * host, a holder of a file); an attempt asks one candidate; an answer counts only when it is accepted (the certificate
+ * names the host, the bytes match the digest). The verdict is true, false or null — never anything else.
+ */
+/** @rosetta ✦₃ · Thunder · arousing (a candidate that was tried and did not give an accepted answer, with why) */
+export type FailoverRefusal<A> = {
+    readonly candidate: A;
+    readonly reason: string;
+};
+/** @rosetta ✦₃ · Thunder · arousing (the candidate that answered with what it said, and every candidate refused before it) */
+export type FailoverOutcome<A, B> = {
+    readonly chosen: {
+        readonly candidate: A;
+        readonly answer: B;
+    } | null;
+    readonly refused: readonly FailoverRefusal<A>[];
+};
+/** @rosetta ✦₃ · Thunder · arousing (try the candidates in order: the first accepted answer is returned, every one before it is refused) */
+export declare function resolveAcross<A, B>(candidates: readonly A[], attempt: (candidate: A) => B | null | Promise<B | null>, accepts: (answer: B) => boolean | Promise<boolean>): Promise<FailoverOutcome<A, B>>;
+/** @rosetta ✦₃ · Thunder · arousing (true: a verified answer · false: every candidate tried was refused · null: nothing was tried) */
+export declare function failoverVerdict<A, B>(outcome: FailoverOutcome<A, B>): boolean | null;
+/** @rosetta ✦₃ · Thunder · arousing (one network address a name might answer at, and the source that named it) */
+export type AddressCandidate = {
+    readonly address: string;
+    readonly source: string;
+};
+/** @rosetta ✦₃ · Thunder · arousing (a source of addresses for a host: the system resolver, a DNS-over-HTTPS resolver, a resolver asked from another vantage) */
+export type AddressSource = {
+    readonly name: string;
+    readonly resolve: (host: string) => Promise<readonly string[]>;
+};
+/** @rosetta ✦₃ · Thunder · arousing (what one address said: the status, the body, and whether TLS verified the certificate for the name) */
+export type AddressAnswer = {
+    readonly status: number;
+    readonly body: string;
+    readonly authorized: boolean;
+    readonly location?: string | null;
+};
+/** @rosetta ✦₃ · Thunder · arousing (every address the sources name for a host, in source order, each once, with the sources that failed) */
+export declare function addressCandidates(host: string, sources: readonly AddressSource[]): Promise<{
+    readonly candidates: readonly AddressCandidate[];
+    readonly failedSources: readonly FailoverRefusal<string>[];
+}>;
+/** @rosetta ✦₃ · Thunder · arousing (an IPv4 or IPv6 address as written — a name, an alias or junk is not one) */
+export declare function isIpAddress(text: string): boolean;
+/** @rosetta ✦₃ · Thunder · arousing (read one https URL across the addresses of its host: the first address TLS verifies for the name answers) */
+export declare function readAcross(url: string, candidates: readonly AddressCandidate[], ask: (url: URL, address: string) => Promise<AddressAnswer | null>): Promise<FailoverOutcome<AddressCandidate, AddressAnswer>>;
+/** @rosetta ✦₃ · Thunder · arousing (the system resolver: what this machine would connect to on its own) */
+export declare function systemResolverSource(): AddressSource;
+/** @rosetta ✦₃ · Thunder · arousing (a DNS-over-HTTPS resolver, optionally asked how the name resolves from another network) */
+export declare function dohSource(resolver: {
+    readonly name: string;
+    readonly endpoint: string;
+}, vantage?: string): AddressSource;
+/** @rosetta ✦₃ · Thunder · arousing (the resolvers asked besides the system one) */
+export declare const FAILOVER_RESOLVERS: readonly [{
+    readonly name: "cloudflare-dns.com";
+    readonly endpoint: "https://cloudflare-dns.com/dns-query";
+}, {
+    readonly name: "dns.google";
+    readonly endpoint: "https://dns.google/resolve";
+}];
+/**
+ * WHERE ELSE TO ASK FROM. A host served from several regions answers a resolver with the addresses nearest the asker,
+ * so asking from one place names one region. These are networks in different regions, used only as the place the
+ * question is asked from (EDNS client subnet): nothing connects to them, and they are a policy typed here — measured on
+ * 2026-12-07 to lead one host to address pools in different regions, which is all a vantage is for. The host's own
+ * addresses are never typed: they are whatever the resolvers answer, and TLS decides whether one speaks for the name.
+ * `--vantage=<subnet>` on the read adds more.
+ */
+/** @rosetta ✦₃ · Thunder · arousing (the networks a name is also resolved from — a policy, never an address of the host) */
+export declare const FAILOVER_VANTAGES: readonly ["8.8.8.0/24", "8.8.4.0/24", "128.32.0.0/24", "202.12.27.0/24", "200.160.0.0/24", "196.216.2.0/24", "203.119.86.0/24"];
+/** @rosetta ✦₃ · Thunder · arousing (how long a resolver and an address are each given to answer) */
+export declare const FAILOVER_RESOLVE_MS = 6000;
+/** @rosetta ✦₃ · Thunder · arousing (how long one address is given to answer before the next is tried) */
+export declare const FAILOVER_ANSWER_MS = 8000;
+/** @rosetta ✦₃ · Thunder · arousing (the most bytes of a body that are kept) */
+export declare const FAILOVER_BODY_BYTES = 2000000;
+/** @rosetta ✦₃ · Thunder · arousing (the most bytes of a body the read prints unless told otherwise) */
+export declare const FAILOVER_PRINT_BYTES = 4000;
+/** @rosetta ✦₃ · Thunder · arousing (the order addresses are sought in: this machine first, then other resolvers, then other vantages — the order is the policy) */
+export declare function defaultAddressSources(moreVantages?: readonly string[]): AddressSource[];
+/**
+ * ASK ONE ADDRESS, BY NAME. The request is for the URL as written — the host header and the TLS server name stay the
+ * name — and only the socket's destination is pinned to the address. Node verifies the certificate against that name
+ * before any byte of the request is sent; this function has no option that changes that, and verify:failover refuses
+ * the file if one appears. Reads only: the method is GET and there is no body.
+ */
+/** @rosetta ✦₃ · Thunder · arousing (GET one https URL from one address of its host, the certificate checked against the name) */
+export declare function askAddress(timeoutMs?: number, headers?: Readonly<Record<string, string>>): (url: URL, address: string) => Promise<AddressAnswer | null>;
+/** @rosetta ✦₃ · Thunder · arousing (the hosts a credential may be sent to, each with the local command that prints it — no other host ever receives one) */
+export declare const FAILOVER_CREDENTIALS: Readonly<Record<string, {
+    readonly command: string;
+    readonly args: readonly string[];
+    readonly header: string;
+    readonly scheme: string;
+}>>;
+/** @rosetta ✦₃ · Thunder · arousing (the credential header for a host on the list, read from its own command; any other host is refused before the command runs) */
+export declare function credentialHeaders(host: string, read: (command: string, args: readonly string[]) => string): Record<string, string>;
+/**
+ * READ ONE URL THROUGH THE MCP DOOR — `run_export src/pair/enforcement/index.ts runFailoverReadExit <url>`.
+ * Prints which address answered, which were refused and why, which sources failed, and the body. Flags: --timeout=<ms>
+ * per address, --max=<bytes> of body printed, --vantage=<subnet> to also resolve the name as seen from there, --out=<file>
+ * to write the whole body to a file instead of printing it, --auth to send the host's own credential (only a host in
+ * FAILOVER_CREDENTIALS has one; it is read from that host's command, sent after TLS has verified the name, never printed).
+ * A redirect is reported as `location` and not followed: the next read is the caller's, to a host it can see. Exit 0 when the verdict is true, 1 when false, 2 when null.
+ */
+/** @rosetta ✦₃ · Thunder · arousing (read one https URL across every address the resolvers name for its host, and say which answered) */
+export declare function runFailoverReadExit(_root?: string, argv?: readonly string[]): Promise<number>;
+/** @rosetta ✦₃ · Thunder · arousing (the spec of resolveAcross: every case names the law of failover.lean it exercises) */
+export declare function runFailoverSpecExit(_root?: string, _argv?: readonly string[]): Promise<number>;

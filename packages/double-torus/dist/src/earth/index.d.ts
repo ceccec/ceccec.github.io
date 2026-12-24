@@ -903,7 +903,6 @@ export declare function deathCompost(matrix?: MindMatrix): {
         receipt: string;
     }[];
     root: string;
-    statement: string;
     boundary: string;
 };
 /** Entropy recycled at the gates — disorder caught becomes the next fold's seed. */
@@ -1418,7 +1417,6 @@ export declare function lifeDeathPairComputes(matrix?: MindMatrix): {
                 receipt: string;
             }[];
             root: string;
-            statement: string;
             boundary: string;
         };
         entropyGate: {
@@ -1863,7 +1861,6 @@ export declare function deathComputes(matrix?: MindMatrix): {
             receipt: string;
         }[];
         root: string;
-        statement: string;
         boundary: string;
     };
     entropyGate: {

@@ -2519,7 +2519,7 @@ export declare function runStdioMcpCapabilityInBrowser(capabilityId: string, arg
     value: {
         name: "census_status" | "compute_from_source" | "list_capabilities" | "fold_report" | "run_gate" | "run_wave" | "run_export";
         browserAchievable: boolean;
-        description: "Report sealed census + a432 gate constants" | "Pure compute_from_source (a432-hue · to-uuid · rosetta-ray)" | "Meta: browserAchievable matrix for 7 stdio tools (complements tools/list)" | "Fold report for a sealed export name" | "Run sealed mission/gate npm scripts via bootstrap" | "Run ceccec-build-waves kind via local workflow" | "Run sealed export via CLI bootstrap";
+        description: "Report sealed census + a432 gate constants" | "Pure compute_from_source (a432-hue · to-uuid · rosetta-ray)" | "Meta: browserAchievable matrix for the stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) (complements tools/list)" | "Fold report for a sealed export name" | "Run sealed mission/gate npm scripts via bootstrap" | "Run ceccec-build-waves kind via local workflow" | "Run sealed export via CLI bootstrap";
     }[];
 } | {
     ok: boolean;
@@ -2601,7 +2601,7 @@ export declare function mcpBrowserParity(matrix?: MindMatrix, at?: number): {
         readonly browserGap: "";
         readonly stranglerPlan: "sealed — listCapabilities() mirrors stdio tools/list in browser panel";
         readonly fold: "listCapabilities";
-        readonly description: "Meta: browserAchievable matrix for 7 stdio tools (complements tools/list)";
+        readonly description: "Meta: browserAchievable matrix for the stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) (complements tools/list)";
     }, {
         readonly id: "fold_report";
         readonly browserAchievable: true;
@@ -9208,7 +9208,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -12567,7 +12566,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -15581,7 +15579,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -19006,7 +19003,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -22020,7 +22016,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -25138,7 +25133,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -28152,7 +28146,6 @@ export declare function animationsReviewColorsForPolarityGaps(matrix?: MindMatri
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -36808,7 +36801,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -40167,7 +40159,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -43181,7 +43172,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -46606,7 +46596,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -49620,7 +49609,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -52738,7 +52726,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -55752,7 +55739,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -59376,7 +59362,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -62390,7 +62375,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -65815,7 +65799,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -68829,7 +68812,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -71947,7 +71929,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -74961,7 +74942,6 @@ export declare function allColorsDryCleanWiredToRosettaAndThemes(matrix?: MindMa
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -79805,7 +79785,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -83164,7 +83143,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -86178,7 +86156,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -89603,7 +89580,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -92617,7 +92593,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                         ready: boolean;
                                         roundTrip: boolean;
                                         rsaRoundTrip: boolean;
-                                        cipher: string;
                                         teaching: {
                                             n: number;
                                             e: number;
@@ -95735,7 +95710,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -98749,7 +98723,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -102373,7 +102346,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -105387,7 +105359,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -108812,7 +108783,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -111826,7 +111796,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -114944,7 +114913,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -117958,7 +117926,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -121588,7 +121555,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -124602,7 +124568,6 @@ export declare function cssShowsTheHiddenGapsInDryFusion(matrix?: MindMatrix, at
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -134007,7 +133972,7 @@ export declare function quantumAppsPanelComputes(matrix?: MindMatrix, at?: numbe
             readonly browserGap: "";
             readonly stranglerPlan: "sealed — listCapabilities() mirrors stdio tools/list in browser panel";
             readonly fold: "listCapabilities";
-            readonly description: "Meta: browserAchievable matrix for 7 stdio tools (complements tools/list)";
+            readonly description: "Meta: browserAchievable matrix for the stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) (complements tools/list)";
         }, {
             readonly id: "fold_report";
             readonly browserAchievable: true;
@@ -139845,7 +139810,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -143204,7 +143168,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -146218,7 +146181,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -149643,7 +149605,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -152657,7 +152618,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                                     ready: boolean;
                                     roundTrip: boolean;
                                     rsaRoundTrip: boolean;
-                                    cipher: string;
                                     teaching: {
                                         n: number;
                                         e: number;
@@ -155775,7 +155735,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -158789,7 +158748,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -162413,7 +162371,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -165427,7 +165384,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -168852,7 +168808,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -171866,7 +171821,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                                 ready: boolean;
                                 roundTrip: boolean;
                                 rsaRoundTrip: boolean;
-                                cipher: string;
                                 teaching: {
                                     n: number;
                                     e: number;
@@ -174984,7 +174938,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                         ready: boolean;
                         roundTrip: boolean;
                         rsaRoundTrip: boolean;
-                        cipher: string;
                         teaching: {
                             n: number;
                             e: number;
@@ -177998,7 +177951,6 @@ export declare function meaningIsQuantumComputable(matrix?: MindMatrix, at?: num
                             ready: boolean;
                             roundTrip: boolean;
                             rsaRoundTrip: boolean;
-                            cipher: string;
                             teaching: {
                                 n: number;
                                 e: number;
@@ -180749,7 +180701,7 @@ export declare const STDIO_MCP_CAPABILITY_SEEDS: readonly [{
     readonly browserGap: "";
     readonly stranglerPlan: "sealed — listCapabilities() mirrors stdio tools/list in browser panel";
     readonly fold: "listCapabilities";
-    readonly description: "Meta: browserAchievable matrix for 7 stdio tools (complements tools/list)";
+    readonly description: "Meta: browserAchievable matrix for the stdio tools (QUANTUM_DEV_STDIO_TOOL_IDS) (complements tools/list)";
 }, {
     readonly id: "fold_report";
     readonly browserAchievable: true;

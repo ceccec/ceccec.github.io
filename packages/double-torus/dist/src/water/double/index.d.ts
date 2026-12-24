@@ -1061,7 +1061,6 @@ export declare function doubleTorusFusionComputes(matrix?: MindMatrix): {
                     rows: number;
                     word: string;
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 facets: {
@@ -1103,7 +1102,6 @@ export declare function doubleTorusFusionComputes(matrix?: MindMatrix): {
                 rows: number;
                 word: string;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             facets: {
@@ -1244,7 +1242,6 @@ export declare function doubleTorusPlasmaComputes(matrix?: MindMatrix, path?: st
             rows: number;
             word: string;
             root: string;
-            statement: string;
             boundary: string;
         };
         facets: {

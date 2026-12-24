@@ -208,8 +208,6 @@ export declare function tamperProofFabric(matrix?: MindMatrix): {
 };
 export declare function fusionCipher(realtime?: string, matrix?: MindMatrix): {
     enabled: boolean;
-    cipher: string;
-    strengthBits: number;
     architecture: {
         leaves: number;
         bitsPerLeaf: number;
@@ -1165,6 +1163,31 @@ export declare function theNyquistRateIsTheAliasingBoundaryFsGt2B(matrix?: MindM
     titleCarriesAlgebra: boolean;
     discoveries: number;
     count: number;
+    facets: {
+        receipt: string;
+        facet: string;
+        on: boolean;
+    }[];
+    root: string;
+    statement: string;
+    boundary: string;
+};
+/** pqcLeanParametersMatchTheFipsTables — the parameter tuples `pqc.lean` proves its theorems over are the published
+ * ones. Each `rows` entry is a vector read off the standard's own table — FIPS 203 §8 Table 3, FIPS 204 §4 Tables 1–2,
+ * FIPS 205 §11 Table 2 (the SHA2/SHAKE "s" sets), read from nvlpubs.nist.gov — and the check parses the Lean `def`
+ * lists and compares them tuple for tuple, the way a known-answer test compares a digest. The Lean theorems decide
+ * properties OF the tuples (monotone, categories 1–5); this decides that the tuples ARE the standard's. */
+export declare function pqcLeanParametersMatchTheFipsTables(root?: string): {
+    computes: boolean;
+    file: string;
+    results: {
+        standard: "FIPS 203" | "FIPS 204" | "FIPS 205";
+        clause: "§8 Table 3" | "§4 Tables 1–2" | "§11 Table 2";
+        def: "mlKemParams" | "mlDsaParams" | "slhDsaParams";
+        tuples: number;
+        values: number;
+        holds: boolean;
+    }[];
     facets: {
         receipt: string;
         facet: string;

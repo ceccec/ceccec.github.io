@@ -146,7 +146,6 @@ export declare function quantumDynamicsResearch(matrix?: MindMatrix): {
         normalized: boolean;
         entangled: boolean;
         root: string;
-        statement: string;
         boundary: string;
     };
     tsirelson: number;
@@ -249,7 +248,6 @@ export declare function quantumStateEvolutionDecoded(at?: number, matrix?: MindM
         normalized: boolean;
         entangled: boolean;
         root: string;
-        statement: string;
         boundary: string;
     };
     tenD: {
@@ -549,7 +547,6 @@ export declare function quantumDynamicsSimulationPanelComputes(matrix?: MindMatr
                 normalized: boolean;
                 entangled: boolean;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             tenD: {
@@ -776,7 +773,6 @@ export declare function quantumDynamicsSimulationPanelComputes(matrix?: MindMatr
                 normalized: boolean;
                 entangled: boolean;
                 root: string;
-                statement: string;
                 boundary: string;
             };
             tsirelson: number;
@@ -1031,7 +1027,6 @@ export declare function quantumDynamicsComputes(matrix?: MindMatrix, at?: number
             normalized: boolean;
             entangled: boolean;
             root: string;
-            statement: string;
             boundary: string;
         };
         tenD: {
@@ -1258,7 +1253,6 @@ export declare function quantumDynamicsComputes(matrix?: MindMatrix, at?: number
             normalized: boolean;
             entangled: boolean;
             root: string;
-            statement: string;
             boundary: string;
         };
         tsirelson: number;

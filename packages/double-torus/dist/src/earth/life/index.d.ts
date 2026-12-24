@@ -764,7 +764,6 @@ export declare function humanResonancePanelComputes(matrix?: MindMatrix): {
                         receipt: string;
                     }[];
                     root: string;
-                    statement: string;
                     boundary: string;
                 };
                 entropyGate: {
@@ -1933,7 +1932,6 @@ export declare function birthLifeDeathTriadComputes(matrix?: MindMatrix): {
                 receipt: string;
             }[];
             root: string;
-            statement: string;
             boundary: string;
         };
         entropyGate: {
