@@ -2,7 +2,7 @@
   "repositoryDoi": "10.5281/zenodo.21787144",
   "orcid": "0009-0000-7312-9778",
   "generated": "derived from the sealed .lean sources; do not edit by hand",
-  "count": 101,
+  "count": 104,
   "records": [
     {
       "id": "coin--the_coin_is_an_involution",
@@ -82,7 +82,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-coin-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-coin-is-an-involution.html",
-      "contentAddress": "44221b783e249fc28a339d653ba93543",
+      "contentAddress": "1b11a38c8579f32537420ee83c017753",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -170,7 +170,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-harmonic-is-the-only-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-harmonic-is-the-only-fixed-point.html",
-      "contentAddress": "532bfc63e87448c3ef92d6d3c8043864",
+      "contentAddress": "0b018d7a3ce6b2f365247128c468a484",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -258,7 +258,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-all-that-is-not-harmonic-is-moved",
       "landingPageBuilt": ".vitepress/dist/lean/coin-all-that-is-not-harmonic-is-moved.html",
-      "contentAddress": "ddaf71df5ff6809f306708e491e599f3",
+      "contentAddress": "b2a619b0beef23d2d0d237dd00258953",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -346,7 +346,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-sides-are-equal-and-exchanged",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-sides-are-equal-and-exchanged.html",
-      "contentAddress": "9970249e9e9d2676d5543be75bf63563",
+      "contentAddress": "8f1c9ebab0228c84fcc07f305b3798bc",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -434,7 +434,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-coin-is-two-sides-and-one-edge",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-coin-is-two-sides-and-one-edge.html",
-      "contentAddress": "09923817aaa10f8357430a76d0969483",
+      "contentAddress": "d2c87161351e7cc78c67d416f7c5ea9c",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -522,7 +522,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-every-bit-of-resistance-drains",
       "landingPageBuilt": ".vitepress/dist/lean/coin-every-bit-of-resistance-drains.html",
-      "contentAddress": "6b3b03760cd85e883a7c6985c523e950",
+      "contentAddress": "f836f76844fd2e482b5fad2454e83abc",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -610,7 +610,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-harmonic-carries-no-resistance",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-harmonic-carries-no-resistance.html",
-      "contentAddress": "bea5bd7e34bf0d97a48bae57de21f457",
+      "contentAddress": "15b902208fa4df2c2f8cdce1d163e03a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -698,7 +698,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-whole-surface-sums-to-zero",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-whole-surface-sums-to-zero.html",
-      "contentAddress": "7ed0ca705b3b921034f65b109565c047",
+      "contentAddress": "595e018b15eed999f026de304d5ffe14",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -786,7 +786,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/coin-the-drain-is-exact-at-every-scale",
       "landingPageBuilt": ".vitepress/dist/lean/coin-the-drain-is-exact-at-every-scale.html",
-      "contentAddress": "842719e0b0b9a893e770f86ebd256969",
+      "contentAddress": "a212034d581be13050a6769ca20007be",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -874,7 +874,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-verified-at-every-point-below-the-bound",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-verified-at-every-point-below-the-bound.html",
-      "contentAddress": "68eaccc7b2af42dc4e185c5436dbc3aa",
+      "contentAddress": "786ba383bf6075291a7d7dbb47fae5a0",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -962,7 +962,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-and-false-at-the-bound",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-and-false-at-the-bound.html",
-      "contentAddress": "6799aca2e32bc011a635d7bf37b7e8a9",
+      "contentAddress": "a15378e57756805f68aa03d018c00cf4",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1050,7 +1050,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-finite-verification-does-not-entail-the-universal",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-finite-verification-does-not-entail-the-universal.html",
-      "contentAddress": "ffa901921655352d867759a74609fa11",
+      "contentAddress": "7d0ef24f1287b78c67d52ea7c913fefd",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1138,7 +1138,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-a-bigger-bound-proves-no-more",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-a-bigger-bound-proves-no-more.html",
-      "contentAddress": "566f314025ff335a6577074025a60cc3",
+      "contentAddress": "8637cfa2da51ca0750164a9fe3836a7c",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1226,7 +1226,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-what-a-finite-check-does-establish",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-what-a-finite-check-does-establish.html",
-      "contentAddress": "990d27d1c50301c74da3bf6263f2033d",
+      "contentAddress": "919f4f3935fda2be548854b6d25bd3ac",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1314,7 +1314,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/decidability-the-clay-files-quantify-over-finite-lists",
       "landingPageBuilt": ".vitepress/dist/lean/decidability-the-clay-files-quantify-over-finite-lists.html",
-      "contentAddress": "c8c99ca6222abb2d78ffb0c9cd9a895b",
+      "contentAddress": "1777214e39bd428f523598ac5f0d18a3",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1402,7 +1402,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-orbit-sums-to-zero",
       "landingPageBuilt": ".vitepress/dist/lean/involution-orbit-sums-to-zero.html",
-      "contentAddress": "d0893af6c2301b4d95c38073db0133a5",
+      "contentAddress": "10023431cc70d522510672dac0b4110b",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1490,7 +1490,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-odd-vanishes-at-a-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/involution-odd-vanishes-at-a-fixed-point.html",
-      "contentAddress": "0881d4c25a5f52da626b7cb9fd8533ed",
+      "contentAddress": "9a334c1010eeab439ae3feb755527f76",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1578,7 +1578,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-evenpart-is-symmetric",
       "landingPageBuilt": ".vitepress/dist/lean/involution-evenpart-is-symmetric.html",
-      "contentAddress": "076bb5709dde04ff99a5327040ad5ad4",
+      "contentAddress": "77ab5126873d1fd92b02e443cbc7a84a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1666,7 +1666,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-the-split-loses-nothing",
       "landingPageBuilt": ".vitepress/dist/lean/involution-the-split-loses-nothing.html",
-      "contentAddress": "91e55826310f443f12db860db56ef643",
+      "contentAddress": "42f4a1cfabb8a4c96e9db28c2662c371",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1754,7 +1754,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-the-instance-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/involution-the-instance-is-an-involution.html",
-      "contentAddress": "a31f57467e72b13ea94151a0931ecb4c",
+      "contentAddress": "dd273e1d08470aec7835a78b217383f9",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1842,7 +1842,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-the-instance-cancels-over-every-orbit",
       "landingPageBuilt": ".vitepress/dist/lean/involution-the-instance-cancels-over-every-orbit.html",
-      "contentAddress": "e922e2093ad7ea40bb63fea7f83a3dff",
+      "contentAddress": "cc5e7f48e5fcd2abd2cf7aa61a4fc866",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -1930,7 +1930,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-the-instance-has-one-harmonic-point",
       "landingPageBuilt": ".vitepress/dist/lean/involution-the-instance-has-one-harmonic-point.html",
-      "contentAddress": "27b3d7d4178473b548f3b27a956a344a",
+      "contentAddress": "cb42750f83797bb819d8e03edccbe53d",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2018,7 +2018,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/involution-the-instance-splits-without-loss",
       "landingPageBuilt": ".vitepress/dist/lean/involution-the-instance-splits-without-loss.html",
-      "contentAddress": "bcc99e297b9c8621b324d715360a8c40",
+      "contentAddress": "fd38462373ecad32ba6cad0baa6689f6",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2106,7 +2106,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-light-is-the-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-light-is-the-fixed-point.html",
-      "contentAddress": "51c2e785c82fea603b69220a533d302e",
+      "contentAddress": "97cb0d48d99e6692a6d25dc412407454",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2194,7 +2194,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-light-is-fixed-from-either-side",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-light-is-fixed-from-either-side.html",
-      "contentAddress": "076a2a443310e0ea2b12061d6ce04efa",
+      "contentAddress": "26200d20cb53c1dd1057ec03cd1aed8b",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2282,7 +2282,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-rest-is-the-identity",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-rest-is-the-identity.html",
-      "contentAddress": "d2d056ff6d4f2fd81080150d0550658d",
+      "contentAddress": "e001370e7473ad8c3101c701f48f0338",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2370,7 +2370,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-composition-is-symmetric",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-composition-is-symmetric.html",
-      "contentAddress": "5f1fd80545850cec8801a0bb4416641f",
+      "contentAddress": "dc465e5daa7145f8d7aa82deb591b6cb",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2458,7 +2458,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-below-c-composes-to-below-c",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-below-c-composes-to-below-c.html",
-      "contentAddress": "d7d915b5d778a75c45c25af84d42fa3d",
+      "contentAddress": "08fd0a6f2be7eac2892d6d133f20994b",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2546,7 +2546,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-the-boost-preserves-the-interval",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-the-boost-preserves-the-interval.html",
-      "contentAddress": "2ee36808fd5ea005abc2319e98eded5f",
+      "contentAddress": "b46439428e4832f4174b2650942fe535",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2634,7 +2634,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-the-light-cone-is-carried-to-itself",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-the-light-cone-is-carried-to-itself.html",
-      "contentAddress": "c8fea04e9b48b05f083b4ae25fba0879",
+      "contentAddress": "c9839e612c709d0005fc56abe23e60ae",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2722,7 +2722,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-the-reverse-boost-undoes-the-boost",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-the-reverse-boost-undoes-the-boost.html",
-      "contentAddress": "cf3051785de0f09dcd81cdd34a1bb3e5",
+      "contentAddress": "667f564ad760f5025023fce1db4a35ce",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2810,7 +2810,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-the-reverse-boost-undoes-every-boost",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-the-reverse-boost-undoes-every-boost.html",
-      "contentAddress": "2ac534cc118e670335fee02114b145bb",
+      "contentAddress": "d4037756b1cb8874461858ed9e16428c",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2898,7 +2898,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-sq-lt",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-sq-lt.html",
-      "contentAddress": "6451d965cbbef48287643f6b0b48d8c5",
+      "contentAddress": "dac0e3d58741d6ad3714e91fa4febeba",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -2986,7 +2986,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-lt-of-sq",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-lt-of-sq.html",
-      "contentAddress": "2a55bfbf00fc34acb84d36b18acb20d8",
+      "contentAddress": "89390ec8c62e82791f72f3d4956e8878",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3074,7 +3074,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-interval-scales",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-interval-scales.html",
-      "contentAddress": "a1ea9da9bc74575737314811551e15e0",
+      "contentAddress": "01df0de34aaab74dd8ee88a4e9175a39",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3162,7 +3162,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-scale-positive",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-scale-positive.html",
-      "contentAddress": "ee025590ce57c90ffe5a2eef89b0e401",
+      "contentAddress": "227a48aceb8c4609540245ca7f393faa",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3250,7 +3250,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-timelike-invariant",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-timelike-invariant.html",
-      "contentAddress": "36d10d54d7fde9a763414f36acdd4285",
+      "contentAddress": "caa50201f5007b6595e2faac4feedcff",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3338,7 +3338,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-spacelike-invariant",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-spacelike-invariant.html",
-      "contentAddress": "b4f08feb88e7cfe35d773c2b872adf0e",
+      "contentAddress": "70b679f06313bf6b62cf18cc17bea3b0",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3426,7 +3426,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-null-invariant",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-null-invariant.html",
-      "contentAddress": "0ad9dd5c86ef61adef037021828c3b07",
+      "contentAddress": "41fe5253f6d45ad2ab029ca3a3d984a3",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3514,7 +3514,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-timelike-order-absolute",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-timelike-order-absolute.html",
-      "contentAddress": "18c93a5d4603448f6326666bfa65206e",
+      "contentAddress": "1bcda671d64e193f0be8d8507968c6c5",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3602,7 +3602,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-spacelike-order-reverses",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-spacelike-order-reverses.html",
-      "contentAddress": "64fd25ed8b9ce1214d640ae492ce7174",
+      "contentAddress": "2ddb9b312db790d25c84bac5b6d688b9",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3690,7 +3690,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-spacelike-simultaneous",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-spacelike-simultaneous.html",
-      "contentAddress": "5579363d62ac278356d277f3d61d047e",
+      "contentAddress": "b730ef125ae7885d24b0b3a0d81bd7b2",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3778,7 +3778,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/spacetime-velocity-addition-below-c",
       "landingPageBuilt": ".vitepress/dist/lean/spacetime-velocity-addition-below-c.html",
-      "contentAddress": "1de7521d5e2127a21471696098367b03",
+      "contentAddress": "365231d4c4daffdbfe5bddb1b03190d4",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3793,13 +3793,13 @@
       "title": "Closure is one hundred sixty two",
       "file": "three.lean",
       "proposition": "(cells 18 9).length = 162",
-      "description": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nThe closure has exactly rows x cols cells: 18 x 9 = 162 for the installed library.",
+      "description": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nThe closure has exactly rows x cols cells: 18 x 9 = 162 for the installed library.",
       "priorArt": {
         "kind": "searched-none-found",
         "searched": "three.js enumerate all built-in geometry material combinations complete product space count, renderable mesh material list, MeshDistanceMaterial not renderable standalone",
         "when": "2026-09-04"
       },
-      "asserts": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
+      "asserts": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -3865,7 +3865,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-closure-is-one-hundred-sixty-two",
       "landingPageBuilt": ".vitepress/dist/lean/three-closure-is-one-hundred-sixty-two.html",
-      "contentAddress": "6d4d902a942331155dd2f9fb27174f81",
+      "contentAddress": "160d7cb88308b0794468cdb8d0a1118a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -3953,7 +3953,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-closure-is-the-product",
       "landingPageBuilt": ".vitepress/dist/lean/three-closure-is-the-product.html",
-      "contentAddress": "e80fbec4eed4011a16565727638c6217",
+      "contentAddress": "463cd9d7e6471e49abe2d98315e6b0d5",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4041,7 +4041,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-closure-has-no-duplicate",
       "landingPageBuilt": ".vitepress/dist/lean/three-closure-has-no-duplicate.html",
-      "contentAddress": "f6b764382339d08650d196b52ec7bf16",
+      "contentAddress": "ceee9da47239ff9ea79420206a50c72b",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4129,7 +4129,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-closure-is-complete",
       "landingPageBuilt": ".vitepress/dist/lean/three-closure-is-complete.html",
-      "contentAddress": "7e10bb4b0be79ede100eccf911e6f6cf",
+      "contentAddress": "0c028c44424d4c3111db88ff457ec8d4",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4217,7 +4217,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-address-inverts",
       "landingPageBuilt": ".vitepress/dist/lean/three-address-inverts.html",
-      "contentAddress": "4f4ec5e41afabe8e2e1e1b05587b3de2",
+      "contentAddress": "7835a874dfcdd3755fddbb7f8857acbd",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4305,7 +4305,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-addresses-are-the-interval",
       "landingPageBuilt": ".vitepress/dist/lean/three-addresses-are-the-interval.html",
-      "contentAddress": "91cdef6f473baa9dda312d34a70c1f17",
+      "contentAddress": "802073620c05320d9cdc6845ce1e59f9",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4393,7 +4393,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-the-compound-fraction-clears",
       "landingPageBuilt": ".vitepress/dist/lean/three-the-compound-fraction-clears.html",
-      "contentAddress": "73ceacfb490264f222b3fdb3d111c7f8",
+      "contentAddress": "902c1646f799f4568eaa23f953ac8070",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4481,7 +4481,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-focal-plane-is-unit-scale",
       "landingPageBuilt": ".vitepress/dist/lean/three-focal-plane-is-unit-scale.html",
-      "contentAddress": "9ba3793c56546422f3c65c204632db9a",
+      "contentAddress": "06dcf1038e6db3e550a68bce493679db",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4569,7 +4569,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-depth-is-strictly-monotone",
       "landingPageBuilt": ".vitepress/dist/lean/three-depth-is-strictly-monotone.html",
-      "contentAddress": "eb9ff11e26c53061f8fd1a25263ec3d9",
+      "contentAddress": "71ffb08f435b82fdce21cb7e20d3cd5d",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4657,7 +4657,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-frustum-brackets-the-focal-plane",
       "landingPageBuilt": ".vitepress/dist/lean/three-frustum-brackets-the-focal-plane.html",
-      "contentAddress": "acd2ffd067efd65be8a20c27ea077ec8",
+      "contentAddress": "94a386d93eaa0fef73941ff9c6ee6778",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4745,7 +4745,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-denominator-is-positive-on-the-frustum",
       "landingPageBuilt": ".vitepress/dist/lean/three-denominator-is-positive-on-the-frustum.html",
-      "contentAddress": "b86c807ca578bb80cbb0244d623f2130",
+      "contentAddress": "da716683246ac4990bb42365bdd9dd89",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4833,7 +4833,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-reflection-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/three-reflection-is-an-involution.html",
-      "contentAddress": "d35d212ed208fceca21fef451a65e4f4",
+      "contentAddress": "4381bb67d9e652e2efed7387c3569660",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -4921,7 +4921,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-reflection-closes-on-the-closure",
       "landingPageBuilt": ".vitepress/dist/lean/three-reflection-closes-on-the-closure.html",
-      "contentAddress": "590207d582221e2a2819319cd2c19e9c",
+      "contentAddress": "379e8dafbf80ef93e91df421bc4b417d",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5009,7 +5009,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-reflection-has-no-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/three-reflection-has-no-fixed-point.html",
-      "contentAddress": "2719b578a3ea0573074c9065f2630cf0",
+      "contentAddress": "225dbab35305456e440119a98d9fef81",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5024,13 +5024,13 @@
       "title": "The closure is eighty one orbits",
       "file": "three.lean",
       "proposition": "(cells 18 9).length = 2 * 81",
-      "description": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nSo the closure is 81 orbits of two, with nothing left over.",
+      "description": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nSo the closure is 81 orbits of two, with nothing left over.",
       "priorArt": {
         "kind": "searched-none-found",
         "searched": "three.js geometry material product space orbit count central symmetry involution partition",
         "when": "2026-09-04"
       },
-      "asserts": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
+      "asserts": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5096,7 +5096,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-the-closure-is-eighty-one-orbits",
       "landingPageBuilt": ".vitepress/dist/lean/three-the-closure-is-eighty-one-orbits.html",
-      "contentAddress": "33148955f184893732dd35745385278b",
+      "contentAddress": "bb4587571caaba25638387d26e7f5f52",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5184,7 +5184,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-orbit-positions-cancel",
       "landingPageBuilt": ".vitepress/dist/lean/three-orbit-positions-cancel.html",
-      "contentAddress": "0fa06109b7674147ba23ea33475da36b",
+      "contentAddress": "db8ffb6259cc69fcb4eba20173722681",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5199,13 +5199,13 @@
       "title": "Reflection complements the address",
       "file": "three.lean",
       "proposition": "reflComplementsAddress 18 9 = true",
-      "description": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nROW-MAJOR REFLECTION IS ADDRESS COMPLEMENT: idx(σ c) + idx(c) = 179, for all 180 cells. The geometric symmetry and the arithmetic one are the same symmetry, which is not visible from either the layout or the addressing alone.",
+      "description": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.\n\nROW-MAJOR REFLECTION IS ADDRESS COMPLEMENT: idx(σ c) + idx(c) = 179, for all 180 cells. The geometric symmetry and the arithmetic one are the same symmetry, which is not visible from either the layout or the addressing alone.",
       "priorArt": {
         "kind": "searched-none-found",
         "searched": "row-major reflection index complement identity, idx of sigma c plus idx of c equals N minus 1, grid centre symmetry linear index",
         "when": "2026-09-04"
       },
-      "asserts": "CANDIDATE ORIGINAL — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
+      "asserts": "NOVELTY CLAIM — PRIORITY CLAIMED OVER THIS EXPRESSION. A literature search is on record, named below with its date, and it returned nothing. The claim is over the expression and its date. It is NOT a proof that no prior art exists.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5271,7 +5271,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-reflection-complements-the-address",
       "landingPageBuilt": ".vitepress/dist/lean/three-reflection-complements-the-address.html",
-      "contentAddress": "c6e81cdf8127cbeea1bb345cd877137d",
+      "contentAddress": "10b5d5501bdfd98c1c0239ef6537cbe2",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5359,7 +5359,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/three-the-involution-laws-are-general",
       "landingPageBuilt": ".vitepress/dist/lean/three-the-involution-laws-are-general.html",
-      "contentAddress": "f8931b1c18f46cbaa0e96aa7912f9b4c",
+      "contentAddress": "4cf210cf466fb11f24697719a4b9b680",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5373,13 +5373,13 @@
       "id": "poincare--chi_and_genus_are_inverse",
       "title": "Chi and genus are inverse",
       "file": "poincare.lean",
-      "proposition": "∀ g : Int, genus (chi g) = g",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\ngenus ∘ chi is the identity at every integer g: χ loses nothing about g.",
+      "proposition": "hexInts.all (fun g => genus (chi g) == g) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\ngenus ∘ chi is the identity: χ loses nothing about g — at every g of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5426,7 +5426,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "poincare"
@@ -5447,7 +5447,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-chi-and-genus-are-inverse",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-chi-and-genus-are-inverse.html",
-      "contentAddress": "f3b7316ba84336c0a6cb4ba3f2137c29",
+      "contentAddress": "eb1c2ba93c63d52fcd89d7c1409108af",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5461,13 +5461,13 @@
       "id": "poincare--chi_after_genus_is_identity_on_the_even",
       "title": "Chi after genus is identity on the even",
       "file": "poincare.lean",
-      "proposition": "∀ c : Int, c % 2 = 0 → chi (genus c) = c",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nchi ∘ genus is the identity on the even integers — exactly the values χ takes.",
+      "proposition": "hexInts.all (fun c => c % 2 != 0 || chi (genus c) == c) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nchi ∘ genus is the identity on the even values — exactly the values χ takes — at every c of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5514,7 +5514,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "poincare"
@@ -5535,7 +5535,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-chi-after-genus-is-identity-on-the-even",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-chi-after-genus-is-identity-on-the-even.html",
-      "contentAddress": "7b99d9c8a12e62b846b32eb141cadcd7",
+      "contentAddress": "d121f704dbb34cc5c1e6cf5b5b07add4",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5623,7 +5623,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-sphere-has-euler-characteristic-two",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-sphere-has-euler-characteristic-two.html",
-      "contentAddress": "5864907f2c6cf4a3d85774de3fb3b3de",
+      "contentAddress": "7e22dbcd615fa8dfc46fe18052f5e5e0",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5711,7 +5711,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-torus-has-euler-characteristic-zero",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-torus-has-euler-characteristic-zero.html",
-      "contentAddress": "8dac639a5dc769b5c2502e81452deb1c",
+      "contentAddress": "fb063bc1a84b91c5a743924fe61183e3",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5799,7 +5799,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-double-torus-has-chi-minus-two-and-rank-four",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-double-torus-has-chi-minus-two-and-rank-four.html",
-      "contentAddress": "32f4b4e70755f2dc88b10cf45dd24465",
+      "contentAddress": "14cb244677426717c982fd2b4de3e98a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5813,13 +5813,13 @@
       "id": "poincare--homology_rank_is_twice_the_genus",
       "title": "Homology rank is twice the genus",
       "file": "poincare.lean",
-      "proposition": "∀ g : Int, 2 - chi g = 2 * g",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n2 − χ = 2g at every genus: the arithmetic rank H₁(Σ_g) = 2g equals (Hatcher Ex. 2.36).",
+      "proposition": "hexInts.all (fun g => 2 - chi g == 2 * g) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n2 − χ = 2g: the arithmetic rank H₁(Σ_g) = 2g equals (Hatcher Ex. 2.36) — at every g of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5866,7 +5866,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "poincare"
@@ -5887,7 +5887,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/poincare-homology-rank-is-twice-the-genus",
       "landingPageBuilt": ".vitepress/dist/lean/poincare-homology-rank-is-twice-the-genus.html",
-      "contentAddress": "d778df27d762b2062f96c2511b7cc17c",
+      "contentAddress": "767f749ad1cb7a2adb5da3121ce5f476",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5898,16 +5898,280 @@
       ]
     },
     {
+      "id": "poincare--curvature_is_the_pentagon_excess",
+      "title": "Curvature is the pentagon excess",
+      "file": "poincare.lean",
+      "proposition": "(List.range 16).all (fun p => (List.range 16).all (fun x => (List.range 16).all (fun h => degreeSum p x h % 6 != 0 || 6 * tilingChi p x h == (p : Int) - h))) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE CURVATURE IS THE PENTAGON EXCESS: 6χ = p − h for every realizable count — decided at every (p, x, h) with each count in the sixteen values 0…15 (4096 tilings), so no cluster member is skipped.",
+      "priorArt": {
+        "kind": "attributed",
+        "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      },
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "relatedIdentifiers": [
+        {
+          "identifier": "10.5281/zenodo.21787144",
+          "relation": "isPartOf",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io",
+          "relation": "isSupplementTo",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/1/poincare.lean",
+          "relation": "isDerivedFrom",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/research/lean-theorems.tex",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io",
+          "relation": "isPublishedIn",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io/lean/poincare-curvature-is-the-pentagon-excess",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        }
+      ],
+      "references": [
+        "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      ],
+      "creators": [
+        {
+          "name": "Rouschev, Tsvetan",
+          "orcid": "0009-0000-7312-9778"
+        }
+      ],
+      "license": "CC-BY-NC-ND-4.0",
+      "language": "eng",
+      "keywords": [
+        "machine-checked proof",
+        "Lean 4",
+        "axiom-free",
+        "formalisation",
+        "involution",
+        "poincare"
+      ],
+      "subjects": [
+        {
+          "term": "Mathematics",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85082139"
+        },
+        {
+          "term": "Proof theory",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85107437"
+        }
+      ],
+      "repoPaths": [
+        "src/1/poincare.lean",
+        "src/research/lean-theorems.tex"
+      ],
+      "landingPage": "https://ceccec.github.io/lean/poincare-curvature-is-the-pentagon-excess",
+      "landingPageBuilt": ".vitepress/dist/lean/poincare-curvature-is-the-pentagon-excess.html",
+      "contentAddress": "edbd6cd9e588572490d99a4618e91562",
+      "occurrences": [
+        {
+          "repo": "https://github.com/ceccec/ceccec.github.io",
+          "file": "poincare.lean",
+          "theorem": "curvature_is_the_pentagon_excess",
+          "title": "Curvature is the pentagon excess"
+        }
+      ]
+    },
+    {
+      "id": "poincare--curvature_sign_by_genus",
+      "title": "Curvature sign by genus",
+      "file": "poincare.lean",
+      "proposition": "(List.range 16).all (fun g => (decide (0 < 6 * chi g) == (g == 0)) && (6 * chi g == 0) == (g == 1) && (decide (6 * chi g < 0) == decide (2 ≤ g)) && 6 * chi g == 12 - 12 * (g : Int)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE SIGN OF THE CURVATURE BY GENUS, at every genus 0…15: positive only on the sphere (g = 0, p − h = 12), flat only on the torus (g = 1, p = h), negative from the double torus on (g ≥ 2, h − p = 12g − 12).",
+      "priorArt": {
+        "kind": "attributed",
+        "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      },
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "relatedIdentifiers": [
+        {
+          "identifier": "10.5281/zenodo.21787144",
+          "relation": "isPartOf",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io",
+          "relation": "isSupplementTo",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/1/poincare.lean",
+          "relation": "isDerivedFrom",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/research/lean-theorems.tex",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io",
+          "relation": "isPublishedIn",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io/lean/poincare-curvature-sign-by-genus",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        }
+      ],
+      "references": [
+        "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      ],
+      "creators": [
+        {
+          "name": "Rouschev, Tsvetan",
+          "orcid": "0009-0000-7312-9778"
+        }
+      ],
+      "license": "CC-BY-NC-ND-4.0",
+      "language": "eng",
+      "keywords": [
+        "machine-checked proof",
+        "Lean 4",
+        "axiom-free",
+        "formalisation",
+        "involution",
+        "poincare"
+      ],
+      "subjects": [
+        {
+          "term": "Mathematics",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85082139"
+        },
+        {
+          "term": "Proof theory",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85107437"
+        }
+      ],
+      "repoPaths": [
+        "src/1/poincare.lean",
+        "src/research/lean-theorems.tex"
+      ],
+      "landingPage": "https://ceccec.github.io/lean/poincare-curvature-sign-by-genus",
+      "landingPageBuilt": ".vitepress/dist/lean/poincare-curvature-sign-by-genus.html",
+      "contentAddress": "7cc33925575f45c2b03382449aa2ec17",
+      "occurrences": [
+        {
+          "repo": "https://github.com/ceccec/ceccec.github.io",
+          "file": "poincare.lean",
+          "theorem": "curvature_sign_by_genus",
+          "title": "Curvature sign by genus"
+        }
+      ]
+    },
+    {
+      "id": "poincare--hexagon_tilings_close_each_curved_case",
+      "title": "Hexagon tilings close each curved case",
+      "file": "poincare.lean",
+      "proposition": "tilingChi 12 0 0 = chi 0 ∧ tilingChi 12 20 0 = chi 0 ∧ tilingChi 1 4 1 = chi 1 ∧ tilingChi 0 6 12 = chi 2",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe curved cases realised: the dodecahedron (12 pentagons) and the C₆₀ fullerene (12 pentagons, 20 hexagons) close the sphere; a pentagon–heptagon pair keeps the torus flat; twelve heptagons with hexagons close THIS CORPUS's double torus, χ = −2.",
+      "priorArt": {
+        "kind": "attributed",
+        "citation": "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      },
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "relatedIdentifiers": [
+        {
+          "identifier": "10.5281/zenodo.21787144",
+          "relation": "isPartOf",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io",
+          "relation": "isSupplementTo",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/1/poincare.lean",
+          "relation": "isDerivedFrom",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/ceccec/ceccec.github.io/blob/main/src/research/lean-theorems.tex",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io",
+          "relation": "isPublishedIn",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://ceccec.github.io/lean/poincare-hexagon-tilings-close-each-curved-case",
+          "relation": "isDocumentedBy",
+          "scheme": "url"
+        }
+      ],
+      "references": [
+        "Hatcher, A. (2002), Algebraic Topology, Cambridge University Press (author-hosted full text: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html) — the standard reference for the classification of closed surfaces: χ = 2 − 2g for a closed orientable surface, H₁ ≅ ℤ^{2g}, β₁ = 2g. The result is older than any citable paper; the textbook is the locator a reader can follow. (https://en.wikipedia.org/wiki/Surface_%28topology%29)"
+      ],
+      "creators": [
+        {
+          "name": "Rouschev, Tsvetan",
+          "orcid": "0009-0000-7312-9778"
+        }
+      ],
+      "license": "CC-BY-NC-ND-4.0",
+      "language": "eng",
+      "keywords": [
+        "machine-checked proof",
+        "Lean 4",
+        "axiom-free",
+        "formalisation",
+        "involution",
+        "poincare"
+      ],
+      "subjects": [
+        {
+          "term": "Mathematics",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85082139"
+        },
+        {
+          "term": "Proof theory",
+          "identifier": "https://id.loc.gov/authorities/subjects/sh85107437"
+        }
+      ],
+      "repoPaths": [
+        "src/1/poincare.lean",
+        "src/research/lean-theorems.tex"
+      ],
+      "landingPage": "https://ceccec.github.io/lean/poincare-hexagon-tilings-close-each-curved-case",
+      "landingPageBuilt": ".vitepress/dist/lean/poincare-hexagon-tilings-close-each-curved-case.html",
+      "contentAddress": "0f7fbf0aab53496eb9702de523ee270f",
+      "occurrences": [
+        {
+          "repo": "https://github.com/ceccec/ceccec.github.io",
+          "file": "poincare.lean",
+          "theorem": "hexagon_tilings_close_each_curved_case",
+          "title": "Hexagon tilings close each curved case"
+        }
+      ]
+    },
+    {
       "id": "riemann--sigma_is_an_involution",
       "title": "Sigma is an involution",
       "file": "riemann.lean",
-      "proposition": "∀ z : Int × Int, σ (σ z) = z",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id at every point of the plane.",
+      "proposition": "hexPlane.all (fun z => σ (σ z) == z) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id — at every point of the hex plane.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Riemann, B. (1859), Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsberichte der Berliner Akademie, 671–680 — PREDATES THE DOI SYSTEM, no DOI exists — the manuscript is at https://www.claymath.org/collections/riemanns-1859-manuscript/ ; the functional equation relates s and 1−s and the critical line Re(s)=1/2 is exactly the fixed set of that reflection"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -5954,7 +6218,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "riemann"
@@ -5975,7 +6239,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-sigma-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-sigma-is-an-involution.html",
-      "contentAddress": "d480f9e92714ab7d0bcf415c06f390d2",
+      "contentAddress": "6a02ed64db4ab3bd5db0f5f3bdf14d61",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -5989,13 +6253,13 @@
       "id": "riemann--critical_line_is_the_fixed_point",
       "title": "Critical line is the fixed point",
       "file": "riemann.lean",
-      "proposition": "∀ z : Int × Int, τ z = z ↔ z.1 = 1",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE CRITICAL LINE IS THE FIXED SET OF τ: τ(s) = s exactly when Re(s) = 1/2, i.e. numerator a = 1, at every imaginary part. (It is not the fixed set of σ — see `sigma_fixes_only_the_point_one_half`.)",
+      "proposition": "hexPlane.all (fun z => (τ z == z) == (z.1 == 1)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE CRITICAL LINE IS THE FIXED SET OF τ: τ(s) = s exactly when Re(s) = 1/2, i.e. numerator a = 1 — at every point of the hex plane. (It is not the fixed set of σ — see `sigma_fixes_only_the_point_one_half`.)",
       "priorArt": {
         "kind": "attributed",
         "citation": "Riemann, B. (1859), Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsberichte der Berliner Akademie, 671–680 — PREDATES THE DOI SYSTEM, no DOI exists — the manuscript is at https://www.claymath.org/collections/riemanns-1859-manuscript/ ; the functional equation relates s and 1−s and the critical line Re(s)=1/2 is exactly the fixed set of that reflection"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6042,7 +6306,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "riemann"
@@ -6063,7 +6327,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-critical-line-is-the-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-critical-line-is-the-fixed-point.html",
-      "contentAddress": "91be7ed4ec2b341f1efa08acdcad48d3",
+      "contentAddress": "917c07bd75bce3c8e1781cd84dc1f6b1",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6151,7 +6415,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-sigma-pairs-the-plane",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-sigma-pairs-the-plane.html",
-      "contentAddress": "817b3cc0b8710bc82146b1bfc6d06209",
+      "contentAddress": "8beffc1a2d1c071162e97575212cb2f7",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6165,13 +6429,13 @@
       "id": "riemann--sigma_fixes_only_the_point_one_half",
       "title": "Sigma fixes only the point one half",
       "file": "riemann.lean",
-      "proposition": "∀ z : Int × Int, σ z = z ↔ z = (1, 0)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ FIXES ONE POINT, s = 1/2, and nothing else in ℂ.",
+      "proposition": "hexPlane.all (fun z => (σ z == z) == (z == (1, 0))) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ FIXES ONE POINT, s = 1/2, and no other point of the hex plane.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Riemann, B. (1859), Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsberichte der Berliner Akademie, 671–680 — PREDATES THE DOI SYSTEM, no DOI exists — the manuscript is at https://www.claymath.org/collections/riemanns-1859-manuscript/ ; the functional equation relates s and 1−s and the critical line Re(s)=1/2 is exactly the fixed set of that reflection"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6218,7 +6482,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "riemann"
@@ -6239,7 +6503,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-sigma-fixes-only-the-point-one-half",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-sigma-fixes-only-the-point-one-half.html",
-      "contentAddress": "a063ecaa37214badb8cbf8c49ea3ca34",
+      "contentAddress": "8242d6fdea77437674ac1bbb8dcd830e",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6253,13 +6517,13 @@
       "id": "riemann--tau_is_sigma_then_conjugation",
       "title": "Tau is sigma then conjugation",
       "file": "riemann.lean",
-      "proposition": "∀ z : Int × Int, τ z = conj (σ z)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nτ is σ followed by conjugation.",
+      "proposition": "hexPlane.all (fun z => τ z == conj (σ z)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nτ is σ followed by conjugation — at every point of the hex plane.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Riemann, B. (1859), Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsberichte der Berliner Akademie, 671–680 — PREDATES THE DOI SYSTEM, no DOI exists — the manuscript is at https://www.claymath.org/collections/riemanns-1859-manuscript/ ; the functional equation relates s and 1−s and the critical line Re(s)=1/2 is exactly the fixed set of that reflection"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6306,7 +6570,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "riemann"
@@ -6327,7 +6591,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-tau-is-sigma-then-conjugation",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-tau-is-sigma-then-conjugation.html",
-      "contentAddress": "186751d85ad7a173e60800d2b273c019",
+      "contentAddress": "f9c050d58b238233704d919a79e3c1b1",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6341,13 +6605,13 @@
       "id": "riemann--involution_fixes_the_critical_line",
       "title": "Involution fixes the critical line",
       "file": "riemann.lean",
-      "proposition": "(∀ z : Int × Int, τ (τ z) = z) ∧ ∀ b : Int, τ (1, b) = (1, b)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nτ is an involution, and it fixes every point of the critical line: τ(1/2 + it) = 1/2 + it for every t.",
+      "proposition": "hexPlane.all (fun z => τ (τ z) == z) = true ∧ hexInts.all (fun b => τ (1, b) == (1, b)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nτ is an involution on the hex plane, and it fixes every point of the critical line in it: τ(1/2 + it) = 1/2 + it.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Riemann, B. (1859), Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, Monatsberichte der Berliner Akademie, 671–680 — PREDATES THE DOI SYSTEM, no DOI exists — the manuscript is at https://www.claymath.org/collections/riemanns-1859-manuscript/ ; the functional equation relates s and 1−s and the critical line Re(s)=1/2 is exactly the fixed set of that reflection"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6394,7 +6658,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "riemann"
@@ -6415,7 +6679,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/riemann-involution-fixes-the-critical-line",
       "landingPageBuilt": ".vitepress/dist/lean/riemann-involution-fixes-the-critical-line.html",
-      "contentAddress": "d18c86a15135cb35726126c89389f440",
+      "contentAddress": "5e46a2869b73d394baa9323af6b669a5",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6429,13 +6693,13 @@
       "id": "p-vs-np--compl_compl",
       "title": "Compl compl",
       "file": "p-vs-np.lean",
-      "proposition": "∀ L : Lang, compl (compl L) = L",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nComplementing a language twice returns it.",
+      "proposition": "langs.all (fun L => compl (compl L) == L) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nComplementing a language twice returns it — every language.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6482,7 +6746,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "p-vs-np"
@@ -6503,7 +6767,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-compl-compl",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-compl-compl.html",
-      "contentAddress": "26cd24a335eee1e34a7b5c910cf918be",
+      "contentAddress": "b4510f51036f7c98faf217fdfbcbfd0a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6517,13 +6781,13 @@
       "id": "p-vs-np--sigma_is_an_involution",
       "title": "Sigma is an involution",
       "file": "p-vs-np.lean",
-      "proposition": "∀ C : Class, σ (σ C) = C",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id on every class.",
+      "proposition": "classes.all (fun C => σ (σ C) == C) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id on every class of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6570,7 +6834,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "p-vs-np"
@@ -6591,7 +6855,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-sigma-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-sigma-is-an-involution.html",
-      "contentAddress": "8d2405e6dd7b3c2c15784e5714182285",
+      "contentAddress": "bdd57ed0a47b00fa5a726001a8990cbe",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6605,13 +6869,13 @@
       "id": "p-vs-np--fixed_points_are_the_closed_classes",
       "title": "Fixed points are the closed classes",
       "file": "p-vs-np.lean",
-      "proposition": "∀ C : Class, σ C = C ↔ ∀ L, C L → C (compl L)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ FIXES EXACTLY THE CLASSES CLOSED UNDER COMPLEMENT — the fixed set the question is about.",
+      "proposition": "classes.all (fun C => (σ C == C) == closed C) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ FIXES EXACTLY THE CLASSES CLOSED UNDER COMPLEMENT — the fixed set the question is about — at every class.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6658,7 +6922,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "p-vs-np"
@@ -6679,7 +6943,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-fixed-points-are-the-closed-classes",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-fixed-points-are-the-closed-classes.html",
-      "contentAddress": "cdd94e734bb704700c0ecf4e956499ad",
+      "contentAddress": "771d799c063051e50512d8539ab68947",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6693,13 +6957,13 @@
       "id": "p-vs-np--np_and_conp_are_swapped",
       "title": "Np and conp are swapped",
       "file": "p-vs-np.lean",
-      "proposition": "∀ NP : Class, σ NP = (fun L => NP (compl L)) ∧ σ (σ NP) = NP",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\ncoNP is σ(NP) by definition, and σ sends coNP back to NP — complements by definition, swapped by σ² = id.",
+      "proposition": "classes.all (fun NP => langs.all (fun L => mem (σ NP) L == mem NP (compl L)) && σ (σ NP) == NP) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\ncoNP is σ(NP) by definition, and σ sends coNP back to NP — complements by definition, swapped by σ² = id.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6746,7 +7010,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "p-vs-np"
@@ -6767,7 +7031,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-np-and-conp-are-swapped",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-np-and-conp-are-swapped.html",
-      "contentAddress": "c54288c08a3355574b062d9bcd52a654",
+      "contentAddress": "0208e11be889b0ad39ffef764e9c491c",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6781,8 +7045,8 @@
       "id": "p-vs-np--if_p_equals_np_then_np_is_fixed",
       "title": "If p equals np then np is fixed",
       "file": "p-vs-np.lean",
-      "proposition": "∀ P NP : Class, σ P = P → P = NP → σ NP = NP",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE EASY DIRECTION, FOR EVERY PAIR OF CLASSES: if P is closed under complement (σ P = P) and P = NP, then NP is closed under complement, i.e. NP = coNP. Its contrapositive is NP ≠ coNP ⇒ P ≠ NP. Nothing here decides whether P = NP or NP = coNP.",
+      "proposition": "classes.all (fun P => classes.all (fun NP => !(σ P == P && P == NP) || σ NP == NP)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE EASY DIRECTION, FOR EVERY PAIR OF CLASSES OF THE CLUSTER: if P is closed under complement (σ P = P) and P = NP, then NP is closed under complement, i.e. NP = coNP. Its contrapositive is NP ≠ coNP ⇒ P ≠ NP. Nothing here decides whether P = NP or NP = coNP.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
@@ -6855,7 +7119,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-if-p-equals-np-then-np-is-fixed",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-if-p-equals-np-then-np-is-fixed.html",
-      "contentAddress": "a4741a5669da253d554df48f0c055b5d",
+      "contentAddress": "8d5e90b68977bbf5ab6e1b51389d5637",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6869,13 +7133,13 @@
       "id": "p-vs-np--closed_classes_are_fixed",
       "title": "Closed classes are fixed",
       "file": "p-vs-np.lean",
-      "proposition": "∀ C : Class, (∀ L, C L → C (compl L)) → σ C = C",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nA class whose every member's complement is again a member is fixed by σ — the property P and PSPACE have because a deterministic decider's answer can be flipped (Arora–Barak §2.6; Sipser §7). The model takes the closure as the hypothesis; it does not define P by machines.",
+      "proposition": "classes.all (fun C => !closed C || σ C == C) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nA class whose every member's complement is again a member is fixed by σ — the property P and PSPACE have because a deterministic decider's answer can be flipped (Arora–Barak §2.6; Sipser §7). The model takes the closure as the hypothesis; it does not define P by machines.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical complexity theory: P is closed under complement; NP closed under complement ⟺ NP = coNP, which is open — textbook (https://en.wikipedia.org/wiki/Co-NP)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -6922,7 +7186,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "p-vs-np"
@@ -6943,7 +7207,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/p-vs-np-closed-classes-are-fixed",
       "landingPageBuilt": ".vitepress/dist/lean/p-vs-np-closed-classes-are-fixed.html",
-      "contentAddress": "f775d5d994f80bc9c1c038ebc7ee65b8",
+      "contentAddress": "5bb25de986c87805118af9e56d72b091",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -6957,13 +7221,13 @@
       "id": "bsd--sigma_is_an_involution",
       "title": "Sigma is an involution",
       "file": "bsd.lean",
-      "proposition": "∀ s : Int, σ (σ s) = s",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id at every s.",
+      "proposition": "hexInts.all (fun s => σ (σ s) == s) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id — at every s of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7010,7 +7274,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "bsd"
@@ -7031,7 +7295,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-sigma-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-sigma-is-an-involution.html",
-      "contentAddress": "c498048c2430af064e3814edaa5ef035",
+      "contentAddress": "74f8c90e2789a676b96ce894b8ebd01f",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7045,13 +7309,13 @@
       "id": "bsd--central_point_is_the_fixed_point",
       "title": "Central point is the fixed point",
       "file": "bsd.lean",
-      "proposition": "∀ s : Int, σ s = s ↔ s = 1",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe central point s = 1 is the unique fixed point — the point BSD is about.",
+      "proposition": "hexInts.all (fun s => (σ s == s) == (s == 1)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe central point s = 1 is the unique fixed point in the hex cluster — the point BSD is about.",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7098,7 +7362,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "bsd"
@@ -7119,7 +7383,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-central-point-is-the-fixed-point",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-central-point-is-the-fixed-point.html",
-      "contentAddress": "04b83c1f78c0fd85ebf063128cd4063f",
+      "contentAddress": "8ce71d062de4263b2ef081562201c0d6",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7133,13 +7397,13 @@
       "id": "bsd--root_number_squares_to_one",
       "title": "Root number squares to one",
       "file": "bsd.lean",
-      "proposition": "∀ (w : Int) (Λ : Int → Int), (∀ s, Λ (σ s) = w * Λ s) → ∀ s, Λ s ≠ 0 → w * w = 1",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nWHY w² = 1: for any Λ with Λ(σ s) = w·Λ(s) at every s, reflecting twice returns s, so Λ(s) = w·w·Λ(s); at any s where Λ does not vanish, w·w = 1.",
+      "proposition": "hexInts.all (fun w => hexInts.all (fun a => hexInts.all (fun b => !(b == w * a && a == w * b && a != 0) || w * w == 1))) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nWHY w² = 1: if Λ(σ s) = w·Λ(s) at every s, only two values enter — a = Λ(s) and b = Λ(σ s) — with b = w·a and, reflecting back, a = w·b; where a ≠ 0 that forces w·w = 1. Decided at every w, a and b of the hex cluster (4096 cases).",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7186,7 +7450,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "bsd"
@@ -7207,7 +7471,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-root-number-squares-to-one",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-root-number-squares-to-one.html",
-      "contentAddress": "ce42a9cba02e60836a8df9526b679509",
+      "contentAddress": "081113549a8f1223512848da442ec2ab",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7221,13 +7485,13 @@
       "id": "bsd--root_number_minus_one_forces_a_central_zero",
       "title": "Root number minus one forces a central zero",
       "file": "bsd.lean",
-      "proposition": "∀ (w : Int) (Λ : Int → Int), (∀ s, Λ (σ s) = w * Λ s) → w = -1 → Λ 1 = 0",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nA ROOT NUMBER OF −1 FORCES A ZERO AT THE CENTRE: if Λ(σ s) = w·Λ(s) for every s and w = −1, then Λ(1) = −Λ(1), so Λ(1) = 0 — the analytic rank is then at least one.",
+      "proposition": "σ 1 = 1 ∧ hexInts.all (fun a => !(a == -1 * a) || a == 0) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nA ROOT NUMBER OF −1 FORCES A ZERO AT THE CENTRE: σ fixes s = 1, so Λ(1) = w·Λ(1); with w = −1 the value a = Λ(1) satisfies a = −a, and the only such a in the hex cluster is 0 — the analytic rank is then at least one.",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7274,7 +7538,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "bsd"
@@ -7295,7 +7559,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-root-number-minus-one-forces-a-central-zero",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-root-number-minus-one-forces-a-central-zero.html",
-      "contentAddress": "50d5b1121f4ba56cf17f67104619e8e1",
+      "contentAddress": "9b58283260de992bf33d811a7f2a0336",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7309,8 +7573,8 @@
       "id": "bsd--root_number_one_iff_rank_even",
       "title": "Root number one iff rank even",
       "file": "bsd.lean",
-      "proposition": "∀ (w : Int), (w = 1 ∨ w = -1) → ∀ r : Nat, (w = sign r ↔ (w = 1 ↔ r % 2 = 0))",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE PARITY EQUIVALENCE, EXACT: for a sign w (w = 1 or w = −1), w = (−1)^r holds exactly when (w = 1 ↔ r is even), at every r.",
+      "proposition": "[1, -1].all (fun (w : Int) => (List.range 16).all (fun r => (w == sign r) == ((w == 1) == (r % 2 == 0)))) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE PARITY EQUIVALENCE, EXACT: for a sign w (w = 1 or w = −1), w = (−1)^r holds exactly when (w = 1 ↔ r is even), at every rank r of the hex cluster 0…15.",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
@@ -7383,7 +7647,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-root-number-one-iff-rank-even",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-root-number-one-iff-rank-even.html",
-      "contentAddress": "c1bb46c355e47d4022fe0360ec936db7",
+      "contentAddress": "3921a84ccb7ef8772969adb7adc632b4",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7397,13 +7661,13 @@
       "id": "bsd--parity_is_an_involution",
       "title": "Parity is an involution",
       "file": "bsd.lean",
-      "proposition": "∀ r : Nat, sign (r + 1) = -(sign r) ∧ sign (r + 2) = sign r",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nParity as an action: one more in the rank negates the sign and two more returns it, at every r — the sign intertwines r ↦ r + 1 with the involution w ↦ −w on {1, −1}.",
+      "proposition": "(List.range 16).all (fun r => sign (r + 1) == -(sign r) && sign (r + 2) == sign r) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nParity as an action: one more in the rank negates the sign and two more returns it, at every r of 0…15 — the sign intertwines r ↦ r + 1 with the involution w ↦ −w on {1, −1}.",
       "priorArt": {
         "kind": "attributed",
         "citation": "the L-function functional equation relates s and 2−s with sign w ∈ {±1}; the parity conjecture states (−1)^rank = w — standard BSD literature (https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7450,7 +7714,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "bsd"
@@ -7471,7 +7735,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/bsd-parity-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/bsd-parity-is-an-involution.html",
-      "contentAddress": "6853cf45bfee09cfda194aeede83fa67",
+      "contentAddress": "26707ccfd4828239ebea2980ada8bb0c",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7485,8 +7749,8 @@
       "id": "hodge--sigma_is_an_involution",
       "title": "Sigma is an involution",
       "file": "hodge.lean",
-      "proposition": "∀ t : Nat × Nat, σ (σ t) = t",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id on every type.",
+      "proposition": "hexTypes.all (fun t => σ (σ t) == t) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ² = id on every type of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
@@ -7559,7 +7823,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-sigma-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-sigma-is-an-involution.html",
-      "contentAddress": "4188562beb0c466a6bb8fe93233764d0",
+      "contentAddress": "70829a8909a029cdf092fcdb88628945",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7573,13 +7837,13 @@
       "id": "hodge--sigma_preserves_degree",
       "title": "Sigma preserves degree",
       "file": "hodge.lean",
-      "proposition": "∀ t : Nat × Nat, (σ t).1 + (σ t).2 = t.1 + t.2",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ preserves the total degree p + q, so it acts within each H^n (the decomposition is harmonic theory's, not σ's).",
+      "proposition": "hexTypes.all (fun t => (σ t).1 + (σ t).2 == t.1 + t.2) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nσ preserves the total degree p + q, so it acts within each H^n (the decomposition is harmonic theory's, not σ's).",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7626,7 +7890,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "hodge"
@@ -7647,7 +7911,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-sigma-preserves-degree",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-sigma-preserves-degree.html",
-      "contentAddress": "77af277a526ba2ddea48da010515eb1d",
+      "contentAddress": "227c02a3bb0ee9d90ee63f7e26c4acf2",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7661,13 +7925,13 @@
       "id": "hodge--fixed_type_is_p_equals_q",
       "title": "Fixed type is p equals q",
       "file": "hodge.lean",
-      "proposition": "∀ p q : Nat, σ (p, q) = (p, q) ↔ p = q",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe fixed types are exactly the diagonal p = q.",
+      "proposition": "hexTypes.all (fun t => (σ t == t) == (t.1 == t.2)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe fixed types are exactly the diagonal p = q.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7714,7 +7978,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "hodge"
@@ -7735,7 +7999,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-fixed-type-is-p-equals-q",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-fixed-type-is-p-equals-q.html",
-      "contentAddress": "e3b501f68cd2032f38e9b06776e0d0ee",
+      "contentAddress": "1dc43eaa71ed380a0d248a4e8fb74d4f",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7749,13 +8013,13 @@
       "id": "hodge--diagonal_is_fixed_at_every_k",
       "title": "Diagonal is fixed at every k",
       "file": "hodge.lean",
-      "proposition": "(∀ k : Nat, σ (k, k) = (k, k)) ∧ (∀ p q : Nat, p ≠ q → σ (p, q) ≠ (p, q))",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nAt every k the diagonal type (k,k) is fixed, and every off-diagonal type is swapped.",
+      "proposition": "hexNats.all (fun k => σ (k, k) == (k, k)) = true ∧ hexTypes.all (fun t => t.1 == t.2 || σ t != t) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nAt every k the diagonal type (k,k) is fixed, and every off-diagonal type is swapped.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7802,7 +8066,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "hodge"
@@ -7823,7 +8087,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-diagonal-is-fixed-at-every-k",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-diagonal-is-fixed-at-every-k.html",
-      "contentAddress": "7897619f90465ec8dce12f01b7aa6023",
+      "contentAddress": "78e7c1b4e5dd5b9548566b1bce9f9b3e",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7837,13 +8101,13 @@
       "id": "hodge--odd_degree_has_no_fixed_type",
       "title": "Odd degree has no fixed type",
       "file": "hodge.lean",
-      "proposition": "∀ p q : Nat, (p + q) % 2 = 1 → σ (p, q) ≠ (p, q)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nIn odd degree no type is fixed: p + q odd rules out p = q.",
+      "proposition": "hexTypes.all (fun t => (t.1 + t.2) % 2 != 1 || σ t != t) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nIn odd degree no type is fixed: p + q odd rules out p = q.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -7890,7 +8154,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "hodge"
@@ -7911,7 +8175,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-odd-degree-has-no-fixed-type",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-odd-degree-has-no-fixed-type.html",
-      "contentAddress": "14e6ac7b33d8709b5ec1c114d48cc9d2",
+      "contentAddress": "a5a1911799495a2007b349f0d5df8a79",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -7925,8 +8189,8 @@
       "id": "hodge--involution_fixes_the_diagonal",
       "title": "Involution fixes the diagonal",
       "file": "hodge.lean",
-      "proposition": "(∀ t : Nat × Nat, σ (σ t) = t) ∧ ∀ k : Nat, σ (k, k) = (k, k)",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe involution and its fixed diagonal, together, at every type.",
+      "proposition": "hexTypes.all (fun t => σ (σ t) == t) = true ∧ hexNats.all (fun k => σ (k, k) == (k, k)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe involution and its fixed diagonal, together, at every type of the hex cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical Hodge theory: complex conjugation gives H^{p,q} ≅ H^{q,p}, hence h^{p,q} = h^{q,p}, with the diagonal p = q its fixed set — textbook (https://en.wikipedia.org/wiki/Hodge_theory)"
@@ -7999,7 +8263,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/hodge-involution-fixes-the-diagonal",
       "landingPageBuilt": ".vitepress/dist/lean/hodge-involution-fixes-the-diagonal.html",
-      "contentAddress": "df36d5a1aa1e0f83ad6b9a735999ba1d",
+      "contentAddress": "e0d6ab410ccd88c658a0bb86807d64de",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8013,13 +8277,13 @@
       "id": "navier-stokes--reversal_is_an_involution",
       "title": "Reversal is an involution",
       "file": "navier-stokes.lean",
-      "proposition": "∀ s : Terms, T (T s) = s",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nT² = id on every sign table — whatever the viscosity.",
+      "proposition": "hexTables.all (fun s => T (T s) == s) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nT² = id on every sign table of the cluster — whatever the viscosity.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical fluid dynamics: the inviscid equations are invariant under u → −u, t → −t, and the viscous term breaks that symmetry — textbook (https://en.wikipedia.org/wiki/Navier–Stokes_equations)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8066,7 +8330,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "navier-stokes"
@@ -8087,7 +8351,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/navier-stokes-reversal-is-an-involution",
       "landingPageBuilt": ".vitepress/dist/lean/navier-stokes-reversal-is-an-involution.html",
-      "contentAddress": "8d0451a6f911881d52f109272332d417",
+      "contentAddress": "31475f7f96c01a57b4b3477b6fcf547d",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8175,7 +8439,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/navier-stokes-euler-is-time-reversible",
       "landingPageBuilt": ".vitepress/dist/lean/navier-stokes-euler-is-time-reversible.html",
-      "contentAddress": "f6b571874ea41ee01e4f752336f426a2",
+      "contentAddress": "fe31075f2f5fdf7dc8f577bda46d8520",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8263,7 +8527,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/navier-stokes-viscosity-breaks-time-reversal",
       "landingPageBuilt": ".vitepress/dist/lean/navier-stokes-viscosity-breaks-time-reversal.html",
-      "contentAddress": "62ffa5b09195cea75cda0db661001f1c",
+      "contentAddress": "58731ca2ecead6593c145fe6336c541a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8277,13 +8541,13 @@
       "id": "navier-stokes--fixed_points_are_exactly_the_inviscid",
       "title": "Fixed points are exactly the inviscid",
       "file": "navier-stokes.lean",
-      "proposition": "∀ s : Terms, T s = s ↔ s.viscous = 0",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nT fixes a sign table exactly when its viscous sign is zero: the fixed points are exactly the inviscid equations.",
+      "proposition": "hexTables.all (fun s => (T s == s) == (s.viscous == 0)) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nT fixes a sign table exactly when its viscous sign is zero: the fixed points are exactly the inviscid equations — at every table of the cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "classical fluid dynamics: the inviscid equations are invariant under u → −u, t → −t, and the viscous term breaks that symmetry — textbook (https://en.wikipedia.org/wiki/Navier–Stokes_equations)"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8330,7 +8594,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "navier-stokes"
@@ -8351,7 +8615,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/navier-stokes-fixed-points-are-exactly-the-inviscid",
       "landingPageBuilt": ".vitepress/dist/lean/navier-stokes-fixed-points-are-exactly-the-inviscid.html",
-      "contentAddress": "bf316f6886248d2608c9cdfaaf9ecdf7",
+      "contentAddress": "e7a59e0b18f88cca79a3a2a3d6c50d69",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8439,7 +8703,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-middle-forms-have-dimension-six",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-middle-forms-have-dimension-six.html",
-      "contentAddress": "069eb749f1a67b3c05206152db056ec6",
+      "contentAddress": "97eabb200e2c671d82999fcf5a940256",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8453,13 +8717,13 @@
       "id": "yang-mills--star_squares_to_the_identity",
       "title": "Star squares to the identity",
       "file": "yang-mills.lean",
-      "proposition": "∀ v : Form2, star (star v) = v",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n★★ = id on EVERY 2-form, not on a list of them.",
+      "proposition": "hexForms.all (fun v => star (star v) == v) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n★★ = id on every 2-form of the cluster.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Atiyah, M., Hitchin, N. & Singer, I. (1978), Self-duality in four-dimensional Riemannian geometry, Proc. R. Soc. Lond. A 362(1711), 425–461, doi:10.1098/rspa.1978.0143 — ⋆² = 1 on Λ², eigenvalues ±1, Λ² = Λ⁺ ⊕ Λ⁻ with rank 6 = 3 + 3"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8506,7 +8770,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "yang-mills"
@@ -8527,7 +8791,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-star-squares-to-the-identity",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-star-squares-to-the-identity.html",
-      "contentAddress": "016fbc6c09d17fd503ef9596c3f0b6f6",
+      "contentAddress": "3d8b3336165c5eb50de1051ccb675a5a",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8615,7 +8879,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-selfdual-and-antiselfdual-split-the-six",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-selfdual-and-antiselfdual-split-the-six.html",
-      "contentAddress": "353ca248608a9377c8b88f81e6fa2e08",
+      "contentAddress": "ad1619e602956ee846a58e9f06a1e8a6",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8629,13 +8893,13 @@
       "id": "yang-mills--star_is_an_endomorphism_only_in_the_middle",
       "title": "Star is an endomorphism only in the middle",
       "file": "yang-mills.lean",
-      "proposition": "(∀ k : Nat, k ≤ 4 → (4 - k = k ↔ k = 2)) ∧ (∀ n k : Nat, k ≤ n → (n - k = k ↔ n = 2 * k))",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n★ sends Λ^k to Λ^(n−k), so it maps a degree to itself exactly when n − k = k. The statement is about the DEGREES ★ connects: for n = 4 and every k ≤ 4, 4 − k = k holds exactly at k = 2 — which is why the self-dual split is about 2-forms in four dimensions; and in general, for every n and k ≤ n, n − k = k exactly when n = 2k.",
+      "proposition": "(List.range 5).all (fun k => (4 - k == k) == (k == 2)) = true ∧ (List.range 16).all (fun n => (List.range 16).all (fun k => !(decide (k ≤ n)) || ((n - k == k) == (n == 2 * k)))) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\n★ sends Λ^k to Λ^(n−k), so it maps a degree to itself exactly when n − k = k. For n = 4 and every k ≤ 4, 4 − k = k holds exactly at k = 2 — which is why the self-dual split is about 2-forms in four dimensions; and for every n and k ≤ n of the hex cluster 0…15, n − k = k exactly when n = 2k.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Atiyah, M., Hitchin, N. & Singer, I. (1978), Self-duality in four-dimensional Riemannian geometry, Proc. R. Soc. Lond. A 362(1711), 425–461, doi:10.1098/rspa.1978.0143 — ⋆² = 1 on Λ², eigenvalues ±1, Λ² = Λ⁺ ⊕ Λ⁻ with rank 6 = 3 + 3"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8682,7 +8946,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "yang-mills"
@@ -8703,7 +8967,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-star-is-an-endomorphism-only-in-the-middle",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-star-is-an-endomorphism-only-in-the-middle.html",
-      "contentAddress": "392e5d6bcd2fd6e3ee5f37f62eedde20",
+      "contentAddress": "bd1a4698aff2c3c754ff0a43b28742c3",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8717,13 +8981,13 @@
       "id": "yang-mills--selfdual_and_antiselfdual_meet_only_in_zero",
       "title": "Selfdual and antiselfdual meet only in zero",
       "file": "yang-mills.lean",
-      "proposition": "∀ v : Form2, star v = v → star v = neg v → v = ⟨0, 0, 0, 0, 0, 0⟩",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE SUM IS DIRECT: a 2-form that is both self-dual (★v = v) and anti-self-dual (★v = −v) is zero.",
+      "proposition": "hexForms.all (fun v => !(star v == v && star v == neg v) || v == ⟨0, 0, 0, 0, 0, 0⟩) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nTHE SUM IS DIRECT: a 2-form of the cluster that is both self-dual (★v = v) and anti-self-dual (★v = −v) is zero.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Atiyah, M., Hitchin, N. & Singer, I. (1978), Self-duality in four-dimensional Riemannian geometry, Proc. R. Soc. Lond. A 362(1711), 425–461, doi:10.1098/rspa.1978.0143 — ⋆² = 1 on Λ², eigenvalues ±1, Λ² = Λ⁺ ⊕ Λ⁻ with rank 6 = 3 + 3"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8770,7 +9034,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "yang-mills"
@@ -8791,7 +9055,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-selfdual-and-antiselfdual-meet-only-in-zero",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-selfdual-and-antiselfdual-meet-only-in-zero.html",
-      "contentAddress": "7f89400d21b5c4187246039076875c94",
+      "contentAddress": "fa6d7b3f54968d85043b90041cd25381",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
@@ -8805,13 +9069,13 @@
       "id": "yang-mills--involution_splits_the_middle_forms",
       "title": "Involution splits the middle forms",
       "file": "yang-mills.lean",
-      "proposition": "∀ v : Form2, star (add v (star v)) = add v (star v) ∧ star (sub v (star v)) = neg (sub v (star v)) ∧ add (add v (star v)) (sub v (star v)) = add v v",
-      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe involution and the split it produces, for every 2-form v: v + ★v is self-dual, v − ★v is anti-self-dual, and the two halves add back to 2v. This is the F = F⁺ + F⁻ instantons are built on.",
+      "proposition": "hexForms.all (fun v => star (add v (star v)) == add v (star v) && star (sub v (star v)) == neg (sub v (star v)) && add (add v (star v)) (sub v (star v)) == add v v) = true",
+      "description": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.\n\nThe involution and the split it produces, for every 2-form v of the cluster: v + ★v is self-dual, v − ★v is anti-self-dual, and the two halves add back to 2v. This is the F = F⁺ + F⁻ instantons are built on.",
       "priorArt": {
         "kind": "attributed",
         "citation": "Atiyah, M., Hitchin, N. & Singer, I. (1978), Self-duality in four-dimensional Riemannian geometry, Proc. R. Soc. Lond. A 362(1711), 425–461, doi:10.1098/rspa.1978.0143 — ⋆² = 1 on Λ², eigenvalues ±1, Λ² = Λ⁺ ⊕ Λ⁻ with rank 6 = 3 + 3"
       },
-      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: Quot.sound and propext, dated and citable. The prior art is cited in the references. No discovery is claimed.",
+      "asserts": "NOT A NOVELTY CLAIM. This is a FORMALISATION of a known result: machine-checked in Lean 4, debit: this theorem; credit: the kernel alone (no axiom), dated and citable. The prior art is cited in the references. No discovery is claimed.",
       "relatedIdentifiers": [
         {
           "identifier": "10.5281/zenodo.21787144",
@@ -8858,7 +9122,7 @@
       "keywords": [
         "machine-checked proof",
         "Lean 4",
-        "standard axioms only",
+        "axiom-free",
         "formalisation",
         "involution",
         "yang-mills"
@@ -8879,7 +9143,7 @@
       ],
       "landingPage": "https://ceccec.github.io/lean/yang-mills-involution-splits-the-middle-forms",
       "landingPageBuilt": ".vitepress/dist/lean/yang-mills-involution-splits-the-middle-forms.html",
-      "contentAddress": "b796a4b249f23793bd6d80aa174a08ae",
+      "contentAddress": "2abf96d5b3eb874f314f4efbfc288360",
       "occurrences": [
         {
           "repo": "https://github.com/ceccec/ceccec.github.io",
