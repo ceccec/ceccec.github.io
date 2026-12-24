@@ -60,8 +60,16 @@ export function ratchetSites(): Site[] {
         const before = text.slice(0, m.index)
         // CONSUMED means the returned line reaches a reader or a caller: printed, returned,
         // interpolated, or bound to a name. A bare statement `ratchet(...)` reaches nobody.
-        const consumed = /(console\.log|return|=|`|\+)\s*$|\(\s*$/.test(before.trimEnd()) ||
-          /(console\.log|return|const |let )/.test(before)
+        // A CALL WRAPPED ACROSS LINES IS CONSUMED TOO. `console.log(` on the line above leaves nothing
+        // before `ratchet(` on this one, and this gate reported eight sites that do print — algebra,
+        // animations, codata, lean-link, lean-serve, prose, seo and standards — as discarding their
+        // result. An instrument that accuses correct code is worse than no instrument, which is the
+        // lesson its own doc comment already records about itself. With no prefix on this line, the
+        // line above IS the prefix; `everyRatchet(() => {` and `})` end in neither a call nor a
+        // binding, so the four that really do discard are still named.
+        const prefix = before.trim().length ? before : (lines[i - 1] ?? '')
+        const consumed = /(console\.log|return|=|`|\+)\s*$|\(\s*$/.test(prefix.trimEnd()) ||
+          /(console\.log|return|const |let )/.test(prefix)
         out.push({ key: m[1]!, file: p.replace(`${ROOT}/`, ''), line: i + 1, consumed, decided: /\bdecided\('/.test(code) })
       })
     }

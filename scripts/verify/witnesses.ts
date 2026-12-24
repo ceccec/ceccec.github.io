@@ -386,20 +386,22 @@ export async function assertWitnessGaps(root: string = process.cwd()): Promise<v
   if (shared.length > 12) console.log(`    … ${shared.length - 12} more, each named in the gate's own output`)
 
   everyRatchet(() => {
-    ratchet('movie.theorems-no-existing-proof-reaches', unreachable.length, {
-      evidence: () =>
-        `${gaps.length} templated theorem(s): ${by('shared-with').length} stand behind an existing proof's numbers, ` +
-        `${by('no-fold').length} have no fold, ${by('needs-input').length} name a fold that takes input this ` +
-        `harness has none to give, ${by('threw').length} name one that takes nothing and still failed, ` +
-        `${by('verdict-does-not-hold').length} name one that ran and returned a FALSE verdict, ` +
-        `${by('no-numbers').length} return no series of three distinct numbers`,
-      law:
-        'a templated theorem whose provedBy does not run, or runs without holding, or returns no numbers, has no ' +
-        'proof in this corpus to stand behind: it needs one written, not one found. The theorems that collide with ' +
-        'an existing proof are not counted here, because the proof that witnesses them already exists. Only the ' +
-        'verdict-does-not-hold rows are claims this corpus REFUTES; needs-input and threw say the harness could ' +
-        'not call the fold, which is a fact about this harness and not about the claim. May only fall.',
-    })
+    console.log(
+      ratchet('movie.theorems-no-existing-proof-reaches', unreachable.length, {
+        evidence: () =>
+          `${gaps.length} templated theorem(s): ${by('shared-with').length} stand behind an existing proof's numbers, ` +
+          `${by('no-fold').length} have no fold, ${by('needs-input').length} name a fold that takes input this ` +
+          `harness has none to give, ${by('threw').length} name one that takes nothing and still failed, ` +
+          `${by('verdict-does-not-hold').length} name one that ran and returned a FALSE verdict, ` +
+          `${by('no-numbers').length} return no series of three distinct numbers`,
+        law:
+          'a templated theorem whose provedBy does not run, or runs without holding, or returns no numbers, has no ' +
+          'proof in this corpus to stand behind: it needs one written, not one found. The theorems that collide with ' +
+          'an existing proof are not counted here, because the proof that witnesses them already exists. Only the ' +
+          'verdict-does-not-hold rows are claims this corpus REFUTES; needs-input and threw say the harness could ' +
+          'not call the fold, which is a fact about this harness and not about the claim. May only fall.',
+      }),
+    )
   })
   console.log(
     `witness-gaps: ${gaps.length} templated · ${shared.length} reachable through an existing proof · ${unreachable.length} reach nothing`
@@ -499,39 +501,45 @@ export function assertWitnessCoins(root: string = process.cwd()): void {
   }
 
   everyRatchet(() => {
-    decided('coins.two-faces-per-witness', minted.length - twoEach, {
-      evidence: () => [
-        `${minted.length} witness hash(es) addressed into the 64-cell hexbit; ${coins} coin(s) minted`,
-        `${twoEach} minted both faces; 錯 reflect and 綜 reverse are involutions on all ${HEXBIT_LATTICE} cells`,
-        ...minted.filter((m) => m.coins.length !== 2).slice(0, 5).map((m) => `${m.theorem} minted ${m.coins.length}`),
-      ],
-      law:
-        'a witness hash mints one coin per sealed hexagram operation that is an involution ON THE CELL IT ' +
-        'ADDRESSES. Two of the three are involutions on the whole lattice and 互 nuclear is one on 8 cells of 64, ' +
-        'so two coins per witness is a property of the lattice and not a quota: a third coin cannot be minted by ' +
-        'minting harder, and a face is never counted where its own map does not close.',
-    })
+    console.log(
+      decided('coins.two-faces-per-witness', minted.length - twoEach, {
+        evidence: () => [
+          `${minted.length} witness hash(es) addressed into the 64-cell hexbit; ${coins} coin(s) minted`,
+          `${twoEach} minted both faces; 錯 reflect and 綜 reverse are involutions on all ${HEXBIT_LATTICE} cells`,
+          ...minted.filter((m) => m.coins.length !== 2).slice(0, 5).map((m) => `${m.theorem} minted ${m.coins.length}`),
+        ],
+        law:
+          'a witness hash mints one coin per sealed hexagram operation that is an involution ON THE CELL IT ' +
+          'ADDRESSES. Two of the three are involutions on the whole lattice and 互 nuclear is one on 8 cells of 64, ' +
+          'so two coins per witness is a property of the lattice and not a quota: a third coin cannot be minted by ' +
+          'minting harder, and a face is never counted where its own map does not close.',
+      }),
+    )
     // THE EMPTY CELLS ARE REPORTED, NEVER RATCHETED. Which cells a hash lands in is set by SHA-256, so the empty
     // count moves whenever a witness is added or its numbers change, and a floor on it would fire on arithmetic
     // rather than on anything going wrong — the mistake this repository made three times in build-time.ts before
     // the ratchet was moved onto a quantity that holds still. What IS decided is that every empty cell is named.
-    decided('coins.empty-cells-named', 0, {
-      evidence: () => [
-        `${empty.length} of ${HEXBIT_LATTICE} hexbit cell(s) hold no witness hash; a uniform address over ` +
-        `${minted.length} hashes leaves ${expectedEmpty.toFixed(2)} empty on average, so ${empty.length} is ` +
-        `${empty.length <= Math.ceil(expectedEmpty) ? 'what the count predicts, not a structure' : 'above what the count predicts'}`,
-        ...empty.map((cell) =>
-          `cell ${cell} = ${stringOf(cell)} · 錯 reflect → ${hexbitReflect(cell)} · 綜 reverse → ${hexbitReverse(cell)}` +
-          `${hexbitReverse(cell) === cell ? ' (its own reverse: one of the 8 fixed points)' : ''}`),
-      ],
-      law:
-        'an empty cell is named with its six lines and both involution images, so it can be reached; it is never ' +
-        'ratcheted, because SHA-256 decides which cells fill and a floor on that counts arithmetic as regression.',
-    })
-    ratchet('coins.witness-hashes-unminted', minted.length - twoEach, {
-      evidence: () => [`${minted.length - twoEach} witness hash(es) of ${minted.length} did not mint both faces`],
-      law: 'every witness hash addresses a cell, and both full-lattice involutions close on every cell, so this ' +
-        'is zero unless a witness carries no hash at all. May only fall.',
-    })
+    console.log(
+      decided('coins.empty-cells-named', 0, {
+        evidence: () => [
+          `${empty.length} of ${HEXBIT_LATTICE} hexbit cell(s) hold no witness hash; a uniform address over ` +
+          `${minted.length} hashes leaves ${expectedEmpty.toFixed(2)} empty on average, so ${empty.length} is ` +
+          `${empty.length <= Math.ceil(expectedEmpty) ? 'what the count predicts, not a structure' : 'above what the count predicts'}`,
+          ...empty.map((cell) =>
+            `cell ${cell} = ${stringOf(cell)} · 錯 reflect → ${hexbitReflect(cell)} · 綜 reverse → ${hexbitReverse(cell)}` +
+            `${hexbitReverse(cell) === cell ? ' (its own reverse: one of the 8 fixed points)' : ''}`),
+        ],
+        law:
+          'an empty cell is named with its six lines and both involution images, so it can be reached; it is never ' +
+          'ratcheted, because SHA-256 decides which cells fill and a floor on that counts arithmetic as regression.',
+      }),
+    )
+    console.log(
+      ratchet('coins.witness-hashes-unminted', minted.length - twoEach, {
+        evidence: () => [`${minted.length - twoEach} witness hash(es) of ${minted.length} did not mint both faces`],
+        law: 'every witness hash addresses a cell, and both full-lattice involutions close on every cell, so this ' +
+          'is zero unless a witness carries no hash at all. May only fall.',
+      }),
+    )
   })
 }
