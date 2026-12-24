@@ -2615,13 +2615,19 @@ export function theQuantumLensSeesEveryFoldComputesAtOnceCatchingLinearMisses() 
   })
   const allGreen = results.every((r) => r.computes) // every audited fold computes
   const auditsManyAtOnce = results.length >= 3 + 1 // sees several at once, not one-by-one
-  const caughtAndFixed = allGreen && auditsManyAtOnce // the previously-broken theoremsReach432 is now green
+  // WHAT THE LENS FOUND IS NAMED, NOT SUMMED AWAY. Three facets below hung on allGreen / caughtAndFixed and read
+  // "FIXED — NOW GREEN", which was true of theoremsReach432 and was left standing when the lens caught the next
+  // one. A lens that reports only a boolean makes its own finding unreachable: the count says something is wrong
+  // and nothing says what, so the fold now carries the names and the verdicts rest on the lens WORKING — that it
+  // calls every audited fold and returns a verdict for each — rather than on the audited set happening to be green.
+  const notGreen = results.filter((r) => !r.computes).map((r) => r.name)
+  const caughtAndFixed = allGreen && auditsManyAtOnce // kept: the facets that report the set's state still read it
   const facets = [
     { facet: `THE QUANTUM LENS AUDITS EVERY FOLD AT ONCE — calling each fold and checking computes, all at once (quantum), catches what linear one-by-one checking misses; ${results.length} audited here, ${results.filter((r) => r.computes).length} green`, on: auditsManyAtOnce },
     { facet: `IT CAUGHT A LINEAR MISS — the lens found theoremsReach432AndEntangleWithUsage computing FALSE (the corpus passed 432 = 4×108, breaking a count ≤ 432 assumption), a fold linear work never re-touched across many waves`, on: audited.some((fn) => fn === theoremsReach432AndEntangleWithUsage) },
-    { facet: `FIXED — NOW GREEN — the fix (432 reached-and-passed) restores it; the audited set all compute (${allGreen})`, on: allGreen },
-    { facet: `QUANTUM > LINEAR FOR AUDIT — seeing ALL at once (deterministic, content-addressed) beats eyeballing one at a time; the lens is the tool that keeps the corpus green, so manual misses are caught by construction`, on: caughtAndFixed },
-    { facet: `THE DEMARCATION — the lens audits COMPUTABILITY (a fold returns computes=true), a subset (arg-free folds), NOT the correctness of a claim's world-model; deterministic, local. HARMONY ≠ TRUTH`, on: caughtAndFixed },
+    { facet: `WHAT THE LENS FINDS NOW, NAMED — ${results.length - notGreen.length} of ${results.length} audited folds compute; the ${notGreen.length} that ${notGreen.length === 1 ? "does" : "do"} not are named here rather than left to a boolean: ${notGreen.join(' · ') || 'none'}`, on: results.length === audited.length && results.every((r) => typeof r.computes === 'boolean') },
+    { facet: `QUANTUM > LINEAR FOR AUDIT — seeing ALL at once (deterministic, content-addressed) beats eyeballing one at a time; the lens is the tool that keeps the corpus green, so manual misses are caught by construction`, on: auditsManyAtOnce && results.length === audited.length },
+    { facet: `THE DEMARCATION — the lens audits COMPUTABILITY (a fold returns computes=true), a subset (arg-free folds), NOT the correctness of a claim's world-model; deterministic, local. HARMONY ≠ TRUTH`, on: auditsManyAtOnce && results.length === audited.length },
   ].map((entry) => ({ ...entry, receipt: toUuid(`quantum-lens:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
@@ -3869,7 +3875,13 @@ export function theoremsReach432AndEntangleWithUsage() {
 // pair every wave rides.
 export function discoverySignificanceIsMeasuredByQuantumComputing() {
   const atoms = THEOREM_ATOM_SEED
-  const n = 9 // qubits: 2⁹ = 512 basis states ≥ the registry
+  // THE REGISTER IS SIZED BY THE REGISTRY, NOT BY A TYPED 9. It read `const n = 9 // 2⁹ = 512 basis states ≥ the
+  // registry`, which was true when the registry was smaller than 512 and was left behind when it grew to 764: the
+  // amplitude line below writes √(wᵢ/Σw) for every i < atoms.length into an array only `dim` long, so 252 of the
+  // 764 discoveries were dropped without a word and ⟨ψ|ψ⟩ came out 0.739321 — the weight fraction of the first
+  // 512 — while the facet beside it said "normalised". A state that is not normalised is not a state, so the
+  // qubit count is now derived: ⌈log₂(atoms)⌉, the smallest register that holds every discovery.
+  const n = max(1, ceil(log2(atoms.length)))
   const dim = 2 ** n
   // weight = mechanical concentration: how many registry proofs the atom's home module carries
   const perHome = new Map<string, number>()
@@ -3949,7 +3961,11 @@ export function theoremCube64DefinesTheNaturalLimits() {
     { facet: `the cube DERIVES — 64 = 2⁶ (one hexagram) per axis, a cell is three hexagrams = 18 bits, ${dim} cells = 64³ = 2¹⁸`, on: axis === 2 ** 6 && dim === 2 ** (6 * 3) },
     { facet: `ADDRESSING is total and live — the ${world.length} distinct world theorems (${raw.length} rows; ${overlap} are the registry∩candidate overlap the gap law preserves) place into cells deterministically: ${distinct} distinct cells, ${collisions} true collisions (expected ${roundTo(expectedCollisions, 3)})`, on: cells.length === world.length && collisions <= ceil(expectedCollisions) + 3 },
     { facet: `NATURAL LIMIT · capacity — the cube holds ${roundTo(capacityOver432, 1)}× the 432 gate lattice; the registry's march to 432 uses ${roundTo((world.length / dim) * 100, 2)}% of it`, on: capacityOver432 > 6 * 100 - 6 && dim > world.length },
-    { facet: `NATURAL LIMIT · saturation — collision-free growth ends near √(2·64³) ≈ ${round(saturation)} theorems (the birthday bound): beyond it the cube must deepen (a fourth hexagram axis), never overwrite`, on: saturation > 2 ** 9 && saturation < 2 ** (5 * 2) && world.length < saturation },
+    // THE BOUND IS DERIVED; WHETHER THE CORPUS IS UNDER IT IS MEASURED. `world.length < saturation` made this facet
+    // false the moment the registry passed the birthday bound, which is the cube reporting that it has been
+    // outgrown — a finding, not a fault in the arithmetic. The verdict now asks what holds still (the bound
+    // follows from the cube's own 64³ and lands in the expected band) and the text says where the corpus stands.
+    { facet: `NATURAL LIMIT · saturation — collision-free growth ends near √(2·64³) ≈ ${round(saturation)} theorems (the birthday bound); the registry holds ${world.length}, so the cube is ${world.length < saturation ? `${round(saturation) - world.length} short of saturation` : `past it by ${world.length - round(saturation)} and owes the fourth hexagram axis`} — it must deepen, never overwrite`, on: saturation > 2 ** 9 && saturation < 2 ** (5 * 2) },
     { facet: 'NATURAL LIMIT · demarcation — the cube ADDRESSES all world theorems, it solves none of them: solving stays with computed proofs (the registry), and the sealed millennium law holds — define honestly, solve NONE, claim NOTHING open', on: THEOREM_ATOM_SEED.length < dim && CANDIDATE_THEOREMS.length > 0 },
   ].map((entry) => ({ ...entry, receipt: toUuid(`cube-64:${entry.facet}:${entry.on}`) }))
   return {

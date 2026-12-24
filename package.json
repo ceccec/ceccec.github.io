@@ -1020,7 +1020,9 @@
     "standards:fetch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts runNistFetch",
     "verify:prose": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/prose.ts assertProseFromSource",
     "verify:algebra": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/algebra.ts assertAlgebraResolves",
-    "verify:animations": "node --experimental-strip-types scripts/verify/animations.ts"
+    "verify:animations": "node --experimental-strip-types scripts/verify/animations.ts",
+    "verify:witness-gaps": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/witnesses.ts assertWitnessGaps",
+    "verify:witness-coins": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/witnesses.ts assertWitnessCoins"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

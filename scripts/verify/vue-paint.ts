@@ -15,7 +15,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { scanVueForHardcoded, ichingTokensCss } from '../../src/earth/architecture/index.ts'
+import { scanVueForHardcoded, renderUiStylesheet } from '../../src/earth/architecture/index.ts'
 import { everyRatchet, decided } from './status.ts'
 
 export function findVuePaintLiterals(root: string = process.cwd()): string[] {
@@ -81,7 +81,7 @@ export function findPhantomTokens(root: string = process.cwd()): string[] {
   for (const m of arch.matchAll(/\['(--ich-[a-z0-9-]+)'/g)) defined.add(m[1]!)
   // A rung may also be emitted directly into the generated stylesheet.
   try {
-    for (const m of readFileSync(join(root, 'src/render/ui/tokens.css'), 'utf8').matchAll(/(--ich-[a-z0-9-]+)\s*:/g)) defined.add(m[1]!)
+    for (const m of readFileSync(join(root, 'src/render/ui/style.css'), 'utf8').matchAll(/(--ich-[a-z0-9-]+)\s*:/g)) defined.add(m[1]!)
   } catch { /* the generated sheet is optional; the architecture is the source of truth */ }
 
   const readers: string[] = []
@@ -145,10 +145,10 @@ export function assertNoPhantomTokens(): void {
  * only checks itself cannot catch a stale copy of itself.
  */
 export function tokensCssDrift(root: string = process.cwd()): string[] {
-  const rel = 'src/render/ui/tokens.css'
+  const rel = 'src/render/ui/style.css'
   let committed = ''
   try { committed = readFileSync(join(root, rel), 'utf8') } catch { return [`${rel} — the generated stylesheet is missing entirely`] }
-  const emitted = ichingTokensCss()
+  const emitted = renderUiStylesheet()
   if (committed.trimEnd() === emitted.trimEnd()) return []
   const a = committed.trimEnd().split('\n'), b = emitted.trimEnd().split('\n')
   const out: string[] = []

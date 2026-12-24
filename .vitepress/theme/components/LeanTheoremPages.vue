@@ -110,7 +110,7 @@ const standardsDoor = () => String(params.value?.standardsDoor ?? '')
       </li>
     </ul>
 
-        <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ site.value.title }}</a></p>
+        <p class="all"><a :href="withBase(leanFeedLink(locale))">{{ site.title }}</a></p>
   </article>
 </template>
 

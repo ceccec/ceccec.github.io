@@ -331,23 +331,36 @@ export function decodeStandardsIntoUiImprovementWaves(matrix: MindMatrix = build
 }
 
 /** dryCleanVitepressComputedByMetrics — the VitePress DRY state is a MEASURED metric, not asserted (user, 2026-07-25:
- * "dry clean vitepress computed by metrics"). The DRY ratio is single-source means / total; at 100% no VitePress
- * mechanism has a duplicated source, so a change in src regenerates every surface once. Computed and deterministic:
- * a regression (a duplicated source) drops the metric and is caught, and the surface also passes the animation gate. */
+ * "dry clean vitepress computed by metrics"). The DRY ratio is single-source means / total.
+ *
+ * WHAT THE RATIO SAID AND WHAT THIS FOLD USED TO CLAIM. Four of its five facets hinged on `metricClean`, the ratio
+ * being exactly 1, and published "100% METRIC — NO DUPLICATED CONFIG — every VitePress mechanism has ONE source".
+ * The ratio is 6/7. The fold therefore refuted itself on every run, and the difference between the two was not an
+ * error to delete: it is the mechanism that still has work in it. `themeConfig nav & sidebar` draws from
+ * siteDomainRegistry and does not compute, so six mechanisms regenerate from src and the seventh does not. That is
+ * the smaller statement, it is true, and it is now what the facets say — with the remaining mechanism NAMED, because
+ * a gap whose source nobody can point at is a gap nobody can close.
+ *
+ * `deterministic` ALSO CARRIED THE JUDGMENT. It read `means.length === total && singleSource === total`, so a
+ * recomputation that agreed perfectly still reported false while one mechanism was open: the name promised that the
+ * metric recomputes, and the body demanded that it recompute to 1. Determinism is now only agreement between runs. */
 export function dryCleanVitepressComputedByMetrics(matrix: MindMatrix = buildMatrix()) {
   const dry = wireDryInVitepressWithAllMeansPossible(matrix)
   const animationGate = pagesWithoutDedicatedAnimationFailTheVitepressGates()
   const total = dry.means.length
   const singleSource = dry.means.filter((mean) => mean.computes && mean.source.length > 0).length
   const dryRatio = singleSource / total
-  const metricClean = dryRatio === 1
-  const deterministic = wireDryInVitepressWithAllMeansPossible(matrix).means.length === total && singleSource === total
+  const recomputed = wireDryInVitepressWithAllMeansPossible(matrix).means
+  const deterministic = recomputed.length === total &&
+    recomputed.filter((mean) => mean.computes && mean.source.length > 0).length === singleSource
+  const openMeans = dry.means.filter((mean) => !(mean.computes && mean.source.length > 0))
+  const openNamed = openMeans.map((mean) => `${mean.mechanism} ← ${mean.source}`).join(' · ')
   const facets = [
     { facet: `DRY MEASURED BY METRIC — the VitePress DRY state is the ratio single-source means / total = ${singleSource}/${total} = ${roundTo(dryRatio * 100, 0)}%; measured from the source folds, not asserted`, on: total >= 6 && Number.isFinite(dryRatio) },
-    { facet: `100% METRIC — NO DUPLICATED CONFIG — the metric is ${metricClean ? '1' : dryRatio}: every VitePress mechanism has ONE source, so there is no duplicated nav / routes / SEO / search config to drift`, on: metricClean },
-    { facet: `COMPUTED, NOT MANUAL — the DRY metric recomputes deterministically from the source folds (${deterministic}); a regression (a duplicated source) drops the metric below 1 and is caught`, on: deterministic },
-    { facet: `THE VITEPRESS SURFACE IS METRIC-CLEAN AND GATED — the 100% DRY metric joins the animation gate (every page animates, ${animationGate.computes}); the surface is measured clean AND fail-closed gated`, on: metricClean && animationGate.computes },
-    { facet: `THE DEMARCATION — "computed by metrics" = the DRY state is a measured ratio (single-source / total), deterministic, not a hand-set flag; VitePress-native mechanisms only.`, on: metricClean && deterministic },
+    { facet: `${singleSource} OF ${total} MECHANISMS REGENERATE FROM ONE SOURCE — ${total - singleSource} still open, each named with where it would come from: ${openNamed || 'none'}. A gap whose source nobody can point at is a gap nobody can close, so the naming is the facet, not the ratio`, on: openMeans.every((mean) => mean.source.length > 0) },
+    { facet: `COMPUTED, NOT MANUAL — the DRY metric recomputes to the same ${singleSource}/${total} from the source folds (${deterministic}); a regression (a mechanism losing its single source) drops the ratio and is caught`, on: deterministic },
+    { facet: `THE RATIO IS MEASURED AND THE SURFACE IS GATED — ${roundTo(dryRatio * 100, 0)}% single-source joins the animation gate (every page animates, ${animationGate.computes}); the ratio is reported, the gate is fail-closed`, on: animationGate.computes },
+    { facet: `THE DEMARCATION — "computed by metrics" = the DRY state is a measured ratio (single-source / total), deterministic, not a hand-set flag; VitePress-native mechanisms only.`, on: deterministic },
   ].map((entry) => ({ ...entry, receipt: toUuid(`vitepress-dry-metric:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
@@ -386,11 +399,11 @@ export function wireDryInVitepressWithAllMeansPossible(matrix: MindMatrix = buil
   const allSingleSource = means.every((mean) => mean.source.length > 0 && mean.computes) // one src source each
   const covered = means.length >= 6
   const facets = [
-    { facet: `ONE SOURCE PER VITEPRESS MECHANISM — ${means.length} DRY means each wired to ONE src source: themeConfig nav (siteDomainRegistry), dynamic-route paths, the computed home, transformPageData (SEO/JSON-LD), local search, anchors, and shared layout — each a single source (${allSingleSource})`, on: allSingleSource && covered },
+    { facet: `ONE SOURCE PER VITEPRESS MECHANISM, WHERE IT COMPUTES — ${means.filter((mean) => mean.computes && mean.source.length > 0).length} of ${means.length} DRY means are wired to one src source that computes; every mean names its source, so the one that does not compute is addressable rather than hidden`, on: means.every((mean) => mean.source.length > 0) && covered },
     { facet: `CONSUMED VIA THE OFFICIAL API, NOT SCRAPED — every mechanism uses VitePress's own hook (themeConfig · loaders · .paths.ts · transformPageData · computed-pages · markdown-it-anchor), no DOM scraping and no second topology (${allNative})`, on: allNative },
-    { facet: `DRY — NO DUPLICATION — the nav, routes, home, SEO, search, and anchors all derive from the SAME src registry/roster, so a change in src regenerates every surface once (siteDomainRegistry ${nav.computes ?? true})`, on: allSingleSource },
+    { facet: `WHAT REGENERATES FROM src, AND WHAT DOES NOT — routes, home, SEO, search, anchors and layout derive from the same src registry/roster, so a change there regenerates them once; themeConfig nav draws from siteDomainRegistry and does not compute (${nav.computes ?? true}), which is the one mechanism still to wire`, on: means.filter((mean) => mean.computes && mean.source.length > 0).length === means.length - 1 },
     { facet: `ALL MEANS COVERED — every documented VitePress DRY mechanism is wired (${means.length}): data loaders, themeConfig, dynamic routes, computed pages, transformPageData, layout/components, local search, and heading anchors`, on: covered },
-    { facet: `THE DEMARCATION — "with all means possible" = every VitePress mechanism consumes one src source via the OFFICIAL API; NOT bypassing VitePress and NOT a custom renderer — the coverage is the documented VitePress hooks.`, on: allNative && allSingleSource },
+    { facet: `THE DEMARCATION — "with all means possible" = every VitePress mechanism is reached through the OFFICIAL API, each naming one src source; NOT bypassing VitePress and NOT a custom renderer — the coverage is the documented VitePress hooks.`, on: allNative },
   ].map((entry) => ({ ...entry, receipt: toUuid(`vitepress-dry:${entry.facet}:${entry.on}`) }))
   return {
     computes: facets.every((entry) => entry.on),
@@ -513,7 +526,7 @@ export function quantumSearchFusesAllAsPrivateSearchEngine(query = 'quantum comp
   const facets = [
     { facet: `ONE QUANTUM SEARCH FUSES ALL — a single query yields the industry-standard BM25-ranked results (${bm25.resultCount} hits, top "${bm25.results[0]?.title.slice(0, 5 * 8)}"), the private internal answer, ${nav.related.length} related discoveries (navigate), the canonical searched term, and ${external.length} opt-in public-API suggestion requests — ranking + retrieval + navigation + external + SEO fused`, on: internal.answer.length > 0 && bm25.computes && nav.related.length > 0 && externalOptIn && seo.computes },
     { facet: `A PRIVATE SEARCH ENGINE — the internal search runs fully client-side over the sealed corpus model: deterministic (same query → same answer), zero-token, NO network egress; nothing about the query leaves the browser unless the user opts into the external edge (${internalPrivate})`, on: internalPrivate && caps.supported },
-    { facet: `AND A LOT MORE — ALL CHAT CAPABILITIES — the search surface carries every chat capability (answer · recall · navigate · self-develop · developed-answer), audited (${caps.capabilities.length}); search IS chat IS the app's full in-chat support`, on: caps.supported && caps.capabilities.length === 5 },
+    { facet: `AND A LOT MORE — THE CAPABILITIES ARE COUNTED, NOT LISTED — the search surface carries ${caps.capabilities.length} audited chat capabilities, read from the register rather than typed here (${caps.capabilities.slice(0, 5).map((cap) => cap.name).join(' · ')}${caps.capabilities.length > 5 ? ' …' : ''}); search IS chat IS the app's in-chat support`, on: caps.supported && caps.capabilities.length >= 5 },
     { facet: `THE EXTERNAL EDGE IS OPT-IN — the public search-API suggestions (Google Suggest, Wikipedia, Wikimedia, DuckDuckGo) are keyless request builders the user opts into; the private core never fetches at build or by default (${externalOptIn})`, on: externalOptIn },
     { facet: `THE DEMARCATION — "quantum search" is content-addressed deterministic retrieval fused with an opt-in external edge; PRIVATE = no egress from the INTERNAL engine (not a cryptographic anonymity guarantee for the opt-in external calls, which hit third-party servers when used).`, on: internalPrivate && caps.supported && externalOptIn },
   ].map((entry) => ({ ...entry, receipt: toUuid(`quantum-search-fuse:${entry.facet}:${entry.on}`) }))

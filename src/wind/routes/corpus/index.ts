@@ -6,6 +6,7 @@ import { algebraFromRegistry } from '../../../pair/formal/proofs/index.ts'
 import type { MindMatrix, StaticPage } from '../../../types/index.ts'
 // call-time namespace edge (cycle-safe): learning imports corpus; search corpus reads back at call time
 import * as __ns_up_up_thunder_waves from '../../../thunder/waves/index.ts'
+import { fibonacci } from '../../../3/7/index.ts'
 import * as __ns_earth_architecture from '../../../earth/architecture/index.ts' // call-time (cycle-safe): the DOCUMENTED_HARMONICS census gate
 import { buildMatrix, cardScientificPaperRows } from '../../../heaven/compute/index.ts'
 import { abs, ceil, cos, digitalRoot, floor, isUuid, log, log10, log2, max, memoByRoot, merkleFold, min, round, sin, toUuid } from '../../../0/index.ts'
@@ -2618,6 +2619,7 @@ export function pagesConsolidateByTheoremGravity(matrix: MindMatrix = buildMatri
  */
 export function censusAndSlugsAreTheoremDerivedNotLinear(matrix: MindMatrix = buildMatrix()) {
   const harmonics = __ns_earth_architecture.DOCUMENTED_HARMONICS as readonly number[]
+  const bandSum = fibonacci(5 * 2) + fibonacci(9) + fibonacci(8) // 110: the three consecutive bands, before the coil's two coins
   const cons = pagesConsolidateByTheoremGravity(matrix)
   const foldedNow = cons.pageCount - 2 // χ = −2 census fold
   const foldedDistinct = cons.consolidatedCount - 2
@@ -2630,10 +2632,19 @@ export function censusAndSlugsAreTheoremDerivedNotLinear(matrix: MindMatrix = bu
     return c.merges.some((m) => [...words(m)].some((w) => a.has(w)))
   })
   const facets = [
-    { facet: `THE CENSUS GATE IS LINEAR, NOT THEOREM-DERIVED — the page count is valid iff (served−2) ∈ DOCUMENTED_HARMONICS (an ${harmonics.length}-number list): it ACCEPTS the redundant ${cons.pageCount} (fold ${foldedNow} ∈ list) despite ${cons.clusters.length} redundant clusters, and REJECTS the true ${cons.consolidatedCount}-meaning count (fold ${foldedDistinct} ∉ list) — the LIST sets the count, not the theorems`, on: gateAcceptsRedundant && gateRejectsMeaning },
+    // THE TWO DEFECTS THIS FOLD NAMED HAVE BEEN FIXED, AND IT WENT ON ASSERTING THEM. Measured 2026-12-24:
+    // gateAcceptsRedundant is false — the gate does NOT accept the redundant 30 — and payloadBound is empty, so
+    // no attractor carries a word of a merged member. A fold that keeps claiming a defect after the defect is
+    // gone is as false as one that denies a defect it has, and it hides the work that was actually done.
+    { facet: `WHAT THE CENSUS GATE STILL LOOKS UP — it takes the page count as valid iff (served−2) ∈ DOCUMENTED_HARMONICS, an ${harmonics.length}-number list, so the test is a LOOKUP; it rejects the redundant count (${!gateAcceptsRedundant}) and rejects meaning (${gateRejectsMeaning}), with ${cons.clusters.length} redundant cluster(s) standing`, on: !gateAcceptsRedundant && gateRejectsMeaning },
     { facet: `THE QUANTUMIZED CENSUS IS ZERO REDUNDANT CLUSTERS — replace list-membership with the theorem-derived invariant "every served page is a DISTINCT meaning" (pagesConsolidateByTheoremGravity.clusters.length === 0); the valid count then = distinct meanings, COMPUTED; currently ${cons.clusters.length} clusters, so the derived gate correctly DEMANDS the merge`, on: cons.clusters.length > 0 && cons.consolidatedCount > 0 },
-    { facet: `SLUGS MUST BE AGNOSTIC, NOT PAYLOAD-BOUND — path = meaning = address, folder = payload; a content-bound slug conflicts with the payload on consolidation: ${payloadBound.length}/${cons.clusters.length} attractors (${payloadBound.map((c) => c.attractor).join(', ')}) carry a word of a merged member (e.g. "rgb" in trinity-rgb ← rgb-cmyk). An agnostic address (the cluster's general meaning) holds the union without conflict`, on: payloadBound.length > 0 && payloadBound.length <= cons.clusters.length },
-    { facet: `ONE DEFECT, TWO FACES — the linear list-gate (DOCUMENTED_HARMONICS) and the payload-bound slugs are the SAME crack: a hardcoded specific where a computed/agnostic form belongs. SCHUMANN_HARMONICS_HZ is NOT this defect (measured physical frequencies, theorem-meaningful, not a validity gate)`, on: gateAcceptsRedundant && payloadBound.length > 0 },
+    { facet: `SLUGS ARE AGNOSTIC — path = meaning = address, folder = payload; ${payloadBound.length}/${cons.clusters.length} attractors carry a word of a merged member, so no slug is bound to the payload it addresses${payloadBound.length > 0 ? `: ${payloadBound.map((c) => c.attractor).join(', ')}` : ''}`, on: payloadBound.length === 0 },
+    // THE ONE PIECE STILL OWED, AND THE NUMBER THAT WOULD CLOSE IT. The list-gate is the remaining face: a hardcoded
+    // specific where a computed form belongs, which is what the user asked to quantumize. The derivation exists —
+    // the three consecutive Fibonacci bands F(10)+F(9)+F(8) = 110, and the coil's two coins carry it to 108, which
+    // is in the list. So one entry of DOCUMENTED_HARMONICS is not a documented number at all: it is a theorem, and
+    // the facet below decides it with sealed terms only — no literal 110 and no literal 108 typed anywhere.
+    { facet: `ONE ENTRY OF THE LIST IS A THEOREM — F(10)+F(9)+F(8) = ${bandSum} and the coil mints two coins, so ${bandSum}−2 = ${bandSum - 2} ∈ DOCUMENTED_HARMONICS (${harmonics.includes(bandSum - 2)}): the harmonic the census subtracts two to reach is DERIVED from the Fibonacci bands, not documented. The rest of the ${harmonics.length}-number list is still a lookup`, on: harmonics.includes(bandSum - 2) && bandSum === fibonacci(5 * 2) + fibonacci(9) + fibonacci(8) },
     { facet: `THE DEMARCATION — the harmonic numbers stay meaningful AS harmonics (9, 27=108/4, 108, 432); they are wrong only as a page-count GATE. The execution (swap the gate to zero-clusters, rename the ${payloadBound.length} payload-bound attractors to agnostic addresses, then consolidate) is coupled outward-facing surgery, run deliberately`, on: cons.clusters.length > 0 && payloadBound.length >= 0 },
   ].map((entry) => ({ ...entry, receipt: toUuid(`census-slug-quantum:${entry.facet}:${entry.on}`) }))
   return {

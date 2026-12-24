@@ -57,7 +57,25 @@ const COMMIT_GATES = [
   'verify:standards',
   'verify:prose',
   'verify:algebra', 'verify:animations',
+  'verify:witness-gaps',
+  'verify:witness-coins',
 ]
+// THE SITE IS BUILT BEFORE THE PUSH, NOT AFTER IT. Forty-seven gates run at commit and not one of them
+// renders the site, so a Vue template that throws passes every local gate and falls over only in CI — where
+// it takes down BOTH the Pages deploy and the autonomous release, which run in parallel and each build the
+// docs themselves. That is how `{{ site.value.title }}` in LeanTheoremPages.vue (a ref read with .value
+// inside a template, where refs are already unwrapped) left deploy and release red on three commits in a
+// row with nothing published. docs:build is the test, and the test belongs before the push rather than
+// after it: the author's order of 2026-12-24 is commit -> deploy -> test -> push -> release.
+//
+// IT IS NOT IN THE CHAIN YET, AND THE REASON IS NOT TECHNICAL. Measured 2026-12-24: docs:build renders the
+// site clean — vitepress-build exit 0 in 105s with zero title errors, once the template ref above was
+// fixed — and then fails at enforcement-trinity on `agent-law — 1 finding(s) via weave`. The agent charter
+// this repo publishes for agents to read declares the command-pair law but not agent submission to the
+// script-shell gates, which the weave requires (see trinity/weave: it tests for "agent submission",
+// "entry.mjs" or "script/shell"). Putting the step in the chain today would refuse every push over a line
+// only the author writes, and nothing would publish at all — against the standing rule that a fix is
+// published the moment it is made. So the step waits here, one edit away, for that declaration.
 const GATES = PUSH ? [...COMMIT_GATES, 'verify:lean'] : COMMIT_GATES
 
 const REQUIRED_LEAN_SLUGS = [

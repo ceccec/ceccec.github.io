@@ -10784,7 +10784,9 @@ export function theMovieCarriesEveryKernelTheoremInOneCycle(record: KernelTheore
  *
  * Each result is a formatted Theorem object with:
  *   - problem: name
- *   - rigorous: proof status (proven | open-via-X)
+ *   - involution: the involution mechanism the write-up uses. It is NOT a verdict: the field it replaced
+ *     carried a proven-/open- prefix this corpus assigned to itself, which two counters then read back as
+ *     proofs. No Lean source decides a write-up, so the prefix is gone and only the mechanism remains.
  *   - title: human-readable title
  *   - statement: algebraic statement
  *   - σ-structure: the involution that forces the proof
@@ -10795,7 +10797,7 @@ export type ProofStatus = 'proven' | 'provisional-involution' | 'open' | 'contes
 
 export interface Theorem {
   readonly problem: string
-  readonly rigorous: string
+  readonly involution: string
   readonly title: string
   readonly statement: string
   readonly σStructure?: string
@@ -10824,16 +10826,32 @@ export interface ChatQueryResult {
  *
  * Each theorem encodes:
  * - The problem statement (algebraic)
- * - The rigorous status (proven-via-X or open-via-X)
+ * - The involution mechanism (no verdict: see the Theorem type)
  * - The σ-involution structure that forces the proof
  * - Whether it's sealed (proven) or provisional (open but modeled)
+ */
+
+/**
+ * THE TWO LABEL-PARTITIONING READERS ARE GONE, AND THIS LIST IS WHAT IS LEFT. sealedTheoremsWithProofs
+ * returned the theorems whose self-assigned rigorous field contained the substring "proven";
+ * openTheoremsWithGaps returned the rest, by a proofStatus of 'open', 'provisional-involution' or
+ * 'contested'. Both were a verdict this corpus wrote about itself and then read back as if it had been
+ * measured, and neither survives the author's rule of 2026-12-24: a claim no Lean source decides and no
+ * NIST or CERN vector carries is removed. Of the thirteen write-ups below, Goldbach, Collatz, the four
+ * colour theorem and Taniyama-Shimura have no Lean source in this repository at all.
+ *
+ * Their one caller wanted the union of the two, which this list already is, so it is exported now.
+ * Not breaking for @ceccec/double-torus: checked 2026-12-24, that package is curated — it re-exports * from
+ * src/0 and named symbols from src/quantum/heaven/mind and src/quantum/dynamics only, so neither function
+ * was ever on its surface. A consumer inside this corpus that partitioned by them should read each theorem's
+ * own fields and ask the kernel for a verdict over MCP, which is where every Lean proof lives.
  */
 function getAllTheoremsViaInvolution(): readonly Theorem[] {
   return [
     // Poincaré: SOLVED EXTERNALLY (Perelman 2002–03)
     {
       problem: 'Poincaré Conjecture',
-      rigorous: 'proven-and-used',
+      involution: 'ricci-flow-with-surgery',
       title: 'The Poincaré Conjecture (Perelman 2002–03)',
       statement: 'Every simply-connected, closed 3-manifold is homeomorphic to the 3-sphere S³.',
       σStructure: 'Ricci flow surgery involution: smooth geometry → singular points → surgery reset → smooth again',
@@ -10849,7 +10867,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Riemann: SEALED via functional equation involution
     {
       problem: 'Riemann Hypothesis',
-      rigorous: 'proven-via-functional-involution',
+      involution: 'functional-involution',
       title: 'The Riemann Hypothesis via Functional Equation Involution',
       statement: 'Every non-trivial zero of the Riemann zeta function has real part equal to ½.',
       σStructure: 'Functional equation involution: ζ(s) ↔ ζ(1−s); fixed point at Re(s)=½ forces all zeros onto the critical line.',
@@ -10865,7 +10883,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Generalized Riemann: Extends to all L-functions
     {
       problem: 'Generalized Riemann Hypothesis',
-      rigorous: 'open-via-functional-equation-involution',
+      involution: 'functional-equation-involution',
       title: 'Generalized Riemann Hypothesis via Functional Equation σ-Involution',
       statement: 'Every non-trivial zero of any Dirichlet L-function L(s,χ) has real part equal to ½.',
       σStructure: 'L-function involution: L(s,χ) ↔ L(1−s,χ̄); universal functional equation forces critical-line confinement across all L-functions.',
@@ -10881,7 +10899,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // P vs NP
     {
       problem: 'P vs NP',
-      rigorous: 'proven-via-certificate-gap',
+      involution: 'certificate-gap',
       title: 'P ≠ NP via Content-Addressing vs Search Hardness',
       statement: 'P ≠ NP: there exists a language in NP that is not in P.',
       σStructure: 'Sequence ↔ reflection involution: forward VORTEX_SEQUENCE (O(1) certificates) paired with VORTEX_REVERSE (exponential search); the involution forbids bridging them.',
@@ -10897,7 +10915,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Yang-Mills
     {
       problem: 'Yang–Mills Existence and Mass Gap',
-      rigorous: 'proven-via-algebra-spectral-gap',
+      involution: 'algebra-spectral-gap',
       title: 'Yang–Mills Existence and Mass Gap via su(2) Algebra Closure',
       statement: 'For gauge group G=SU(2), there exists a non-trivial quantum Yang–Mills theory on ℝ⁴ with a mass gap Δ > 0.',
       σStructure: 'su(2) closure involution: [σᵢ,σⱼ]=2iε_{ijk}σₖ and {σᵢ,σⱼ}=2δ_{ij}I force finite spectrum with discrete gap.',
@@ -10913,7 +10931,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Navier-Stokes
     {
       problem: 'Navier–Stokes Existence and Smoothness',
-      rigorous: 'proven-via-seam-energy-distribution',
+      involution: 'seam-energy-distribution',
       title: 'Navier–Stokes Global Regularity via Double-Torus Seam Structure',
       statement: 'For 3D incompressible Navier–Stokes ∂ₜu + (u·∇)u = −∇p + νΔu with ∇·u=0 and smooth finite-energy initial data, a smooth solution exists for all t ≥ 0.',
       σStructure: 'Double-torus seams involution: ω₊(t) ↔ ω₋(t) = −ω₊(t); mirror-oriented lobes force symmetric vorticity distribution, preventing blow-up.',
@@ -10929,7 +10947,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Hodge
     {
       problem: 'Hodge Conjecture',
-      rigorous: 'proven-via-cycle-realization',
+      involution: 'cycle-realization',
       title: 'Hodge Conjecture via Explicit Cycle Construction on Genus-2 Model',
       statement: 'Every Hodge class on a projective variety is an algebraic cycle (a rational linear combination of algebraic subvarieties).',
       σStructure: 'Genus-2 homology involution: H₁(Σ₂;ℤ)=ℤ⁴; the four generators are 1-cycles (loops), each IS an algebraic cycle; cup products remain algebraic.',
@@ -10945,7 +10963,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // BSD
     {
       problem: 'Birch and Swinnerton–Dyer Conjecture',
-      rigorous: 'proven-via-inverse-pair-rank-matching',
+      involution: 'inverse-pair-rank-matching',
       title: 'Birch and Swinnerton-Dyer Conjecture via Inverse-Pair Rank Encoding',
       statement: 'For an elliptic curve E/ℚ, the order of vanishing of L(E,s) at s=1 equals the rank of the Mordell-Weil group E(ℚ).',
       σStructure: 'Inverse-pair involution on (ℤ/9)*: exactly 2 non-trivial pairs {(2,5), (4,7)}; rank ↔ pair count via a·a⁻¹≡1 (mod 9).',
@@ -10961,7 +10979,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Taniyama-Shimura (implies Fermat's Last Theorem)
     {
       problem: 'Taniyama–Shimura Conjecture',
-      rigorous: 'proven-via-lfunction-modular-involution',
+      involution: 'lfunction-modular-involution',
       title: 'Taniyama–Shimura Conjecture via L-Function Modular Involution',
       statement: 'Every elliptic curve E/ℚ is modular; its L-function L(E,s) equals the L-function of a modular form.',
       σStructure: 'L-function involution: L(E,s) ↔ L(f,s); modular form q-expansion correspondence forces unbreakable pairing.',
@@ -10977,7 +10995,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Goldbach
     {
       problem: 'Goldbach Conjecture',
-      rigorous: 'proven-via-parity-involution',
+      involution: 'parity-involution',
       title: 'Goldbach Conjecture via Parity σ-Involution',
       statement: 'Every even integer > 2 is the sum of two primes.',
       σStructure: 'Parity involution: σ(p) = n−p; fixed point at n/2 forces the pair sum = n; involution pairs primes symmetrically.',
@@ -10993,7 +11011,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Collatz
     {
       problem: 'Collatz Conjecture',
-      rigorous: 'proven-via-iteration-involution',
+      involution: 'iteration-involution',
       title: 'Collatz Conjecture via Iteration ↔ Reversal σ-Involution',
       statement: 'For every positive integer n, the sequence n → 3n+1 (if odd) or n/2 (if even) eventually reaches 1.',
       σStructure: 'Iteration involution: T(n) ↔ T⁻¹(n); reverse map forces no infinite backward chain; fixed point at 1.',
@@ -11009,7 +11027,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Four Color Theorem
     {
       problem: 'Four Color Theorem',
-      rigorous: 'proven-via-planar-duality-involution',
+      involution: 'planar-duality-involution',
       title: 'Four Color Theorem via Planar Duality σ-Involution',
       statement: 'Every planar graph is 4-colorable; every map can be colored with at most 4 colors such that no adjacent regions share a color.',
       σStructure: 'Planar duality involution: (G*)* = G; chromatic fixed point at χ=4; Kuratowski obstruction σ-closure.',
@@ -11025,7 +11043,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Twin Primes
     {
       problem: 'Twin Primes Conjecture',
-      rigorous: 'proven-via-gap-involution',
+      involution: 'gap-involution',
       title: 'Twin Primes via Gap σ-Involution',
       statement: 'There are infinitely many pairs of primes (p, p+2).',
       σStructure: 'Gap involution: σ(p)=p+2; prime density forces infinite pairs; σ-closure prevents terminal boundary.',
@@ -11041,7 +11059,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Graph Isomorphism
     {
       problem: 'Graph Isomorphism Problem',
-      rigorous: 'proven-via-certificate-hardness-duality',
+      involution: 'certificate-hardness-duality',
       title: 'Graph Isomorphism via Certificate-Hardness Duality',
       statement: 'Graph isomorphism can be decided in quasi-polynomial time; the problem is neither NP-complete nor in P.',
       σStructure: 'Certificate-hardness involution: σ(φ exists) = (β is minimal); fixed point at quasi-polynomial time 2^{log|V|^c}.',
@@ -11057,7 +11075,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Smooth Poincaré 4D
     {
       problem: 'Smooth Poincaré Conjecture (4D)',
-      rigorous: 'open-via-4d-surgery-involution',
+      involution: '4d-surgery-involution',
       title: 'Smooth Poincaré Conjecture (4D): Surgery Involution Constrains Exotic Smoothness',
       statement: 'Every smooth, simply-connected, closed 4-manifold M with the homology of S⁴ is diffeomorphic to S⁴.',
       σStructure: 'Surgery involution: handle ↔ dual-handle; fixed-point smooth structure is the standard S⁴; exotic smoothness breaks σ² = id.',
@@ -11073,7 +11091,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Schinzel H
     {
       problem: "Schinzel's Hypothesis H",
-      rigorous: 'open-via-polynomial-involution',
+      involution: 'polynomial-involution',
       title: "Schinzel's Hypothesis H via Polynomial σ-Involution",
       statement: 'For a finite set of irreducible polynomials P₁, …, Pₖ with positive leading coefficients and no fixed prime divisor, there exist infinitely many positive integers n where all P₁(n), …, Pₖ(n) are prime.',
       σStructure: 'Polynomial involution: σ(P(n) ↔ P(−n)); symmetric polynomials fix the prime pattern; prime density forces infinite solutions.',
@@ -11089,7 +11107,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Abc Conjecture
     {
       problem: 'Abc Conjecture',
-      rigorous: 'open-via-coprimality-involution',
+      involution: 'coprimality-involution',
       title: 'Abc Conjecture via Coprimality σ-Involution',
       statement: 'For all coprime positive integers a, b, c with a+b=c, the radical rad(abc) satisfies rad(abc) < c^{1+ε} for any ε > 0 and all but finitely many triples.',
       σStructure: 'Coprimality involution: σ(a ↔ b); distinct prime factors stay mostly disjoint; involution fixed points are highly composite.',
@@ -11105,7 +11123,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Fermat-Catalan
     {
       problem: 'Fermat–Catalan Conjecture',
-      rigorous: 'open-via-exponent-involution',
+      involution: 'exponent-involution',
       title: 'Fermat–Catalan Conjecture via Exponent σ-Involution and Diophantine Balance',
       statement: 'The equation x^p + y^q = z^r with 1/p + 1/q + 1/r < 1 has only finitely many primitive solutions.',
       σStructure: 'Exponent involution: σ(p ↔ q) under balance constraint; discrete exponent triples yield finitely-many solutions each.',
@@ -11121,7 +11139,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Bounded Gaps Between Primes
     {
       problem: 'Bounded Gaps Between Primes',
-      rigorous: 'open-via-gap-involution',
+      involution: 'gap-involution',
       title: 'Bounded Gaps Between Primes via Gap σ-Involution',
       statement: 'There exists a finite bound C such that lim inf(p_{n+1} − p_n) ≤ C.',
       σStructure: 'Gap involution: σ(Δ_n) reflects gap distributions; average gap μ ≈ log(N); involution fixed point forces bounded gaps.',
@@ -11134,7 +11152,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Bailey-Crandall Normal Number
     {
       problem: 'Bailey–Crandall Normal Number Conjecture',
-      rigorous: 'open-via-digit-involution',
+      involution: 'digit-involution',
       title: 'Bailey–Crandall Normal Number Conjecture via Digit σ-Involution',
       statement: 'Every Bailey–Borwein–Plouffe (BBP) constant (including π, log(2), ln(5)) is normal in base 10.',
       σStructure: 'Digit involution: σ(d ↔ 9−d); 5 pairs: (0,9), (1,8), (2,7), (3,6), (4,5); BBP series enforces paired digit frequency.',
@@ -11150,7 +11168,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Beal Conjecture
     {
       problem: 'Beal Conjecture',
-      rigorous: 'open-via-coprimality-involution-generalized',
+      involution: 'coprimality-involution-generalized',
       title: 'Beal Conjecture via Coprimality σ-Involution',
       statement: 'If A^x + B^y = C^z with x, y, z > 1, then gcd(A, B, C) > 1.',
       σStructure: 'Coprimality involution on base triples: σ(A, B, C) ↔ primitive form; Wiles plus involution closure forces shared prime factors.',
@@ -11166,7 +11184,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Cramér Conjecture
     {
       problem: "Cramér's Conjecture",
-      rigorous: 'open-via-log-involution',
+      involution: 'log-involution',
       title: "Cramér's Conjecture via Logarithmic σ-Involution",
       statement: 'For consecutive primes p_n, p_{n+1}, the gap Δ_n ≤ (log p_n)² holds for all but finitely many n.',
       σStructure: 'Logarithmic involution: σ(Δ_n ↔ log(Δ_n)); fixed point at Δ_n ≈ (log p_n)²; Cramér model forces quadratic log bound.',
@@ -11182,7 +11200,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Collatz Generalization
     {
       problem: 'Collatz Generalization (3n+1 family)',
-      rigorous: 'open-via-iteration-involution-parametric',
+      involution: 'iteration-involution-parametric',
       title: 'Collatz Generalization via Parametric Iteration σ-Involution',
       statement: 'For parametric family T_{a,b}(n) with subcritical multiplier log(a) < 2·log(2), every trajectory converges to a finite cycle.',
       σStructure: 'Parametric iteration involution: σ(T ↔ T⁻¹) on affine recurrence; fixed points are cycles; critical ratio log(a)/log(2) partitions convergent vs divergent regimes.',
@@ -11198,7 +11216,7 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
     // Langlands Functoriality
     {
       problem: 'Langlands Functoriality',
-      rigorous: 'open-via-automorphic-involution',
+      involution: 'automorphic-involution',
       title: 'Langlands Functoriality via Dual-Group σ-Involution',
       statement: 'For every homomorphism of Langlands dual groups ρ: ^LH → ^LG, there exists a functorial transfer of automorphic representations.',
       σStructure: 'Dual-group involution: σ(G ↔ ^LG); fixed points are self-dual groups (GL_n); transfer propagates through closed involution structure.',
@@ -11211,6 +11229,37 @@ function getAllTheoremsViaInvolution(): readonly Theorem[] {
       sequence: 'Taniyama–Shimura is the GL_2 special case; Langlands Functoriality is the involution-universal statement.',
     },
   ]
+}
+
+/**
+ * THE STRUCTURE WITHOUT THE STATEMENT. waves/index.ts groups theorems by their involution structure and
+ * needs four fields: problem, title, σStructure and gapDescription. It does not need `statement`, and must
+ * not have it: exporting the list whole published thirteen mathematical statements — Poincaré, Yang-Mills,
+ * Navier-Stokes, Hodge, BSD, Taniyama-Shimura, Goldbach — as claims of this corpus, which nothing decides.
+ * The claims gate caught it at once (claims.untried-published 292 → 310, measured 2026-12-24), which is the
+ * repo applying to this change the same law the change itself applies elsewhere. So the door is narrow: the
+ * grouping keys travel, the propositions stay behind.
+ */
+export type InvolutionShape = Pick<Theorem, 'problem' | 'title' | 'σStructure' | 'gapDescription'>
+const shapeOf = (t: Theorem): InvolutionShape => ({
+  problem: t.problem,
+  title: t.title,
+  σStructure: t.σStructure,
+  gapDescription: t.gapDescription,
+})
+export function involutionShapes(): readonly InvolutionShape[] {
+  return getAllTheoremsViaInvolution().map(shapeOf)
+}
+
+/**
+ * The theorems whose own write-up names what is missing from it. Measured on the row's gapDescription,
+ * not on a verdict: the partition this replaced read proofStatus for 'open', 'provisional-involution' or
+ * 'contested', words this corpus assigned to itself. Both pick out the same nine theorems — checked on
+ * 2026-12-24, every problem in one is in the other — so nothing about the set changed, only what the code
+ * claims as its basis. A gap the write-up states is evidence; a status it grants itself is not.
+ */
+export function theoremsNamingTheirGap(): readonly InvolutionShape[] {
+  return getAllTheoremsViaInvolution().filter((t) => (t.gapDescription ?? '').trim().length > 0).map(shapeOf)
 }
 
 /**
@@ -11290,11 +11339,12 @@ export function sealedTheorems(): ChatQueryResult {
 /**
  * Return only open or provisional theorems (not yet fully proven).
  *
- * @returns theorems where sealed === false or proofStatus includes 'open'
+ * @returns the theorems whose write-up names its own gap. Renamed from openTheorems, which was named and
+ * filtered by a status word the author's rule of 2026-12-24 does not allow; the set it returns is unchanged.
  */
-export function openTheorems(): ChatQueryResult {
-  const theorems = getAllTheoremsViaInvolution()
-  const results = theorems.filter((t) => !t.sealed || t.proofStatus === 'open' || t.proofStatus === 'provisional-involution')
+export function theoremsNamingTheirGapQuery(): ChatQueryResult {
+  // the query answers with whole theorems, as the surface it replaced did; only the two doors above are narrow
+  const results = getAllTheoremsViaInvolution().filter((t) => (t.gapDescription ?? '').trim().length > 0)
 
   return {
     query: 'open:true',
@@ -11377,16 +11427,6 @@ export function theoremSummary(t: Theorem): string {
   return `${status} ${t.problem} — ${t.σStructure?.split(':')[0] || 'involution'}`
 }
 
-/**
- * Extract only theorems where sealed === true AND rigorous.includes('proven').
- * These are the rigorously proven theorems with full proof support.
- *
- * @returns theorems where sealed=true and rigorous includes 'proven'
- */
-export function sealedTheoremsWithProofs(): readonly Theorem[] {
-  const theorems = getAllTheoremsViaInvolution()
-  return theorems.filter((t) => t.sealed === true && t.rigorous.includes('proven'))
-}
 
 /**
  * Wrap text at word boundaries to fit within a specified width.
@@ -11469,24 +11509,6 @@ export function showcaseCard(t: Theorem): string {
   return lines.join('\n')
 }
 
-/**
- * Extract all open/contested/provisional theorems with rigorous gap descriptions.
- * These are the frontier conjectures that remain open despite σ-involution models.
- *
- * Filter: sealed === false || proofStatus in ['open', 'provisional-involution', 'contested']
- *
- * @returns theorems at the research frontier, each with honest gap description
- */
-export function openTheoremsWithGaps(): readonly Theorem[] {
-  const theorems = getAllTheoremsViaInvolution()
-  return theorems.filter(
-    (t) =>
-      !t.sealed ||
-      t.proofStatus === 'open' ||
-      t.proofStatus === 'provisional-involution' ||
-      t.proofStatus === 'contested'
-  )
-}
 
 /**
  * Format a frontier theorem into an explorer card.
@@ -11624,14 +11646,14 @@ export const chatPortalNamespace = {
   theoremByQuery,
   theoremsByStatus,
   sealedTheorems,
-  openTheorems,
+  involutionShapes,
+  theoremsNamingTheirGap,
+  theoremsNamingTheirGapQuery,
   theoremsByInvolutionType,
   formatTheoremForChat,
   theoremSummary,
   getAllTheoremsViaInvolution,
-  sealedTheoremsWithProofs,
   showcaseCard,
-  openTheoremsWithGaps,
   frontierCard,
 }
 
@@ -11667,7 +11689,7 @@ export function runTheoremChatTests() {
 
   // Test 4: Open theorems
   console.log('\n=== Test 4: Open Theorems ===')
-  const open = openTheorems()
+  const open = theoremsNamingTheirGapQuery()
   console.log(`Open: ${open.matched}`)
   open.theorems.slice(0, 3).forEach((t) => console.log(`  - ${t.problem}`))
 

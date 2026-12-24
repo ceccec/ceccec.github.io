@@ -981,11 +981,35 @@ export function srcFoldersOnlyIndexMayExist(root: string = enforcementScanRoot()
     foldSrc.bidirectional &&
     foldFolder.bidirectional &&
     foldGravityDry.bidirectional
-  const residualNonCode = [
-    { file: 'src/0/README.md', kind: 'vault-doc' as const },
-    { file: 'src/render/ui/tokens.css', kind: 'token-css' as const },
-    { file: 'src/render/ui/style.css', kind: 'style-css' as const },
-  ]
+  // DERIVED, NOT TYPED. This was three hand-written rows checked with `length === (2 + 1)`: a list compared
+  // against its own length, which decides nothing and would have named two stylesheets while three sat on disk.
+  // The walk already knows every non-code file under src, so the walk is asked.
+  // SCANNED, NOT TYPED. This was three hand-written rows checked with `length === (2 + 1)` — a list compared
+  // against its own length, which decides nothing: it would have gone on naming two stylesheets while three sat
+  // on disk. The walk cannot answer it either, since strict.nonTs only ever collects .vue and the .js family and
+  // lets .css and .md fall through unseen, which is why the list was hand-written in the first place. So the
+  // tree is read here for everything that is not a code surface, and an extension nobody has classified fails.
+  // The scan honours the walk's own two exclusions — a name starting with '.' and node_modules — because without
+  // them it reads .lake and reports 2303 residuals, 1266 of which are Lean build output: .olean, .ilean, .trace,
+  // .bin, .dylib. The first run of this scan did exactly that, which is how the typed three were finally measured
+  // against the tree: src carries 1130 non-code files, not three, and 1037 of them are the Lean corpus itself.
+  const residualNonCode = readdirSync(join(root, 'src'), { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile() && !/\.(ts|vue|json)$/.test(e.name))
+    .map((e) => relative(root, join(e.parentPath ?? (e as unknown as { path: string }).path, e.name)))
+    .filter((f) => !f.split(/[\\/]/).some((seg) => seg.startsWith('.') || seg === 'node_modules'))
+    .map((file) => ({
+      file,
+      kind: file.endsWith('.lean') ? ('lean-theorem' as const)
+        : file.endsWith('.md') ? ('vault-doc' as const)
+        : file.endsWith('.css') ? ('stylesheet' as const)
+        : file.endsWith('.tex') ? ('paper' as const)
+        : file.endsWith('.sv') ? ('hardware-source' as const)
+        : file.endsWith('.csv') ? ('trace-data' as const)
+        : /(^|[\\/])(lean-toolchain|lakefile\.toml)$/.test(file) ? ('lean-build' as const)
+        : ('unclassified' as const),
+    }))
+    .sort((a, b) => a.file.localeCompare(b.file))
+  const unclassifiedResidual = residualNonCode.filter((r) => r.kind === 'unclassified')
   const facets = [
     { facet: 'srcFoldersOnlyIndexMayExist', on },
     { facet: 'onlyIndex code surfaces (index.ts · index.vue)', on: onlyIndex },
@@ -993,7 +1017,7 @@ export function srcFoldersOnlyIndexMayExist(root: string = enforcementScanRoot()
     { facet: `census 123 exact (${united.computational.indexCount})`, on: censusExact },
     { facet: 'compose gravity/dry · folder law', on: foldGravityDry.bidirectional },
     { facet: 'pair src/index · folder/index', on: srcIndexPaired && folderIndexPaired },
-    { facet: `residualNonCode named (${residualNonCode.length}) — not code modules`, on: residualNonCode.length === (2 + 1) },
+    { facet: `residualNonCode found by the walk (${residualNonCode.length}) — every one a known kind`, on: unclassifiedResidual.length === 0 },
   ].map((entry) => ({ ...entry, receipt: toUuid(`src-index:${entry.facet}:${entry.on}`) }))
   const computes = facets.every((e) => e.on) && on
   return {
@@ -1023,7 +1047,7 @@ export function srcFoldersOnlyIndexMayExist(root: string = enforcementScanRoot()
       `census=${united.computational.indexCount}/${FOLDED_CENSUS} residualNonCode=${residualNonCode.length}.`,
     boundary:
       'HARD: code under src/ is index.ts / index.vue only. Census 123 is count law. ' +
-      'Residual named: src/0/README.md · render/ui tokens.css/style.css (non-code).',
+      `Residual found by the walk: ${residualNonCode.map((r) => r.file).join(' · ') || 'none'} (non-code).`,
     honestyLine:
       `metrics · offenders=${codeOffenders.length} · remaining=${codeOffenders.length} · ` +
       `census=${united.computational.indexCount} · residualNonCode=${residualNonCode.length}`,

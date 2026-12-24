@@ -1,6 +1,6 @@
 import { merkleFold, toUuid, round } from '../../0/index.ts'
-import { openTheoremsWithGaps, sealedTheoremsWithProofs } from '../index.ts'
-import type { Theorem } from '../index.ts'
+import { involutionShapes, theoremsNamingTheirGap } from '../index.ts'
+import type { InvolutionShape } from '../index.ts'
 
 // ─── dissolved: explorer.ts ───
 // Wave 6: Realtime Live Explorer — discover theorem patterns via σ-involution analysis
@@ -21,12 +21,12 @@ interface TheoremPattern {
 interface InvolutionPattern {
   type: 'fixed-point' | 'duality' | 'symmetry' | 'inversion' | 'reflection'
   description: string
-  theorems: Theorem[]
+  theorems: InvolutionShape[]
   identity: string
 }
 
 export function discoverInvolutionPatterns(): InvolutionPattern[] {
-  const all = [...sealedTheoremsWithProofs(), ...openTheoremsWithGaps()]
+  const all = involutionShapes() // the union the two removed readers were split into, without the propositions
   const patterns: Map<string, InvolutionPattern> = new Map()
 
   // Group by σ-involution structure type
@@ -88,7 +88,7 @@ export function discoverInvolutionPatterns(): InvolutionPattern[] {
 }
 
 export function identifyGapPatterns(): TheoremPattern[] {
-  const frontier = openTheoremsWithGaps()
+  const frontier = theoremsNamingTheirGap()
   const patterns: Map<string, TheoremPattern> = new Map()
 
   // Group by σ-structure to find common barriers
@@ -112,13 +112,13 @@ export function identifyGapPatterns(): TheoremPattern[] {
 }
 
 export function predictNextProof(): {
-  nextTheorem: Theorem | null
+  nextTheorem: InvolutionShape | null
   whyItMatters: string
   suggestedApproach: string
 } {
   const patterns = discoverInvolutionPatterns()
   const gapPatterns = identifyGapPatterns()
-  const frontier = openTheoremsWithGaps()
+  const frontier = theoremsNamingTheirGap()
 
   // Find a frontier theorem whose σ-structure matches a proven sealed pattern
   const sealedStructures = patterns
