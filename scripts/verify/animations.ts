@@ -49,7 +49,7 @@ export function statementsAmongTemplated(root: string): {
   return { stated, unstated }
 }
 
-export function assertTemplatedTheoremsCarryAStatement(root: string): void {
+export function assertTemplatedTheoremsCarryAStatement(root: string = process.cwd()): void {
   const { stated, unstated } = statementsAmongTemplated(root)
   const total = stated.length + unstated.length
   console.log(

@@ -2,8 +2,6 @@
 import { theMerkabaDerivedItsMotionATheoremOfTetrahedralSymmetryNoAxiomAssumed } from '../../1/9/index.ts'
 import { packageScriptsOf } from '../../pair/enforcement/gates/strict/scan/index.ts'
 import { EULER_CHI, FOLDED_CENSUS, UNFOLDED_CENSUS, enforcementScanRoot } from '../../pair/enforcement/gates/computational/index.ts'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 // call-time namespace edge (cycle-safe): water/digit imports this folder; the catalog reads back at call time
 import * as __ns_up_up_water_digit from '../../water/digit/index.ts'
 import { bumpEvolve, bumpStep, hopfieldEnergy, hopfieldRecall, hopfieldStore } from '../../8/2/index.ts'

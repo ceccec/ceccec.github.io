@@ -803,7 +803,7 @@
   "form": "bars",
   "values": [
    123,
-   19013700,
+   19013600,
    1007620,
    109
   ],
@@ -814,9 +814,9 @@
   "form": "bars",
   "values": [
    262144,
-   154583,
+   154582,
    123,
-   19013700
+   19013600
   ],
   "holds": true,
   "caption": "the quantities theRatchetRecomputesInOptimisationWaves computes for this theorem (targetBytes, averageBytes, census, corpusBytes), drawn from its own run — no other proof returns them"
