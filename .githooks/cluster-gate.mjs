@@ -185,7 +185,9 @@ const workingCopyIsClean = () =>
   git('status', '--porcelain', '--untracked-files=normal')
     .split('\n')
     .filter((line) => line.trim() !== '')
-    .every((line) => GATE_WRITTEN.has(line.slice(3).trim()))
+    // The path, not a fixed offset: git() trims its whole output, so the FIRST porcelain line arrives without its
+    // leading space and slice(3) ate a character of it — "M scripts/..." read as "cripts/...", which matches nothing.
+    .every((line) => GATE_WRITTEN.has(line.replace(/^[ MADRCU?!]{1,2}\s+/u, '').trim()))
 
 const PUSH_TREES = PUSH ? pushedTrees() : []
 if (PUSH && PUSH_TREES.length !== 1) {
