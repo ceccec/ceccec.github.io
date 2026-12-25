@@ -18,7 +18,7 @@
   "imports.type-as-value": 0,
   "imports.unresolved": 0,
   "independence.cross-checked": -473,
-  "independence.gate-exercised": -33,
+  "independence.gate-exercised": -37,
   "lean-link.unlinked-theorems": 239,
   "lean-serve.titles-the-door-does-not-serve": 683,
   "lean.registry-sealed": -78,
@@ -45,7 +45,7 @@
   "scope.narrated": 506,
   "seo.pages-nothing-links-to": 95,
   "standards.hand-written-outbound-hosts": 0,
-  "theorems.proof-denies-the-theorem": 4,
+  "theorems.proof-denies-the-theorem": 0,
   "theorems.proof-needs-an-argument": 19,
   "theorems.proof-unreachable": 6,
   "theorems.without-algebraic-statement": 521

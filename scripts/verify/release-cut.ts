@@ -360,6 +360,14 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
   const verify = async (): Promise<boolean> => {
     const t = `v${version}`
     gitTag(['tag', '-a', t, '-m', `release ${t}`])
+    // THE RECEIPT IS CUT INSIDE THE WINDOW THAT IS VERIFIED, WITH THE TAG PRESENT. The certificate is taken over
+    // this tree, and README carries it; docs:build regenerates README from src/quantum/dist/readme and drops the
+    // block receipt.ts appends, so a receipt cut before the build — or before the tag — describes another tree.
+    // Seven release runs refused here with "receipt.matches-the-build: FALSE — 1 counterexample(s)", and once the
+    // refusal carried its evidence it said which: README.md does not carry this build's certificateSha384. The
+    // gate held as a step of its own and refused inside this call, in the same job, with nothing writing between
+    // them — so what moved is the window, which is the one thing this line puts right.
+    spawnSync('npm', ['run', 'receipt'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     spawnSync('npm', ['run', 'verify:stream'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     gitTag(['tag', '-d', t])
     return (await releaseReadiness(root)).green

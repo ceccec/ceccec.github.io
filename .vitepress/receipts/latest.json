@@ -1,19 +1,19 @@
 {
-  "tree": "f9ba2d6cdc4b21a1",
-  "address": "edc90271c4a6c6c5",
-  "gates": 76,
-  "clean": 70,
+  "tree": "8ea7474c2f7a2ed1",
+  "address": "bda3105aab734133",
+  "gates": 98,
+  "clean": 94,
   "violated": [
-    "verify:lean-arbiter",
-    "verify:lean-corpus",
-    "verify:lean-latex",
-    "verify:lessons",
-    "verify:theorem-sources",
-    "verify:witnesses"
+    "verify:citation",
+    "verify:cnsa",
+    "verify:deposit-metadata",
+    "verify:theorem-sources"
   ],
   "violatedLive": [
+    "verify:cnsa",
+    "verify:deposit-metadata",
     "verify:theorem-sources"
   ],
   "notRun": [],
-  "live": 10
+  "live": 19
 }

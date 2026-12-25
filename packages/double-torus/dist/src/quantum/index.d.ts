@@ -1866,6 +1866,38 @@ export declare function runSimulatorCircuit(circuit: SimulatorCircuit): {
         readonly reason: string;
     };
 };
+/**
+ * THE RUN LEDGER AS A SURFACE. scripts/verify/receipts/quantum-runs.jsonl holds one sealed line per local run: a
+ * receipt UUID, the circuit it ran, its throughput, the NIST clock it was stamped against (time.nist.gov, stratum 1)
+ * and the hardware underneath. The lines were gitignored and read by two gates only, so nothing outside this machine
+ * could see them. This reads the lines and returns what /quantum-runs.json serves; it reads no file itself, so the
+ * caller brings the lines and this stays computable from src.
+ */
+export declare function quantumRunLedger(lines: readonly string[]): {
+    ledger: string;
+    runs: number;
+    receipts: number;
+    qubits: {
+        total: number;
+        largest: number;
+    };
+    qubitsPerSecond: {
+        slowest: number;
+        median: number;
+        fastest: number;
+    };
+    clock: {
+        servers: string[];
+        strata: number[];
+        first: string;
+        last: string;
+    };
+    methods: string[];
+    machines: string[];
+    sealed: boolean;
+    law: string;
+    root: string;
+};
 /** Local quantum simulator — stabilizer formulas for Clifford circuits at any width, the src/0 state vector otherwise. */
 export declare function localSimulator(): ProviderAdapter;
 /** Execute circuit on quantum hardware/simulator. */
