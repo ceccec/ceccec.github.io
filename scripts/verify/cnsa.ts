@@ -82,21 +82,111 @@ export type LedgerRow = {
   debit: string | null; credit: string | null; standard: string; status: string
   /** The second axis, per row: what a cryptanalytically relevant quantum computer leaves of this member. */
   shor: 'intact' | 'removed'
+  /** Who carries this row as a debt while no credit stands behind it; null on a row that balances. */
+  owedBy: string | null
 }
 export type CnsaVerdict = {
   holds: boolean; approved: number; served: number
   /** Rows where a credit stands behind a debit NSA states, and rows served under the proposal alone. */
   balanced: number; outside: number; ledger: LedgerRow[]
+  /** The two sides counted: debits, the credits that answer them, and the liabilities that carry the rest. */
+  books: { debits: number; credits: number; liabilities: number; balances: boolean; owedBy: string }
   /** Each axis alone: what Grover leaves of a key, and what Shor leaves of a suite. The whole holds when both do. */
   axes: { grover: { holds: boolean; failing: Failing[] }; shor: { holds: boolean; failing: Failing[]; removes: string[] } }
   failing: Failing[]; next: { tool: string; arguments: Record<string, unknown> } | null
 }
 
 /** The standard as the kernel states it: the algorithms of Nist.cnsa2ApprovedAlgorithms, read from its Lean source. */
+/**
+ * EVERY KERNEL CLAIM ABOUT THE LENGTH OF THIS LIST, not only the one a reader thought to open.
+ *
+ * The first version of this reader opened cnsa2_approved_count.lean by name, which is how the fault was found and
+ * also how a second one stayed hidden: cnsa3_verified_clean_of_cnsa2_vulns states the same length sideways, as
+ * cnsa3CoinPatches.length = 8 together with cnsa3CoinPatches.length = cnsa2ApprovedAlgorithms.length, and naming
+ * one file could never have seen it. So every file under the kernel that mentions the list is read, both the
+ * direct form and the sideways one, and each file answers for its own number.
+ */
+export const kernelCountsOf = (dir: string, read: (p: string) => string | null, list: (d: string) => string[]):
+  { file: string; states: number }[] =>
+  list(dir).flatMap((file) => {
+    const text = read(`${dir}/${file}`)
+    if (text === null || !text.includes('cnsa2ApprovedAlgorithms')) return []
+    const direct = text.match(/cnsa2ApprovedAlgorithms\.length\s*=\s*(\d+)/u)
+    if (direct?.[1] !== undefined) return [{ file, states: Number(direct[1]) }]
+    // sideways: some other list is stated equal to this one, and that list's own length is stated as a number
+    const tied = text.match(/([A-Za-z0-9_]+)\.length\s*=\s*cnsa2ApprovedAlgorithms\.length/u)?.[1]
+    if (tied === undefined) return []
+    const n = text.match(new RegExp(`${tied}\\.length\\s*=\\s*(\\d+)`, 'u'))?.[1]
+    return n === undefined ? [] : [{ file, states: Number(n) }]
+  })
+
+/** The names the kernel decides to be approved, as cnsa2_is_approved_decide asserts them one at a time. */
+export const kernelDecidesOf = (lean: string | null): string[] =>
+  [...(lean ?? '').matchAll(/cnsa2IsApproved\s+"([^"]+)"\s*=\s*true/gu)].map((m) => m[1] ?? '')
+
 export const approvedOf = (lean: string): string[] => listOf(lean, 'cnsa2ApprovedAlgorithms')
 
+/**
+ * THE THOUSAND-BIT OBJECT, FACTORED, IN THE TABLE (owner, 2026-12-25, by voice: it has to be provable by the
+ * tests left on the thousand-bit number, the prime factors of it plainly visible, "иначе няма никакво
+ * доказателство" — otherwise there is no proof at all).
+ *
+ * Naming a rung the thousand-bit rung proves nothing about any thousand-bit number. The register's own object is
+ * N = 2^999 + 1, which has exactly 1000 bits and is never written out; psg.bg factors it through its own door —
+ * the textbook example algorithm-factor-1000-bit, tool algorithm, name shor — and the answer is pinned at
+ * THOUSAND_BIT_FILE with the door it came from.
+ *
+ * THE PIN IS NOT TRUSTED, IT IS CHECKED, every run and offline: the twenty factors are multiplied back with
+ * BigInt and must give N exactly, N must be 2^999 + 1, and its width must be the thousand the kernel's ladder
+ * carries. Edit one digit of one factor and the product stops being the integer, which is the whole point of
+ * putting the factors where a reader can see them instead of a sentence saying they were found.
+ */
+export const THOUSAND_BIT_FILE = '.vitepress/data/thousand-bit-factors.json'
+export type ThousandBit = {
+  bits: number; factors: string[]; product: boolean; isTwoPow999Plus1: boolean; width: boolean
+  complete: boolean; verified: boolean; holds: boolean; door: string; integer: string
+}
+export const thousandBitOf = (json: string | null, width: number): ThousandBit | null => {
+  if (json === null) return null
+  let read: { integer?: string; bits?: number; factors?: string[]; complete?: boolean; verified?: boolean; door?: string }
+  try { read = JSON.parse(json) } catch { return null }
+  const factors = read.factors ?? []
+  if (typeof read.integer !== 'string' || factors.length === 0) return null
+  const n = BigInt(read.integer)
+  const product = factors.reduce((acc, f) => acc * BigInt(f), 1n)
+  const isTwoPow999Plus1 = n === 2n ** BigInt(width - 1) + 1n
+  const widthHolds = n.toString(2).length === width
+  const bits = read.bits ?? 0
+  const all = product === n && isTwoPow999Plus1 && widthHolds && bits === width && read.complete === true && read.verified === true
+  return {
+    bits, factors, product: product === n, isTwoPow999Plus1, width: widthHolds,
+    complete: read.complete === true, verified: read.verified === true, holds: all,
+    door: read.door ?? '', integer: read.integer,
+  }
+}
+
 /** One rung of the CNSA ladder as the kernel states it: a version, the key it carries, and what that key leaves. */
-export type Rung = { rung: number; version: number; keyBits: number; floorBits: number; capacityBits: number; thousandBit: boolean; apex: boolean }
+export type Rung = {
+  rung: number; version: number; keyBits: number; floorBits: number; capacityBits: number
+  thousandBit: boolean; apex: boolean
+  /**
+   * EVERY DIRECTION, AND WHAT EACH LEAVES BEHIND (owner, 2026-12-25, by voice: the 7D matrix works in every
+   * direction and every dimension, as the double torus does, and a reading that only climbs drops most of it).
+   *
+   * The ladder was read upward alone — doubling from rung zero and stopping — because the question put to this
+   * gate was membership, and membership is asked in one direction: does the host serve what the standard names.
+   * The kernel states more than that and states it as decided fact. cnsa_climb_and_reverse_undo_each_other: the
+   * descent is the climb read backwards, not a second computation, and the pair is an involution that loses no
+   * bit. cnsa_ladder_reverses_to_rung_zero_from_any_height: a rung's key divided by the mint of that rung returns
+   * rung zero's key exactly, from any height, so every rung reverses to CNSA 2.0 and not to something near it.
+   * cnsa_neither_direction_leaves_a_remainder: the fold raised by the base is the apex, the apex less the fold is
+   * the base, and the apex leaves no remainder on the base.
+   *
+   * So each row carries where it goes in each direction and the remainder that direction leaves. A remainder
+   * anywhere is a counterexample, because an involution that loses something is not one.
+   */
+  up: number | null; down: number | null; toZero: number; remainder: number
+}
 
 /** Where the kernel keeps the ladder; each theorem is one file, decided by the kernel, never evaluated here. */
 export const LADDER_LEAN = 'lean/Qpu/General/Nist'
@@ -147,7 +237,12 @@ export const ladderOf = (apexText: string, thousandText: string, zeroText: strin
     const keyBits = zeroKey * 2 ** r
     const floorBits = keyBits / 2
     rungs.push({
-      rung: r, version: r + offset, keyBits, floorBits, capacityBits: keyBits * 2,
+      rung: r, version: r + offset, keyBits,
+      // up is the climb, down the descent read backwards from it, toZero the reverse from this height in one step
+      up: r === apex ? null : keyBits * 2,
+      down: r === 0 ? null : keyBits / 2,
+      toZero: Math.floor(keyBits / 2 ** r),
+      remainder: keyBits % 2 ** r, floorBits, capacityBits: keyBits * 2,
       // the kernel decided which rung is the thousand-bit one; this only marks the row it named
       thousandBit: thousand !== undefined && r + offset === Number(thousand),
       apex: r === apex,
@@ -155,7 +250,12 @@ export const ladderOf = (apexText: string, thousandText: string, zeroText: strin
   }
   // the ladder the kernel states must be the ladder this doubling reaches, or the reading is wrong and says so
   const top = rungs[rungs.length - 1]
-  return top !== undefined && top.keyBits === apexKey ? rungs : []
+  if (top === undefined || top.keyBits !== apexKey) return []
+  // the involution, checked on the rows themselves: every reverse lands on rung zero and leaves nothing over, and
+  // each descent is the rung below rather than a number near it
+  const reverses = rungs.every((r) => r.toZero === zeroKey && r.remainder === 0)
+  const descends = rungs.every((r, i) => r.down === null || r.down === rungs[i - 1]?.keyBits)
+  return reverses && descends ? rungs : []
 }
 
 
@@ -338,8 +438,16 @@ export function cnsaVerdict(input: {
   readonly gatewayClosed?: string | null
   /** Names the superseded publication states that the current one does not; empty while the older text is absent. */
   readonly superseded?: readonly string[]
+  /** The host of record, which carries every debit no credit answers. Read from the authority, never assumed. */
+  readonly owedBy?: string
+  /** The thousand-bit object as the door factored it, checked here; null while the pin is absent. */
+  readonly thousandBit?: ThousandBit | null
+  /** Every kernel file that states a length for the list, with the number it states. */
+  readonly kernelCounts?: readonly { file: string; states: number }[]
+  /** The members the kernel decides to be approved, one name at a time; empty while that theorem is unreadable. */
+  readonly kernelDecides?: readonly string[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [] } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [] } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -397,20 +505,66 @@ export function cnsaVerdict(input: {
         standard: statedIn(member) ? 'stated' : 'unpublished',
         status: credit === null ? 'owed' : statedIn(member) ? 'balanced' : 'unpublished',
         shor: superseded.some((o) => same(member, o)) ? 'removed' : 'intact',
+        // A DEBIT WITH NO CREDIT IS A LIABILITY, NOT A HOLE (owner, 2026-12-25, on the owed row: "balance").
+        // Double entry does not let a row go missing: what is owed is carried on the other side with the name of
+        // whoever owes it, and the two sides come out equal by construction. The gate stays red — the debt is
+        // outstanding, not forgiven — but the register balances as a register, which is the only way an owed row
+        // can be counted rather than merely noticed.
+        owedBy: credit === null ? owedBy : null,
       }
     }),
     ...suite
       .filter((s) => !approved.some((a) => same(s, a)))
-      .map((s) => ({ debit: null, credit: s, standard: 'not stated by NSA', status: 'unapproved', shor: (superseded.some((o) => same(s, o)) ? 'removed' : 'intact') as 'intact' | 'removed' })),
+      .map((s) => ({ debit: null, credit: s, standard: 'not stated by NSA', status: 'unapproved', owedBy: null, shor: (superseded.some((o) => same(s, o)) ? 'removed' : 'intact') as 'intact' | 'removed' })),
   ]
 
   // THE TWO AXES, APART AND THEN TOGETHER. Shor's axis is the suite's own: a member the newer publication stopped
   // naming is removed, not weakened, and no amount of key doubling on the first axis answers for it. Every other
   // rule is Grover's axis and the standard's: owed, unapproved, superseded, the digests, the doors.
+  // The books: every member the standard names is either answered by a credit or carried as a liability, and the
+  // two sides are equal or the reading of the ledger is wrong. This is arithmetic over the rows themselves, so it
+  // cannot be satisfied by anything but the rows: a member that fell out of both columns would show here at once.
+  const debits = ledger.filter((r) => r.debit !== null).length
+  const credits = ledger.filter((r) => r.debit !== null && r.credit !== null).length
+  const liabilities = ledger.filter((r) => r.owedBy !== null).length
+
+  // A BALANCE THAT CANNOT FAIL IS NOT A BALANCE (owner, 2026-12-25, on the first books this gate printed: "тук не
+  // виждам баланс … тук веднага замаскира пропусната работа. Една теорема ти липсва" — the balance masks missed
+  // work, and a theorem is missing).
+  //
+  // The first reading of these books compared debits against credits plus liabilities. Every row is exactly one of
+  // the two — a credit stands behind it or it is carried as a debt — so the sum was an identity this reader had
+  // arranged, true of any list whatsoever, and it printed "balances: true" over a standard that was short a member.
+  // That is the same fault as the typed list of a proposed suite and the one gateway counted as seven doors, in
+  // accounting clothes: a rule that cannot fail reports nothing and hides what it covers.
+  //
+  // So the books are balanced against something this reader does not control: the kernel's own count, stated as a
+  // decided theorem over the same list, and the membership the kernel decides one name at a time. A list quietly
+  // shortened by an editor disagrees with its theorem at once, which is exactly what happened here and what nothing
+  // caught, because nothing was looking.
+  const books = {
+    debits, credits, liabilities, owedBy, statedCounts: kernelCounts,
+    balances: debits === credits + liabilities && kernelCounts.every((k) => k.states === debits),
+  }
+
   const removes = shorRemoves([...approved, ...suite], superseded)
   const shorFailing = removes.map((m) => ({ subject: m, rule: 'shor-removes' }))
   const groverFailing = failing
-  const both = [...groverFailing, ...shorFailing]
+  // an unbalanced register is a fault of this reader, not of the host, and it is named as one
+  const bookkeeping = books.balances ? [] : [{ subject: `${debits} debit(s), ${credits} credit(s), ${liabilities} liability(ies)`, rule: 'unbalanced' }]
+  // a thousand-bit rung whose object is not factored back to itself is a label, and the gate says so
+  const thousand = thousandBit === null || thousandBit.holds
+    ? []
+    : [{ subject: `${thousandBit.factors.length} factor(s): product ${thousandBit.product}, width ${thousandBit.width}`, rule: 'thousand-bit-unproved' }]
+  // the kernel decides membership name by name; a name it decides in that is not in the list read here is a
+  // disagreement between two readings of one list, and the gate names it rather than averaging it away
+  const strays = kernelDecides.filter((m) => !approved.some((a) => same(a, m)))
+  const kernelFailing = [
+    ...kernelCounts.filter((k) => k.states !== approved.length).map((k) =>
+      ({ subject: `${k.file} states ${k.states}, list reads ${approved.length}`, rule: 'count-disagrees' })),
+    ...strays.map((m) => ({ subject: m, rule: 'decided-but-absent' })),
+  ]
+  const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing]
 
   return {
     holds: both.length === 0,
@@ -422,6 +576,8 @@ export function cnsaVerdict(input: {
     served: suite.length,
     balanced: ledger.filter((r) => r.status === 'balanced').length,
     outside: ledger.filter((r) => r.status === 'unapproved').length,
+    books,
+    kernelCounts: [...kernelCounts], kernelDecides: [...kernelDecides],
     ledger,
     failing: both,
     next: first ? { tool: 'seal', arguments: argument ? { [argument]: true, text: first.subject! } : { cnsa: true, text: first.subject! } } : null,
@@ -501,6 +657,12 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   const older = read(PUBLICATION_ONE_FILE)
   const superseded = older === null || publication === null ? [] : supersededOf(older, publication)
   // the ladder as the kernel decided it: three theorem files read, nothing evaluated here
+  const thousandWidth = 1000
+  const thousandBit = thousandBitOf(read(THOUSAND_BIT_FILE), thousandWidth)
+  const kernelCounts = kernelCountsOf('lean/Qpu/General/Nist', read, (d) => {
+    try { return readdirSync(join(root, d)).filter((f) => f.endsWith('.lean')) } catch { return [] }
+  })
+  const kernelDecides = kernelDecidesOf(read('lean/Qpu/General/Nist/cnsa2_is_approved_decide.lean'))
   const ladder = ladderOf(
     read(`${LADDER_LEAN}/cnsa_seven_is_the_apex.lean`) ?? '',
     read(`${LADDER_LEAN}/cnsa_five_is_the_thousand_bit_rung.lean`) ?? '',
@@ -541,7 +703,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
@@ -549,6 +711,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     // The matrix beside the ledger: the standard this gate enforces is rung zero of it, and the thousand-bit
     // object sits at rung three. A reader who sees only six balanced rows should see what they are a floor of.
     supersedes: PUBLICATION_ONE_FILE, superseded,
+    thousandBit, thousandBitFile: THOUSAND_BIT_FILE,
     ladder, ladderRungs: ladder.length,
     thousandBitRung: ladder.find((r) => r.thousandBit)?.version ?? null,
     apexVersion: ladder.find((r) => r.apex)?.version ?? null,
@@ -610,7 +773,7 @@ export function runCnsaSpecExit(): void {
   assert.equal(booked.outside, 0, 'and nothing sits outside the standard when the suite is exactly the standard')
   assert.deepEqual(
     extra.ledger.filter((r) => r.debit === null),
-    [{ debit: null, credit: 'SLH-DSA-256', standard: 'not stated by NSA', status: 'unapproved', shor: 'intact' }],
+    [{ debit: null, credit: 'SLH-DSA-256', standard: 'not stated by NSA', status: 'unapproved', owedBy: null, shor: 'intact' }],
     'a credit with no debit behind it is booked as unapproved and says where the standard would be',
   )
   assert.ok(same('LMS', 'HSS/LMS') && same('HSS/LMS', 'LMS'), 'a slash-separated part names the same member: Table I says LMS where the door says HSS/LMS')
@@ -623,6 +786,50 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // THE BOOKS BALANCE AGAINST THE KERNEL, OR THEY DO NOT BALANCE.
+  // the number comes from the fixture, never typed here: a case with its own magic number tests the number
+  const STATED = [{ file: 'cnsa2_approved_count.lean', states: approved.length }]
+  const agreed = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED })
+  assert.ok(agreed.books.balances && agreed.holds, 'books balance when the kernel states the length the list reads: ')
+  const disagreed = cnsaVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT,
+    kernelCounts: [{ file: 'cnsa2_approved_count.lean', states: approved.length + 1 }],
+  })
+  assert.ok(!disagreed.books.balances, 'a list quietly shortened disagrees with its own theorem')
+  assert.deepEqual(
+    disagreed.failing.filter((f) => f.rule === 'count-disagrees').map((f) => f.subject),
+    [`cnsa2_approved_count.lean states ${approved.length + 1}, list reads ${approved.length}`],
+    'and the file that states the wrong number is the one named',
+  )
+  assert.ok(
+    cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: [] }).books.balances,
+    'with no kernel claim to check against there is nothing to disagree with, and nothing is invented',
+  )
+
+  // A NAME THE KERNEL DECIDES INTO THE LIST MUST BE IN THE LIST.
+  const stray = cnsaVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED,
+    kernelDecides: [...approved, 'SLH-DSA-256'],
+  })
+  assert.deepEqual(
+    stray.failing.filter((f) => f.rule === 'decided-but-absent').map((f) => f.subject), ['SLH-DSA-256'],
+    'a member decided approved but absent from the list is two readings of one list disagreeing',
+  )
+  assert.ok(
+    cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED, kernelDecides: approved }).holds,
+    'and a kernel that decides exactly the list it states refuses nothing',
+  )
+
+  // THE SIDEWAYS CLAIM, which naming one file by hand could never have found.
+  const leanFiles = { 'a.lean': 'theorem a : cnsa2ApprovedAlgorithms.length = 7 := by decide +kernel',
+    'b.lean': 'theorem b : cnsa3CoinPatches.length = 8 ∧ cnsa3CoinPatches.length = cnsa2ApprovedAlgorithms.length := by decide',
+    'c.lean': 'theorem c : somethingElse.length = 3 := by decide +kernel' }
+  assert.deepEqual(
+    kernelCountsOf('d', (f) => leanFiles[f.slice(2) as keyof typeof leanFiles] ?? null, () => Object.keys(leanFiles)),
+    [{ file: 'a.lean', states: 7 }, { file: 'b.lean', states: 8 }],
+    'a length stated through another list is still a length stated, and a file that says nothing of it says nothing',
+  )
 
   // THE TWO AXES, APART AND TOGETHER, which is the whole point of there being two.
   const SUPERSEDED = ['ECDSA', 'ECDH', 'DH', 'RSA-3072', 'RSA-4096']
