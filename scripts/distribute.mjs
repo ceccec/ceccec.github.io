@@ -25,6 +25,21 @@
  *   node scripts/distribute.mjs src/9/1             move every group that passes
  *   node scripts/distribute.mjs --check             recompute the three digit seals
  */
+// REFUSES. This tool writes <station>/<group>/index.ts — a NEW module — and src carries exactly UNFOLDED_CENSUS of
+// them: 123, the sum of four consecutive Fibonacci terms (55+34+21+13 = F10..F7, src/3/7/index.ts censusBands).
+// monolithTargetVsCensusCapacity stops computing the moment that count moves, which drops its witness and the witness
+// of theRatchetRecomputesInOptimisationWaves, which raises movie.theorems-drawn-from-a-template past its ratchet.
+// Four modules written on 2026-12-25 took the census to 125 and cost three refused commits to find out why.
+// weave/compression says "distribute its logic into the SURROUNDING folder indices" — the ones already there.
+// Removing this guard without moving the census law first will break the tree in four places at once.
+if (!process.argv.includes('--i-have-moved-the-census-law')) {
+  console.error('✗ distribute: writing a new module breaks UNFOLDED_CENSUS = 123 (src/3/7/index.ts censusBands).')
+  console.error('  weave/compression wants the logic in the SURROUNDING indices, which already exist.')
+  console.error('  --report still reads; the write is refused.')
+  if (!process.argv.includes('--report')) process.exit(1)
+}
+
+
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
@@ -77,9 +92,15 @@ const src = readFileSync(file, 'utf8')
 const lines = src.split('\n')
 
 // The import header: every line up to the last top-level import, carried into each new module verbatim.
-let headerEnd = 0
-for (let i = 0; i < lines.length; i++) if (/^import[\s{]/.test(lines[i])) headerEnd = i + 1
-const header = lines.slice(0, headerEnd).join('\n')
+// THE HEADER IS THE IMPORT LINES, NOT A PREFIX. Taking it as lines 0..last-import swallowed every declaration
+// sitting between a late import and the top: src/heaven/core/index.ts imports again at 246, 247 and 248, so a
+// 46-line header read as 249 lines, and the four encryption functions at 55, 112, 127 and 140 were written into
+// the new module's header AND left in the station — a duplicate body, which canon.duplicate-body-groups caught
+// and --check did not, because --check only reproduces the digit seals.
+const isImport = (line) => /^import[\s{]/.test(line)
+const importIdx = new Set(lines.map((l, i) => (isImport(l) ? i : -1)).filter((i) => i >= 0))
+const headerEnd = 0
+const header = lines.filter((_, i) => importIdx.has(i)).join('\n')
 
 // Top-level declarations as contiguous blocks: the export line, its preceding comment, and everything until the next
 // top-level declaration.
@@ -92,6 +113,7 @@ const header = lines.slice(0, headerEnd).join('\n')
 const decl = /^export (?:async )?(?:function|const|interface|type|class) ([A-Za-z0-9_]+)|^(?:async )?(?:function|const|let|class|interface|type) ([A-Za-z0-9_]+)/
 const starts = []
 for (let i = headerEnd; i < lines.length; i++) {
+  if (importIdx.has(i)) continue
   const m = decl.exec(lines[i])
   if (!m) continue
   let from = i
@@ -138,25 +160,53 @@ for (const [group, seed] of buckets) {
       queue.push(id)
     }
   }
-  const members = blocks.filter((b) => own.has(b.name)).sort((a, c) => a.from - c.from)
-  const body = members.map(bodyOf).join('\n')
+  // SHRINK THE GROUP, DO NOT HOLD IT. A private name the remainder also uses cannot be imported back — moving it is
+  // the ReferenceError this tool caused once — but that is a reason to leave THAT name behind, not the whole group.
+  // Holding everything kept src/wind/fusion and src/wind/routes/corpus over the line target for two names apiece
+  // (FLAGGED, MINES · META_TAGS, searchLightModel, QUANTUM_RAY_KEY). The group shrinks to a fixed point instead: the
+  // shared private name goes back, then every declaration whose body reaches it goes back, until nothing stranded is
+  // left and the closure is closed again.
+  let members = []
+  let body = ''
+  for (let pass = 0; pass < 32; pass++) {
+    members = blocks.filter((b) => own.has(b.name)).sort((a, c) => a.from - c.from)
+    if (members.length === 0) break
+    body = members.map(bodyOf).join('\n')
+    const movedLines = new Set()
+    for (const b of members) for (let i = b.from; i < b.to; i++) movedLines.add(i)
+    const remainderText = lines.filter((_, i) => !movedLines.has(i)).join('\n')
+    const stranded = members
+      .filter((b) => !b.exported)
+      .filter((b) => new RegExp(`\\b${b.name}\\b`).test(remainderText))
+      .map((b) => b.name)
+    const reaching = namesIn(body, own)
+    if (stranded.length === 0 && reaching.length === 0) break
+    for (const n of [...stranded, ...reaching]) own.delete(n)
+    let changed = true
+    while (changed) {
+      changed = false
+      for (const b of blocks.filter((x) => own.has(x.name))) {
+        if (namesIn(bodyOf(b), own).length > 0) { own.delete(b.name); changed = true }
+      }
+    }
+  }
+  members = blocks.filter((b) => own.has(b.name)).sort((a, c) => a.from - c.from)
+  body = members.map(bodyOf).join('\n')
+  if (members.length === 0) {
+    kept.push(`${group}: shrank to nothing — every declaration reaches a name the remainder also uses`)
+    continue
+  }
   const outside = namesIn(body, own)
   if (outside.length > 0) {
     kept.push(`${group}: closure still reaches ${outside.length} name(s) — ${outside.slice(0, 4).join(', ')}`)
     continue
   }
-  // A PRIVATE NAME CANNOT BE IMPORTED BACK. An exported one the remainder still uses is imported from the new
-  // module; a plain const or function is not on any import path, so if the remainder names it, moving it is the
-  // ReferenceError this tool already caused once. Checked here against the text that would actually remain.
-  const movedLines = new Set()
-  for (const b of members) for (let i = b.from; i < b.to; i++) movedLines.add(i)
-  const remainderText = lines.filter((_, i) => !movedLines.has(i)).join('\n')
-  const strandedPrivate = members
-    .filter((b) => !b.exported)
-    .filter((b) => new RegExp(`\\b${b.name}\\b`).test(remainderText))
-    .map((b) => b.name)
-  if (strandedPrivate.length > 0) {
-    kept.push(`${group}: ${strandedPrivate.length} private name(s) the remainder also uses — ${strandedPrivate.slice(0, 4).join(', ')}`)
+  const movedCheck = new Set()
+  for (const b of members) for (let i = b.from; i < b.to; i++) movedCheck.add(i)
+  const remainderCheck = lines.filter((_, i) => !movedCheck.has(i)).join('\n')
+  const stillStranded = members.filter((b) => !b.exported).filter((b) => new RegExp(`\\b${b.name}\\b`).test(remainderCheck)).map((b) => b.name)
+  if (stillStranded.length > 0) {
+    kept.push(`${group}: ${stillStranded.length} private name(s) the remainder also uses — ${stillStranded.slice(0, 4).join(', ')}`)
     continue
   }
   moved.push({ group, bs: members, body, lines: body.split('\n').length, own })
@@ -190,9 +240,9 @@ for (const m of moved) {
   // every relative path in the header climbs one more step — '../../0' becomes '../../../0'. Setting them all to a
   // computed depth instead, as the first draft did, would have pointed shallow and deep imports alike at one level
   // and broken whichever was not that deep.
-  const header = lines.slice(0, headerEnd).join('\n').replace(/from '((?:\.\.\/)+)/g, (_, up) => `from '../${up}`)
+  const header = lines.filter((_, i) => importIdx.has(i)).join('\n').replace(/from '((?:\.\.\/)+)/g, (_, up) => `from '../${up}`)
   writeFileSync(join(dir, 'index.ts'), `${header}\n\n${m.body.trimEnd()}\n`)
-  for (const b of m.bs) for (let i = b.from; i < b.to; i++) drop.add(i)
+  for (const b of m.bs) for (let i = b.from; i < b.to; i++) if (!importIdx.has(i)) drop.add(i)
 }
 const remaining = lines.filter((_, i) => !drop.has(i)).join('\n').trimEnd()
 // WHAT STAYS STILL USES WHAT LEFT. A shared helper is shared: the remainder names it too, and a barrel that only

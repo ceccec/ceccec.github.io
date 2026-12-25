@@ -3,6 +3,12 @@
 # already keeps for the message. Measured: the staged-file check 17 ms, the polygraph 616 ms.
 set -e
 
+# The PSG sanity check comes before any other door (psg.bg sanity_check: identity, role, an unlocked account, a right
+# capacity report in this sign-in window). psg.bg serves /api/mcp behind OAuth, so the check is performed by an agent
+# through the connector and this validates the attestation it issued — 47 ms, offline, no credential in a hook.
+node scripts/psg-sanity.mjs
+
+
 # Two commits were refused tonight by manifest:check, at 23 860 ms and 48 301 ms, for one cause: package.json was
 # edited after the generators that derive from it last ran. The first version of this check asked whether the
 # derived files were STAGED, and refused a commit where they were simply already in sync and so had nothing to
@@ -18,5 +24,5 @@ if git diff --cached --name-only | grep -qx 'package.json'; then
   done
 fi
 
-# src/heaven/core/index.ts:1622 — the prose and the statements this tree publishes, read by its own polygraph.
-exec npm run --silent verify:polygraph
+# src/heaven/core/index.ts:753 — the prose and the statements this tree publishes, read by its own polygraph.
+exec node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/polygraph.ts assertProseAndLogicPassThePolygraph

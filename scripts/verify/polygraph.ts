@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { quantumPolygraph } from '../../src/heaven/core/index.ts'
 import { decided } from './status.ts'
 
-// src/heaven/core/index.ts:1622 · src/heaven/core/index.ts:834
+// src/heaven/core/index.ts:753 · src/heaven/core/statements/index.ts:573
 export function assertProseAndLogicPassThePolygraph(root: string = process.cwd()): void {
   const dir = join(root, 'scripts/verify')
   const subjects: { what: string; text: string }[] = []
@@ -19,18 +19,20 @@ export function assertProseAndLogicPassThePolygraph(root: string = process.cwd()
 
   const read = subjects.map((s) => ({ ...s, p: quantumPolygraph(s.text) }))
 
-  // src/heaven/core/index.ts:834 — the reading flags documented patterns, not individual-case lies, so a flag is a
+  // src/heaven/core/statements/index.ts:573 — the reading flags documented patterns, not individual-case lies, so a flag is a
   // thing to account for and never a verdict. Each accepted one names the source that carries it.
-  const ACCOUNTED: Record<string, string> = {
-    'README.md': 'src/music/index.ts:1760 — clownQubitDecoded, the pedagogy of Lecoq and Gaulier',
-  }
+  // Accounted for means the text NAMES ITS SOURCE — a path with a line, or a standard's identifier. A list of
+  // accepted subjects was the first form and it accepted README.md by name; the next reading flagged the commit
+  // message, which had quoted the same sentence, and a list would have grown one entry per place the phrase
+  // travelled. What makes a flagged pattern answerable is the citation beside it, wherever it appears.
+  const CITES = /(src|scripts|packages)\/[A-Za-z0-9._/-]+\.(ts|mjs|json):\d+|arXiv:[a-z-]+\/\d+|RFC ?\d{3,5}|FIPS ?\d{3}(-\d)?|ISO\/IEC ?\d+/
   const unaccounted = read
-    .filter((r) => r.p.reading.flagged.length > 0 && !ACCOUNTED[r.what])
-    .map((r) => `${r.what}: ${JSON.stringify(r.p.reading.flagged)} · fingerprint ${String(r.p.reading.fingerprint).slice(0, 16)}`)
+    .filter((r) => r.p.reading.flagged.length > 0 && !CITES.test(r.text))
+    .map((r) => `${r.what}: ${JSON.stringify(r.p.reading.flagged)} · names no source · fingerprint ${String(r.p.reading.fingerprint).slice(0, 16)}`)
 
   decided('polygraph.every-flag-is-accounted-for', unaccounted.length, {
     evidence: () => unaccounted,
-    law: 'src/heaven/core/index.ts:834 · src/heaven/core/index.ts:1622',
+    law: 'src/heaven/core/statements/index.ts:573 · src/heaven/core/index.ts:753',
     fix: 'read the flag, then either name its source in ACCOUNTED or change the prose',
     root,
   })

@@ -1,0 +1,39 @@
+{
+  "attestation": {
+    "elapsedMs": null,
+    "expiresAt": "2026-12-25T07:05:24.183Z",
+    "issuedAt": "2026-12-24T23:05:24.183Z",
+    "name": {
+      "glagolitic": "ⰊⰁ · Ⰶ Ⰺ ⰊⰃ Ⰳ Ⰵ Ⰸ",
+      "hex": "c07ae469",
+      "readAloudBg": "Иже-Буки … Живете, Иже, Иже-Глаголи, Глаголи, Ест, Земля",
+      "readAloudEn": "Izhe-Buki … Zhivete, Izhe, Izhe-Glagoli, Glagoli, Est, Zemlya",
+      "theorem": "textbook_glagolitic_round_trip"
+    }
+  },
+  "failed": [],
+  "passed": true,
+  "points": {
+    "attested": true,
+    "identity": true,
+    "role": true,
+    "unlocked": true
+  },
+  "attested": true,
+  "capacity": {
+    "correct": true,
+    "corrections": [],
+    "measured": {
+      "runSeconds": 60,
+      "shards": 16,
+      "waveCalls": 256,
+      "gate": null,
+      "qubitsPerUuid": 122,
+      "source": {
+        "address": null,
+        "door": "qpuConstants.generated"
+      },
+      "unlimited": null
+    }
+  }
+}
