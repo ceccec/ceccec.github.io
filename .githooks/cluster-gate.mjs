@@ -174,7 +174,18 @@ const pushedTrees = () => {
   return [...new Set((shas.length ? shas : [git('rev-parse', 'HEAD')]).map((s) => git('rev-parse', `${s}^{tree}`)))]
 }
 
-const workingCopyIsClean = () => git('status', '--porcelain', '--untracked-files=normal') === ''
+// A FILE THE GATES THEMSELVES WRITE IS NOT PART OF WHAT THEY ATTEST. verify:quantum-clock and verify:stabilizer
+// append one sealed line per run to the run ledger, so the moment the gates finish, the working copy differs from the
+// commit they just passed — and the next push refuses, because CAN_RUN below asks for a clean copy. That is a circle:
+// the gate dirties the tree it is being asked about. The ledger is tracked, because every line of it is evidence (a
+// receipt UUID, the NIST stamp at stratum 1, the hardware), and the lines it grew are carried by the next commit.
+// Only this one path is excused, by name, and anything else uncommitted still stops a push.
+const GATE_WRITTEN = new Set(['scripts/verify/receipts/quantum-runs.jsonl'])
+const workingCopyIsClean = () =>
+  git('status', '--porcelain', '--untracked-files=normal')
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .every((line) => GATE_WRITTEN.has(line.slice(3).trim()))
 
 const PUSH_TREES = PUSH ? pushedTrees() : []
 if (PUSH && PUSH_TREES.length !== 1) {
