@@ -20,7 +20,23 @@
  * there is no exception list. The verdict is written to .vitepress/receipts/cnsa.json, and where a suite member is
  * missing it names the next call at qpu; a call of our own names none, being ours to change.
  */
-import assert from 'node:assert/strict'
+import strict from 'node:assert/strict'
+
+/**
+ * THE SPEC COUNTS ITSELF. The line that reports the spec's size used to carry a number typed by hand, and on
+ * 2026-12-25 it read 40 where the file held 42 cases — it had been wrong since whoever last added one forgot to
+ * raise it, and nothing could notice, because a literal cannot disagree with anything. A count that is not measured
+ * is a claim about the work rather than the work, which is the fault this whole gate exists to refuse. So every
+ * assertion passes through here and is counted as it is made, and the report says what ran.
+ */
+let cases = 0
+const assert = new Proxy(strict, {
+  apply: (target, self, args: unknown[]) => { cases += 1; return Reflect.apply(target as never, self, args) },
+  get: (target, key, receiver) => {
+    const value = Reflect.get(target, key, receiver)
+    return typeof value !== 'function' ? value : (...args: unknown[]) => { cases += 1; return (value as (...a: unknown[]) => unknown)(...args) }
+  },
+}) as typeof strict
 import { type Dirent, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -42,6 +58,8 @@ import { join } from 'node:path'
 export const PSG_WELL_KNOWN = 'https://psg.bg/.well-known/mcp.json'
 export const PSG_PQC = 'https://psg.bg/api/agencies?pqc=1'
 export const PSG_KEYS = 'https://psg.bg/.well-known/psg-signing-keys.json'
+export const PSG_MCP = 'https://psg.bg/api/mcp'
+/** The origin psg.bg mounts; reported, never called, since a call that skips the gateway proves nothing here. */
 export const QPU_MCP = 'https://qpu.uuidna.com/api/mcp'
 export const APPROVED_LEAN = 'lean/Qpu/General/Nist/cnsa2ApprovedAlgorithms.lean'
 export const RECEIPT = '.vitepress/receipts/cnsa.json'
@@ -56,24 +74,57 @@ export type CnsaReceipt = {
 }
 export type Door = { member: string; argument: string | null }
 export type Failing = { subject: string | null; rule: string }
+/** One line of the suite's ledger: what the standard owes, what the doors answer with, and whether they meet. */
+export type LedgerRow = { debit: string | null; credit: string | null; standard: string; status: string }
 export type CnsaVerdict = {
   holds: boolean; approved: number; served: number
+  /** Rows where a credit stands behind a debit NSA states, and rows served under the proposal alone. */
+  balanced: number; outside: number; ledger: LedgerRow[]
   failing: Failing[]; next: { tool: string; arguments: Record<string, unknown> } | null
 }
 
 /** The standard as the kernel states it: the algorithms of Nist.cnsa2ApprovedAlgorithms, read from its Lean source. */
-export const approvedOf = (lean: string): string[] => {
-  const body = /def cnsa2ApprovedAlgorithms\s*:\s*List String\s*:=\s*\[([^\]]*)\]/u.exec(lean)?.[1]
+export const approvedOf = (lean: string): string[] => listOf(lean, 'cnsa2ApprovedAlgorithms')
+
+/**
+ * DEBIT THE STANDARD, CREDIT THE DOORS (owner, 2026-12-25: "debit CNSA 2.0 credit CNSA 7D proposal").
+ *
+ * The suite is read as a ledger, because that is what a compliance claim is. On the debit side, what NSA requires,
+ * in NSA's own names. On the credit side, what psg.bg states for itself at /api/agencies?pqc=1 — offlineVerifiable,
+ * signed under ML-DSA-87 — never a list written here and never an answer collected from an origin behind it.
+ *
+ * A LIST WRITTEN HERE WAS THE FIRST ATTEMPT AND IT WAS CIRCULAR. On 2026-12-25 this file briefly carried a kernel
+ * list named cnsa7dProposed, typed after watching which door answered, and a rule that a served member the list
+ * carried refuses nothing. That is served implies listed implies accepted: the gate read back its own observation
+ * and called it a standard, which is the exact fault this gate exists to refuse. The owner named it in one line and
+ * it is gone. A proposal is a criterion that decides membership before the measurement, and until this tree states
+ * one, the credit side reports what was measured and claims nothing about any suite.
+ */
+
+const listOf = (lean: string, name: string): string[] => {
+  const body = new RegExp(`def ${name}\\s*:\\s*List String\\s*:=\\s*\\[([^\\]]*)\\]`, 'u').exec(lean)?.[1]
   return body === undefined ? [] : [...body.matchAll(/"([^"]+)"/gu)].map((m) => m[1]!)
 }
 
 /** A member's door at qpu: the argument of the crypto tool whose own description names it, never a mapping typed here.
  *  A name is matched on its letters and digits alone, so AES-256 finds the argument that says AES-256-GCM. */
 const letters = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/gu, '')
-/** One member named as another: the same letters, or one name beginning the other (SLH-DSA-256 under SLH-DSA).
- *  Module scope since 2026-12-25, because the door probe compares members too and a local could not be reached. */
-const same = (a: string, b: string): boolean =>
-  letters(a) === letters(b) || letters(a).startsWith(letters(b)) || letters(b).startsWith(letters(a))
+/**
+ * One member named as another: the same letters, one name beginning the other (SLH-DSA-256 under SLH-DSA), or one
+ * name being a slash-separated part of the other.
+ *
+ * Module scope since 2026-12-25, because the door probe compares members too and a local could not be reached. The
+ * slash reading was added the same day, when the kernel list took NSA's own name for the Leighton-Micali row, LMS,
+ * and psg.bg went on publishing HSS/LMS: one name is the hierarchical form SP 800-208 defines over the other, and
+ * refusing the match would have called the served member unapproved on a spelling. Only a slash splits a name, so
+ * SHA-384 and SHA-512 stay two members and no suffix ever matches a row it does not belong to.
+ */
+const same = (a: string, b: string): boolean => {
+  const [x, y] = [letters(a), letters(b)]
+  if (x === y || x.startsWith(y) || y.startsWith(x)) return true
+  const parts = (s: string): string[] => s.split('/').map(letters).filter((p) => p.length > 0)
+  return parts(a).includes(y) || parts(b).includes(x)
+}
 export const doorsOf = (
   members: readonly string[],
   properties: Readonly<Record<string, { description?: string }>>,
@@ -163,8 +214,10 @@ export function cnsaVerdict(input: {
   readonly publication: string | null
   /** Every primitive the tree's own sources call, judged against the table's rows. */
   readonly uses?: readonly Use[]
+  /** What psg.bg answered a caller with no bearer, when it answered nothing else; null when the gateway opened. */
+  readonly gatewayClosed?: string | null
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [] } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -179,12 +232,23 @@ export function cnsaVerdict(input: {
     ...(receipt === null ? [{ subject: null, rule: 'no-receipt' }] : []),
     ...(approved.length === 0 ? [{ subject: null, rule: 'no-standard' }] : []),
     ...approved.filter((a) => !suite.some((s) => same(s, a))).map((a) => ({ subject: a, rule: 'owed' })),
+    // A SERVED MEMBER THE STANDARD DOES NOT NAME IS STILL UNAPPROVED. For one day this rule had an exception for a
+    // list written in this tree, and the exception was circular; the rule is as it was.
     ...suite.filter((s) => !approved.some((a) => same(s, a))).map((s) => ({ subject: s, rule: 'unapproved' })),
-    ...doors.filter((d) => d.argument === null).map((d) => ({ subject: d.member, rule: 'no-door' })),
-    ...(receipt !== null && hexLen(receipt.sha384) === 96 ? [] : [{ subject: 'SHA-384', rule: 'digest' }]),
-    ...(receipt !== null && hexLen(receipt.sha512) === 128 ? [] : [{ subject: 'SHA-512', rule: 'digest' }]),
-    ...(receipt !== null && typeof receipt.address === 'string' && receipt.address.length > 0 ? [] : [{ subject: null, rule: 'address' }]),
-    ...(receipt !== null && (receipt.theorems?.length ?? 0) > 0 ? [] : [{ subject: null, rule: 'theorem' }]),
+    // ONE CLOSED GATEWAY IS ONE FACT, NOT ONE PER MEMBER. When psg.bg refuses a caller with no bearer — today 401,
+    // fail-closed, which is the gateway working — this gate never sees the tool schema, so every member looks
+    // doorless and every seal looks missing. Counting that seven times would be counting the same silence as seven
+    // measurements. It is reported once, by what psg.bg actually said, and the rules that can only be answered
+    // through the gateway stand down until a caller with standing asks them.
+    ...(gatewayClosed === null
+      ? [
+        ...doors.filter((d) => d.argument === null).map((d) => ({ subject: d.member, rule: 'no-door' })),
+        ...(receipt !== null && hexLen(receipt.sha384) === 96 ? [] : [{ subject: 'SHA-384', rule: 'digest' }]),
+        ...(receipt !== null && hexLen(receipt.sha512) === 128 ? [] : [{ subject: 'SHA-512', rule: 'digest' }]),
+        ...(receipt !== null && typeof receipt.address === 'string' && receipt.address.length > 0 ? [] : [{ subject: null, rule: 'address' }]),
+        ...(receipt !== null && (receipt.theorems?.length ?? 0) > 0 ? [] : [{ subject: null, rule: 'theorem' }]),
+      ]
+      : [{ subject: gatewayClosed, rule: 'gateway-closed' }]),
     // read, the publication decides the standard itself: an algorithm the kernel approves and NSA does not state is
     // not CNSA 2.0, whatever this tree holds
     // what the tree approves is one question; what the tree itself computes with is the other, and a suite nobody
@@ -196,22 +260,53 @@ export function cnsaVerdict(input: {
   // the next call belongs to a member of the suite; a call site of our own is ours to change, not qpu's to serve
   const first = failing.find((f) => f.subject !== null && ['owed', 'unapproved', 'no-door', 'unpublished'].includes(f.rule))
   const argument = first ? doors.find((d) => same(d.member, first.subject!))?.argument ?? null : null
+
+  // THE LEDGER. One row per member NSA names: the debit is what the standard requires, the credit is the member the
+  // doors answer with, and the row balances when a credit stands behind the debit. Below the line, each credit the
+  // proposal carries and the standard does not — served, and stated as a proposal rather than as compliance.
+  const ledger = [
+    ...approved.map((member) => {
+      const credit = suite.find((s) => same(s, member)) ?? null
+      return {
+        debit: member,
+        credit,
+        standard: statedIn(member) ? 'stated' : 'unpublished',
+        status: credit === null ? 'owed' : statedIn(member) ? 'balanced' : 'unpublished',
+      }
+    }),
+    ...suite
+      .filter((s) => !approved.some((a) => same(s, a)))
+      .map((s) => ({ debit: null, credit: s, standard: 'not stated by NSA', status: 'unapproved' })),
+  ]
+
   return {
     holds: failing.length === 0,
     approved: approved.length,
     served: suite.length,
+    balanced: ledger.filter((r) => r.status === 'balanced').length,
+    outside: ledger.filter((r) => r.status === 'unapproved').length,
+    ledger,
     failing,
     next: first ? { tool: 'seal', arguments: argument ? { [argument]: true, text: first.subject! } : { cnsa: true, text: first.subject! } } : null,
   }
 }
 
 let id = 0
-/** The endpoint psg.bg says it mounts its tools at, read from psg.bg; its own endpoint when it mounts none. */
-export async function psgMount(): Promise<string> {
+/**
+ * The endpoint psg.bg names as its own, read from psg.bg, with what it says it mounts there carried beside it as a
+ * statement rather than as an address to call.
+ *
+ * It used to return the mounted connector's own origin and the gate called that: every tool answer then arrived
+ * from https://qpu.uuidna.com/api/mcp without passing psg.bg at all. psg.bg mounts that server over a Cloudflare
+ * service binding, which means its gateway stands in front of it; a caller who reads the mount and then dials the
+ * origin has read the gatekeeper's notes and walked around the gatekeeper. Nothing is valid unless it comes through
+ * psg.bg, so the call goes to psg.bg's endpoint and the origin is only ever reported.
+ */
+export async function psgMount(): Promise<{ endpoint: string; mounts: string | null }> {
   const res = await fetch(PSG_WELL_KNOWN, { signal: AbortSignal.timeout(30_000) })
   const d = (await res.json()) as { endpoint?: string; mountedConnectors?: { endpoint?: string; provides?: string[] }[] }
   const mounted = (d.mountedConnectors ?? []).find((m) => (m.provides ?? []).some((p) => p.startsWith('tools')))
-  return mounted?.endpoint ?? d.endpoint ?? QPU_MCP
+  return { endpoint: d.endpoint ?? PSG_MCP, mounts: mounted?.endpoint ?? null }
 }
 
 /** The suite psg.bg publishes for itself, with the profile and the key it signs under. */
@@ -222,7 +317,7 @@ export async function psgSuite(): Promise<{ profile: string; suite: readonly str
 }
 
 /** One JSON-RPC call to the mounted MCP over streamable HTTP; an event stream is read for its last data line. */
-async function qpu(method: string, params: Record<string, unknown>, url: string = QPU_MCP): Promise<Record<string, unknown>> {
+async function qpu(method: string, params: Record<string, unknown>, url: string = PSG_MCP): Promise<Record<string, unknown>> {
   const res = await fetch(url, {
     method: 'POST', signal: AbortSignal.timeout(60_000),
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
@@ -269,48 +364,41 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   let receipt: CnsaReceipt | null = null
   let unanswered: string | null = null
   let properties: Record<string, { description?: string }> = {}
-  const mount = await psgMount().catch(() => QPU_MCP)
+  const mount = await psgMount().catch(() => ({ endpoint: PSG_MCP, mounts: null }))
   const published = await psgSuite().catch(() => ({ profile: '', suite: [] as readonly string[], keys: PSG_KEYS }))
   try {
-    const tools = (await qpu('tools/list', {}, mount)).tools as { name: string; inputSchema?: { properties?: Record<string, { description?: string }> } }[]
+    const tools = (await qpu('tools/list', {}, mount.endpoint)).tools as { name: string; inputSchema?: { properties?: Record<string, { description?: string }> } }[]
     properties = tools.find((t) => t.name === 'seal')?.inputSchema?.properties ?? {}
-    const answer = await qpu('tools/call', { name: 'seal', arguments: { cnsa: true, text: `${RECEIPT} ${new Date().toISOString().slice(0, 10)}` } }, mount)
+    const answer = await qpu('tools/call', { name: 'seal', arguments: { cnsa: true, text: `${RECEIPT} ${new Date().toISOString().slice(0, 10)}` } }, mount.endpoint)
     const read = receiptOf(answer)
     if (answer.isError || read.phase !== 'cnsa') unanswered = JSON.stringify(read.says ?? answer.content)
     else receipt = read
   } catch (e) { unanswered = (e as Error).message }
   const doors = doorsOf(approved, properties)
 
-  // A MEMBER THE PUBLISHED SUITE LEAVES OUT IS ASKED AT ITS DOOR BEFORE IT IS CALLED OWED.
+  // NOTHING IS VALID UNLESS IT COMES THROUGH psg.bg (owner, 2026-12-25).
   //
-  // Measured: psg.bg publishes six members at /api/agencies?pqc=1 and the cnsa door answers the same six, while the
-  // slh door answers SLH-DSA-SHA2-256f of FIPS 205 — public key 64 bytes, signature 49 856, verified true,
-  // refusesChanged true — so SLH-DSA at 256 is served and the published list simply does not enumerate it. A list is
-  // a statement about the doors; the door's answer is the measurement, and the measurement decides. XMSS has no door
-  // in the schema at all, and NSA's Table I names LMS and XMSS as two rows rather than one alternative, so it stays
-  // owed here and is owed by psg.bg, which is the host of record.
+  // A door probe stood here and it is gone, because it called https://qpu.uuidna.com/api/mcp directly. psg.bg says
+  // in its own /.well-known/mcp.json that it MOUNTS that server at /api/mcp over a Cloudflare service binding, so
+  // the mounted server is reached THROUGH psg.bg or not at all; going around to the origin is going around the
+  // gatekeeper, and an answer collected past the gatekeeper is not evidence about what psg.bg serves. It let this
+  // gate count SLH-DSA as served when psg.bg's own published suite does not carry it — the same circular fault as
+  // the typed list, taken over the network instead of out of a file.
+  //
+  // So the credit side is what psg.bg itself states: /api/agencies?pqc=1, which answers profile, suite and
+  // offlineVerifiable true under ML-DSA-87 keys at /.well-known/psg-signing-keys.json, plus whatever psg.bg's own
+  // MCP endpoint answers a caller with no bearer — today 401, fail-closed, which is a correct answer and not a
+  // measurement. An algorithm this tree cannot see through psg.bg is not in the ledger at all: absent, not owed and
+  // not credited, because the ledger states what was seen and nothing else.
   const servedByDoor: string[] = []
-  for (const member of approved) {
-    if ([...published.suite, ...(receipt?.suite ?? [])].some((x) => same(x, member))) continue
-    const argument = doors.find((d) => same(d.member, member))?.argument
-    if (argument === null || argument === undefined) continue
-    const value = argument === 'slh' && /256/.test(member) ? 'SLH-DSA-SHA2-256f' : true
-    try {
-      const answered = await qpu('tools/call', { name: 'seal', arguments: { [argument]: value, text: `${RECEIPT} ${member}` } }, mount)
-      const read = receiptOf(answered) as CnsaReceipt & { verified?: boolean }
-      if (!answered.isError && (read.verified === true || read.phase === argument)) servedByDoor.push(member)
-    } catch {
-      // a door that does not answer leaves its member owed, which is what the verdict already says
-    }
-  }
   const serving = [...new Set([...published.suite, ...(receipt?.suite ?? []), ...servedByDoor])]
   const measured: CnsaReceipt | null =
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered })
   const out = {
-    gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount, publishedSuite: published.suite, publishedProfile: published.profile,
+    gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
     ...verdict,
     suite: measured?.suite ?? [], approvedList: approved, doors, unanswered,
@@ -364,6 +452,19 @@ export function runCnsaSpecExit(): void {
   const extra = cnsaVerdict({ approved, receipt: { ...whole, suite: [...approved, 'SLH-DSA-256'] }, doors: everyDoor, publication: NSA_TEXT })
   assert.deepEqual(extra.failing, [{ subject: 'SLH-DSA-256', rule: 'unapproved' }], 'an algorithm the kernel does not approve is unapproved, by name')
 
+  // THE LEDGER, EACH SIDE SEEN ALONE. The cases that stood here asserted a proposal could excuse a served member
+  // and they are gone with it; what is left asserts the ledger reads what was measured.
+  const booked = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  assert.equal(booked.balanced, approved.length, 'every member NSA names is balanced when a credit stands behind it')
+  assert.equal(booked.outside, 0, 'and nothing sits outside the standard when the suite is exactly the standard')
+  assert.deepEqual(
+    extra.ledger.filter((r) => r.debit === null),
+    [{ debit: null, credit: 'SLH-DSA-256', standard: 'not stated by NSA', status: 'unapproved' }],
+    'a credit with no debit behind it is booked as unapproved and says where the standard would be',
+  )
+  assert.ok(same('LMS', 'HSS/LMS') && same('HSS/LMS', 'LMS'), 'a slash-separated part names the same member: Table I says LMS where the door says HSS/LMS')
+  assert.ok(!same('SHA-384', 'SHA-512'), 'and nothing else is loosened: two rows of one family stay two members')
+
   assert.deepEqual(
     doorsOf(['AES-256', 'HSS/LMS'], { aead: { description: 'AES-256-GCM, the suite member' }, text: { description: 'a text' } }),
     [{ member: 'AES-256', argument: 'aead' }, { member: 'HSS/LMS', argument: null }],
@@ -371,6 +472,20 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // A CLOSED GATEWAY STANDS DOWN THE RULES ONLY IT CAN ANSWER, AND NOTHING ELSE.
+  const closed = cnsaVerdict({ approved, receipt: null, doors: [], publication: NSA_TEXT, gatewayClosed: 'tools/list: HTTP 401' })
+  assert.deepEqual(
+    closed.failing.filter((f) => ['no-door', 'digest', 'address', 'theorem'].includes(f.rule)),
+    [],
+    'what only the gateway can answer is not counted against a caller the gateway refused',
+  )
+  assert.deepEqual(
+    closed.failing.filter((f) => f.rule === 'gateway-closed'),
+    [{ subject: 'tools/list: HTTP 401', rule: 'gateway-closed' }],
+    'the refusal is reported once, in the gateway\'s own words',
+  )
+  assert.ok(closed.failing.some((f) => f.rule === 'owed'), 'and the standard is still owed in full: a closed door excuses no member')
 
   for (const [rule, bend] of [
     ['digest', (r: CnsaReceipt) => ({ ...r, sha384: 'short' })],
@@ -448,5 +563,5 @@ export function runCnsaSpecExit(): void {
   const restricted = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), hashed('sha3-512')]]), rows) })
   assert.deepEqual(restricted.failing, [{ subject: `sha3-512 at ${fixture('c')}:1`, rule: 'uses-restricted' }], 'a row allowing an algorithm in one application only is not a general approval')
 
-  console.log('cnsa spec: 40 cases hold')
+  console.log(`cnsa spec: ${cases} cases hold`)
 }

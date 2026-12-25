@@ -2,7 +2,8 @@
   "gate": "verify:cnsa",
   "standard": "CNSA 2.0",
   "processedBy": "https://psg.bg/api/agencies?pqc=1",
-  "mount": "https://qpu.uuidna.com/api/mcp",
+  "mount": "https://psg.bg/api/mcp",
+  "mounts": "https://qpu.uuidna.com/api/mcp",
   "publishedSuite": [
     "ML-KEM-1024",
     "ML-DSA-87",
@@ -13,23 +14,67 @@
   ],
   "publishedProfile": "CNSA-2.0",
   "signingKeys": "/.well-known/psg-signing-keys.json",
-  "servedByDoor": [
-    "SLH-DSA-256"
-  ],
+  "servedByDoor": [],
   "publication": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
   "publicationRead": true,
   "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
-  "approved": 8,
-  "served": 7,
+  "approved": 7,
+  "served": 6,
+  "balanced": 6,
+  "outside": 0,
+  "ledger": [
+    {
+      "debit": "ML-KEM-1024",
+      "credit": "ML-KEM-1024",
+      "standard": "stated",
+      "status": "balanced"
+    },
+    {
+      "debit": "ML-DSA-87",
+      "credit": "ML-DSA-87",
+      "standard": "stated",
+      "status": "balanced"
+    },
+    {
+      "debit": "LMS",
+      "credit": "HSS/LMS",
+      "standard": "stated",
+      "status": "balanced"
+    },
+    {
+      "debit": "XMSS",
+      "credit": null,
+      "standard": "stated",
+      "status": "owed"
+    },
+    {
+      "debit": "AES-256",
+      "credit": "AES-256-GCM",
+      "standard": "stated",
+      "status": "balanced"
+    },
+    {
+      "debit": "SHA-384",
+      "credit": "SHA-384",
+      "standard": "stated",
+      "status": "balanced"
+    },
+    {
+      "debit": "SHA-512",
+      "credit": "SHA-512",
+      "standard": "stated",
+      "status": "balanced"
+    }
+  ],
   "failing": [
     {
       "subject": "XMSS",
       "rule": "owed"
     },
     {
-      "subject": "XMSS",
-      "rule": "no-door"
+      "subject": "tools/list: HTTP 401",
+      "rule": "gateway-closed"
     },
     {
       "subject": "SHA-256 at src/0/index.ts:2166",
@@ -38,14 +83,6 @@
     {
       "subject": "sha256 at scripts/verify/statements.ts:310",
       "rule": "uses-unapproved"
-    },
-    {
-      "subject": "SLH-DSA-256",
-      "rule": "unpublished"
-    },
-    {
-      "subject": "HSS/LMS",
-      "rule": "unpublished"
     }
   ],
   "next": {
@@ -61,14 +98,12 @@
     "HSS/LMS",
     "SHA-384",
     "SHA-512",
-    "AES-256-GCM",
-    "SLH-DSA-256"
+    "AES-256-GCM"
   ],
   "approvedList": [
     "ML-KEM-1024",
     "ML-DSA-87",
-    "SLH-DSA-256",
-    "HSS/LMS",
+    "LMS",
     "XMSS",
     "AES-256",
     "SHA-384",
@@ -77,19 +112,15 @@
   "doors": [
     {
       "member": "ML-KEM-1024",
-      "argument": "pqc"
+      "argument": null
     },
     {
       "member": "ML-DSA-87",
-      "argument": "cnsa"
+      "argument": null
     },
     {
-      "member": "SLH-DSA-256",
-      "argument": "slh"
-    },
-    {
-      "member": "HSS/LMS",
-      "argument": "cnsa"
+      "member": "LMS",
+      "argument": null
     },
     {
       "member": "XMSS",
@@ -97,18 +128,18 @@
     },
     {
       "member": "AES-256",
-      "argument": "cnsa"
+      "argument": null
     },
     {
       "member": "SHA-384",
-      "argument": "kernel"
+      "argument": null
     },
     {
       "member": "SHA-512",
-      "argument": "fips180"
+      "argument": null
     }
   ],
-  "unanswered": null,
+  "unanswered": "tools/list: HTTP 401",
   "rows": [
     {
       "algorithm": "Advanced Encryption Standard (AES)",
@@ -158,12 +189,5 @@
     "sha384",
     "sha512"
   ],
-  "receipt": {
-    "address": "66ed0761-88c5-63fe-9d5f-0d07394b8167",
-    "sha384": "78084130887d72f499e08bbc3fa54dc0f217c4cc2ee71e07818ae17b1cbe138186718fcdce6618bae412533c8905a9a7",
-    "sha512": "e3f048068fb6d422741be71814fa710ccfa69e02ad7727cb263ccc6902aee67cc834d8e8eaecfb888a16ca70c6b6d4aa43e90c90c4f5a40e1fe62614efa9edb1",
-    "theorems": [
-      "textbook_sha256_fips_180_4"
-    ]
-  }
+  "receipt": null
 }
