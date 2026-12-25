@@ -65,6 +65,16 @@ jobs:
       - name: Build distribution (the roster reads .vitepress/dist)
         run: npm run docs:build
 
+      # THE RECEIPT IS CUT OVER THE BUILD THAT WAS JUST MADE, AND README IS REWRITTEN BY IT.
+      # docs:build regenerates README.md from src/quantum/dist/readme, which drops the block
+      # scripts/verify/receipt.ts appends between <!-- quantum-receipt:start --> and :end. Measured on a clean
+      # checkout of origin/main: verify:receipt is clean before the build and, with proof-witnesses.json and
+      # public/quantum-receipt.json byte-identical after it, refuses with "README.md does not carry this build's
+      # certificateSha384" — the README then names the digest zero times. Every release run since the gate existed
+      # refused here, and nothing was wrong with the committed tree: a clean checkout passes the gate.
+      - name: Cut the receipt over this build (docs:build rewrites README)
+        run: npm run receipt
+
       - name: Identify the committer for the annotated tag
         run: |
           git config user.name "github-actions[bot]"
