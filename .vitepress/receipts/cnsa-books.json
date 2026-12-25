@@ -1,0 +1,10 @@
+{
+  "door": "psg.bg → seal { text, cnsa: true }, through the PSG connector",
+  "fetched": "2026-12-25",
+  "address": "94e136c8-27ca-1cce-a458-c901eb9cea55",
+  "sha384": "6848da0df59506488d90b8abed588eb2e18dfe193c5e80a893b2c2d3126dc496a52f1087eb36aaa99a9fd44d8d5097eb",
+  "sha512": "21e4f6897bf806620a3c9f54393eb85cc73af2df616bea7daa805af72b4c8a37c9bf3c4a66c95c26c786393b50cd4dd782f0c55a3c537204910f04faa3f0854e",
+  "bytes": 498,
+  "suite": ["ML-KEM-1024", "ML-DSA-87", "HSS/LMS", "SHA-384", "SHA-512", "AES-256-GCM"],
+  "theorems": ["textbook_sha256_fips_180_4"]
+}

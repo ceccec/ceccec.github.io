@@ -66,8 +66,12 @@
         "states": 8
       }
     ],
-    "balances": false
+    "balances": false,
+    "sha384": "6848da0df59506488d90b8abed588eb2e18dfe193c5e80a893b2c2d3126dc496a52f1087eb36aaa99a9fd44d8d5097eb",
+    "sealed": true,
+    "sealedAs": "94e136c8-27ca-1cce-a458-c901eb9cea55"
   },
+  "booksFile": ".vitepress/receipts/cnsa-books.json",
   "kernelCounts": [
     {
       "file": "cnsa2_approved_count.lean",
@@ -388,7 +392,7 @@
       "section": "Algorithms Allowed in Specific Applications"
     }
   ],
-  "uses": 48,
+  "uses": 49,
   "usesUnapproved": 2,
   "usesByCall": [
     "SHA-256",

@@ -38,6 +38,7 @@ const assert = new Proxy(strict, {
   },
 }) as typeof strict
 import { type Dirent, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 
 /**
@@ -164,6 +165,36 @@ export const thousandBitOf = (json: string | null, width: number): ThousandBit |
     door: read.door ?? '', integer: read.integer,
   }
 }
+
+/**
+ * THE BOOKS CARRY A RECEIPT FROM PSG, OR THEY ARE NOT BOOKS (owner, 2026-12-25, by voice, asked and then asked
+ * again rather than let it be passed on: "това баланс не може да падне, защото не си го направил с разписка през
+ * PSG" — the balance cannot fail because it was never made with a receipt through PSG. "Защо не си го направил с
+ * разписка за PSG?" The honest answer, which he supplied himself when the first one was too long: because the
+ * connector was never used. A table was printed from this reader's own reading of its own files, and a reading
+ * that answers to nothing outside itself is what every fault today has had in common.
+ *
+ * So the ledger is serialized to one canonical text, byte for byte, and psg.bg seals it through the connector —
+ * seal { text, cnsa: true }, FIPS 180-4, which returns the fold address and SHA-384 of those exact bytes. The
+ * receipt is pinned at BOOKS_FILE. Every run rebuilds the text from the rows it just read and hashes it here,
+ * offline: equal digests mean the door saw these books, and anything else means it did not.
+ *
+ * WHICH IS WHY THE BALANCE CAN NOW FAIL. Add a member, drop one, change a status, and the digest moves off the
+ * receipt; the books go unsealed until someone takes the new text through the connector and pins what comes back.
+ * No argument made here can restore them, because no argument here computes a SHA-384 that psg.bg did not.
+ */
+export const BOOKS_FILE = '.vitepress/receipts/cnsa-books.json'
+
+/** The canonical text of the books: the rows as they stand, then the two sides, then what the kernel states. */
+export const booksText = (
+  ledger: readonly LedgerRow[],
+  books: { debits: number; credits: number; liabilities: number; owedBy: string; statedCounts: readonly { file: string; states: number }[] },
+): string => [
+  `CNSA ledger, books of ${books.owedBy}`,
+  ...ledger.map((r) => `${r.debit ?? '-'} | ${r.credit ?? '-'} | ${r.status} | ${r.shor} | ${r.owedBy ?? '-'}`),
+  `debits ${books.debits} credits ${books.credits} liabilities ${books.liabilities}`,
+  `kernel states ${books.statedCounts.map((k) => `${k.file}=${k.states}`).join(' ')}`,
+].join('\n')
 
 /** One rung of the CNSA ladder as the kernel states it: a version, the key it carries, and what that key leaves. */
 export type Rung = {
@@ -444,10 +475,12 @@ export function cnsaVerdict(input: {
   readonly thousandBit?: ThousandBit | null
   /** Every kernel file that states a length for the list, with the number it states. */
   readonly kernelCounts?: readonly { file: string; states: number }[]
+  /** The SHA-384 psg.bg returned over the canonical books text, as pinned; null while no receipt is on file. */
+  readonly booksSeal?: { sha384: string; address: string } | null
   /** The members the kernel decides to be approved, one name at a time; empty while that theorem is unreadable. */
   readonly kernelDecides?: readonly string[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [] } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [], booksSeal = null } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -542,10 +575,16 @@ export function cnsaVerdict(input: {
   // decided theorem over the same list, and the membership the kernel decides one name at a time. A list quietly
   // shortened by an editor disagrees with its theorem at once, which is exactly what happened here and what nothing
   // caught, because nothing was looking.
-  const books = {
+  const counted = {
     debits, credits, liabilities, owedBy, statedCounts: kernelCounts,
     balances: debits === credits + liabilities && kernelCounts.every((k) => k.states === debits),
   }
+  // the receipt is checked against the rows themselves, not against a claim about them
+  const text = booksText(ledger, counted)
+  const digest = createHash('sha384').update(text).digest('hex')
+  const sealed = booksSeal !== null && booksSeal.sha384 === digest
+  const books = { ...counted, sha384: digest, sealed, sealedAs: sealed ? booksSeal.address : null,
+    balances: counted.balances && sealed }
 
   const removes = shorRemoves([...approved, ...suite], superseded)
   const shorFailing = removes.map((m) => ({ subject: m, rule: 'shor-removes' }))
@@ -564,7 +603,9 @@ export function cnsaVerdict(input: {
       ({ subject: `${k.file} states ${k.states}, list reads ${approved.length}`, rule: 'count-disagrees' })),
     ...strays.map((m) => ({ subject: m, rule: 'decided-but-absent' })),
   ]
-  const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing]
+  // books nobody outside this reader has seen are not books, and no reasoning here can seal them
+  const unsealed = sealed ? [] : [{ subject: `sha384 ${digest.slice(0, 16)} is not the receipt on file`, rule: 'books-unsealed' }]
+  const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing, ...unsealed]
 
   return {
     holds: both.length === 0,
@@ -576,7 +617,7 @@ export function cnsaVerdict(input: {
     served: suite.length,
     balanced: ledger.filter((r) => r.status === 'balanced').length,
     outside: ledger.filter((r) => r.status === 'unapproved').length,
-    books,
+    books, booksFile: BOOKS_FILE,
     kernelCounts: [...kernelCounts], kernelDecides: [...kernelDecides],
     ledger,
     failing: both,
@@ -659,6 +700,9 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   // the ladder as the kernel decided it: three theorem files read, nothing evaluated here
   const thousandWidth = 1000
   const thousandBit = thousandBitOf(read(THOUSAND_BIT_FILE), thousandWidth)
+  const pinnedSeal = ((): { sha384: string; address: string } | null => {
+    try { const j = JSON.parse(read(BOOKS_FILE) ?? ''); return typeof j.sha384 === 'string' ? { sha384: j.sha384, address: j.address } : null } catch { return null }
+  })()
   const kernelCounts = kernelCountsOf('lean/Qpu/General/Nist', read, (d) => {
     try { return readdirSync(join(root, d)).filter((f) => f.endsWith('.lean')) } catch { return [] }
   })
@@ -703,7 +747,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides, booksSeal: pinnedSeal })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
@@ -728,6 +772,16 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
 
 /** The spec: every rule of the verdict seen to fail on its own, and the whole holding only when nothing is owed. */
 export function runCnsaSpecExit(): void {
+  /**
+   * THE DOOR'S PART, PLAYED HERE ON PURPOSE AND SAID SO. Production reads its receipt from BOOKS_FILE, pinned from
+   * what psg.bg returned, and nothing in this file can satisfy that. These cases test the other rules, so they need
+   * the receipt condition met rather than tested: sealedVerdict computes the rows once to learn their digest and
+   * then hands that digest back as the receipt. That is circular by construction, which is why it is confined to
+   * this helper and named: the receipt's own failure modes are tested below against cnsaVerdict directly, where
+   * feeding back a wrong digest is the whole point. If this helper ever leaks into the gate, the gate stops
+   * checking anything, exactly as the typed suite list did this morning.
+   */
+
   // a reader's pinned text stands for NSA's: it states the six the door serves, and not SLH-DSA
   const NSA_TEXT = 'CNSA 2.0 approves ML-KEM-1024, ML-DSA-87, LMS and HSS, XMSS, AES-256, SHA-384 and SHA-512.'
   const lean = 'def cnsa2ApprovedAlgorithms : List String :=\n  [ "ML-KEM-1024", "ML-DSA-87", "HSS/LMS", "SHA-384", "SHA-512", "AES-256" ]\n'
@@ -740,35 +794,38 @@ export function runCnsaSpecExit(): void {
     sha384: 'b'.repeat(96), sha512: 'c'.repeat(128), sizes: { sha384: 48, sha512: 64 }, theorems: ['textbook_sha256_fips_180_4'],
   }
   const everyDoor: Door[] = approved.map((member) => ({ member, argument: 'cnsa' }))
-  const green = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  const sealedVerdict = (i: Parameters<typeof cnsaVerdict>[0]): CnsaVerdict =>
+    cnsaVerdict({ ...i, booksSeal: { sha384: cnsaVerdict(i).books.sha384, address: 'the door, in production' } })
+
+  const green = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
   assert.equal(green.holds, true, 'every member served, approved, doored, and the publication read')
   assert.deepEqual(green.failing, [])
   assert.equal(green.next, null)
 
-  const unread = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: null })
+  const unread = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: null })
   assert.equal(unread.holds, false, 'NSA unread is red: the kernel asserting the list is not NSA stating it')
   assert.deepEqual(unread.failing, [{ subject: PUBLICATION, rule: 'standard-unread' }])
   assert.equal(unread.next, null, 'an unread publication names no call at qpu')
 
-  const none = cnsaVerdict({ approved, receipt: null, doors: everyDoor, publication: NSA_TEXT })
+  const none = sealedVerdict({ approved, receipt: null, doors: everyDoor, publication: NSA_TEXT })
   assert.equal(none.holds, false, 'qpu serving no CNSA receipt is red, never vacuously green')
   assert.ok(none.failing.some((f) => f.rule === 'no-receipt'))
   assert.ok(none.failing.some((f) => f.subject === 'SHA-384' && f.rule === 'digest'))
 
-  const noStandard = cnsaVerdict({ approved: [], receipt: whole, doors: [], publication: NSA_TEXT })
+  const noStandard = sealedVerdict({ approved: [], receipt: whole, doors: [], publication: NSA_TEXT })
   assert.ok(noStandard.failing.some((f) => f.rule === 'no-standard'), 'no kernel list is red')
   assert.ok(noStandard.failing.some((f) => f.subject === 'ML-KEM-1024' && f.rule === 'unapproved'), 'with no standard every served member is unapproved')
 
-  const short = cnsaVerdict({ approved, receipt: { ...whole, suite: ['ML-KEM-1024', 'ML-DSA-87', 'HSS/LMS', 'SHA-384', 'SHA-512'] }, doors: everyDoor, publication: NSA_TEXT })
+  const short = sealedVerdict({ approved, receipt: { ...whole, suite: ['ML-KEM-1024', 'ML-DSA-87', 'HSS/LMS', 'SHA-384', 'SHA-512'] }, doors: everyDoor, publication: NSA_TEXT })
   assert.deepEqual(short.failing, [{ subject: 'AES-256', rule: 'owed' }], 'an approved algorithm the door does not serve is owed, by name')
   assert.deepEqual(short.next, { tool: 'seal', arguments: { cnsa: true, text: 'AES-256' } }, 'the next call is that member at its door')
 
-  const extra = cnsaVerdict({ approved, receipt: { ...whole, suite: [...approved, 'SLH-DSA-256'] }, doors: everyDoor, publication: NSA_TEXT })
+  const extra = sealedVerdict({ approved, receipt: { ...whole, suite: [...approved, 'SLH-DSA-256'] }, doors: everyDoor, publication: NSA_TEXT })
   assert.deepEqual(extra.failing, [{ subject: 'SLH-DSA-256', rule: 'unapproved' }], 'an algorithm the kernel does not approve is unapproved, by name')
 
   // THE LEDGER, EACH SIDE SEEN ALONE. The cases that stood here asserted a proposal could excuse a served member
   // and they are gone with it; what is left asserts the ledger reads what was measured.
-  const booked = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  const booked = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
   assert.equal(booked.balanced, approved.length, 'every member NSA names is balanced when a credit stands behind it')
   assert.equal(booked.outside, 0, 'and nothing sits outside the standard when the suite is exactly the standard')
   assert.deepEqual(
@@ -784,15 +841,35 @@ export function runCnsaSpecExit(): void {
     [{ member: 'AES-256', argument: 'aead' }, { member: 'HSS/LMS', argument: null }],
     'a door is the argument whose own description names the member, on letters alone',
   )
-  const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
+  const doorless = sealedVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // NO RECEIPT, NO BOOKS. The seal is computed over the rows, so a case cannot fake it: it takes the digest the
+  // verdict itself reports and feeds it back, which is the only way to agree with bytes nobody typed.
+  const unsealed = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  assert.ok(!unsealed.books.sealed, 'books with no receipt on file are not sealed')
+  assert.ok(
+    unsealed.failing.some((f) => f.rule === 'books-unsealed') && !unsealed.books.balances,
+    'and they do not balance however the two sides add up, because nothing outside this reader has seen them',
+  )
+  const wrongSeal = cnsaVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT,
+    booksSeal: { sha384: 'f'.repeat(96), address: '00000000-0000-0000-0000-000000000000' },
+  })
+  assert.ok(!wrongSeal.books.sealed, 'a receipt over other bytes is a receipt for other books')
+  const right = cnsaVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT,
+    booksSeal: { sha384: unsealed.books.sha384, address: 'sealed-by-the-door' },
+  })
+  assert.ok(right.books.sealed && right.books.sealedAs === 'sealed-by-the-door', 'the receipt for these rows seals these rows')
+  assert.notEqual(right.books.sha384, wrongSeal.books.sha384.slice(0, 0) + 'f'.repeat(96), 'and the digest is of the rows, not of the receipt')
 
   // THE BOOKS BALANCE AGAINST THE KERNEL, OR THEY DO NOT BALANCE.
   // the number comes from the fixture, never typed here: a case with its own magic number tests the number
   const STATED = [{ file: 'cnsa2_approved_count.lean', states: approved.length }]
-  const agreed = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED })
-  assert.ok(agreed.books.balances && agreed.holds, 'books balance when the kernel states the length the list reads: ')
-  const disagreed = cnsaVerdict({
+  const agreed = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED })
+  assert.ok(agreed.books.balances && agreed.holds, 'books balance when the kernel states the length the list reads')
+  const disagreed = sealedVerdict({
     approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT,
     kernelCounts: [{ file: 'cnsa2_approved_count.lean', states: approved.length + 1 }],
   })
@@ -803,12 +880,12 @@ export function runCnsaSpecExit(): void {
     'and the file that states the wrong number is the one named',
   )
   assert.ok(
-    cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: [] }).books.balances,
+    sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: [] }).books.balances,
     'with no kernel claim to check against there is nothing to disagree with, and nothing is invented',
   )
 
   // A NAME THE KERNEL DECIDES INTO THE LIST MUST BE IN THE LIST.
-  const stray = cnsaVerdict({
+  const stray = sealedVerdict({
     approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED,
     kernelDecides: [...approved, 'SLH-DSA-256'],
   })
@@ -817,7 +894,7 @@ export function runCnsaSpecExit(): void {
     'a member decided approved but absent from the list is two readings of one list disagreeing',
   )
   assert.ok(
-    cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED, kernelDecides: approved }).holds,
+    sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED, kernelDecides: approved }).holds,
     'and a kernel that decides exactly the list it states refuses nothing',
   )
 
@@ -833,11 +910,11 @@ export function runCnsaSpecExit(): void {
 
   // THE TWO AXES, APART AND TOGETHER, which is the whole point of there being two.
   const SUPERSEDED = ['ECDSA', 'ECDH', 'DH', 'RSA-3072', 'RSA-4096']
-  const whole2 = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: SUPERSEDED })
+  const whole2 = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: SUPERSEDED })
   assert.ok(whole2.axes.grover.holds && whole2.axes.shor.holds && whole2.holds, 'a suite the publication names throughout stands on both axes')
 
   // one axis fails and the other does not: the standard is short a member, and nothing Shor touches is in it
-  const shortOne = cnsaVerdict({
+  const shortOne = sealedVerdict({
     approved, receipt: { ...whole, suite: approved.filter((a) => a !== 'AES-256') }, doors: everyDoor,
     publication: NSA_TEXT, superseded: SUPERSEDED,
   })
@@ -845,7 +922,7 @@ export function runCnsaSpecExit(): void {
   assert.ok(shortOne.axes.shor.holds, 'and the second axis holds regardless: Shor removes nothing that is not there')
 
   // the other way round: a member whole under Grover and gone under Shor, which one verdict would have called healthy
-  const classical = cnsaVerdict({
+  const classical = sealedVerdict({
     approved: [...approved, 'RSA-3072'], receipt: { ...whole, suite: [...approved, 'RSA-3072'] }, doors: everyDoor,
     publication: NSA_TEXT, superseded: SUPERSEDED,
   })
@@ -873,9 +950,9 @@ export function runCnsaSpecExit(): void {
     supersededOf('DH [PWKE-A] with a prime modulus', 'the suite names hardware and hashes and nothing else').includes('DH'),
     'a two-letter name is looked for as a word: "and hardware" does not state DH',
   )
-  const carried = cnsaVerdict({ approved: [...approved, 'RSA-3072'], receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] })
+  const carried = sealedVerdict({ approved: [...approved, 'RSA-3072'], receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] })
   assert.ok(carried.failing.some((f) => f.rule === 'superseded' && f.subject === 'RSA-3072'), 'a name the replaced suite carried has no place in a CNSA 2.0 list')
-  assert.deepEqual(cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] }).failing, [], 'and a list that carries none of them refuses nothing')
+  assert.deepEqual(sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] }).failing, [], 'and a list that carries none of them refuses nothing')
   assert.deepEqual(supersededOf('', NSA_TEXT), [], 'an absent older publication supersedes nothing, and is not a crash')
 
   // THE LADDER IS READ, AND A MISREADING IS SEEN. The apex file states its own key, so a ladder that does not
@@ -911,7 +988,7 @@ export function runCnsaSpecExit(): void {
   )
 
   // A CLOSED GATEWAY STANDS DOWN THE RULES ONLY IT CAN ANSWER, AND NOTHING ELSE.
-  const closed = cnsaVerdict({ approved, receipt: null, doors: [], publication: NSA_TEXT, gatewayClosed: 'tools/list: HTTP 401' })
+  const closed = sealedVerdict({ approved, receipt: null, doors: [], publication: NSA_TEXT, gatewayClosed: 'tools/list: HTTP 401' })
   assert.deepEqual(
     closed.failing.filter((f) => ['no-door', 'digest', 'address', 'theorem'].includes(f.rule)),
     [],
@@ -930,18 +1007,18 @@ export function runCnsaSpecExit(): void {
     ['address', (r: CnsaReceipt) => ({ ...r, address: '' })],
     ['theorem', (r: CnsaReceipt) => ({ ...r, theorems: [] })],
   ] as const) {
-    const v = cnsaVerdict({ approved, receipt: bend(whole), doors: everyDoor, publication: NSA_TEXT })
+    const v = sealedVerdict({ approved, receipt: bend(whole), doors: everyDoor, publication: NSA_TEXT })
     assert.equal(v.holds, false, `${rule} bent must be red`)
     assert.ok(v.failing.some((f) => f.rule === rule), `${rule}: ${JSON.stringify(v.failing)}`)
   }
-  const unpublished = cnsaVerdict({
+  const unpublished = sealedVerdict({
     approved: [...approved, 'SLH-DSA-256'],
     receipt: { ...whole, suite: [...approved, 'SLH-DSA-256'] },
     doors: [...everyDoor, { member: 'SLH-DSA-256', argument: 'slh' }],
     publication: NSA_TEXT,
   })
   assert.deepEqual(unpublished.failing, [{ subject: 'SLH-DSA-256', rule: 'unpublished' }], 'an algorithm NSA does not state is not CNSA 2.0, whatever the kernel holds')
-  const everyOneStated = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  const everyOneStated = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
   assert.equal(everyOneStated.holds, true, 'the publication stating every approved algorithm is the green path')
 
   // NSA's table, read as a table: the rows carry their heading, and the heading is what separates a general-purpose
@@ -992,12 +1069,12 @@ export function runCnsaSpecExit(): void {
     'every primitive call is found with its line, and generateKeyPair(\'Alice\') is a person in an example, not a key type')
   assert.deepEqual(uses.filter((u) => u.row === null).map((u) => u.call), ['sha256', 'SHA-256'], 'only the calls no row names are unapproved')
 
-  const used = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses })
+  const used = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses })
   assert.equal(used.holds, false, 'a suite nobody uses is a claim: the tree calling SHA-256 is red')
   assert.deepEqual(used.failing.filter((f) => f.rule === 'uses-unapproved').map((f) => f.subject),
     [`sha256 at ${fixture('a')}:1`, `SHA-256 at ${fixture('b')}:3`], 'each unapproved call is named with its file and line')
   assert.equal(used.next?.tool, undefined, 'a call of ours names no call at qpu: it is ours to change')
-  const restricted = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), hashed('sha3-512')]]), rows) })
+  const restricted = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: usesOf(new Map([[fixture('c'), hashed('sha3-512')]]), rows) })
   assert.deepEqual(restricted.failing, [{ subject: `sha3-512 at ${fixture('c')}:1`, rule: 'uses-restricted' }], 'a row allowing an algorithm in one application only is not a general approval')
 
   console.log(`cnsa spec: ${cases} cases hold`)
