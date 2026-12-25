@@ -1,0 +1,62 @@
+NSA | Commercial National Security Algorithm (CNSA) Suite, the pre-quantum suite, as its own authors state it
+in the two IETF profiles they wrote. NSA's own portal refuses an automated reader, so the publication is pinned
+from the RFC Editor, where the same authors publish it and where any reader can fetch it unauthenticated.
+
+RFC 9151, "Commercial National Security Algorithm (CNSA) Suite Profile for TLS and DTLS 1.2 and 1.3",
+D. Cooley, NSA, April 2022, Informational, ISSN 2070-1721 (https://www.rfc-editor.org/rfc/rfc9151.txt),
+section 4, lines 175-197 as fetched 2026-12-25:
+
+   In particular, CNSA includes the following:
+
+   Encryption:
+      AES [AES] (with key size 256 bits), operating in Galois/Counter
+      Mode (GCM) [GCM]
+
+   Digital Signature:
+      ECDSA [DSS] (using the NIST P-384 elliptic curve)
+
+      RSA [DSS] (with a modulus of 3072 bits or 4096 bits)
+
+   Key Establishment (includes key agreement and key transport):
+      ECDH [PWKE-A] (using the NIST P-384 elliptic curve)
+
+      DH [PWKE-A] (with a prime modulus of 3072 or 4096 bits)
+
+      RSA [PWKE-B] (with a modulus of 3072 or 4096 bits, but only in
+      (D)TLS 1.2)
+
+   [CNSA] also approves the use of SHA-384 [SHS] as the hash algorithm
+   for mask generation, signature generation, Pseudorandom Function
+   (PRF) in TLS 1.2 and HMAC-based Key Derivation Function (HKDF) in TLS
+   1.3.
+
+RFC 8603, "Commercial National Security Algorithm (CNSA) Suite Certificate and Certificate Revocation List (CRL)
+Profile", M. Jenkins and L. Zieglar, NSA, May 2019, Informational, ISSN 2070-1721
+(https://www.rfc-editor.org/rfc/rfc8603.txt), section 3, lines 236-248 as fetched 2026-12-25:
+
+   Every CNSA Suite certificate MUST use the X.509 v3 format and contain
+   one of the following:
+
+   o  An ECDSA-capable signature verification key using curve P-384, or
+
+   o  An ECDH-capable (Elliptic Curve Diffie-Hellman) key establishment
+      key using curve P-384, or
+
+   o  An RSA-capable signature verification key using RSA-3072 or
+      RSA-4096, or
+
+   o  An RSA-capable key transport key using RSA-3072 or RSA-4096.
+
+Read beside .vitepress/data/cnsa-2.0.txt, which pins the suite that replaces this one. What the two share and
+where they part is the whole of the matter, and the pinned texts settle it without anyone's opinion:
+
+   shared, symmetric   AES with a 256-bit key, and SHA-384. CNSA 2.0's Table II names the same two.
+   parted, asymmetric  This suite establishes keys and signs with ECDH and ECDSA over P-384, with RSA and DH at
+                       3072 or 4096 bits. CNSA 2.0's Table III names CRYSTALS-Kyber and CRYSTALS-Dilithium at
+                       Level V instead, the names ML-KEM and ML-DSA carry today.
+
+So on a ladder whose rung is a symmetric key and whose floor is what Grover leaves of it, this suite and CNSA 2.0
+stand on ONE rung: 256 bits of key, 128 after Grover. The source does not put CNSA 1.0 below CNSA 2.0 and a reader
+who placed it there would be reading the ladder, not the publication. What a cryptanalytically relevant quantum
+computer takes from this suite is not half its key but the whole of its asymmetric side — Shor, not Grover — which
+is a second axis and not a lower step on the first.

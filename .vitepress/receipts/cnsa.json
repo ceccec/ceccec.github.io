@@ -92,6 +92,14 @@
       "text": "XMSS"
     }
   },
+  "supersedes": ".vitepress/data/cnsa-1.0.txt",
+  "superseded": [
+    "ECDSA",
+    "ECDH",
+    "DH",
+    "RSA-3072",
+    "RSA-4096"
+  ],
   "ladder": [
     {
       "rung": 0,

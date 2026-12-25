@@ -55,6 +55,9 @@ import { join } from 'node:path'
  * from psg.bg at run time rather than written here. Pointing this gate straight at qpu would name the mounted server
  * instead of the one that serves it.
  */
+/** The suite CNSA 2.0 replaces, pinned from the RFCs its own authors at NSA wrote; see the file's own header. */
+export const PUBLICATION_ONE_FILE = '.vitepress/data/cnsa-1.0.txt'
+
 export const PSG_WELL_KNOWN = 'https://psg.bg/.well-known/mcp.json'
 export const PSG_PQC = 'https://psg.bg/api/agencies?pqc=1'
 export const PSG_KEYS = 'https://psg.bg/.well-known/psg-signing-keys.json'
@@ -183,6 +186,27 @@ const letters = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/gu, '
  * refusing the match would have called the served member unapproved on a spelling. Only a slash splits a name, so
  * SHA-384 and SHA-512 stay two members and no suffix ever matches a row it does not belong to.
  */
+/**
+ * WHAT THE OLDER SUITE NAMES AND THE NEWER DOES NOT (owner, 2026-12-25: CNSA 1.0 "по източник" — by source).
+ *
+ * Both texts are pinned, so neither this file nor anyone reading it has to remember which algorithms were left
+ * behind. CNSA 1.0 establishes keys and signs with ECDH and ECDSA over P-384 and with RSA and DH at 3072 or 4096
+ * bits; CNSA 2.0's Table III names CRYSTALS-Kyber and CRYSTALS-Dilithium at Level V in their place. AES-256 and
+ * SHA-384 appear in both and are therefore not superseded by anything.
+ *
+ * A name the old text states and the new one does not is a name a CNSA 2.0 list must not carry. The check is a
+ * difference between two pinned publications, which is why it cannot be argued with: putting RSA-3072 back into
+ * the approved list would need the newer publication to start naming it.
+ */
+export const supersededOf = (older: string, newer: string): string[] => {
+  // WORD BOUNDARIES, NOT A BLOB. The first reading of this compared each name against the newer text with its
+  // punctuation stripped out, as the suite comparison does. DH then came back as stated, because "and hardware"
+  // carries d-h once the space is gone; a two-letter name has no meaning as a substring of a run-together page.
+  // Each name is looked for as a word in the text as published.
+  const found = [...older.matchAll(/\b(ECDSA|ECDH|RSA-\d{4}|DH)\b/gu)].map((m) => m[1]!)
+  return [...new Set(found)].filter((name) => !new RegExp(`\\b${name}\\b`, 'u').test(newer))
+}
+
 const same = (a: string, b: string): boolean => {
   const [x, y] = [letters(a), letters(b)]
   if (x === y || x.startsWith(y) || y.startsWith(x)) return true
@@ -280,8 +304,10 @@ export function cnsaVerdict(input: {
   readonly uses?: readonly Use[]
   /** What psg.bg answered a caller with no bearer, when it answered nothing else; null when the gateway opened. */
   readonly gatewayClosed?: string | null
+  /** Names the superseded publication states that the current one does not; empty while the older text is absent. */
+  readonly superseded?: readonly string[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [] } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -320,6 +346,8 @@ export function cnsaVerdict(input: {
     ...uses.filter((u) => u.row === null).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-unapproved' })),
     ...uses.filter((u) => u.row !== null && !u.general).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-restricted' })),
     ...(publicationRead ? approved.filter((a) => !statedIn(a)).map((a) => ({ subject: a, rule: 'unpublished' })) : [{ subject: PUBLICATION, rule: 'standard-unread' }]),
+    // a member the suite this one replaced carried, and this one does not, has no place in a CNSA 2.0 list
+    ...approved.filter((a) => superseded.some((o) => same(a, o))).map((a) => ({ subject: a, rule: 'superseded' })),
   ]
   // the next call belongs to a member of the suite; a call site of our own is ours to change, not qpu's to serve
   const first = failing.find((f) => f.subject !== null && ['owed', 'unapproved', 'no-door', 'unpublished'].includes(f.rule))
@@ -425,6 +453,8 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   // an absent kernel source is no standard, not a crash: the gate says so and stays red
   const approved = approvedOf(read(APPROVED_LEAN) ?? '')
   const publication = read(PUBLICATION_FILE)
+  const older = read(PUBLICATION_ONE_FILE)
+  const superseded = older === null || publication === null ? [] : supersededOf(older, publication)
   // the ladder as the kernel decided it: three theorem files read, nothing evaluated here
   const ladder = ladderOf(
     read(`${LADDER_LEAN}/cnsa_seven_is_the_apex.lean`) ?? '',
@@ -466,13 +496,14 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
     ...verdict,
     // The matrix beside the ledger: the standard this gate enforces is rung zero of it, and the thousand-bit
     // object sits at rung three. A reader who sees only six balanced rows should see what they are a floor of.
+    supersedes: PUBLICATION_ONE_FILE, superseded,
     ladder, ladderRungs: ladder.length,
     thousandBitRung: ladder.find((r) => r.thousandBit)?.version ?? null,
     apexVersion: ladder.find((r) => r.apex)?.version ?? null,
@@ -547,6 +578,24 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // THE SUITE THIS ONE REPLACED, AS A DIFFERENCE BETWEEN TWO PINNED TEXTS.
+  const OLDER = 'Encryption: AES (with key size 256 bits) in GCM. Digital Signature: ECDSA (P-384), RSA (3072 or 4096).'
+    + ' Key Establishment: ECDH (P-384), DH (3072 or 4096), RSA-3072 and RSA-4096. SHA-384 is approved as the hash.'
+  assert.deepEqual(
+    supersededOf(OLDER, NSA_TEXT).sort(),
+    ['DH', 'ECDH', 'ECDSA', 'RSA-3072', 'RSA-4096'],
+    'the asymmetric side the newer publication stops naming is what the older one superseded',
+  )
+  assert.ok(!supersededOf(OLDER, NSA_TEXT).includes('AES-256'), 'and what both texts name is superseded by nothing')
+  assert.ok(
+    supersededOf('DH [PWKE-A] with a prime modulus', 'the suite names hardware and hashes and nothing else').includes('DH'),
+    'a two-letter name is looked for as a word: "and hardware" does not state DH',
+  )
+  const carried = cnsaVerdict({ approved: [...approved, 'RSA-3072'], receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] })
+  assert.ok(carried.failing.some((f) => f.rule === 'superseded' && f.subject === 'RSA-3072'), 'a name the replaced suite carried has no place in a CNSA 2.0 list')
+  assert.deepEqual(cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] }).failing, [], 'and a list that carries none of them refuses nothing')
+  assert.deepEqual(supersededOf('', NSA_TEXT), [], 'an absent older publication supersedes nothing, and is not a crash')
 
   // THE LADDER IS READ, AND A MISREADING IS SEEN. The apex file states its own key, so a ladder that does not
   // reach it is refused whole rather than reported short; and the import line that names a definition must not be
