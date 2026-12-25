@@ -124,18 +124,23 @@ export const ladderOf = (apexText: string, thousandText: string, zeroText: strin
     return m === null ? null : Number(m[1])
   }
   const apex = num(apexText, 'cnsaApexRung') ?? null
+  // The version law is read, not assumed. The apex theorem states both the rung and the version it carries, so the
+  // offset between them is the kernel's own; writing `rung + 2` here was this file computing the ladder it claims
+  // only to read, and it would have gone on reporting CNSA 2.0 at rung zero however the kernel was restated.
+  const apexVersion = num(apexText, 'cnsaRungVersion')
   const apexKey = num(apexText, 'cnsaRungKeyBits')
   const zeroKey = num(zeroText, 'cnsaRungKeyBits')
   const thousand = /1000\s*≤\s*cnsaRungFloorBits/u.test(thousandText) ? /cnsaRungVersion\s+_root_\.n\s*=\s*(\d+)/u.exec(thousandText)?.[1] : undefined
-  if (apex === null || apexKey === null || zeroKey === null) return []
+  if (apex === null || apexKey === null || zeroKey === null || apexVersion === null) return []
+  const offset = apexVersion - apex
   const rungs: Rung[] = []
   for (let r = 0; r <= apex; r += 1) {
     const keyBits = zeroKey * 2 ** r
     const floorBits = keyBits / 2
     rungs.push({
-      rung: r, version: r + 2, keyBits, floorBits, capacityBits: keyBits * 2,
+      rung: r, version: r + offset, keyBits, floorBits, capacityBits: keyBits * 2,
       // the kernel decided which rung is the thousand-bit one; this only marks the row it named
-      thousandBit: thousand !== undefined && r + 2 === Number(thousand),
+      thousandBit: thousand !== undefined && r + offset === Number(thousand),
       apex: r === apex,
     })
   }
