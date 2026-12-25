@@ -30,14 +30,6 @@
         {
           "subject": "tools/list: HTTP 401",
           "rule": "gateway-closed"
-        },
-        {
-          "subject": "SHA-256 at src/0/index.ts:2166",
-          "rule": "uses-unapproved"
-        },
-        {
-          "subject": "sha256 at scripts/verify/statements.ts:310",
-          "rule": "uses-unapproved"
         }
       ]
     },
@@ -72,6 +64,18 @@
     "sealedAs": "047e1299-b0e1-3526-a00f-be8da6cb7cfb"
   },
   "booksFile": ".vitepress/receipts/cnsa-books.json",
+  "address": {
+    "peer": "9b7cc563-1d97-8dc2-b439-32322d3b9987",
+    "source": "millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+    "byStatements": "9b7cc563-1d97-8dc2-b439-32322d3b9987",
+    "bySrcZero": "9b7cc563-1d97-8dc2-b439-32322d3b9987",
+    "holds": true,
+    "files": [
+      "scripts/verify/statements.ts",
+      "src/0/index.ts"
+    ]
+  },
+  "addressFile": "src/research/statement-manifest.json",
   "kernelCounts": [
     {
       "file": "cnsa2_approved_count.lean",
@@ -149,6 +153,20 @@
       "owedBy": null
     }
   ],
+  "owes": [
+    {
+      "subject": "SHA-256 at src/0/index.ts:2166",
+      "rule": "address-protocol",
+      "to": "millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "reproduces": "9b7cc563-1d97-8dc2-b439-32322d3b9987"
+    },
+    {
+      "subject": "sha256 at scripts/verify/statements.ts:310",
+      "rule": "address-protocol",
+      "to": "millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "reproduces": "9b7cc563-1d97-8dc2-b439-32322d3b9987"
+    }
+  ],
   "failing": [
     {
       "subject": "XMSS",
@@ -159,12 +177,12 @@
       "rule": "gateway-closed"
     },
     {
-      "subject": "SHA-256 at src/0/index.ts:2166",
-      "rule": "uses-unapproved"
+      "subject": "SHA-256 at src/0/index.ts:2166 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "rule": "address-protocol"
     },
     {
-      "subject": "sha256 at scripts/verify/statements.ts:310",
-      "rule": "uses-unapproved"
+      "subject": "sha256 at scripts/verify/statements.ts:310 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "rule": "address-protocol"
     }
   ],
   "next": {
@@ -385,7 +403,8 @@
     }
   ],
   "uses": 49,
-  "usesUnapproved": 2,
+  "usesUnapproved": 0,
+  "usesOwed": 2,
   "usesByCall": [
     "SHA-256",
     "SHA-384",

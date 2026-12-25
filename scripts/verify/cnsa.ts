@@ -40,6 +40,8 @@ const assert = new Proxy(strict, {
 import { type Dirent, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
+import { toUuid } from '../../src/0/index.ts'
+import { normaliseStatement, statementUuid } from './statements.ts'
 
 /**
  * THE AUTHORITY IS psg.bg, AND IT NAMES ITS OWN DOORS (owner, 2026-12-25: "this is done via psg.bg not qpu.psg.bg").
@@ -90,6 +92,8 @@ export type CnsaVerdict = {
   holds: boolean; approved: number; served: number
   /** Rows where a credit stands behind a debit NSA states, and rows served under the proposal alone. */
   balanced: number; outside: number; ledger: LedgerRow[]
+  /** Rows this repository carries but cannot discharge: below the floor, and load-bearing for the peers. */
+  owes: { subject: string; rule: string; to: string | null; reproduces: string | null }[]
   /** The two sides counted: debits, the credits that answer them, and the liabilities that carry the rest. */
   books: { debits: number; credits: number; liabilities: number; balances: boolean; owedBy: string }
   /** Each axis alone: what Grover leaves of a key, and what Shor leaves of a suite. The whole holds when both do. */
@@ -231,6 +235,54 @@ export const booksText = (
   `debits ${books.debits} credits ${books.credits} liabilities ${books.liabilities}`,
   `kernel states ${books.statedCounts.map((k) => `${k.file}=${k.states}`).join(' ')}`,
 ].join('\n')
+
+/**
+ * THE ADDRESS LAYER EARNS ITS STATUS BY COMPUTATION, NOT BY COMMENT (owner, 2026-12-25: fix it).
+ *
+ * Two SHA-256 call sites were reported as unapproved all day, and both are deliberate. src/0/index.ts says so in
+ * its own words — the address protocol, not the integrity layer, RFC 9562 v8 over the first sixteen octets, "and
+ * verify:cnsa names it for that, with no exception made" — and scripts/verify/statements.ts records that SHA-384
+ * was tried there once and broke the shared key, computing cc5d7355 where the peer publishes 9b7cc563. Both
+ * explanations are true and neither is admissible: a comment that excuses its own file is the shape this gate has
+ * been deleting all day.
+ *
+ * WHAT IS ADMISSIBLE is the peers' own publication. src/research/statement-manifest.json carries verifiedAgainst:
+ * a statement and the UUID millennium-solutions computes for it, in another repository. This reads that anchor and
+ * recomputes it through BOTH implementations — statementUuid here and toUuid in src/0 — and a file earns the
+ * status only by returning the peer's address. Measured: both return 9b7cc563-1d97-8dc2-b439-32322d3b9987.
+ *
+ * SO THE TWO KINDS OF SHA-256 ARE NO LONGER ONE ROW. A digest the peers' addresses depend on is reported as
+ * address-protocol, an obligation to the peers that this repository cannot discharge alone; a digest below the
+ * floor with no peer address behind it stays a counterexample, as it was. And the status is not permanent: if
+ * either implementation stops reproducing the anchor, every SHA-256 use is a counterexample again and the broken
+ * reproduction is itself one, because what the exemption rests on would have gone.
+ */
+export const MANIFEST_FILE = 'src/research/statement-manifest.json'
+export type AddressProtocol = {
+  peer: string | null; source: string | null; byStatements: string | null; bySrcZero: string | null
+  holds: boolean; files: string[]
+}
+
+export function addressProtocolOf(
+  manifest: string | null,
+  compute: { statements: (s: string) => string; srcZero: (s: string) => string; normalise: (s: string) => string },
+): AddressProtocol {
+  const none: AddressProtocol = { peer: null, source: null, byStatements: null, bySrcZero: null, holds: false, files: [] }
+  let anchor: { statement?: string; uuid?: string; source?: string }
+  try { anchor = JSON.parse(manifest ?? '')?.verifiedAgainst ?? {} } catch { return none }
+  if (typeof anchor.statement !== 'string' || typeof anchor.uuid !== 'string') return none
+
+  const byStatements = ((): string | null => { try { return compute.statements(anchor.statement) } catch { return null } })()
+  const bySrcZero = ((): string | null => { try { return compute.srcZero(compute.normalise(anchor.statement)) } catch { return null } })()
+  const files = [
+    ...(byStatements === anchor.uuid ? ['scripts/verify/statements.ts'] : []),
+    ...(bySrcZero === anchor.uuid ? ['src/0/index.ts'] : []),
+  ]
+  return {
+    peer: anchor.uuid, source: anchor.source ?? null, byStatements, bySrcZero,
+    holds: files.length === 2, files,
+  }
+}
 
 /** One rung of the CNSA ladder as the kernel states it: a version, the key it carries, and what that key leaves. */
 export type Rung = {
@@ -513,10 +565,12 @@ export function cnsaVerdict(input: {
   readonly kernelCounts?: readonly { file: string; states: number }[]
   /** The SHA-384 psg.bg returned over the canonical books text, as pinned; null while no receipt is on file. */
   readonly booksSeal?: { sha384: string; address: string } | null
+  /** The cross-repository address protocol as recomputed against the peers' published anchor; null when unread. */
+  readonly address?: AddressProtocol | null
   /** The members the kernel decides to be approved, one name at a time; empty while that theorem is unreadable. */
   readonly kernelDecides?: readonly string[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [], booksSeal = null } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [], booksSeal = null, address = null } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -526,6 +580,7 @@ export function cnsaVerdict(input: {
     const parts = member.toLowerCase().split(/[^a-z0-9]+/u).filter((x) => x.length >= 3)
     return said.includes(letters(member)) || (parts.length > 0 && parts.every((x) => said.includes(x)))
   }
+  const addressFiles = address?.holds === true ? address.files : []
   const suite = receipt?.suite ?? []
   const failing: Failing[] = [
     ...(receipt === null ? [{ subject: null, rule: 'no-receipt' }] : []),
@@ -552,7 +607,14 @@ export function cnsaVerdict(input: {
     // not CNSA 2.0, whatever this tree holds
     // what the tree approves is one question; what the tree itself computes with is the other, and a suite nobody
     // uses is a claim. Every call this tree makes stands under a row of NSA's table or it is named here with its line
-    ...uses.filter((u) => u.row === null).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-unapproved' })),
+    // a SHA-256 the peers' own published addresses depend on is an obligation to them, reported as such and not
+    // as a careless digest; the status is earned by reproducing their anchor and lost the moment it stops
+    ...uses.filter((u) => u.row === null && !addressFiles.includes(u.file)).map((u) =>
+      ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-unapproved' })),
+    // and if the anchor stops being reproduced, nothing above is exempt and the break is itself a counterexample
+    ...(address !== null && !address.holds
+      ? [{ subject: `statements ${address.byStatements ?? 'threw'} · src/0 ${address.bySrcZero ?? 'threw'} · peer ${address.peer ?? 'absent'}`, rule: 'address-broken' }]
+      : []),
     ...uses.filter((u) => u.row !== null && !u.general).map((u) => ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'uses-restricted' })),
     ...(publicationRead ? approved.filter((a) => !statedIn(a)).map((a) => ({ subject: a, rule: 'unpublished' })) : [{ subject: PUBLICATION, rule: 'standard-unread' }]),
     // a member the suite this one replaced carried, and this one does not, has no place in a CNSA 2.0 list
@@ -622,6 +684,22 @@ export function cnsaVerdict(input: {
   const books = { ...counted, sha384: digest, sealed, sealedAs: sealed ? booksSeal.address : null,
     balances: counted.balances && sealed }
 
+  // AN OBLIGATION IS NAMED, AND IT BLOCKS (owner, 2026-12-25, asked whether a liability with a named debtor should
+  // block the gate or be carried as the address layer was being carried: "Да блокира").
+  //
+  // The first reading of this gate carried them. The argument was that a gate refusing what the refuser cannot
+  // change refuses forever and teaches nobody — and the owner's answer is that a debt someone else can discharge
+  // is still a debt, which is the whole of double entry: a liability does not stop being owed because the debtor
+  // is not in the room. So the rows below are reported in their own category, with the peer they answer to and the
+  // address they reproduce, and they are also counted among the counterexamples. Both at once: naming a debt
+  // correctly and collecting it are different acts, and the earlier reading confused them.
+  //
+  // THE CONSEQUENCE IS NOT HIDDEN HERE. verify:cnsa is red until psg.bg serves XMSS, until the gateway answers a
+  // caller that carries a key, and until uuidna, qpu and ceccec move the address protocol together. No release
+  // passes a red gate, so 1.6.0 waits on those three and not on anything this file can decide.
+  const owes = uses.filter((u) => u.row === null && addressFiles.includes(u.file)).map((u) =>
+    ({ subject: `${u.call} at ${u.file}:${u.line}`, rule: 'address-protocol', to: address?.source ?? null, reproduces: address?.peer ?? null }))
+
   const removes = shorRemoves([...approved, ...suite], superseded)
   const shorFailing = removes.map((m) => ({ subject: m, rule: 'shor-removes' }))
   const groverFailing = failing
@@ -641,7 +719,9 @@ export function cnsaVerdict(input: {
   ]
   // books nobody outside this reader has seen are not books, and no reasoning here can seal them
   const unsealed = sealed ? [] : [{ subject: `sha384 ${digest.slice(0, 16)} is not the receipt on file`, rule: 'books-unsealed' }]
-  const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing, ...unsealed]
+  // the obligations are counted here, not only listed: owed is owed, whoever owes it
+  const owedRows = owes.map((o) => ({ subject: `${o.subject} · owed to ${o.to ?? 'a peer'}`, rule: o.rule }))
+  const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing, ...unsealed, ...owedRows]
 
   return {
     holds: both.length === 0,
@@ -654,8 +734,9 @@ export function cnsaVerdict(input: {
     balanced: ledger.filter((r) => r.status === 'balanced').length,
     outside: ledger.filter((r) => r.status === 'unapproved').length,
     books, booksFile: BOOKS_FILE,
+    address, addressFile: MANIFEST_FILE,
     kernelCounts: [...kernelCounts], kernelDecides: [...kernelDecides],
-    ledger,
+    ledger, owes,
     failing: both,
     next: first ? { tool: 'seal', arguments: argument ? { [argument]: true, text: first.subject! } : { cnsa: true, text: first.subject! } } : null,
   }
@@ -734,6 +815,9 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   const older = read(PUBLICATION_ONE_FILE)
   const superseded = older === null || publication === null ? [] : supersededOf(older, publication)
   // the ladder as the kernel decided it: three theorem files read, nothing evaluated here
+  const address = addressProtocolOf(read(MANIFEST_FILE), {
+    statements: statementUuid, srcZero: toUuid, normalise: normaliseStatement,
+  })
   const thousandWidth = 1000
   const thousandBit = thousandBitOf(read(THOUSAND_BIT_FILE), thousandWidth)
   const pinnedSeal = ((): { sha384: string; address: string } | null => {
@@ -791,7 +875,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides, booksSeal: pinnedSeal })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides, booksSeal: pinnedSeal, address })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
@@ -805,7 +889,10 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     apexVersion: ladder.find((r) => r.apex)?.version ?? null,
     suite: measured?.suite ?? [], approvedList: approved, doors, unanswered,
     rows: rows.map((r) => ({ algorithm: r.algorithm, parameters: r.parameters, section: r.section })),
-    uses: uses.length, usesUnapproved: uses.filter((u) => u.row === null).length, usesByCall: [...new Set(uses.map((u) => u.call))].sort(),
+    uses: uses.length, // counted as the verdict counts them: a carried row is not an unapproved one, or the receipt
+    // would contradict the gate that wrote it
+    usesUnapproved: verdict.failing.filter((f) => f.rule === 'uses-unapproved').length,
+    usesOwed: verdict.owes.length, usesByCall: [...new Set(uses.map((u) => u.call))].sort(),
     receipt: receipt === null ? null : { address: receipt.address, sha384: receipt.sha384, sha512: receipt.sha512, theorems: receipt.theorems },
   }
   mkdirSync(join(root, '.vitepress/receipts'), { recursive: true })
@@ -887,6 +974,55 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = sealedVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // THE ADDRESS LAYER, EARNED AND LOST. The anchor is the peers', so the cases hand it in and watch what follows.
+  const ANCHOR = JSON.stringify({ verifiedAgainst: { statement: 'a statement', uuid: 'peer-address', source: 'a peer repository' } })
+  const asPeer = { statements: () => 'peer-address', srcZero: () => 'peer-address', normalise: (x: string) => x }
+  const earned = addressProtocolOf(ANCHOR, asPeer)
+  assert.ok(earned.holds, 'two implementations that return the peers own address have earned the status')
+  assert.deepEqual(earned.files, ['scripts/verify/statements.ts', 'src/0/index.ts'], 'and the files are the ones that returned it, not a list typed here')
+
+  assert.ok(
+    !addressProtocolOf(ANCHOR, { ...asPeer, srcZero: () => 'something-else' }).holds,
+    'one implementation drifting is enough to lose it: the two must agree with the peer, not with each other',
+  )
+  assert.deepEqual(
+    addressProtocolOf(ANCHOR, { ...asPeer, statements: () => { throw new Error('x') } }).files, ['src/0/index.ts'],
+    'an implementation that throws has reproduced nothing, and only the one that answered is named',
+  )
+  assert.ok(!addressProtocolOf(null, asPeer).holds, 'with no manifest there is no anchor, and nothing is exempt')
+  assert.ok(
+    !addressProtocolOf(JSON.stringify({ verifiedAgainst: { statement: 'a statement' } }), asPeer).holds,
+    'an anchor with no address published against it is not an anchor',
+  )
+
+  // and what the verdict does with it: carried when earned, a counterexample when lost
+  const SHA = [{ call: 'sha256', file: 'src/0/index.ts', line: 1, row: null, general: false }]
+  const carriedRow = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: SHA, address: earned })
+  assert.deepEqual(carriedRow.owes.map((o) => o.reproduces), ['peer-address'], 'an earned row is carried with the address it reproduces')
+  assert.ok(carriedRow.failing.every((f) => f.rule !== 'uses-unapproved'), 'and it is not also counted as a careless digest')
+  assert.ok(
+    carriedRow.failing.some((f) => f.rule === 'address-protocol' && f.subject.includes('owed to a peer repository')),
+    'and it blocks all the same, named as the obligation it is: a debt is not discharged by naming its debtor',
+  )
+
+  const lost = sealedVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, uses: SHA,
+    address: addressProtocolOf(ANCHOR, { ...asPeer, srcZero: () => 'drifted' }),
+  })
+  assert.ok(
+    lost.failing.some((f) => f.rule === 'uses-unapproved') && lost.failing.some((f) => f.rule === 'address-broken'),
+    'the moment the anchor stops being reproduced, nothing is exempt and the break is itself a counterexample',
+  )
+  assert.deepEqual(lost.owes, [], 'and nothing is carried on a status that has gone')
+  const elsewhere = sealedVerdict({
+    approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, address: earned,
+    uses: [{ call: 'sha256', file: 'src/water/encryption/index.ts', line: 9, row: null, general: false }],
+  })
+  assert.deepEqual(
+    elsewhere.failing.filter((f) => f.rule === 'uses-unapproved').map((f) => f.subject), ['sha256 at src/water/encryption/index.ts:9'],
+    'a digest below the floor in a file no peer address depends on is a counterexample wherever the protocol stands',
+  )
 
   // NO RECEIPT, NO BOOKS. The seal is computed over the rows, so a case cannot fake it: it takes the digest the
   // verdict itself reports and feeds it back, which is the only way to agree with bytes nobody typed.
@@ -1010,8 +1146,8 @@ export function runCnsaSpecExit(): void {
     supersededOf('DH [PWKE-A] with a prime modulus', 'the suite names hardware and hashes and nothing else').includes('DH'),
     'a two-letter name is looked for as a word: "and hardware" does not state DH',
   )
-  const carried = sealedVerdict({ approved: [...approved, 'RSA-3072'], receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] })
-  assert.ok(carried.failing.some((f) => f.rule === 'superseded' && f.subject === 'RSA-3072'), 'a name the replaced suite carried has no place in a CNSA 2.0 list')
+  const supersededRow = sealedVerdict({ approved: [...approved, 'RSA-3072'], receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] })
+  assert.ok(supersededRow.failing.some((f) => f.rule === 'superseded' && f.subject === 'RSA-3072'), 'a name the replaced suite carried has no place in a CNSA 2.0 list')
   assert.deepEqual(sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: ['RSA-3072'] }).failing, [], 'and a list that carries none of them refuses nothing')
   assert.deepEqual(supersededOf('', NSA_TEXT), [], 'an absent older publication supersedes nothing, and is not a crash')
 
