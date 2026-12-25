@@ -267,7 +267,17 @@ export function assertReadmeCountsStatedOnce(committed: string): void {
   // (41) retyped, and the gate refused a README in which nothing was retyped at all. A collision is luck,
   // not drift: an occurrence that names a DIFFERENT measured quantity is not this count being restated.
   // These are the README's own other tallies, each computed by the generator from its own source.
-  const OTHER_TALLIES = ['ratchets', 'gates']
+  //
+  // 'statements' joined them on 2026-12-25, the third tally this list has had to learn. verify:movie-port gained
+  // movie-port.contract, the decided-statement count went 103 → 104, and "104 statements are decided" collided with
+  // the Clay-domain kernel theorems (104). Nothing was retyped and the commit was refused, exactly as with 41.
+  //
+  // THE LIST IS THE ROTTING SHAPE and it is left standing on purpose. Deriving the exclusion from `counts` — an
+  // occurrence counts only when the word beside it is a word of that count's own name — removes the list and cannot
+  // rot, but it also stops catching a bare retyped number with no noun after it, which this rule catches today.
+  // That is a narrowing of a check, not a correction of one, so it is not taken here on a tally's account; it is
+  // written down as the choice it is.
+  const OTHER_TALLIES = ['ratchets', 'gates', 'statements']
   const labelled = `(?!\\*{0,2}\\s*(?:${OTHER_TALLIES.join('|')})\\b)`
   const repeated = counts.map((c) => ({ ...c, times: [...body.matchAll(new RegExp(`(?<![0-9.,#/\\w-])${c.value}(?![0-9.,%\\w-])${labelled}`, 'g'))].length })).filter((c) => c.times > 1)
   console.log(`README.md: ${counts.length} counts, ${repeated.length} stated more than once`)

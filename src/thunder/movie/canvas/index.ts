@@ -808,7 +808,13 @@ export function paintMovieFrame(
     dark: p.dark,
     idle: p.idle ?? false,
     visible: p.visible ?? true,
-    watchMs: p.watchMs ?? atMs,
+    // NO WATCH TIME WAS HANDED, SO NONE IS CLAIMED. This read `?? atMs`, and atMs is Date.now() % HERO_CYCLE_MS — a
+    // position inside one cycle, handed to attunementTier as accrued attention. So on every site that mounts without
+    // watchMs the reader's tier OSCILLATED with the hero clock instead of growing: a coordinate of the frame wearing
+    // the observer's account. Measured 2026-12-25 from psg's port door, which hands five of the eight params the
+    // manifest names; verify:movie-port now refuses an optional fallback that reaches into the frame at all.
+    // Zero is the honest floor: a mounting site that wants a tier hands the accumulator, and the manifest says so.
+    watchMs: p.watchMs ?? 0,
   }
   const field = harmonizeField(observer, shared)
   drawHeroMovieFrame(ctx, w, h, field)

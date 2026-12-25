@@ -2,11 +2,11 @@
   "emitted": "ceccec/ceccec.github.io",
   "files": {
     "movie.css": "d71cbf06d6e8e39d4aa833770b26c89c91e24a50bc611a3f36562fa1d152671d163ad5ec678d9215f036d3fc6d0607ef",
-    "movie.js": "154fc47631dc9716067a46122a8f8c3016733ec589c06814e89c9f2d9b83e118500f9bc9f8db566b7eec1cad6c7b3027"
+    "movie.js": "fc2d852dbf973eef8546085f4f6da514ce14b86ebde949a3279fe5b63ae94aace6d62f2ba02cbdae200ce74cf3039558"
   },
   "sri": {
     "movie.css": "sha384-1xy/Btbo451KqDN3CybInJHiSlC8YRo/NlYvodFSZx0WOtXsZ42SFfA20/xtBgfv",
-    "movie.js": "sha384-FU/EdjHclxYGekYSKo+MMBZzPsWJwGgU6JyfLZuD4RhQD5vJ+NtWa37sHK1sezAn"
+    "movie.js": "sha384-/C2FLb+XPu+FRghfT22lFM4UuG696UmjJ5/ltjrpSqzm1i8roCy9riAM50zzA5VY"
   },
   "bytes": {
     "movie.css": 89301,
@@ -27,6 +27,12 @@
       "visible?",
       "watchMs?"
     ],
+    "absent": {
+      "route": "taken to be program — the observer's route and the painted program are the same page",
+      "idle": "taken to be false — the observer is treated as present; hand the screensaver state to say otherwise",
+      "visible": "taken to be true — the canvas is treated as on screen; hand document.visibilityState to say otherwise",
+      "watchMs": "taken to be 0 — no accumulated watch time is claimed, so no harmonic depth unlocks. Hand a MONOTONIC accumulator of milliseconds watched while visible and not idle, persisted across visits; it is not the clock and not the frame time"
+    },
     "reparameterise": "call stop(), then mount() again — the module body runs once per load",
     "sheet": "<link rel=\"stylesheet\" href=\"…/movie.css\" integrity=\"…sri.movie-css…\" crossorigin=\"anonymous\">"
   }

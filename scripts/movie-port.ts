@@ -69,6 +69,22 @@ export function moviePortManifest(root: string): {
       event: 'double-torus-movie:ready',
       call: 'doubleTorusMovie.mount(canvas, params) → stop()',
       params: ['program', 'copy', 'dark', 'reduce', 'route?', 'idle?', 'visible?', 'watchMs?'],
+      // WHAT AN OMITTED PARAM IS TAKEN TO BE, STATED WHERE THE NAMES ARE READ.
+      //
+      // The list above was the whole contract, so a mounting site could see that three params are optional and not
+      // what it got by leaving them out. psg.bg hands five of the eight; for the other three the frame fell to
+      // its own defaults, and one of them — watchMs — was taken from atMs, the clock's position inside one cycle,
+      // which attunementTier then read as accrued attention. A reader's tier oscillated instead of growing, on a
+      // site that had no way to know it was happening. The default is now zero, and the assumption is written here
+      // beside the name, so leaving a param out is a choice a mounting site makes knowing its consequence.
+      //
+      // verify:movie-port holds this list against MovieMountParams and against the frame's own fallbacks.
+      absent: {
+        route: 'taken to be program — the observer\'s route and the painted program are the same page',
+        idle: 'taken to be false — the observer is treated as present; hand the screensaver state to say otherwise',
+        visible: 'taken to be true — the canvas is treated as on screen; hand document.visibilityState to say otherwise',
+        watchMs: 'taken to be 0 — no accumulated watch time is claimed, so no harmonic depth unlocks. Hand a MONOTONIC accumulator of milliseconds watched while visible and not idle, persisted across visits; it is not the clock and not the frame time',
+      },
       reparameterise: 'call stop(), then mount() again — the module body runs once per load',
       sheet: '<link rel="stylesheet" href="…/movie.css" integrity="…sri.movie-css…" crossorigin="anonymous">',
     },

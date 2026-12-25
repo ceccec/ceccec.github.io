@@ -41,6 +41,65 @@ export const FORBIDDEN_IN_SERVED_MODULE = [
   'import(', 'require(', 'eval(', 'new Function', 'WebAssembly', 'new Worker', 'importScripts', 'fetch(', 'XMLHttpRequest',
 ] as const
 
+/**
+ * THE MANIFEST NAMES EIGHT PARAMS AND NOTHING READ THE LIST.
+ *
+ * This gate measured the TRANSPORT — that the served bytes are self-contained and current — and passed, while the
+ * CONTRACT those bytes announce went unchecked. public/movie-port.json states `contract.params`; a mounting site
+ * reads it there and types none of it; and no gate compared that list to the type it describes, or asked what an
+ * omitted optional param falls back to.
+ *
+ * Measured 2026-12-25, reported from psg's port door: psg.bg hands five of the eight. For the other three
+ * paintMovieFrame fell to `idle ?? false`, `visible ?? true` and `watchMs ?? atMs`. The first two are literals and
+ * say what they mean. The third is not a default — it is A DIFFERENT QUANTITY. atMs is `Date.now() % HERO_CYCLE_MS`,
+ * a position within one cycle, handed to attunementTier as accrued attention, so on every site that omits watchMs
+ * the reader's tier OSCILLATES with the hero clock instead of growing. A frame coordinate wearing an observer's
+ * account.
+ *
+ * `route ?? p.program` is a substitution too and is a sound one: both name the page, and the type says so in the
+ * line above it. So the law is not "a fallback must be a literal" — it is that the observer's facts may not be
+ * taken from the FRAME. A fallback may be a literal, or another member of MovieMountParams; it may never be a
+ * parameter of paintMovieFrame itself, because those are where and when the frame is painted, not what was watched.
+ *
+ * The parameter names are read from the function's own signature, so a renamed coordinate cannot slip past a list.
+ */
+export type ContractFinding = { readonly param: string; readonly fallback: string; readonly why: string }
+
+export function movieContractFindings(manifest: string, canvas: string): ContractFinding[] {
+  const code = codeWithoutLiterals(canvas)
+  const stated = (JSON.parse(manifest) as { contract?: { params?: string[]; absent?: Record<string, string> } }).contract ?? {}
+  const declared = stated.params ?? []
+  const names = declared.map((p) => p.replace(/\?$/u, ''))
+  const optional = declared.filter((p) => p.endsWith('?')).map((p) => p.slice(0, -1))
+  const out: ContractFinding[] = []
+
+  // THE TYPE THE MANIFEST DESCRIBES. kernelTheorems is the served mount's own argument, not a mounting site's.
+  const block = /export type MovieMountParams = \{([\s\S]*?)\n\}/u.exec(code)?.[1] ?? ''
+  const members = [...block.matchAll(/readonly\s+(\w+)\??\s*:/gu)].map((m) => m[1]!).filter((m) => m !== 'kernelTheorems')
+  if (!block) out.push({ param: '(the type)', fallback: '(not found)', why: 'MovieMountParams could not be read from the canvas — the contract describes nothing measurable' })
+  for (const n of names) if (block && !members.includes(n)) out.push({ param: n, fallback: '(absent)', why: 'the manifest names a param MovieMountParams does not declare' })
+  for (const m of members) if (block && !names.includes(m)) out.push({ param: m, fallback: '(unannounced)', why: 'MovieMountParams declares a param the manifest does not name, so a mounting site cannot know to hand it' })
+
+  // AN OPTIONAL PARAM SAYS WHAT IT IS TAKEN TO BE WHEN IT IS ABSENT, or the manifest leaves a mounting site to find
+  // out by watching its own readers. `absent` is itself a claim, so it is held here rather than trusted.
+  const absent = stated.absent ?? {}
+  for (const n of optional) if (!absent[n]) out.push({ param: n, fallback: '(unstated)', why: 'optional, and the manifest does not say what it is taken to be when a mounting site omits it' })
+  for (const k of Object.keys(absent)) if (!optional.includes(k)) out.push({ param: k, fallback: '(not optional)', why: 'the manifest states an absent-value for a param that is not optional' })
+
+  // THE FRAME'S OWN COORDINATES, READ FROM ITS SIGNATURE.
+  const sig = /export function paintMovieFrame\(\s*([^)]*)\)/u.exec(code)?.[1] ?? ''
+  const coordinates = [...sig.matchAll(/(\w+)\s*:/gu)].map((m) => m[1]!).filter((n) => n !== 'p')
+  for (const n of optional) {
+    const fallback = new RegExp(`p\\.${n}\\s*\\?\\?\\s*([^,\\n]+)`, 'u').exec(code)?.[1]?.trim()
+    if (fallback === undefined) continue
+    const taken = coordinates.find((c) => new RegExp(`(^|[^\\w.])${c}([^\\w]|$)`, 'u').test(fallback))
+    if (taken) {
+      out.push({ param: n, fallback, why: `falls back to ${taken}, a coordinate of the frame — the observer's account is not the clock's position` })
+    }
+  }
+  return out
+}
+
 export function assertMoviePort(root: string = process.cwd()): void {
   const drift: string[] = []
   const sheet = movieSheet(root)
@@ -91,5 +150,18 @@ export function assertMoviePort(root: string = process.cwd()): void {
     law: 'the names a mounting site reads are the bytes this repository emits; a copy is never edited to fit, it is re-emitted',
     evidence: () => drift.length ? drift : [`${MOVIE_PORT_FILES.length} served name(s) in sync with their sources`],
     fix: 'npm run movie:port',
+  }))
+
+  // THE CONTRACT, NOT ONLY THE TRANSPORT.
+  const canvasPath = join(root, 'src/thunder/movie/canvas/index.ts')
+  const contract = existsSync(manifestPath) && existsSync(canvasPath)
+    ? movieContractFindings(readFileSync(manifestPath, 'utf8'), readFileSync(canvasPath, 'utf8'))
+    : [{ param: '(the files)', fallback: '(absent)', why: 'the manifest or the canvas is missing, so the contract cannot be read' }]
+  console.log(decided('movie-port.contract', contract.length, {
+    law: "every param the manifest names is a param the type declares, and an omitted optional one falls back to a literal or to another param — never to a coordinate of the frame, because where and when a frame is painted is not what the reader watched",
+    evidence: () => contract.length
+      ? contract.map((c) => `${c.param}: ${c.fallback} — ${c.why}`)
+      : ['the manifest and MovieMountParams name the same params, and no optional fallback reaches into the frame'],
+    fix: 'hand the quantity the param names, or keep its account in mountBackgroundMovie — never substitute atMs',
   }))
 }
