@@ -23,6 +23,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { inputDigest } from '../tools/gate-universe-audit.ts'
 import { measureBundle } from './purity.ts'
 import { latestReceipt } from './status.ts'
 
@@ -154,6 +155,46 @@ const STEPS: readonly Step[] = [
       const r = latestReceipt(process.cwd())
       if (!r) return { ok: false, detail: 'at a tag with no stream receipt over this tree — live surfaces unmeasured, not green' }
       return { ok: r.violatedLive.length === 0, detail: r.violatedLive.length ? `refused live surface(s): ${r.violatedLive.join(', ')}` : `${Object.values(r.surfaces).filter((x) => x === 'live').length} live surface(s) clean in receipt ${r.address}` }
+    },
+  },
+  {
+    /**
+     * A TAG MUST NOT REST ON A COUNT OF A LIST (owner, 2026-12-25: "v1.6.0!!!!").
+     *
+     * .githooks/cluster-gate.mjs carries a hand-written list of 48 gate names and prints that all of them passed
+     * with zero gaps; package.json defines 101. Measured on 2026-12-25, five of the 52 it never ran were refusing,
+     * three of them written that same day. A release cut on the hook's sentence would have been cut on the length
+     * of that list, which is why this step exists and why it belongs here rather than in the commit gate: an
+     * unmeasured tree must stop the tag, not the repair — enrolling a refusing gate in every commit would freeze
+     * the very work that discharges it.
+     *
+     * scripts/tools/gate-universe-audit.ts writes the measurement and the tree it measured. This reads both: a
+     * receipt from another tree is a memory, not a measurement, and is refused as such.
+     */
+    name: 'the whole gate universe was measured on this tree',
+    run: () => {
+      const file = '.vitepress/receipts/gate-universe.json'
+      let json: { inputs?: Record<string, string>; universe?: number; gates?: { gate: string; exit: number }[] }
+      try {
+        json = JSON.parse(readFileSync(join(process.cwd(), file), 'utf8'))
+      } catch {
+        return { ok: false, detail: `${file} is absent — run npm run audit:gate-universe before cutting` }
+      }
+      const now = inputDigest(process.cwd())
+      const moved = Object.keys(now).filter((k) => now[k] !== json.inputs?.[k])
+      if (moved.length) {
+        return { ok: false, detail: `${file} was measured before ${moved.join(', ')} last changed — run npm run audit:gate-universe again` }
+      }
+      // A GATE CANNOT BE ITS OWN PRECONDITION. This step reads the receipt, so a run of the audit records this very
+      // gate as refusing whenever the receipt it read was stale — and counting that here would inflate the list with
+      // the consequence of reading it. Every other gate's verdict stands as measured.
+      const failing = (json.gates ?? []).filter((g) => g.exit !== 0 && g.gate !== 'verify:release')
+      return {
+        ok: failing.length === 0,
+        detail: failing.length
+          ? `${failing.length} of ${json.universe} gate(s) refuse on this tree: ${failing.map((g) => g.gate).join(', ')}`
+          : `all ${json.universe} gate(s) in the tree pass on src ${now.src.slice(0, 12)}`,
+      }
     },
   },
 ]

@@ -7,12 +7,18 @@
  * four named debts — have never run in a commit or a push. A release cut on that sentence would be cut on a count
  * of the list, not of the tree.
  *
+ * ONE GATE IN THE UNIVERSE READS THIS TOOL'S OWN OUTPUT. verify:release asks whether the universe was measured on
+ * the current inputs, so inside a run of this audit it necessarily reads the receipt of the PREVIOUS run and
+ * reports stale whenever the sources have moved since. That is a lag, not a lie, and it fixes the order rather
+ * than needing a fix: commit the code, measure the universe, then cut. Measuring before committing keys the
+ * receipt to trees that the commit then replaces.
+ *
  * This tool runs the universe as package.json defines it, one npm script per gate, and writes what each one
  * actually answers to .vitepress/receipts/gate-universe.json. It decides nothing and enrols nothing: it is the
  * measurement that has to exist before anyone widens the list, because enrolling 52 unmeasured gates at once would
  * wedge every commit in the tree and teach the next reader that the gates are the enemy.
  */
-import { execFile } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { cpus } from 'node:os'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -33,6 +39,14 @@ export const listedOf = (hook: string): string[] => {
   const i = hook.indexOf('const COMMIT_GATES')
   const j = hook.indexOf(']', i)
   return i < 0 ? [] : [...hook.slice(i, j).matchAll(/'([^']+)'/gu)].map((m) => m[1])
+}
+
+/** The git object names of what the gates read: the three source trees and package.json. */
+export const inputDigest = (root: string): Record<string, string> => {
+  const at = (ref: string): string => {
+    try { return execFileSync('git', ['rev-parse', ref], { cwd: root, encoding: 'utf8' }).trim() } catch { return 'absent' }
+  }
+  return { src: at('HEAD:src'), scripts: at('HEAD:scripts'), lean: at('HEAD:lean'), packageJson: at('HEAD:package.json') }
 }
 
 export const auditGateUniverse = async (root: string): Promise<void> => {
@@ -72,6 +86,11 @@ export const auditGateUniverse = async (root: string): Promise<void> => {
   mkdirSync(join(root, '.vitepress/receipts'), { recursive: true })
   writeFileSync(join(root, RECEIPT), `${JSON.stringify({
     phase: 'gate-universe', measuredAt: new Date().toISOString(),
+    // WHAT THE GATES READ, NOT THE WHOLE TREE. Keying this to HEAD^{tree} made the receipt stale the moment it was
+    // committed, because the receipt is itself part of that tree — the same self-invalidating loop that kept nine
+    // commits unpushed behind a run log the gate had written. These four cover every input a gate reads and no
+    // output any gate writes, so writing or committing this file does not disturb them.
+    inputs: inputDigest(root),
     universe: universe.length, listedInPushGate: listed.size,
     neverRunByThePushGate: universe.filter((g) => !listed.has(g)).length,
     passing: ordered.length - failing.length, failing: failing.length,

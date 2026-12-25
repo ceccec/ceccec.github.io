@@ -1,719 +1,725 @@
 {
   "phase": "gate-universe",
-  "measuredAt": "2026-12-25T16:41:07.784Z",
+  "measuredAt": "2026-12-25T16:59:09.905Z",
+  "inputs": {
+    "src": "41b69801d13b05cefc0fa0f4090bf6a98bb0be3c",
+    "scripts": "7a358d491f1aa505336993c7e41e5c51ddd1eb1a",
+    "lean": "2170f4d2c7c7916407ab8631503e1bcb821e51e8",
+    "packageJson": "e5027642c0b6e3750fc1c1bf7bbe089eba7237b3"
+  },
   "universe": 101,
   "listedInPushGate": 48,
   "neverRunByThePushGate": 60,
-  "passing": 96,
-  "failing": 5,
+  "passing": 97,
+  "failing": 4,
   "failingListed": 0,
-  "failingUnlisted": 5,
+  "failingUnlisted": 4,
   "gates": [
     {
       "gate": "enforcement:trinity",
       "listed": false,
       "exit": 0,
-      "ms": 1699,
+      "ms": 2017,
       "tail": ""
     },
     {
       "gate": "manifest:check",
       "listed": true,
       "exit": 0,
-      "ms": 19038,
+      "ms": 17230,
       "tail": ""
     },
     {
       "gate": "verify",
       "listed": false,
       "exit": 0,
-      "ms": 318108,
+      "ms": 249092,
       "tail": ""
     },
     {
       "gate": "verify:algebra",
       "listed": true,
       "exit": 0,
-      "ms": 1640,
+      "ms": 2396,
       "tail": ""
     },
     {
       "gate": "verify:animations",
       "listed": true,
       "exit": 0,
-      "ms": 653,
+      "ms": 1238,
       "tail": ""
     },
     {
       "gate": "verify:axiom-ledger",
       "listed": true,
       "exit": 0,
-      "ms": 3146,
+      "ms": 3189,
       "tail": ""
     },
     {
       "gate": "verify:axioms",
       "listed": false,
       "exit": 0,
-      "ms": 220450,
+      "ms": 158193,
       "tail": ""
     },
     {
       "gate": "verify:bagua",
       "listed": false,
       "exit": 0,
-      "ms": 1062,
+      "ms": 1235,
       "tail": ""
     },
     {
       "gate": "verify:barrel",
       "listed": false,
       "exit": 0,
-      "ms": 13171,
+      "ms": 13610,
       "tail": ""
     },
     {
       "gate": "verify:binary",
       "listed": true,
       "exit": 0,
-      "ms": 637,
+      "ms": 750,
       "tail": ""
     },
     {
       "gate": "verify:build-time",
       "listed": false,
       "exit": 0,
-      "ms": 865,
+      "ms": 2148,
       "tail": ""
     },
     {
       "gate": "verify:canon",
       "listed": true,
       "exit": 0,
-      "ms": 7534,
+      "ms": 8151,
       "tail": ""
     },
     {
       "gate": "verify:catalog",
       "listed": true,
       "exit": 0,
-      "ms": 616,
+      "ms": 698,
       "tail": ""
     },
     {
       "gate": "verify:citation",
       "listed": false,
       "exit": 0,
-      "ms": 2199,
+      "ms": 3089,
       "tail": ""
     },
     {
       "gate": "verify:claims",
       "listed": true,
       "exit": 0,
-      "ms": 5389,
+      "ms": 7120,
       "tail": ""
     },
     {
       "gate": "verify:clay",
       "listed": true,
       "exit": 0,
-      "ms": 1729,
+      "ms": 3036,
       "tail": ""
     },
     {
       "gate": "verify:clay-cross",
       "listed": true,
       "exit": 0,
-      "ms": 607,
+      "ms": 1443,
       "tail": ""
     },
     {
       "gate": "verify:clay-datasets",
       "listed": false,
       "exit": 0,
-      "ms": 6938,
+      "ms": 6269,
       "tail": ""
     },
     {
       "gate": "verify:cnsa",
       "listed": false,
       "exit": 1,
-      "ms": 2288,
+      "ms": 2270,
       "tail": "> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts assertCnsaHold · {\"gate\":\"verify:cnsa\",\"standard\":\"CNSA 2.0\",\"processedBy\":\"https://psg."
     },
     {
       "gate": "verify:cnsa:spec",
       "listed": true,
       "exit": 0,
-      "ms": 539,
+      "ms": 577,
       "tail": ""
     },
     {
       "gate": "verify:codata",
       "listed": true,
       "exit": 0,
-      "ms": 605,
+      "ms": 759,
       "tail": ""
     },
     {
       "gate": "verify:comments",
       "listed": true,
       "exit": 0,
-      "ms": 597,
+      "ms": 662,
       "tail": ""
     },
     {
       "gate": "verify:components",
       "listed": false,
       "exit": 0,
-      "ms": 887,
+      "ms": 1049,
       "tail": ""
     },
     {
       "gate": "verify:connectors",
       "listed": false,
       "exit": 0,
-      "ms": 16234,
+      "ms": 16363,
       "tail": ""
     },
     {
       "gate": "verify:credits",
       "listed": false,
       "exit": 0,
-      "ms": 1748,
+      "ms": 2534,
       "tail": ""
     },
     {
       "gate": "verify:cross",
       "listed": false,
       "exit": 0,
-      "ms": 5388,
+      "ms": 5117,
       "tail": ""
     },
     {
       "gate": "verify:cross-repo-detection",
       "listed": false,
       "exit": 0,
-      "ms": 647,
+      "ms": 680,
       "tail": ""
     },
     {
       "gate": "verify:cross-repo-pin",
       "listed": false,
       "exit": 0,
-      "ms": 556,
+      "ms": 628,
       "tail": ""
     },
     {
       "gate": "verify:decisions",
       "listed": false,
       "exit": 0,
-      "ms": 969,
+      "ms": 953,
       "tail": ""
     },
     {
       "gate": "verify:deploy-live",
       "listed": false,
       "exit": 0,
-      "ms": 4624,
+      "ms": 5009,
       "tail": ""
     },
     {
       "gate": "verify:deposit-counts",
       "listed": false,
       "exit": 0,
-      "ms": 527,
+      "ms": 623,
       "tail": ""
     },
     {
       "gate": "verify:deposit-metadata",
       "listed": false,
       "exit": 1,
-      "ms": 3019,
+      "ms": 2946,
       "tail": "Error: The permanent public record 10.5281/zenodo.21787144 asserts 2 claim(s) this repository's own audit withdrew (the 2026-08-20 audit (HONESTY.md, CITATION.cff)). Its title is \"Quantum Proofs of th"
     },
     {
       "gate": "verify:discoveries",
       "listed": false,
       "exit": 0,
-      "ms": 1198,
+      "ms": 1196,
       "tail": ""
     },
     {
       "gate": "verify:dois",
       "listed": false,
       "exit": 0,
-      "ms": 5654,
+      "ms": 6365,
       "tail": ""
     },
     {
       "gate": "verify:every-fold",
       "listed": false,
       "exit": 0,
-      "ms": 187642,
+      "ms": 889,
       "tail": ""
     },
     {
       "gate": "verify:fabrication",
       "listed": true,
       "exit": 0,
-      "ms": 2332,
+      "ms": 2149,
       "tail": ""
     },
     {
       "gate": "verify:failover",
       "listed": false,
       "exit": 0,
-      "ms": 876,
+      "ms": 820,
       "tail": ""
     },
     {
       "gate": "verify:feeling",
       "listed": false,
       "exit": 0,
-      "ms": 8173,
+      "ms": 6288,
       "tail": ""
     },
     {
       "gate": "verify:figures",
       "listed": true,
       "exit": 0,
-      "ms": 765,
+      "ms": 521,
       "tail": ""
     },
     {
       "gate": "verify:folds",
       "listed": false,
       "exit": 0,
-      "ms": 220108,
+      "ms": 148687,
       "tail": ""
     },
     {
       "gate": "verify:guards",
       "listed": false,
       "exit": 0,
-      "ms": 1149,
+      "ms": 1057,
       "tail": ""
     },
     {
       "gate": "verify:hashes",
       "listed": true,
       "exit": 0,
-      "ms": 1364,
+      "ms": 1321,
       "tail": ""
     },
     {
       "gate": "verify:imports",
       "listed": true,
       "exit": 0,
-      "ms": 1283,
+      "ms": 1124,
       "tail": ""
     },
     {
       "gate": "verify:independence",
       "listed": false,
       "exit": 0,
-      "ms": 3724,
+      "ms": 2772,
       "tail": ""
     },
     {
       "gate": "verify:lean",
       "listed": false,
       "exit": 0,
-      "ms": 326070,
+      "ms": 257979,
       "tail": ""
     },
     {
       "gate": "verify:lean-arbiter",
       "listed": false,
       "exit": 0,
-      "ms": 2744,
+      "ms": 2896,
       "tail": ""
     },
     {
       "gate": "verify:lean-corpus",
       "listed": true,
       "exit": 0,
-      "ms": 1483,
+      "ms": 1307,
       "tail": ""
     },
     {
       "gate": "verify:lean-latex",
       "listed": false,
       "exit": 0,
-      "ms": 8391,
+      "ms": 10667,
       "tail": ""
     },
     {
       "gate": "verify:lean-link",
       "listed": true,
       "exit": 0,
-      "ms": 503,
+      "ms": 984,
       "tail": ""
     },
     {
       "gate": "verify:lean-registry",
       "listed": true,
       "exit": 0,
-      "ms": 596,
+      "ms": 1172,
       "tail": ""
     },
     {
       "gate": "verify:lean-serve",
       "listed": true,
       "exit": 0,
-      "ms": 524,
+      "ms": 1289,
       "tail": ""
     },
     {
       "gate": "verify:lectures",
       "listed": false,
       "exit": 0,
-      "ms": 2070,
+      "ms": 2439,
       "tail": ""
     },
     {
       "gate": "verify:lessons",
       "listed": false,
       "exit": 1,
-      "ms": 895,
+      "ms": 890,
       "tail": "Error: lessons.stale: FALSE — 1 counterexample(s). The statement is that there are none. COUNTEREXAMPLES: LESSONS.md differs from lessonsMarkdown() ·     at assertLessons (file:///Users/ceci/github/ce"
     },
     {
       "gate": "verify:licence",
       "listed": false,
       "exit": 0,
-      "ms": 921,
+      "ms": 1149,
       "tail": ""
     },
     {
       "gate": "verify:limits",
       "listed": true,
       "exit": 0,
-      "ms": 4105,
+      "ms": 5267,
       "tail": ""
     },
     {
       "gate": "verify:main-ci",
       "listed": true,
       "exit": 0,
-      "ms": 604,
+      "ms": 847,
       "tail": ""
     },
     {
       "gate": "verify:manual",
       "listed": true,
       "exit": 0,
-      "ms": 784,
+      "ms": 1205,
       "tail": ""
     },
     {
       "gate": "verify:mcp-transport",
       "listed": false,
-      "exit": 1,
-      "ms": 1725,
-      "tail": "    at assertLeadGatesAreRunnable (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--mcp-transport.ts.mjs:44852:15) ·     at assertMcpTransport (file:"
+      "exit": 0,
+      "ms": 2707,
+      "tail": ""
     },
     {
       "gate": "verify:movie",
       "listed": true,
       "exit": 0,
-      "ms": 4376,
+      "ms": 6326,
       "tail": ""
     },
     {
       "gate": "verify:movie-port",
       "listed": false,
       "exit": 0,
-      "ms": 907,
+      "ms": 1233,
       "tail": ""
     },
     {
       "gate": "verify:normaliser",
       "listed": false,
       "exit": 0,
-      "ms": 473,
+      "ms": 792,
       "tail": ""
     },
     {
       "gate": "verify:package",
       "listed": false,
       "exit": 0,
-      "ms": 477,
+      "ms": 749,
       "tail": ""
     },
     {
       "gate": "verify:paths",
       "listed": true,
       "exit": 0,
-      "ms": 573,
+      "ms": 970,
       "tail": ""
     },
     {
       "gate": "verify:polygraph",
       "listed": false,
       "exit": 0,
-      "ms": 868,
+      "ms": 1797,
       "tail": ""
     },
     {
       "gate": "verify:power",
       "listed": false,
       "exit": 0,
-      "ms": 3290,
+      "ms": 4377,
       "tail": ""
     },
     {
       "gate": "verify:pqc",
       "listed": true,
       "exit": 0,
-      "ms": 1926,
+      "ms": 3048,
       "tail": ""
     },
     {
       "gate": "verify:precedence",
       "listed": false,
       "exit": 0,
-      "ms": 2668,
+      "ms": 2940,
       "tail": ""
     },
     {
       "gate": "verify:prior-art",
       "listed": false,
       "exit": 0,
-      "ms": 583,
+      "ms": 861,
       "tail": ""
     },
     {
       "gate": "verify:prose",
       "listed": true,
       "exit": 0,
-      "ms": 457,
+      "ms": 674,
       "tail": ""
     },
     {
       "gate": "verify:psg-attached",
       "listed": false,
       "exit": 0,
-      "ms": 444,
+      "ms": 721,
       "tail": ""
     },
     {
       "gate": "verify:psg-attached:spec",
       "listed": false,
       "exit": 0,
-      "ms": 455,
+      "ms": 679,
       "tail": ""
     },
     {
       "gate": "verify:publications",
       "listed": false,
       "exit": 0,
-      "ms": 548,
+      "ms": 790,
       "tail": ""
     },
     {
       "gate": "verify:purity",
       "listed": false,
       "exit": 0,
-      "ms": 1578,
+      "ms": 2027,
       "tail": ""
     },
     {
       "gate": "verify:qubits",
       "listed": false,
       "exit": 0,
-      "ms": 545,
+      "ms": 651,
       "tail": ""
     },
     {
       "gate": "verify:ratchets",
       "listed": false,
-      "exit": 1,
-      "ms": 702,
-      "tail": "Error: 2 ratchet(s) discard what they return — they enforce but say nothing, so HELD, TIGHTENED and SEEDED all look identical to a reader: psg door attested (scripts/verify/psg-attached.ts:92) · psg s"
+      "exit": 0,
+      "ms": 1194,
+      "tail": ""
     },
     {
       "gate": "verify:receipt",
       "listed": false,
       "exit": 0,
-      "ms": 974,
+      "ms": 1425,
       "tail": ""
     },
     {
       "gate": "verify:referrers",
       "listed": false,
       "exit": 0,
-      "ms": 1228,
+      "ms": 1827,
       "tail": ""
     },
     {
       "gate": "verify:release",
       "listed": false,
-      "exit": 0,
-      "ms": 93156,
-      "tail": ""
+      "exit": 1,
+      "ms": 40238,
+      "tail": "Error: 1 publish-time step(s) fail on a tree verify:all calls clean — this is the gap that put a red Pages build up for a month and a broken declaration graph on npm ·     at assertReleaseReady (file:"
     },
     {
       "gate": "verify:release-live",
       "listed": false,
       "exit": 0,
-      "ms": 3256,
+      "ms": 4533,
       "tail": ""
     },
     {
       "gate": "verify:rules",
       "listed": true,
       "exit": 0,
-      "ms": 498,
+      "ms": 847,
       "tail": ""
     },
     {
       "gate": "verify:run",
       "listed": false,
       "exit": 0,
-      "ms": 3800,
+      "ms": 3255,
       "tail": ""
     },
     {
       "gate": "verify:scope",
       "listed": true,
       "exit": 0,
-      "ms": 9195,
+      "ms": 5386,
       "tail": ""
     },
     {
       "gate": "verify:seo",
       "listed": true,
       "exit": 0,
-      "ms": 2120,
+      "ms": 1991,
       "tail": ""
     },
     {
       "gate": "verify:sha-roots",
       "listed": false,
       "exit": 0,
-      "ms": 758,
+      "ms": 771,
       "tail": ""
     },
     {
       "gate": "verify:side-effects",
       "listed": true,
       "exit": 0,
-      "ms": 5513,
+      "ms": 3095,
       "tail": ""
     },
     {
       "gate": "verify:sparkle",
       "listed": false,
       "exit": 0,
-      "ms": 31509,
+      "ms": 15377,
       "tail": ""
     },
     {
       "gate": "verify:stabilizer",
       "listed": true,
       "exit": 0,
-      "ms": 98154,
+      "ms": 47980,
       "tail": ""
     },
     {
       "gate": "verify:standards",
       "listed": true,
       "exit": 0,
-      "ms": 3950,
+      "ms": 1779,
       "tail": ""
     },
     {
       "gate": "verify:statements",
       "listed": false,
       "exit": 0,
-      "ms": 1106,
+      "ms": 601,
       "tail": ""
     },
     {
       "gate": "verify:structure",
       "listed": true,
       "exit": 0,
-      "ms": 56121,
+      "ms": 15400,
       "tail": ""
     },
     {
       "gate": "verify:tautology",
       "listed": true,
       "exit": 0,
-      "ms": 2572,
+      "ms": 1161,
       "tail": ""
     },
     {
       "gate": "verify:theorem-sources",
       "listed": false,
       "exit": 0,
-      "ms": 10292,
+      "ms": 6151,
       "tail": ""
     },
     {
       "gate": "verify:theorems",
       "listed": true,
       "exit": 0,
-      "ms": 5588,
+      "ms": 1180,
       "tail": ""
     },
     {
       "gate": "verify:three",
       "listed": false,
       "exit": 0,
-      "ms": 5786,
+      "ms": 1359,
       "tail": ""
     },
     {
       "gate": "verify:titles",
       "listed": false,
       "exit": 0,
-      "ms": 161950,
+      "ms": 115488,
       "tail": ""
     },
     {
       "gate": "verify:vue-paint",
       "listed": false,
       "exit": 0,
-      "ms": 4473,
+      "ms": 1022,
       "tail": ""
     },
     {
       "gate": "verify:witness-census",
       "listed": false,
       "exit": 0,
-      "ms": 187538,
+      "ms": 145638,
       "tail": ""
     },
     {
       "gate": "verify:witness-coins",
       "listed": true,
       "exit": 0,
-      "ms": 1833,
+      "ms": 925,
       "tail": ""
     },
     {
       "gate": "verify:witness-gaps",
       "listed": true,
       "exit": 0,
-      "ms": 164234,
+      "ms": 142809,
       "tail": ""
     },
     {
       "gate": "verify:witnesses",
       "listed": true,
       "exit": 0,
-      "ms": 153660,
+      "ms": 141970,
       "tail": ""
     },
     {
       "gate": "verify:zenodo",
       "listed": true,
       "exit": 0,
-      "ms": 1988,
+      "ms": 2129,
       "tail": ""
     }
   ],
