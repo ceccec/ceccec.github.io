@@ -78,11 +78,17 @@ export type CnsaReceipt = {
 export type Door = { member: string; argument: string | null }
 export type Failing = { subject: string | null; rule: string }
 /** One line of the suite's ledger: what the standard owes, what the doors answer with, and whether they meet. */
-export type LedgerRow = { debit: string | null; credit: string | null; standard: string; status: string }
+export type LedgerRow = {
+  debit: string | null; credit: string | null; standard: string; status: string
+  /** The second axis, per row: what a cryptanalytically relevant quantum computer leaves of this member. */
+  shor: 'intact' | 'removed'
+}
 export type CnsaVerdict = {
   holds: boolean; approved: number; served: number
   /** Rows where a credit stands behind a debit NSA states, and rows served under the proposal alone. */
   balanced: number; outside: number; ledger: LedgerRow[]
+  /** Each axis alone: what Grover leaves of a key, and what Shor leaves of a suite. The whole holds when both do. */
+  axes: { grover: { holds: boolean; failing: Failing[] }; shor: { holds: boolean; failing: Failing[]; removes: string[] } }
   failing: Failing[]; next: { tool: string; arguments: Record<string, unknown> } | null
 }
 
@@ -186,6 +192,32 @@ const letters = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/gu, '
  * refusing the match would have called the served member unapproved on a spelling. Only a slash splits a name, so
  * SHA-384 and SHA-512 stay two members and no suffix ever matches a row it does not belong to.
  */
+/**
+ * THE SECOND AXIS: WHAT IS LEFT UNDER SHOR (owner, 2026-12-25: add it, "и останалите свидетели да работят
+ * заедно и поотделно" — the witnesses to work together and separately).
+ *
+ * One axis was never enough and the pinned sources say why. Grover halves a symmetric key, which is the ladder's
+ * floor and the reason CNSA 1.0 and CNSA 2.0 stand on one rung at 256 bits: both encrypt with AES-256 and hash
+ * with SHA-384. Shor does something else entirely — it does not halve an asymmetric key, it removes it — and that
+ * is the whole difference between the two suites, invisible on the first axis.
+ *
+ * NEITHER AXIS IS WRITTEN HERE. The members Shor removes are exactly the ones NSA itself stopped naming when it
+ * published the newer suite: supersededOf reads that difference between .vitepress/data/cnsa-1.0.txt and
+ * .vitepress/data/cnsa-2.0.txt — ECDSA, ECDH, DH, RSA-3072, RSA-4096 — and this reads nothing further. A member
+ * the current publication still names is left standing, because the publication is what decides.
+ *
+ * TOGETHER AND SEPARATELY. Each axis carries its own counterexamples and its own verdict, so a reader learns
+ * which one failed without reading the other, and the suite holds only when both do. A suite can be whole under
+ * Grover and gone under Shor — that is CNSA 1.0 exactly, 128 bits of symmetric floor beside an asymmetric side
+ * that a cryptanalytically relevant quantum computer takes whole — and a single verdict would have reported it as
+ * healthy. Two axes that only ever agreed would be one axis written twice.
+ */
+export const shorRemoves = (members: readonly string[], superseded: readonly string[]): string[] =>
+  // ONCE PER MEMBER. A name sits on both sides of the ledger — approved and served — so filtering the two lists
+  // together reported RSA-3072 twice, which is one algorithm counted as two counterexamples. What is removed is
+  // removed once, whatever number of places it was written in.
+  [...new Set(members.filter((m) => superseded.some((o) => same(m, o))))]
+
 /**
  * WHAT THE OLDER SUITE NAMES AND THE NEWER DOES NOT (owner, 2026-12-25: CNSA 1.0 "по източник" — by source).
  *
@@ -364,21 +396,34 @@ export function cnsaVerdict(input: {
         credit,
         standard: statedIn(member) ? 'stated' : 'unpublished',
         status: credit === null ? 'owed' : statedIn(member) ? 'balanced' : 'unpublished',
+        shor: superseded.some((o) => same(member, o)) ? 'removed' : 'intact',
       }
     }),
     ...suite
       .filter((s) => !approved.some((a) => same(s, a)))
-      .map((s) => ({ debit: null, credit: s, standard: 'not stated by NSA', status: 'unapproved' })),
+      .map((s) => ({ debit: null, credit: s, standard: 'not stated by NSA', status: 'unapproved', shor: (superseded.some((o) => same(s, o)) ? 'removed' : 'intact') as 'intact' | 'removed' })),
   ]
 
+  // THE TWO AXES, APART AND THEN TOGETHER. Shor's axis is the suite's own: a member the newer publication stopped
+  // naming is removed, not weakened, and no amount of key doubling on the first axis answers for it. Every other
+  // rule is Grover's axis and the standard's: owed, unapproved, superseded, the digests, the doors.
+  const removes = shorRemoves([...approved, ...suite], superseded)
+  const shorFailing = removes.map((m) => ({ subject: m, rule: 'shor-removes' }))
+  const groverFailing = failing
+  const both = [...groverFailing, ...shorFailing]
+
   return {
-    holds: failing.length === 0,
+    holds: both.length === 0,
+    axes: {
+      grover: { holds: groverFailing.length === 0, failing: groverFailing },
+      shor: { holds: shorFailing.length === 0, failing: shorFailing, removes },
+    },
     approved: approved.length,
     served: suite.length,
     balanced: ledger.filter((r) => r.status === 'balanced').length,
     outside: ledger.filter((r) => r.status === 'unapproved').length,
     ledger,
-    failing,
+    failing: both,
     next: first ? { tool: 'seal', arguments: argument ? { [argument]: true, text: first.subject! } : { cnsa: true, text: first.subject! } } : null,
   }
 }
@@ -565,7 +610,7 @@ export function runCnsaSpecExit(): void {
   assert.equal(booked.outside, 0, 'and nothing sits outside the standard when the suite is exactly the standard')
   assert.deepEqual(
     extra.ledger.filter((r) => r.debit === null),
-    [{ debit: null, credit: 'SLH-DSA-256', standard: 'not stated by NSA', status: 'unapproved' }],
+    [{ debit: null, credit: 'SLH-DSA-256', standard: 'not stated by NSA', status: 'unapproved', shor: 'intact' }],
     'a credit with no debit behind it is booked as unapproved and says where the standard would be',
   )
   assert.ok(same('LMS', 'HSS/LMS') && same('HSS/LMS', 'LMS'), 'a slash-separated part names the same member: Table I says LMS where the door says HSS/LMS')
@@ -578,6 +623,35 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // THE TWO AXES, APART AND TOGETHER, which is the whole point of there being two.
+  const SUPERSEDED = ['ECDSA', 'ECDH', 'DH', 'RSA-3072', 'RSA-4096']
+  const whole2 = cnsaVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, superseded: SUPERSEDED })
+  assert.ok(whole2.axes.grover.holds && whole2.axes.shor.holds && whole2.holds, 'a suite the publication names throughout stands on both axes')
+
+  // one axis fails and the other does not: the standard is short a member, and nothing Shor touches is in it
+  const shortOne = cnsaVerdict({
+    approved, receipt: { ...whole, suite: approved.filter((a) => a !== 'AES-256') }, doors: everyDoor,
+    publication: NSA_TEXT, superseded: SUPERSEDED,
+  })
+  assert.ok(!shortOne.axes.grover.holds, 'a member no door serves is owed on the first axis')
+  assert.ok(shortOne.axes.shor.holds, 'and the second axis holds regardless: Shor removes nothing that is not there')
+
+  // the other way round: a member whole under Grover and gone under Shor, which one verdict would have called healthy
+  const classical = cnsaVerdict({
+    approved: [...approved, 'RSA-3072'], receipt: { ...whole, suite: [...approved, 'RSA-3072'] }, doors: everyDoor,
+    publication: NSA_TEXT, superseded: SUPERSEDED,
+  })
+  assert.deepEqual(classical.axes.shor.removes, ['RSA-3072'], 'the second axis names what a quantum computer removes rather than halves')
+  assert.ok(!classical.axes.shor.holds && !classical.holds, 'and the whole cannot hold while an axis does not')
+  assert.ok(
+    classical.axes.grover.failing.every((f) => f.rule !== 'shor-removes'),
+    'the axes do not borrow each other\'s counterexamples: two axes that only ever agreed would be one axis written twice',
+  )
+  assert.ok(
+    whole2.ledger.every((r) => r.shor === 'intact') && classical.ledger.some((r) => r.shor === 'removed'),
+    'and every row carries its own second coordinate, so the ledger reads as a matrix rather than a list',
+  )
 
   // THE SUITE THIS ONE REPLACED, AS A DIFFERENCE BETWEEN TWO PINNED TEXTS.
   const OLDER = 'Encryption: AES (with key size 256 bits) in GCM. Digital Signature: ECDSA (P-384), RSA (3072 or 4096).'

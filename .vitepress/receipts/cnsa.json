@@ -19,6 +19,34 @@
   "publicationRead": true,
   "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
+  "axes": {
+    "grover": {
+      "holds": false,
+      "failing": [
+        {
+          "subject": "XMSS",
+          "rule": "owed"
+        },
+        {
+          "subject": "tools/list: HTTP 401",
+          "rule": "gateway-closed"
+        },
+        {
+          "subject": "SHA-256 at src/0/index.ts:2166",
+          "rule": "uses-unapproved"
+        },
+        {
+          "subject": "sha256 at scripts/verify/statements.ts:310",
+          "rule": "uses-unapproved"
+        }
+      ]
+    },
+    "shor": {
+      "holds": true,
+      "failing": [],
+      "removes": []
+    }
+  },
   "approved": 7,
   "served": 6,
   "balanced": 6,
@@ -28,43 +56,50 @@
       "debit": "ML-KEM-1024",
       "credit": "ML-KEM-1024",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     },
     {
       "debit": "ML-DSA-87",
       "credit": "ML-DSA-87",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     },
     {
       "debit": "LMS",
       "credit": "HSS/LMS",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     },
     {
       "debit": "XMSS",
       "credit": null,
       "standard": "stated",
-      "status": "owed"
+      "status": "owed",
+      "shor": "intact"
     },
     {
       "debit": "AES-256",
       "credit": "AES-256-GCM",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     },
     {
       "debit": "SHA-384",
       "credit": "SHA-384",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     },
     {
       "debit": "SHA-512",
       "credit": "SHA-512",
       "standard": "stated",
-      "status": "balanced"
+      "status": "balanced",
+      "shor": "intact"
     }
   ],
   "failing": [
