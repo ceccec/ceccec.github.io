@@ -300,4 +300,29 @@ if (failed.length || gaps > 0) {
   console.log(`\n✗ cluster-gate: ${failed.length} gate(s) failed, ${gaps} witness gap(s)`)
   process.exit(1)
 }
-console.log(`\n✓ cluster-gate: ${GATES.length}/${GATES.length} strict gates passed with zero gaps`)
+/**
+ * "ZERO GAPS" WAS TRUE OF THIS FILE'S OWN LIST AND SILENT ABOUT THE TREE.
+ *
+ * COMMIT_GATES above is hand-written. The line below used to read "N/N strict gates passed with zero gaps", where
+ * both N are its length — a statement that cannot fail, about a list that describes another file. Measured
+ * 2026-12-25: the tree holds 101 gates, this list names 48, and 60 are never run here — among them every gate that
+ * was refusing. So every push that day printed "zero gaps" while verify:cnsa was red, and the one line a person
+ * actually reads said the opposite of the tree.
+ *
+ * The list is NOT derived away: running all 101 here would mean no commit could land while any gate in the tree
+ * refuses, and a pre-commit stage that cannot pass is not a gate, it is a wall. Choosing 48 is legitimate. Claiming
+ * zero gaps for the other 60 is not.
+ *
+ * So the count of the tree is READ, not recomputed: the audit writes it, and a second copy of the universe rule
+ * here would be the same defect this comment is about. With no receipt the line says so rather than guessing, and
+ * npm run audit:gate-universe is what produces one.
+ */
+let universeNote = 'the tree is unmeasured — run npm run audit:gate-universe'
+try {
+  const r = JSON.parse(readFileSync(join(ROOT, '.vitepress/receipts/gate-universe.json'), 'utf8'))
+  const notRun = (r.universe ?? 0) - GATES.length
+  const refusing = (r.gates ?? []).filter((g) => g.exit !== 0).map((g) => g.gate)
+  universeNote = `${notRun} of the tree's ${r.universe} gates were NOT run here` +
+    (refusing.length ? ` · refusing as last measured (${String(r.measuredAt).slice(0, 16)}): ${refusing.join(', ')}` : ' · none refusing as last measured')
+} catch { /* the note above stands */ }
+console.log(`\n✓ cluster-gate: ${GATES.length}/${GATES.length} of its own list passed · ${universeNote}`)
