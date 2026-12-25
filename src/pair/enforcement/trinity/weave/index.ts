@@ -7,7 +7,7 @@ import { CANONICAL_HOST } from '../../../../3/7/index.ts'
 import { EIGHT_FOLD_SCIENCES } from '../../../../8/2/index.ts'
 import { UNFOLDED_CENSUS, sourceAtlasJson, theoremSourcesJson } from '../../gates/computational/index.ts'
 import type { Plugin } from 'vite'
-import { readFileSync, existsSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs'
+import { readFileSync, existsSync, writeFileSync, readdirSync, statSync, mkdirSync, renameSync } from 'node:fs'
 import { join, relative, dirname, resolve, basename } from 'node:path'
 import { LEAN_POST_EDITIONS } from '../../../../quantum/heaven/library/index.ts'
 import { VITEPRESS_API_FORBIDDEN, componentGraph, harmonicBands, foldedCensus, folderLaw, jsonLdPathRules, buildEnforcementPipeline, zeroTokenPolicy, staticPages, quantumSitemap, doubleTorusWords, terabyteEncryptionInMegabyteCodebase, FOLD_HOMES, foldsLiveAtTheirDomainHome } from '../../../../quantum/heaven/mind/index.ts'
@@ -92,7 +92,15 @@ export function materializeCross(root: string): { count: number } {
   const blockFrom = heldReadme.indexOf(RECEIPT_START)
   const blockTo = heldReadme.indexOf(RECEIPT_END)
   const receiptBlock = blockFrom !== -1 && blockTo > blockFrom ? heldReadme.slice(blockFrom, blockTo + RECEIPT_END.length) : ''
-  writeFileSync(readmePath, receiptBlock === '' ? readmeMarkdown() : `${readmeMarkdown().trimEnd()}\n\n${receiptBlock}\n`)
+  // AND THE WRITE IS ONE STEP, because another gate reads this file while this one writes it. writeFileSync
+  // truncates and then writes, so verify:receipt — spawned beside enforcement:trinity by verify:stream, not after
+  // it — can read a README that is empty or half-written and decide, correctly for what it saw, that the file does
+  // not carry the build's certificate. That is the ninth release run: the probe says `carries it YES` in the instant
+  // before the stream, with README sha256 18d3ce7a760af45b, certificate c309f761449615e4, and the gate still refuses.
+  // A rename is one step for a reader: it sees the old file or the new one, never a file mid-write.
+  const readmeDuringWrite = `${readmePath}.${process.pid}.tmp`
+  writeFileSync(readmeDuringWrite, receiptBlock === '' ? readmeMarkdown() : `${readmeMarkdown().trimEnd()}\n\n${receiptBlock}\n`)
+  renameSync(readmeDuringWrite, readmePath)
   return { count: files.length + 2 }
 }
 
