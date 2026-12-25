@@ -75,6 +75,13 @@ jobs:
       - name: Cut the receipt over this build (docs:build rewrites README)
         run: npm run receipt
 
+      # THE GATE, WHERE ITS WHOLE OUTPUT IS READ. verify:stream prints one line per gate and truncates the message
+      # itself — the release log ends at "Run `npm run receipt` — the file is generated," and never names which of the
+      # three counterexamples held, so the refusal could not be read from CI at all. Run here, the gate prints its own
+      # stdout. It also guards the step above: the receipt is cut and then decided, before the heavy verify.
+      - name: The receipt holds over this build
+        run: npm run verify:receipt
+
       - name: Identify the committer for the annotated tag
         run: |
           git config user.name "github-actions[bot]"
