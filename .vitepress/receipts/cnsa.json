@@ -1,18 +1,28 @@
 {
   "gate": "verify:cnsa",
   "standard": "CNSA 2.0",
-  "processedBy": "https://qpu.uuidna.com/api/mcp",
+  "processedBy": "https://psg.bg/api/agencies?pqc=1",
+  "mount": "https://qpu.uuidna.com/api/mcp",
+  "publishedSuite": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "HSS/LMS",
+    "SHA-384",
+    "SHA-512",
+    "AES-256-GCM"
+  ],
+  "publishedProfile": "CNSA-2.0",
+  "signingKeys": "/.well-known/psg-signing-keys.json",
+  "servedByDoor": [
+    "SLH-DSA-256"
+  ],
   "publication": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
   "publicationRead": true,
   "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
   "approved": 8,
-  "served": 6,
+  "served": 7,
   "failing": [
-    {
-      "subject": "SLH-DSA-256",
-      "rule": "owed"
-    },
     {
       "subject": "XMSS",
       "rule": "owed"
@@ -23,10 +33,6 @@
     },
     {
       "subject": "SHA-256 at src/0/index.ts:2166",
-      "rule": "uses-unapproved"
-    },
-    {
-      "subject": "sha256 at scripts/verify/release-cut.ts:346",
       "rule": "uses-unapproved"
     },
     {
@@ -45,8 +51,8 @@
   "next": {
     "tool": "seal",
     "arguments": {
-      "slh": true,
-      "text": "SLH-DSA-256"
+      "cnsa": true,
+      "text": "XMSS"
     }
   },
   "suite": [
@@ -55,7 +61,8 @@
     "HSS/LMS",
     "SHA-384",
     "SHA-512",
-    "AES-256-GCM"
+    "AES-256-GCM",
+    "SLH-DSA-256"
   ],
   "approvedList": [
     "ML-KEM-1024",
@@ -139,8 +146,8 @@
       "section": "Algorithms Allowed in Specific Applications"
     }
   ],
-  "uses": 49,
-  "usesUnapproved": 3,
+  "uses": 48,
+  "usesUnapproved": 2,
   "usesByCall": [
     "SHA-256",
     "SHA-384",

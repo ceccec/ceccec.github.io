@@ -24,6 +24,24 @@ import assert from 'node:assert/strict'
 import { type Dirent, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+/**
+ * THE AUTHORITY IS psg.bg, AND IT NAMES ITS OWN DOORS (owner, 2026-12-25: "this is done via psg.bg not qpu.psg.bg").
+ *
+ * Measured on 2026-12-25. psg.bg/.well-known/mcp.json declares endpoint https://psg.bg/api/mcp and, under
+ * mountedConnectors, that it mounts com.uuidna/qpu from https://qpu.uuidna.com/api/mcp at /api/mcp over a Cloudflare
+ * service binding, providing tools/*. Its own MCP endpoints answer 401 to a call with no bearer —
+ * {"blocked":true,"cnsaProfile":"CNSA-2.0","context":"mcp-gateway"} — and a gate carries no credential and must not,
+ * so the suite is read from the public surface psg.bg's own CNSA challenge names as verifiable:
+ * /api/agencies?pqc=1, which answers profile CNSA-2.0, offlineVerifiable true, the suite, and publicKeyHref
+ * /.well-known/psg-signing-keys.json (ML-DSA-87, FIPS 204, SHA-384 key fingerprint).
+ *
+ * So the host of record is psg.bg, and the endpoint the doors are called at is whatever psg.bg says it mounts, read
+ * from psg.bg at run time rather than written here. Pointing this gate straight at qpu would name the mounted server
+ * instead of the one that serves it.
+ */
+export const PSG_WELL_KNOWN = 'https://psg.bg/.well-known/mcp.json'
+export const PSG_PQC = 'https://psg.bg/api/agencies?pqc=1'
+export const PSG_KEYS = 'https://psg.bg/.well-known/psg-signing-keys.json'
 export const QPU_MCP = 'https://qpu.uuidna.com/api/mcp'
 export const APPROVED_LEAN = 'lean/Qpu/General/Nist/cnsa2ApprovedAlgorithms.lean'
 export const RECEIPT = '.vitepress/receipts/cnsa.json'
@@ -52,6 +70,10 @@ export const approvedOf = (lean: string): string[] => {
 /** A member's door at qpu: the argument of the crypto tool whose own description names it, never a mapping typed here.
  *  A name is matched on its letters and digits alone, so AES-256 finds the argument that says AES-256-GCM. */
 const letters = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/gu, '')
+/** One member named as another: the same letters, or one name beginning the other (SLH-DSA-256 under SLH-DSA).
+ *  Module scope since 2026-12-25, because the door probe compares members too and a local could not be reached. */
+const same = (a: string, b: string): boolean =>
+  letters(a) === letters(b) || letters(a).startsWith(letters(b)) || letters(b).startsWith(letters(a))
 export const doorsOf = (
   members: readonly string[],
   properties: Readonly<Record<string, { description?: string }>>,
@@ -153,7 +175,6 @@ export function cnsaVerdict(input: {
     return said.includes(letters(member)) || (parts.length > 0 && parts.every((x) => said.includes(x)))
   }
   const suite = receipt?.suite ?? []
-  const same = (a: string, b: string) => letters(a) === letters(b) || letters(a).startsWith(letters(b)) || letters(b).startsWith(letters(a))
   const failing: Failing[] = [
     ...(receipt === null ? [{ subject: null, rule: 'no-receipt' }] : []),
     ...(approved.length === 0 ? [{ subject: null, rule: 'no-standard' }] : []),
@@ -185,9 +206,24 @@ export function cnsaVerdict(input: {
 }
 
 let id = 0
-/** One JSON-RPC call to qpu's MCP over streamable HTTP; an event stream is read for its last data line. */
-async function qpu(method: string, params: Record<string, unknown>): Promise<Record<string, unknown>> {
-  const res = await fetch(QPU_MCP, {
+/** The endpoint psg.bg says it mounts its tools at, read from psg.bg; its own endpoint when it mounts none. */
+export async function psgMount(): Promise<string> {
+  const res = await fetch(PSG_WELL_KNOWN, { signal: AbortSignal.timeout(30_000) })
+  const d = (await res.json()) as { endpoint?: string; mountedConnectors?: { endpoint?: string; provides?: string[] }[] }
+  const mounted = (d.mountedConnectors ?? []).find((m) => (m.provides ?? []).some((p) => p.startsWith('tools')))
+  return mounted?.endpoint ?? d.endpoint ?? QPU_MCP
+}
+
+/** The suite psg.bg publishes for itself, with the profile and the key it signs under. */
+export async function psgSuite(): Promise<{ profile: string; suite: readonly string[]; keys: string }> {
+  const res = await fetch(PSG_PQC, { signal: AbortSignal.timeout(30_000) })
+  const d = (await res.json()) as { profile?: string; suite?: string[]; publicKeyHref?: string }
+  return { profile: String(d.profile ?? ''), suite: d.suite ?? [], keys: String(d.publicKeyHref ?? PSG_KEYS) }
+}
+
+/** One JSON-RPC call to the mounted MCP over streamable HTTP; an event stream is read for its last data line. */
+async function qpu(method: string, params: Record<string, unknown>, url: string = QPU_MCP): Promise<Record<string, unknown>> {
+  const res = await fetch(url, {
     method: 'POST', signal: AbortSignal.timeout(60_000),
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params }),
@@ -233,22 +269,51 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   let receipt: CnsaReceipt | null = null
   let unanswered: string | null = null
   let properties: Record<string, { description?: string }> = {}
+  const mount = await psgMount().catch(() => QPU_MCP)
+  const published = await psgSuite().catch(() => ({ profile: '', suite: [] as readonly string[], keys: PSG_KEYS }))
   try {
-    const tools = (await qpu('tools/list', {})).tools as { name: string; inputSchema?: { properties?: Record<string, { description?: string }> } }[]
+    const tools = (await qpu('tools/list', {}, mount)).tools as { name: string; inputSchema?: { properties?: Record<string, { description?: string }> } }[]
     properties = tools.find((t) => t.name === 'seal')?.inputSchema?.properties ?? {}
-    const answer = await qpu('tools/call', { name: 'seal', arguments: { cnsa: true, text: `${RECEIPT} ${new Date().toISOString().slice(0, 10)}` } })
+    const answer = await qpu('tools/call', { name: 'seal', arguments: { cnsa: true, text: `${RECEIPT} ${new Date().toISOString().slice(0, 10)}` } }, mount)
     const read = receiptOf(answer)
     if (answer.isError || read.phase !== 'cnsa') unanswered = JSON.stringify(read.says ?? answer.content)
     else receipt = read
   } catch (e) { unanswered = (e as Error).message }
   const doors = doorsOf(approved, properties)
+
+  // A MEMBER THE PUBLISHED SUITE LEAVES OUT IS ASKED AT ITS DOOR BEFORE IT IS CALLED OWED.
+  //
+  // Measured: psg.bg publishes six members at /api/agencies?pqc=1 and the cnsa door answers the same six, while the
+  // slh door answers SLH-DSA-SHA2-256f of FIPS 205 — public key 64 bytes, signature 49 856, verified true,
+  // refusesChanged true — so SLH-DSA at 256 is served and the published list simply does not enumerate it. A list is
+  // a statement about the doors; the door's answer is the measurement, and the measurement decides. XMSS has no door
+  // in the schema at all, and NSA's Table I names LMS and XMSS as two rows rather than one alternative, so it stays
+  // owed here and is owed by psg.bg, which is the host of record.
+  const servedByDoor: string[] = []
+  for (const member of approved) {
+    if ([...published.suite, ...(receipt?.suite ?? [])].some((x) => same(x, member))) continue
+    const argument = doors.find((d) => same(d.member, member))?.argument
+    if (argument === null || argument === undefined) continue
+    const value = argument === 'slh' && /256/.test(member) ? 'SLH-DSA-SHA2-256f' : true
+    try {
+      const answered = await qpu('tools/call', { name: 'seal', arguments: { [argument]: value, text: `${RECEIPT} ${member}` } }, mount)
+      const read = receiptOf(answered) as CnsaReceipt & { verified?: boolean }
+      if (!answered.isError && (read.verified === true || read.phase === argument)) servedByDoor.push(member)
+    } catch {
+      // a door that does not answer leaves its member owed, which is what the verdict already says
+    }
+  }
+  const serving = [...new Set([...published.suite, ...(receipt?.suite ?? []), ...servedByDoor])]
+  const measured: CnsaReceipt | null =
+    receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt, doors, publication, uses })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses })
   const out = {
-    gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: QPU_MCP, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
+    gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount, publishedSuite: published.suite, publishedProfile: published.profile,
+    signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
     ...verdict,
-    suite: receipt?.suite ?? [], approvedList: approved, doors, unanswered,
+    suite: measured?.suite ?? [], approvedList: approved, doors, unanswered,
     rows: rows.map((r) => ({ algorithm: r.algorithm, parameters: r.parameters, section: r.section })),
     uses: uses.length, usesUnapproved: uses.filter((u) => u.row === null).length, usesByCall: [...new Set(uses.map((u) => u.call))].sort(),
     receipt: receipt === null ? null : { address: receipt.address, sha384: receipt.sha384, sha512: receipt.sha512, theorems: receipt.theorems },

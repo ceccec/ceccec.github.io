@@ -343,7 +343,6 @@ export async function runAutonomousCut(root: string = process.cwd(), deps: CutDe
  *  the live readiness roster into runAutonomousCut, with a git TagOps. Emits `released` (true only when a tag
  *  actually reached origin — the publish job gates on it) and `version` to $GITHUB_OUTPUT. Returns 1 when a
  *  green cut failed to push, else 0. */
-const PROBE = "const c=require('node:crypto'),f=require('node:fs');const h=(p)=>{try{return c.createHash('sha256').update(f.readFileSync(p)).digest('hex').slice(0,32)}catch{return 'ABSENT'}};const r=JSON.parse(f.readFileSync('public/quantum-receipt.json','utf8'));const m=f.readFileSync('README.md','utf8');console.log('  PROBE readme sha256:   '+h('README.md'));console.log('  PROBE witnesses sha256:'+h('.vitepress/data/proof-witnesses.json'));console.log('  PROBE uuid:            '+r.uuid);console.log('  PROBE certificate:     '+r.certificateSha384.slice(0,32));console.log('  PROBE readme bytes:    '+m.length+' · carries it '+(m.includes(r.certificateSha384)?'YES':'NO')+' · block '+(m.includes('<!-- quantum-receipt:start -->')?'present':'GONE'));"
 
 export async function runAutonomousReleaseExit(root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
   const version = declaredVersions(root)[0]?.version ?? ''
@@ -376,7 +375,13 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
     // 61940 bytes, the block 34 lines. The first reading of this probe, before enforcement:trinity stopped writing
     // README whole, was README dea589ce71e4ca27 / witnesses 01d6a1fe342f2654 / certificate 89f41a09e2d63ce4 over
     // 61940 bytes; regenerating the witnesses moved the certificate, which is what it is taken over.
-    spawnSync('node', ['-e', PROBE], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
+    // THE PROBE THAT STOOD HERE IS GONE, AND THIS IS WHAT IT SETTLED. From inside the tagged window it printed the
+    // README digest, the witnesses digest, the receipt's uuid and certificate, README's length and whether the receipt
+    // markers were present. On run 51770786362 it printed 60435 characters carrying the certificate while the gate,
+    // reading the same file in the same job, saw 59091 characters with the markers ABSENT — a complete body minus the
+    // 1344-character block. That named the writer, which was the commit's own door, and the work is done. It also
+    // called sha256, which CNSA 2.0's table does not admit, so a finished diagnostic was costing verify:cnsa a
+    // counterexample of its own; a measurement kept past its question is no longer free.
     spawnSync('npm', ['run', 'verify:stream'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     gitTag(['tag', '-d', t])
     return (await releaseReadiness(root)).green
