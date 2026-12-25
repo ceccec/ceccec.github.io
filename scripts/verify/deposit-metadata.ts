@@ -305,6 +305,19 @@ export function writeCorrectedMetadata(root: string = process.cwd()): void {
         'proof theory', 'decidability', 'three.js', 'computational geometry',
       ],
       related_identifiers: [
+        // THE RELATION BACK TO THE WITHDRAWN RECORD IS A FIELD, NOT A SENTENCE.
+        //
+        // `notes` below has always said this deposit relates back to the earlier record, and for months
+        // that was the ONLY place it said so. Zenodo has a relation vocabulary for exactly this, and the
+        // gate above reads it — `obsoletes`, pointing at the DOI being corrected — so the honest claim
+        // was stated in prose a reader must trust and omitted from the one field a machine can check.
+        // Measured 2026-12-25: verify:deposit-metadata refused this tree, and the refusal was not about
+        // Zenodo at all; it was this missing row. The repository's oldest defect, once more, in the file
+        // whose whole purpose is correcting a claim that nothing could check.
+        //
+        // The DOI is READ from the deposit ledger, never typed, so it cannot drift from the record the
+        // gate harvests.
+        { identifier: deposits.repositoryDoi, relation: 'obsoletes', scheme: 'doi' },
         { identifier: REPO_URL, relation: 'isSupplementTo', scheme: 'url' },
         { identifier: SITE_URL, relation: 'isPublishedIn', scheme: 'url' },
         ...files.map((f) => ({ identifier: `${REPO_URL}/blob/main/${pathOf(f)}`, relation: 'isDerivedFrom', scheme: 'url' })),
