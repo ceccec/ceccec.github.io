@@ -343,6 +343,8 @@ export async function runAutonomousCut(root: string = process.cwd(), deps: CutDe
  *  the live readiness roster into runAutonomousCut, with a git TagOps. Emits `released` (true only when a tag
  *  actually reached origin — the publish job gates on it) and `version` to $GITHUB_OUTPUT. Returns 1 when a
  *  green cut failed to push, else 0. */
+const PROBE = "const c=require('node:crypto'),f=require('node:fs');const h=(p)=>{try{return c.createHash('sha256').update(f.readFileSync(p)).digest('hex').slice(0,32)}catch{return 'ABSENT'}};const r=JSON.parse(f.readFileSync('public/quantum-receipt.json','utf8'));const m=f.readFileSync('README.md','utf8');console.log('  PROBE readme sha256:   '+h('README.md'));console.log('  PROBE witnesses sha256:'+h('.vitepress/data/proof-witnesses.json'));console.log('  PROBE uuid:            '+r.uuid);console.log('  PROBE certificate:     '+r.certificateSha384.slice(0,32));console.log('  PROBE readme bytes:    '+m.length+' · carries it '+(m.includes(r.certificateSha384)?'YES':'NO')+' · block '+(m.includes('<!-- quantum-receipt:start -->')?'present':'GONE'));"
+
 export async function runAutonomousReleaseExit(root: string = process.cwd(), _argv: readonly string[] = []): Promise<number> {
   const version = declaredVersions(root)[0]?.version ?? ''
   const gitTag = (args: string[]): boolean => (spawnSync('git', args, { cwd: root, encoding: 'utf8' }).status ?? 1) === 0
@@ -368,6 +370,12 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
     // gate held as a step of its own and refused inside this call, in the same job, with nothing writing between
     // them — so what moved is the window, which is the one thing this line puts right.
     spawnSync('npm', ['run', 'receipt'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
+    // THE TREE AS IT STANDS AT THE INSTANT THAT IS JUDGED, printed so the two environments can be compared byte for
+    // byte instead of reasoned about. On this machine, over the committed tree: README sha256 dea589ce71e4ca27,
+    // witnesses sha256 01d6a1fe342f2654, uuid c0458f1a-eac3-80b1-826a-f5740dca0623, certificate 89f41a09e2d63ce4,
+    // 61940 bytes, the block 34 lines. verify:receipt refuses in CI with "README.md does not carry this build's
+    // certificateSha384" right after this receipt is cut, so one of those numbers differs there and this says which.
+    spawnSync('node', ['-e', PROBE], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     spawnSync('npm', ['run', 'verify:stream'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     gitTag(['tag', '-d', t])
     return (await releaseReadiness(root)).green
