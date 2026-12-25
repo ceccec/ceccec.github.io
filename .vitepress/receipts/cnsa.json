@@ -19,7 +19,7 @@
   "publicationRead": true,
   "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
-  "uncollected": 3,
+  "uncollected": 0,
   "axes": {
     "grover": {
       "holds": false,
@@ -87,17 +87,17 @@
     {
       "subject": "tools/list: HTTP 401",
       "rule": "gateway-closed",
-      "collectedAt": null
+      "collectedAt": "https://github.com/ceccec/psg/issues/176"
     },
     {
       "subject": "SHA-256 at src/0/index.ts:2166 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
       "rule": "address-protocol",
-      "collectedAt": null
+      "collectedAt": "https://github.com/uuidna/uuidna/issues/80"
     },
     {
       "subject": "sha256 at scripts/verify/statements.ts:310 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
       "rule": "address-protocol",
-      "collectedAt": null
+      "collectedAt": "https://github.com/uuidna/uuidna/issues/80"
     }
   ],
   "kernelCounts": [

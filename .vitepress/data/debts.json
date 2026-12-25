@@ -1,6 +1,9 @@
 {
   "says": "Where each blocking obligation is being collected. A debt with a named debtor and nowhere to collect it is a complaint; the entry is the issue it was filed as, in the repository that owns the door. Keyed by the gate's own rule and subject, so a row that changes its wording loses its reference and shows up as uncollected rather than quietly keeping someone else's.",
   "collecting": {
-    "owed:XMSS": "https://github.com/ceccec/psg/issues/174"
+    "owed:XMSS": "https://github.com/ceccec/psg/issues/174",
+    "gateway-closed:tools/list: HTTP 401": "https://github.com/ceccec/psg/issues/176",
+    "address-protocol:SHA-256 at src/0/index.ts:2166 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94": "https://github.com/uuidna/uuidna/issues/80",
+    "address-protocol:sha256 at scripts/verify/statements.ts:310 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94": "https://github.com/uuidna/uuidna/issues/80"
   }
 }
