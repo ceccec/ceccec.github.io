@@ -19,6 +19,7 @@
  * wedge every commit in the tree and teach the next reader that the gates are the enemy.
  */
 import { execFile, execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { cpus } from 'node:os'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -41,12 +42,39 @@ export const listedOf = (hook: string): string[] => {
   return i < 0 ? [] : [...hook.slice(i, j).matchAll(/'([^']+)'/gu)].map((m) => m[1])
 }
 
-/** The git object names of what the gates read: the three source trees and package.json. */
+/**
+ * The git object names of what the gates READ — and NOT of what they write.
+ *
+ * This keyed on the tree object of each source folder, `HEAD:scripts` and the rest. Two of those folders
+ * CONTAIN the receipts the gates themselves write: scripts/verify/receipts/ (quantum-runs.jsonl,
+ * release-runs.jsonl, reads/) and lean/vectors/receipts/. So a gate run changed the tree the measurement
+ * was keyed to, and the measurement went stale the moment anything ran — verify:release then refused with
+ * "measured before scripts last changed", pointing at a receipt that described the code exactly.
+ *
+ * Measured 2026-12-25: commit 667d8d6b touched one data file and one run log, no code at all, and the
+ * 99-of-101 measurement taken minutes earlier was declared stale. Running the audit again would have
+ * written its own log into the same folder and restaled it. An unreachable release, from a key that
+ * watched its own output.
+ *
+ * That is the GATE_WRITTEN defect of .githooks/cluster-gate.mjs one layer up, and it is this repository's
+ * standing shape: an instrument measuring a surface it is itself writing to. So the key is the CODE —
+ * every blob under the folder except those on a `receipts` path — listed by git and digested, never the
+ * folder object. A receipt cannot restale the measurement that produced it.
+ */
+const GATE_WRITTEN_PATH = /(^|\/)receipts(\/|$)/u
+
 export const inputDigest = (root: string): Record<string, string> => {
-  const at = (ref: string): string => {
-    try { return execFileSync('git', ['rev-parse', ref], { cwd: root, encoding: 'utf8' }).trim() } catch { return 'absent' }
+  const git = (args: readonly string[]): string => {
+    try { return execFileSync('git', [...args], { cwd: root, encoding: 'utf8' }) } catch { return '' }
   }
-  return { src: at('HEAD:src'), scripts: at('HEAD:scripts'), lean: at('HEAD:lean'), packageJson: at('HEAD:package.json') }
+  const codeOf = (dir: string): string => {
+    const lines = git(['ls-tree', '-r', 'HEAD', '--', dir]).split('\n').filter(Boolean)
+      .filter((l) => !GATE_WRITTEN_PATH.test(l.split('\t')[1] ?? ''))
+    if (!lines.length) return 'absent'
+    return createHash('sha384').update(lines.sort().join('\n')).digest('hex').slice(0, 40)
+  }
+  const blob = (ref: string): string => git(['rev-parse', ref]).trim() || 'absent'
+  return { src: codeOf('src'), scripts: codeOf('scripts'), lean: codeOf('lean'), packageJson: blob('HEAD:package.json') }
 }
 
 export const auditGateUniverse = async (root: string): Promise<void> => {
