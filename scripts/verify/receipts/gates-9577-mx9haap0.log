@@ -1,0 +1,196 @@
+
+==============================================================================
+=== verify:axiom-ledger
+==============================================================================
+ledger.unrecorded: holds — no counterexample
+ledger.undefined-accounts: holds — no counterexample
+ledger.refused-credit: holds — no counterexample
+ledger.unbalanced: holds — no counterexample
+ledger.statement-drift: holds — no counterexample
+registry-ledger.uncredited: holds — no counterexample
+registry-ledger.undefined-accounts: holds — no counterexample
+registry-ledger.unbalanced: holds — no counterexample
+registry ledger: 764 registry theorems debited — 49 sealed by a Lean theorem, 715 computed — credited to 13 account(s):
+   650  binary64
+    38  of_decide_eq_true
+    26  binary64 + convention:a432
+    14  binary64 + measured-data:physical-constants
+     8  Quot.sound + propext
+     8  binary64 + convention:rosetta
+     8  binary64 + convention:iching
+     5  binary64 + convention:genus
+     3  propext
+     1  binary64 + convention:a432 + measured-data:physical-constants
+     1  binary64 + measured-data:ledger + measured-data:physical-constants
+     1  binary64 + measured-data:ledger
+     1  binary64 + convention:a432 + convention:genus
+axiom ledger: 602 theorems debited, 602 credits posted to 3 account(s):
+   494  kernel (no axiom)
+    83  Quot.sound + propext
+    25  propext
+
+==============================================================================
+=== verify:vue-paint
+==============================================================================
+values in .vue <style> + canvas paint that no ladder derives — 0 across 0 component(s)
+  of those, in MOTION or PAINT declarations: 0
+vue.undreived-paint: holds — no counterexample
+css.phantom-token: holds — no counterexample
+css.tokens-drift: holds — no counterexample
+
+==============================================================================
+=== verify:lean-arbiter
+==============================================================================
+lean arbitrates: UNFOLDED_CENSUS=123 · FOLDED_CENSUS=121 · EULER_CHI=-2 · HOMOLOGY_LOOPS=4 · DIGIT_LATTICE=10 · LINE_CEILING=2584
+  6/6 TypeScript constants agree with the Lean definition the kernel evaluates for them
+  no theorem pins 108 or 432 — 4 × FOLDED_CENSUS = 484, and 432 is HOMOLOGY_LOOPS × A432_FOLDED, an axiom times a theorem
+  descent record head 132 = measured 132 index.ts · 9 above the target
+  every harmonicBands/foldedCensus call site reads the derived census, none a literal
+lean-arbiter.census-contradictions: holds — no counterexample
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+  lake build: src/heaven/compute green in 2674ms
+  theorems: 8, beyond propext: 0
+sparkle.theorems-beyond-propext: holds — no counterexample
+  trace: 42 rows (7 gates × 6 poles), hardware = spec = blochGate on 42
+sparkle.rows-disagreeing: holds — no counterexample
+  rtl: alu.sv regenerated, identical to the sealed module (75 lines)
+  yosys not on PATH — synthesis NOT MEASURED in this environment, no claim made
+
+==============================================================================
+=== verify:lean-latex
+==============================================================================
+lean→latex drift: committed 1042961B · emitted 1042961B · IN SYNC
+latex→lean: 602 environment(s) in the document · 0 state a proposition the Lean corpus does not
+lean→latex: 101 theorems read · 101 counted
+lean→latex: 252 registry theorems read · 252 counted
+lean→latex: 249 station-perspective theorems read · 249 counted
+latex compile: Tectonic 0.17.0
+  src/research/lean-theorems.tex — 317 pages
+  src/research/paper.tex — 6 pages
+  docs/clay_millennium_sealed.tex — 7 pages
+latex.compile-errors: holds — no counterexample
+latex.missing-glyphs: holds — no counterexample
+latex.undefined-references: holds — no counterexample
+latex.overfull-boxes: holds — no counterexample
+
+==============================================================================
+=== verify:axioms
+==============================================================================
+axiom index: 7 entries — 3 foundational, 4 of this corpus
+  foundational      propext
+        explained by  Used implicitly by every rewrite over an equality, and by Lean's own core arithmetic: Int.add_assoc, Int.sub_self and In…
+        researched    Theorem Proving in Lean 4, Axioms and Computation: one of three axioms in Lean's foundation, alongside Quot.so…'
+  foundational      Quot.sound
+        explained by  Introduced by quotient types and by what is built on them — `omega`, and core's integer DIVISION lemmas (Int.mul_ediv_ca…
+        researched    Theorem Proving in Lean 4: the axiom underlying quotient types, and one of the three the Lean foundation admit…'
+  foundational      Classical.choice
+        explained by  NOT USED ANYWHERE IN THIS CORPUS, and the gate refuses any proof that starts to. It is indexed because its absence is a …
+        researched    Diaconescu (1975), independently Goodman & Myhill: choice together with propositional and functional extension…'
+  convention        A432_FOLDED = 108, DIMENSION_GATES = 432
+        explained by  CHOSEN, and the corpus says so: 432 = 4 × 108 = 2⁴·3³ is real arithmetic and the choice of 432 as the anchor is a tuning…
+        researched    A440 was made the standard by ISO in 1939 on practical grounds — 440 factors more easily than the 439 the Brit…'
+  convention        EULER_CHI = −2, HOMOLOGY_LOOPS = 4, DIGIT_LATTICE = 10
+        explained by  χ and the homology rank are THEOREMS once genus 2 is chosen — Hatcher (2002) — and the choice of genus 2 is the axiom. D…
+        researched    Hatcher, A. (2002), Algebraic Topology, Cambridge University Press: χ = 2 − 2g for a closed orientable surface…'
+  convention        ICHING_NUMBERS, DOCUMENTED_HARMONICS
+        explained by  CHOSEN, and enumerated so the choice is visible. They are the exemption list the literal ledger checks against, which is…
+        researched    Part of the set has a documented origin and part does not, and each is said as what it is. 64: Leibniz, G. W. …'
+  measured-data     CRACK_LEDGER rows of kind "data" and "tuned"
+        explained by  Each row names its source and its count, and the count is reconciled to a live scan on every run — the ledger is an acco…
+        researched    The "data" rows rest on the published standards they name: physical constants on CODATA (Tiesinga, E. et al. (…'
+
+  the kernel reports: propext×114 · Quot.sound×83
+axiom-index.unresearched: 0 (at the recorded floor)
+theorem → axiom family, by what each proving fold READS (not by its prose):
+    28  convention:a432
+    17  measured-data:physical-constants
+     8  convention:rosetta
+     8  convention:iching
+     6  convention:genus
+     2  measured-data:ledger
+   698  UNPLACED — the fold references none of the indexed artefacts.
+         NOT a claim of axiom-freedom: an axiom the index has not named cannot be found by looking for the names it has.
+         Axiom-freedom is decided on the Lean side, per theorem, and reported by verify:lean.
+  axiom-index.placed: -66 (at the recorded floor)  — stored negated, so 66 placed may only RISE
+
+==============================================================================
+=== verify:lean
+==============================================================================
+  1 of 37 lean files reproduced by seal (text and import closure unchanged) — VERIFY_FRESH=1 compiles everything
+lean files compiled: 37/37 green, no Mathlib required
+  OK   src/1/one.lean                                            0ms
+  OK   src/1/poincare.lean                                     394ms
+  OK   src/2/riemann.lean                                      466ms
+  OK   src/2/two.lean                                          794ms
+  OK   src/3/three.lean                                        886ms
+  OK   src/4/four.lean                                         646ms
+  OK   src/4/p-vs-np.lean                                      372ms
+  OK   src/5/bsd.lean                                          401ms
+  OK   src/5/five.lean                                        1068ms
+  OK   src/5/hodge.lean                                        331ms
+  OK   src/6/six.lean                                          876ms
+  OK   src/7/navier-stokes.lean                                499ms
+  OK   src/7/seven.lean                                        563ms
+  OK   src/8/eight.lean                                        612ms
+  OK   src/8/yang-mills.lean                                   592ms
+  OK   src/9/nine.lean                                        1090ms
+  OK   src/heaven/compute/Alu.lean                            2793ms
+  OK   src/heaven/compute/Main.lean                           2345ms
+  OK   src/heaven/compute/Synth.lean                          2168ms
+  OK   src/pair/formal/proofs/coin.lean                        350ms
+  OK   src/pair/formal/proofs/decidability.lean               1078ms
+  OK   src/pair/formal/proofs/involution.lean                  294ms
+  OK   src/pair/formal/proofs/spacetime.lean                   814ms
+  OK   src/pair/formal/proofs/three.lean                      8045ms
+  OK   src/pair/intelligence/harmonisation/lean-proofs.lean    332ms
+  OK   src/pair/lean/proofs/consciousness.lean                 355ms
+  OK   src/pair/lean/proofs/corpus.lean                        704ms
+  OK   src/pair/lean/proofs/cross.lean                         560ms
+  OK   src/pair/lean/proofs/fallback.lean                      352ms
+  OK   src/pair/lean/proofs/feeling.lean                       506ms
+  OK   src/pair/lean/proofs/movie.lean                        1322ms
+  OK   src/pair/lean/proofs/quantum.lean                     28780ms
+  OK   src/pair/lean/proofs/rational.lean                      365ms
+  OK   src/pair/lean/proofs/registry.lean                    56671ms
+  OK   src/pair/lean/proofs/roots.lean                        5615ms
+  OK   src/pair/lean/proofs/thousand.lean                    11683ms
+  OK   src/pair/lean/proofs/wave-57-extraction-verified.lean    274ms
+  axioms src/1/one.lean: 25/26 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/1/poincare.lean: 3/6 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/2/riemann.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/2/two.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/3/three.lean: 25/25 prove themselves (0 axioms)
+  axioms src/4/four.lean: 25/28 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/4/p-vs-np.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/bsd.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/five.lean: 27/30 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/5/hodge.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/6/six.lean: 25/25 prove themselves (0 axioms)
+  axioms src/7/navier-stokes.lean: 2/4 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/7/seven.lean: 26/27 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/8/eight.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/8/yang-mills.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/9/nine.lean: 32/34 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms coin.lean: 9/9 prove themselves (0 axioms)
+  axioms decidability.lean: 6/6 prove themselves (0 axioms)
+  axioms involution.lean: 4/8 prove themselves (0 axioms), 4 general (standard axioms: propext)
+  axioms spacetime.lean: 8/20 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms three.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/intelligence/harmonisation/lean-proofs.lean: 7/8 prove themselves (0 axioms), 1 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/consciousness.lean: 6/9 prove themselves (0 axioms), 3 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/corpus.lean: 20/21 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/cross.lean: 11/33 prove themselves (0 axioms), 22 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/fallback.lean: 5/10 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/feeling.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/movie.lean: 9/9 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/quantum.lean: 60/67 prove themselves (0 axioms), 7 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/rational.lean: 6/6 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/registry.lean: 38/50 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/roots.lean: 5/5 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/thousand.lean: 17/17 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/wave-57-extraction-verified.lean: 7/7 prove themselves (0 axioms)
+involution proofs: 501/610 decided by computation with NO axiom · 109 general, proved for every value on the standard axioms propext and Quot.sound
+  lean-axioms: 618 theorems in 35 files match .vitepress/data/lean-axioms.json

@@ -1,0 +1,1092 @@
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+lessons.known-cases-missed: holds — no counterexample
+  lessons.stale — FALSE: 1 counterexample(s); all 1 listed:
+    LESSONS.md differs from lessonsMarkdown()
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:24
+    throw new Error(refusal);
+          ^
+
+Error: lessons.stale: FALSE — 1 counterexample(s). The statement is that there are none.
+    at decided (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:24:11)
+    at assertLessons (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:145:15)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:73706:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:guards
+==============================================================================
+guards: 0 browser degradations · 0 filesystem-absent empties · caps: 1046 literal length bars in 83 facet-bearing files
+    53  src/heaven/compute/index.ts
+    39  src/water/encryption/index.ts
+    36  src/research/index.ts
+    36  src/thunder/waves/index.ts
+    34  src/pair/enforcement/gates/strict/scan/index.ts
+guards.browser-degrades: holds — no counterexample
+guards.no-filesystem-empty: 0 (at the recorded floor)
+  caps.in-facet-folds — 1046 against the recorded 1045; all 1046 listed, the 1 new one(s) are among them:
+    src/heaven/compute/index.ts:310  .length === 4
+    src/heaven/compute/index.ts:609  .length === 8
+    src/heaven/compute/index.ts:704  .length === 5
+    src/heaven/compute/index.ts:895  .length === 4
+    src/heaven/compute/index.ts:895  .length === 4
+    src/heaven/compute/index.ts:1008  .length === 3
+    src/heaven/compute/index.ts:1015  .length >= 11
+    src/heaven/compute/index.ts:1202  .length === 9
+    src/heaven/compute/index.ts:1202  .length === 6
+    src/heaven/compute/index.ts:1203  .length >= 3
+    src/heaven/compute/index.ts:1293  .length === 4
+    src/heaven/compute/index.ts:1695  .length > 2
+    src/heaven/compute/index.ts:1696  .length >= 2
+    src/heaven/compute/index.ts:1907  .length >= 2
+    src/heaven/compute/index.ts:1956  .length >= 2
+    src/heaven/compute/index.ts:2188  .length === 2
+    src/heaven/compute/index.ts:2192  .length === 2
+    src/heaven/compute/index.ts:2218  .length >= 4
+    src/heaven/compute/index.ts:2436  .length >= 4
+    src/heaven/compute/index.ts:2452  .length >= 2
+    src/heaven/compute/index.ts:2580  .length >= 2
+    src/heaven/compute/index.ts:2695  .length >= 3 + 2
+    src/heaven/compute/index.ts:2735  .length >= 4
+    src/heaven/compute/index.ts:2741  .length >= 3
+    src/heaven/compute/index.ts:2766  .length >= 3
+    src/heaven/compute/index.ts:2891  .length >= 3
+    src/heaven/compute/index.ts:2946  .length >= 3
+    src/heaven/compute/index.ts:2947  .length >= 2 + 2
+    src/heaven/compute/index.ts:2980  .length >= 3
+    src/heaven/compute/index.ts:4023  .length > 2
+    src/heaven/compute/index.ts:4701  .length >= 3
+    src/heaven/compute/index.ts:4854  .length > 2
+    src/heaven/compute/index.ts:5668  .length >= 3
+    src/heaven/compute/index.ts:6675  .length >= 3
+    src/heaven/compute/index.ts:6687  .length >= 3
+    src/heaven/compute/index.ts:6720  .length >= 3
+    src/heaven/compute/index.ts:6889  .length >= 3
+    src/heaven/compute/index.ts:7039  .length >= 3
+    src/heaven/compute/index.ts:7276  .length > 4
+    src/heaven/compute/index.ts:7309  .length === 3 * 5
+    src/heaven/compute/index.ts:7314  .length >= 3
+    src/heaven/compute/index.ts:8130  .length >= 3
+    src/heaven/compute/index.ts:8468  .length >= 2 * 3
+    src/heaven/compute/index.ts:8469  .length >= 5
+    src/heaven/compute/index.ts:8522  .length === 5
+    src/heaven/compute/index.ts:8569  .length === 6
+    src/heaven/compute/index.ts:8646  .length === 3
+    src/heaven/compute/index.ts:8758  .length >= 3
+    src/heaven/compute/index.ts:9397  .length >= 3
+    src/heaven/compute/index.ts:9430  .length === 4
+    src/heaven/compute/index.ts:9847  .length >= 7
+    src/heaven/compute/index.ts:9957  .length >= 7
+    src/heaven/compute/index.ts:10028  .length === 4
+    src/water/encryption/index.ts:750  .length === 2 + 2 + 3
+    src/water/encryption/index.ts:1303  .length >= 3
+    src/water/encryption/index.ts:1304  .length === 5
+    src/water/encryption/index.ts:1404  .length === 3
+    src/water/encryption/index.ts:1557  .length === 2 * 5
+    src/water/encryption/index.ts:1642  .length === 3
+    src/water/encryption/index.ts:2156  .length >= 2
+    src/water/encryption/index.ts:2256  .length === 5
+    src/water/encryption/index.ts:2256  .length === 5
+    src/water/encryption/index.ts:2257  .length === 2
+    src/water/encryption/index.ts:2258  .length === 4
+    src/water/encryption/index.ts:2258  .length === 3
+    src/water/encryption/index.ts:2261  .length >= 3
+    src/water/encryption/index.ts:2576  .length === 6
+    src/water/encryption/index.ts:2589  .length === 3
+    src/water/encryption/index.ts:2596  .length === 5
+    src/water/encryption/index.ts:2625  .length >= 2
+    src/water/encryption/index.ts:2626  .length >= 3
+    src/water/encryption/index.ts:2736  .length >= 4 * 6
+    src/water/encryption/index.ts:2736  .length >= 6
+    src/water/encryption/index.ts:2738  .length >= 6
+    src/water/encryption/index.ts:2739  .length >= 6
+    src/water/encryption/index.ts:2740  .length >= 4
+    src/water/encryption/index.ts:2833  .length >= 8
+    src/water/encryption/index.ts:2835  .length >= 6 * 8
+    src/water/encryption/index.ts:2836  .length >= 4 * 6
+    src/water/encryption/index.ts:2836  .length >= 5
+    src/water/encryption/index.ts:3327  .length === 3 * 3
+    src/water/encryption/index.ts:3506  .length === 3
+    src/water/encryption/index.ts:3630  .length === 3
+    src/water/encryption/index.ts:3635  .length === 5
+    src/water/encryption/index.ts:4071  .length === 4
+    src/water/encryption/index.ts:4076  .length === 4
+    src/water/encryption/index.ts:4093  .length === 1 + 6
+    src/water/encryption/index.ts:4116  .length === 3
+    src/water/encryption/index.ts:4119  .length === 3
+    src/water/encryption/index.ts:4214  .length === 4
+    src/water/encryption/index.ts:4216  .length === 2
+    src/water/encryption/index.ts:4491  .length === 4
+    src/research/index.ts:312  .length >= 4
+    src/research/index.ts:773  .length === 5
+    src/research/index.ts:842  .length >= 5
+    src/research/index.ts:974  .length === 2
+    src/research/index.ts:1000  .length === 2 + 3
+    src/research/index.ts:1038  .length === 6
+    src/research/index.ts:1084  .length === 6
+    src/research/index.ts:1158  .length === 7
+    src/research/index.ts:1872  .length === 2
+    src/research/index.ts:3043  .length === 3
+    src/research/index.ts:3345  .length === 9
+    src/research/index.ts:3393  .length >= 7
+    src/research/index.ts:3851  .length >= 5
+    src/research/index.ts:4719  .length >= 3
+    src/research/index.ts:4901  .length >= 3
+    src/research/index.ts:4902  .length >= 6
+    src/research/index.ts:5742  .length >= 8
+    src/research/index.ts:6373  .length === 9
+    src/research/index.ts:8392  .length >= 2 * 4
+    src/research/index.ts:8519  .length === 6
+    src/research/index.ts:9028  .length === 9
+    src/research/index.ts:9149  .length === 3
+    src/research/index.ts:9257  .length === 9
+    src/research/index.ts:11234  .length >= 4
+    src/research/index.ts:11235  .length >= 5
+    src/research/index.ts:14274  .length === 9
+    src/research/index.ts:15620  .length === 9
+    src/research/index.ts:16024  .length === 6
+    src/research/index.ts:16598  .length === 9
+    src/research/index.ts:16939  .length === 4
+    src/research/index.ts:16940  .length === 4
+    src/research/index.ts:16970  .length >= 3
+    src/research/index.ts:17072  .length === 5
+    src/research/index.ts:17123  .length === 2
+    src/research/index.ts:17126  .length >= 3
+    src/research/index.ts:17288  .length >= 3
+    src/thunder/waves/index.ts:68  .length === 5
+    src/thunder/waves/index.ts:237  .length === 11
+    src/thunder/waves/index.ts:256  .length === 5
+    src/thunder/waves/index.ts:280  .length === 6
+    src/thunder/waves/index.ts:303  .length === 5
+    src/thunder/waves/index.ts:326  .length === 4
+    src/thunder/waves/index.ts:348  .length === 3
+    src/thunder/waves/index.ts:641  .length === 9
+    src/thunder/waves/index.ts:835  .length === 11
+    src/thunder/waves/index.ts:835  .length === 6
+    src/thunder/waves/index.ts:1149  .length === 3 * 8
+    src/thunder/waves/index.ts:1149  .length === 2 * 5
+    src/thunder/waves/index.ts:1289  .length === 5
+    src/thunder/waves/index.ts:1300  .length === 6
+    src/thunder/waves/index.ts:1516  .length === 4
+    src/thunder/waves/index.ts:1571  .length === 2
+    src/thunder/waves/index.ts:1753  .length === 6
+    src/thunder/waves/index.ts:1762  .length === 3
+    src/thunder/waves/index.ts:1930  .length === 360
+    src/thunder/waves/index.ts:2004  .length === 3
+    src/thunder/waves/index.ts:2418  .length >= 2
+    src/thunder/waves/index.ts:2428  .length > 3 * 5 - 6
+    src/thunder/waves/index.ts:2438  .length === 3
+    src/thunder/waves/index.ts:2443  .length === 5
+    src/thunder/waves/index.ts:2522  .length >= 6
+    src/thunder/waves/index.ts:2714  .length === 7
+    src/thunder/waves/index.ts:2749  .length >= 3 * 4
+    src/thunder/waves/index.ts:2752  .length <= 2
+    src/thunder/waves/index.ts:2766  .length >= 3 * 4
+    src/thunder/waves/index.ts:2767  .length <= 2
+    src/thunder/waves/index.ts:2771  .length === 4
+    src/thunder/waves/index.ts:3115  .length === 4
+    src/thunder/waves/index.ts:3280  .length === 2 * 4
+    src/thunder/waves/index.ts:3737  .length === 4
+    src/thunder/waves/index.ts:3837  .length === 4
+    src/thunder/waves/index.ts:4019  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:1096  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:1222  .length > 432
+    src/pair/enforcement/gates/strict/scan/index.ts:1487  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:1596  .length < 64
+    src/pair/enforcement/gates/strict/scan/index.ts:1714  .length === 8
+    src/pair/enforcement/gates/strict/scan/index.ts:1886  .length > 27
+    src/pair/enforcement/gates/strict/scan/index.ts:2011  .length === 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2061  .length === 7
+    src/pair/enforcement/gates/strict/scan/index.ts:2145  .length === 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2146  .length > 27
+    src/pair/enforcement/gates/strict/scan/index.ts:2322  .length < 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2857  .length === 64
+    src/pair/enforcement/gates/strict/scan/index.ts:3383  .length === 9 + 1
+    src/pair/enforcement/gates/strict/scan/index.ts:3823  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:4202  .length === 2 + 8
+    src/pair/enforcement/gates/strict/scan/index.ts:4203  .length >= 9
+    src/pair/enforcement/gates/strict/scan/index.ts:4921  .length === 6 * 6
+    src/pair/enforcement/gates/strict/scan/index.ts:5204  .length === 6
+    src/pair/enforcement/gates/strict/scan/index.ts:5212  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:5341  .length >= 6
+    src/pair/enforcement/gates/strict/scan/index.ts:6214  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6544  .length >= 5
+    src/pair/enforcement/gates/strict/scan/index.ts:6616  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6758  .length === 2
+    src/pair/enforcement/gates/strict/scan/index.ts:6759  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6942  .length > 12
+    src/pair/enforcement/gates/strict/scan/index.ts:6998  .length >= 6
+    src/pair/enforcement/gates/strict/scan/index.ts:7003  .length > 240
+    src/pair/enforcement/gates/strict/scan/index.ts:7004  .length > 120
+    src/pair/enforcement/gates/strict/scan/index.ts:7016  .length < 120
+    src/pair/enforcement/gates/strict/scan/index.ts:7033  .length > 180
+    src/pair/enforcement/gates/strict/scan/index.ts:7343  .length === 6
+    src/pair/enforcement/gates/strict/scan/index.ts:7349  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:7648  .length <= HAND_LISTED_ROSTER_BASELINE (= 1923)
+    src/fire/li/index.ts:294  .length === 6
+    src/fire/li/index.ts:345  .length === 3
+    src/fire/li/index.ts:367  .length === 4
+    src/fire/li/index.ts:421  .length <= 3
+    src/fire/li/index.ts:552  .length === 8
+    src/fire/li/index.ts:578  .length === 3
+    src/fire/li/index.ts:603  .length === 4
+    src/fire/li/index.ts:631  .length === 5
+    src/fire/li/index.ts:659  .length === 6
+    src/fire/li/index.ts:686  .length === 6
+    src/fire/li/index.ts:711  .length === 4
+    src/fire/li/index.ts:758  .length === 3
+    src/fire/li/index.ts:806  .length === 4
+    src/fire/li/index.ts:830  .length === 4
+    src/fire/li/index.ts:852  .length === 5
+    src/fire/li/index.ts:877  .length === 3
+    src/fire/li/index.ts:1154  .length === 5
+    src/fire/li/index.ts:1175  .length === 3
+    src/fire/li/index.ts:1419  .length === 3
+    src/fire/li/index.ts:1449  .length >= 3
+    src/fire/li/index.ts:1472  .length === 16
+    src/fire/li/index.ts:1489  .length === 3
+    src/fire/li/index.ts:1576  .length === 6
+    src/fire/li/index.ts:1703  .length === 6
+    src/fire/li/index.ts:1894  .length === 5
+    src/fire/li/index.ts:1991  .length === 3
+    src/fire/li/index.ts:1991  .length === 3
+    src/fire/li/index.ts:2069  .length >= 5
+    src/fire/li/index.ts:2134  .length === 6
+    src/fire/li/index.ts:2282  .length >= 5
+    src/fire/li/index.ts:2282  .length >= 5
+    src/thunder/decode/index.ts:502  .length > 80
+    src/thunder/decode/index.ts:681  .length === 4
+    src/thunder/decode/index.ts:827  .length === 5
+    src/thunder/decode/index.ts:960  .length === 8
+    src/thunder/decode/index.ts:961  .length === 8
+    src/thunder/decode/index.ts:967  .length >= 8
+    src/thunder/decode/index.ts:1093  .length === 8
+    src/thunder/decode/index.ts:1093  .length === 8
+    src/thunder/decode/index.ts:1100  .length === 7
+    src/thunder/decode/index.ts:1144  .length === 3
+    src/thunder/decode/index.ts:1144  .length === 3
+    src/thunder/decode/index.ts:1146  .length === 4
+    src/thunder/decode/index.ts:1356  .length === 10
+    src/thunder/decode/index.ts:1475  .length === 9
+    src/thunder/decode/index.ts:1574  .length >= 4
+    src/thunder/decode/index.ts:1594  .length >= 2
+    src/thunder/decode/index.ts:1692  .length === 5
+    src/thunder/decode/index.ts:1870  .length >= 4
+    src/thunder/decode/index.ts:1875  .length === 4
+    src/thunder/decode/index.ts:2040  .length === 3
+    src/thunder/decode/index.ts:2042  .length === 4
+    src/thunder/decode/index.ts:2251  .length > 3 * 100
+    src/thunder/decode/index.ts:2251  .length === 3
+    src/thunder/decode/index.ts:2287  .length === 5
+    src/thunder/decode/index.ts:2288  .length === 4
+    src/thunder/decode/index.ts:2666  .length === 2
+    src/thunder/decode/index.ts:2710  .length === 3
+    src/thunder/decode/index.ts:2710  .length === 3
+    src/thunder/decode/index.ts:2908  .length >= 9
+    src/water/digit/index.ts:211  .length === 36
+    src/water/digit/index.ts:211  .length === 4
+    src/water/digit/index.ts:263  .length === 2
+    src/water/digit/index.ts:264  .length === 2
+    src/water/digit/index.ts:265  .length === 4
+    src/water/digit/index.ts:385  .length === 10
+    src/water/digit/index.ts:385  .length === 10
+    src/water/digit/index.ts:459  .length === 10
+    src/water/digit/index.ts:800  .length === 6
+    src/water/digit/index.ts:835  .length === 4
+    src/water/digit/index.ts:837  .length === 10
+    src/water/digit/index.ts:1050  .length === 16
+    src/water/digit/index.ts:1051  .length === 4
+    src/water/digit/index.ts:1053  .length === 4
+    src/water/digit/index.ts:1101  .length === 4
+    src/water/digit/index.ts:1176  .length === 16
+    src/water/digit/index.ts:1179  .length === 10
+    src/water/digit/index.ts:1252  .length === 8
+    src/water/digit/index.ts:1258  .length === 14
+    src/water/digit/index.ts:1315  .length === 14
+    src/water/digit/index.ts:1325  .length === 6
+    src/water/digit/index.ts:1508  .length === 8
+    src/water/digit/index.ts:1613  .length === 9
+    src/water/digit/index.ts:1659  .length === 108
+    src/water/digit/index.ts:1659  .length === 150
+    src/water/digit/index.ts:1721  .length >= 6
+    src/water/digit/index.ts:2242  .length === 2
+    src/water/digit/index.ts:2244  .length === 2
+    src/water/digit/index.ts:2371  .length >= 11
+    src/quantum/apps/index.ts:1682  .length > 8
+    src/quantum/apps/index.ts:3243  .length >= 2
+    src/quantum/apps/index.ts:3399  .length === 3
+    src/quantum/apps/index.ts:4439  .length === 6
+    src/quantum/apps/index.ts:4539  .length === 8
+    src/quantum/apps/index.ts:11806  .length === 2
+    src/quantum/apps/index.ts:11989  .length >= 5
+    src/quantum/apps/index.ts:12161  .length === 3
+    src/quantum/apps/index.ts:14102  .length === 5
+    src/quantum/apps/index.ts:16100  .length === 7
+    src/quantum/apps/index.ts:23846  .length === 3
+    src/quantum/apps/index.ts:26757  .length !== 2
+    src/quantum/apps/index.ts:26853  .length !== 2
+    src/quantum/apps/index.ts:27241  .length >= 6
+    src/quantum/apps/index.ts:27260  .length >= 4
+    src/quantum/apps/index.ts:27425  .length >= 12
+    src/quantum/apps/index.ts:27427  .length !== 2
+    src/quantum/apps/index.ts:27722  .length >= 6
+    src/quantum/apps/index.ts:28923  .length === 5
+    src/quantum/apps/index.ts:28968  .length === 6
+    src/quantum/apps/index.ts:30227  .length >= 2
+    src/quantum/apps/index.ts:30578  .length === 7
+    src/quantum/apps/index.ts:30926  .length === 5
+    src/quantum/apps/index.ts:31000  .length === 5
+    src/quantum/apps/index.ts:31096  .length >= 3
+    src/quantum/apps/index.ts:31420  .length >= 6
+    src/4/6/index.ts:426  .length === 4
+    src/4/6/index.ts:476  .length === 6
+    src/4/6/index.ts:1882  .length === 5 * 2
+    src/4/6/index.ts:1935  .length >= SIGNIFICANT_WORD_MIN (= 5)
+    src/4/6/index.ts:2029  .length >= 4
+    src/4/6/index.ts:2112  .length >= 3
+    src/4/6/index.ts:2153  .length >= 3 + 1
+    src/4/6/index.ts:2617  .length >= 3 + 1
+    src/4/6/index.ts:2782  .length < 6
+    src/4/6/index.ts:3361  .length >= 2
+    src/4/6/index.ts:3397  .length > 9
+    src/4/6/index.ts:3422  .length === 5 * 2
+    src/4/6/index.ts:3506  .length >= 5
+    src/4/6/index.ts:3571  .length === 2
+    src/4/6/index.ts:3573  .length > 3 * 100
+    src/4/6/index.ts:3615  .length === 4
+    src/4/6/index.ts:3616  .length === 4
+    src/4/6/index.ts:3654  .length === 3
+    src/4/6/index.ts:3658  .length >= 6
+    src/4/6/index.ts:3700  .length > 3 * 100
+    src/4/6/index.ts:3740  .length === 5
+    src/4/6/index.ts:4068  .length > 432
+    src/4/6/index.ts:4348  .length === 4
+    src/music/index.ts:71  .length === 4
+    src/music/index.ts:118  .length === 8
+    src/music/index.ts:272  .length === 4
+    src/music/index.ts:272  .length === 3
+    src/music/index.ts:272  .length === 3
+    src/music/index.ts:495  .length === 6
+    src/music/index.ts:552  .length === 5
+    src/music/index.ts:578  .length === 5
+    src/music/index.ts:673  .length === 5
+    src/music/index.ts:1078  .length === 7
+    src/music/index.ts:1362  .length === 5
+    src/music/index.ts:1486  .length >= 5
+    src/music/index.ts:1487  .length === 5
+    src/music/index.ts:1795  .length === 2
+    src/music/index.ts:1846  .length === 6
+    src/music/index.ts:1847  .length === 2
+    src/music/index.ts:1894  .length === 4
+    src/music/index.ts:1905  .length === 6
+    src/music/index.ts:1997  .length === 3
+    src/music/index.ts:2274  .length >= 2
+    src/music/index.ts:2307  .length === 4 * 5
+    src/music/index.ts:2308  .length === 5
+    src/music/index.ts:2309  .length === 3 * 5
+    src/fire/physics/index.ts:145  .length === 6
+    src/fire/physics/index.ts:149  .length === 8
+    src/fire/physics/index.ts:201  .length === 5
+    src/fire/physics/index.ts:267  .length === 5
+    src/fire/physics/index.ts:267  .length === 4
+    src/fire/physics/index.ts:334  .length === 4
+    src/fire/physics/index.ts:477  .length === 8
+    src/fire/physics/index.ts:481  .length === 9
+    src/fire/physics/index.ts:485  .length === 5
+    src/fire/physics/index.ts:592  .length >= 8
+    src/fire/physics/index.ts:595  .length >= 9
+    src/fire/physics/index.ts:631  .length === 5
+    src/fire/physics/index.ts:1083  .length === 5
+    src/fire/physics/index.ts:1085  .length === 3
+    src/fire/physics/index.ts:1110  .length === 3
+    src/fire/physics/index.ts:1541  .length === 3
+    src/fire/physics/index.ts:1586  .length === 3
+    src/fire/physics/index.ts:1942  .length >= 2
+    src/fire/physics/index.ts:1945  .length === 5
+    src/fire/physics/index.ts:2056  .length === 4
+    src/fire/physics/index.ts:2061  .length === 22
+    src/fire/physics/index.ts:2170  .length === 6
+    src/heaven/core/index.ts:578  .length === 11
+    src/heaven/core/index.ts:647  .length === 4
+    src/heaven/core/index.ts:716  .length === 8
+    src/heaven/core/index.ts:716  .length === 8
+    src/heaven/core/index.ts:1144  .length > 100
+    src/heaven/core/index.ts:1267  .length === 3
+    src/heaven/core/index.ts:1268  .length === 8
+    src/heaven/core/index.ts:1360  .length === 27
+    src/heaven/core/index.ts:1441  .length === 5
+    src/heaven/core/index.ts:1441  .length === 5
+    src/heaven/core/index.ts:1528  .length >= 6
+    src/heaven/core/index.ts:1529  .length >= 6
+    src/heaven/core/index.ts:1601  .length >= 108
+    src/heaven/core/index.ts:1671  .length === 8
+    src/heaven/core/index.ts:2009  .length >= 4
+    src/heaven/core/index.ts:2039  .length === 5
+    src/heaven/core/index.ts:2041  .length === 2
+    src/heaven/core/index.ts:2066  .length > 2
+    src/heaven/core/index.ts:2093  .length > 3
+    src/heaven/core/index.ts:2132  .length === 3
+    src/heaven/core/index.ts:2289  .length === 3
+    src/heaven/core/index.ts:2448  .length >= 2 * 3
+    src/mountain/geometry/index.ts:780  .length === 6
+    src/mountain/geometry/index.ts:816  .length === 64
+    src/mountain/geometry/index.ts:1010  .length === 64
+    src/mountain/geometry/index.ts:1118  .length === 4
+    src/mountain/geometry/index.ts:1292  .length >= 5
+    src/mountain/geometry/index.ts:1292  .length >= 5
+    src/mountain/geometry/index.ts:1360  .length === 5
+    src/mountain/geometry/index.ts:1423  .length === 6
+    src/mountain/geometry/index.ts:1428  .length === 4
+    src/mountain/geometry/index.ts:1514  .length === 64
+    src/mountain/geometry/index.ts:1840  .length === 4
+    src/mountain/geometry/index.ts:1974  .length === 4
+    src/mountain/geometry/index.ts:1976  .length === 4
+    src/mountain/geometry/index.ts:1977  .length === 3
+    src/mountain/geometry/index.ts:2012  .length === 3
+    src/mountain/geometry/index.ts:2012  .length === 3
+    src/mountain/geometry/index.ts:2088  .length === 4
+    src/mountain/geometry/index.ts:2149  .length === 4
+    src/mountain/geometry/index.ts:2155  .length === 4
+    src/mountain/geometry/index.ts:2161  .length === 4
+    src/mountain/geometry/index.ts:2169  .length === 4
+    src/mountain/geometry/index.ts:2614  .length >= 5
+    src/wind/routes/corpus/index.ts:56  .length >= 3
+    src/wind/routes/corpus/index.ts:98  .length === 864
+    src/wind/routes/corpus/index.ts:100  .length === 432
+    src/wind/routes/corpus/index.ts:250  .length === 432
+    src/wind/routes/corpus/index.ts:251  .length === 432
+    src/wind/routes/corpus/index.ts:495  .length >= 2
+    src/wind/routes/corpus/index.ts:554  .length >= 2
+    src/wind/routes/corpus/index.ts:554  .length >= 2
+    src/wind/routes/corpus/index.ts:1641  .length >= 4
+    src/wind/routes/corpus/index.ts:1642  .length >= 3
+    src/wind/routes/corpus/index.ts:1645  .length >= 5
+    src/wind/routes/corpus/index.ts:1745  .length > 2
+    src/wind/routes/corpus/index.ts:1912  .length > 3 * 100
+    src/wind/routes/corpus/index.ts:2056  .length === 9
+    src/wind/routes/corpus/index.ts:2058  .length === 9
+    src/wind/routes/corpus/index.ts:2071  .length >= 6
+    src/wind/routes/corpus/index.ts:2115  .length === 3 + 1
+    src/wind/routes/corpus/index.ts:2430  .length >= 4
+    src/wind/routes/corpus/index.ts:2764  .length >= 2
+    src/wind/routes/corpus/index.ts:2945  .length === 7
+    src/wind/routes/corpus/index.ts:3036  .length === 3
+    src/earth/world/index.ts:98  .length === 6
+    src/earth/world/index.ts:99  .length === 6
+    src/earth/world/index.ts:100  .length === 2
+    src/earth/world/index.ts:185  .length >= 5
+    src/earth/world/index.ts:443  .length === 6
+    src/earth/world/index.ts:528  .length === 5
+    src/earth/world/index.ts:555  .length === 6
+    src/earth/world/index.ts:578  .length === 2
+    src/earth/world/index.ts:621  .length >= 6
+    src/earth/world/index.ts:621  .length >= 6
+    src/earth/world/index.ts:674  .length === 4
+    src/earth/world/index.ts:720  .length === 5
+    src/earth/world/index.ts:799  .length === 4
+    src/earth/world/index.ts:879  .length === 3
+    src/earth/world/index.ts:1079  .length === 8
+    src/earth/world/index.ts:1080  .length === 8
+    src/earth/world/index.ts:1154  .length === 9
+    src/earth/world/index.ts:1154  .length === 3
+    src/earth/world/index.ts:1185  .length === 6
+    src/earth/world/index.ts:1185  .length === 2
+    src/quantum/science/index.ts:74  .length === 7
+    src/quantum/science/index.ts:94  .length === 7
+    src/quantum/science/index.ts:145  .length === 4
+    src/quantum/science/index.ts:159  .length === 3
+    src/quantum/science/index.ts:183  .length === 4
+    src/quantum/science/index.ts:184  .length === 4
+    src/quantum/science/index.ts:253  .length >= 7
+    src/quantum/science/index.ts:423  .length >= 8 * 5
+    src/quantum/science/index.ts:457  .length === 64
+    src/quantum/science/index.ts:466  .length === 2
+    src/quantum/science/index.ts:721  .length >= 6
+    src/quantum/science/index.ts:835  .length === 6
+    src/quantum/science/index.ts:837  .length === 4
+    src/quantum/science/index.ts:1175  .length === 2
+    src/quantum/science/index.ts:1175  .length === 3
+    src/quantum/science/index.ts:1321  .length === 3
+    src/quantum/science/index.ts:1559  .length === 2
+    src/quantum/science/index.ts:1614  .length === 3
+    src/quantum/science/index.ts:1918  .length >= 4
+    src/quantum/science/index.ts:2029  .length >= 2
+    src/water/cosmos/index.ts:556  .length === 6
+    src/water/cosmos/index.ts:556  .length === 2 + 3
+    src/water/cosmos/index.ts:814  .length === 16
+    src/water/cosmos/index.ts:1208  .length === 8
+    src/water/cosmos/index.ts:1327  .length === 6
+    src/water/cosmos/index.ts:1663  .length >= 6
+    src/water/cosmos/index.ts:1664  .length >= 4
+    src/water/cosmos/index.ts:1784  .length === 4
+    src/water/cosmos/index.ts:2256  .length === 7
+    src/water/cosmos/index.ts:2257  .length === 8
+    src/water/cosmos/index.ts:2777  .length === 3
+    src/water/cosmos/index.ts:2777  .length === 7
+    src/water/cosmos/index.ts:2852  .length === 9
+    src/water/cosmos/index.ts:2874  .length === 7
+    src/water/cosmos/index.ts:2902  .length === 4
+    src/water/cosmos/index.ts:2991  .length === 2 + 8
+    src/water/cosmos/index.ts:3400  .length >= 4
+    src/water/cosmos/index.ts:3500  .length < 6
+    src/water/cosmos/index.ts:3553  .length === 2
+    src/water/cosmos/index.ts:3649  .length === 3
+    src/water/crypto/index.ts:471  .length === 3
+    src/water/crypto/index.ts:517  .length === 5
+    src/water/crypto/index.ts:577  .length === 9
+    src/water/crypto/index.ts:603  .length === 5
+    src/water/crypto/index.ts:663  .length >= 5
+    src/water/crypto/index.ts:663  .length >= 5
+    src/water/crypto/index.ts:663  .length === 3
+    src/water/crypto/index.ts:663  .length === 5
+    src/water/crypto/index.ts:734  .length >= 4
+    src/water/crypto/index.ts:734  .length >= 3
+    src/water/crypto/index.ts:870  .length === 8
+    src/water/crypto/index.ts:1159  .length >= 5
+    src/water/crypto/index.ts:1159  .length >= 6
+    src/water/crypto/index.ts:1250  .length === 2
+    src/water/crypto/index.ts:1690  .length >= 3
+    src/water/crypto/index.ts:1934  .length === 4
+    src/water/crypto/index.ts:1972  .length === 2
+    src/water/crypto/index.ts:2426  .length >= 2
+    src/water/crypto/index.ts:2429  .length >= 5
+    src/water/crypto/index.ts:2598  .length === 2
+    src/pair/enforcement/gates/index.ts:2251  .length >= 2
+    src/pair/enforcement/gates/index.ts:2375  .length > 2
+    src/pair/enforcement/gates/index.ts:2378  .length > 2
+    src/pair/enforcement/gates/index.ts:2486  .length === 2
+    src/pair/enforcement/gates/index.ts:2600  .length >= 3
+    src/pair/enforcement/gates/index.ts:2604  .length === 2
+    src/pair/enforcement/gates/index.ts:2642  .length === 5
+    src/pair/enforcement/gates/index.ts:3400  .length >= 3
+    src/pair/enforcement/gates/index.ts:3416  .length > 3 * 3
+    src/pair/enforcement/gates/index.ts:3422  .length === 2
+    src/pair/enforcement/gates/index.ts:3438  .length > 432
+    src/pair/enforcement/gates/index.ts:3604  .length === 5
+    src/pair/enforcement/gates/index.ts:3676  .length !== 16
+    src/pair/enforcement/gates/index.ts:3707  .length === 4
+    src/pair/enforcement/gates/index.ts:3874  .length === 6 * 6
+    src/pair/enforcement/gates/index.ts:3962  .length > 8
+    src/pair/enforcement/gates/index.ts:4072  .length === 2
+    src/pair/enforcement/gates/index.ts:4500  .length === 6 * 6
+    src/pair/enforcement/gates/index.ts:4644  .length >= 4
+    src/thunder/trading/index.ts:72  .length === 5
+    src/thunder/trading/index.ts:97  .length === 4
+    src/thunder/trading/index.ts:123  .length === 4
+    src/thunder/trading/index.ts:146  .length === 5
+    src/thunder/trading/index.ts:229  .length === 3
+    src/thunder/trading/index.ts:258  .length >= 6
+    src/thunder/trading/index.ts:284  .length >= 5
+    src/thunder/trading/index.ts:459  .length > 64
+    src/thunder/trading/index.ts:460  .length === 5
+    src/thunder/trading/index.ts:461  .length >= 6
+    src/thunder/trading/index.ts:490  .length === 64
+    src/thunder/trading/index.ts:572  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:590  .length === 3
+    src/thunder/trading/index.ts:591  .length > 64
+    src/thunder/trading/index.ts:629  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:630  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:667  .length > 432
+    src/thunder/trading/index.ts:668  .length === 5
+    src/thunder/trading/index.ts:839  .length > 64
+    src/ui/index.ts:177  .length === 11
+    src/ui/index.ts:220  .length >= 2
+    src/ui/index.ts:302  .length === 5
+    src/ui/index.ts:424  .length === 3
+    src/ui/index.ts:613  .length === 5
+    src/ui/index.ts:1005  .length === 6
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1414  .length === 64
+    src/ui/index.ts:1516  .length === 3
+    src/ui/index.ts:1585  .length >= 7
+    src/ui/index.ts:1630  .length <= 8
+    src/ui/index.ts:1659  .length === 8
+    src/ui/index.ts:1661  .length === 64
+    src/ui/index.ts:2174  .length >= 97
+    src/ui/index.ts:2175  .length === 6
+    src/ui/index.ts:2518  .length === 3
+    src/ui/index.ts:2601  .length === 7
+    src/quantum/spirit/index.ts:24  .length === 3
+    src/quantum/spirit/index.ts:24  .length === 5
+    src/quantum/spirit/index.ts:24  .length === 8
+    src/quantum/spirit/index.ts:54  .length === 3
+    src/quantum/spirit/index.ts:54  .length === 5
+    src/quantum/spirit/index.ts:54  .length === 8
+    src/quantum/spirit/index.ts:158  .length === 9
+    src/quantum/spirit/index.ts:158  .length === 64
+    src/quantum/spirit/index.ts:159  .length === 36
+    src/quantum/spirit/index.ts:160  .length === 4
+    src/quantum/spirit/index.ts:210  .length === 64
+    src/quantum/spirit/index.ts:215  .length === 13
+    src/quantum/spirit/index.ts:216  .length === 64
+    src/quantum/spirit/index.ts:249  .length === 3
+    src/quantum/spirit/index.ts:249  .length === 5
+    src/quantum/spirit/index.ts:249  .length === 8
+    src/quantum/spirit/index.ts:264  .length === 3
+    src/quantum/spirit/index.ts:285  .length === 16
+    src/water/stack/index.ts:266  .length >= 8
+    src/water/stack/index.ts:267  .length === 9
+    src/water/stack/index.ts:432  .length === 3
+    src/water/stack/index.ts:576  .length >= 4
+    src/water/stack/index.ts:605  .length === 4
+    src/water/stack/index.ts:644  .length >= 4
+    src/water/stack/index.ts:760  .length >= 3
+    src/water/stack/index.ts:936  .length === 5
+    src/water/stack/index.ts:1204  .length < 16
+    src/water/stack/index.ts:1489  .length === 3
+    src/water/stack/index.ts:1611  .length === 3
+    src/water/stack/index.ts:1656  .length === 2
+    src/water/stack/index.ts:2004  .length === 8
+    src/water/stack/index.ts:2251  .length === 5
+    src/water/stack/index.ts:2583  .length === 4
+    src/water/stack/index.ts:3041  .length === 2 * 4
+    src/water/stack/index.ts:3307  .length >= 3
+    src/water/stack/index.ts:3679  .length === 4
+    src/wind/fusion/index.ts:309  .length === 13
+    src/wind/fusion/index.ts:439  .length === 4
+    src/wind/fusion/index.ts:468  .length === 4
+    src/wind/fusion/index.ts:523  .length === 4
+    src/wind/fusion/index.ts:546  .length === 8
+    src/wind/fusion/index.ts:759  .length === 64
+    src/wind/fusion/index.ts:788  .length === 64
+    src/wind/fusion/index.ts:968  .length === 8
+    src/wind/fusion/index.ts:969  .length === 7
+    src/wind/fusion/index.ts:970  .length === 4
+    src/wind/fusion/index.ts:1024  .length === 8
+    src/wind/fusion/index.ts:1125  .length === 3
+    src/wind/fusion/index.ts:1127  .length === 2
+    src/wind/fusion/index.ts:1219  .length === 4
+    src/wind/fusion/index.ts:1221  .length === 4
+    src/wind/fusion/index.ts:1321  .length >= 5
+    src/wind/fusion/index.ts:1417  .length === 4
+    src/wind/fusion/index.ts:2339  .length === 9
+    src/thunder/verify/index.ts:523  .length === 6
+    src/thunder/verify/index.ts:710  .length === 5
+    src/thunder/verify/index.ts:721  .length === 7
+    src/thunder/verify/index.ts:896  .length === 8
+    src/thunder/verify/index.ts:1071  .length === 5
+    src/thunder/verify/index.ts:1100  .length === 8 * 7
+    src/thunder/verify/index.ts:1122  .length === 3
+    src/thunder/verify/index.ts:1268  .length === 8 * 3
+    src/thunder/verify/index.ts:1375  .length === 8 * 7 * 3
+    src/thunder/verify/index.ts:1468  .length === 6
+    src/thunder/verify/index.ts:1507  .length === 54 + 6
+    src/thunder/verify/index.ts:1611  .length === 7 * 8 * 9
+    src/thunder/verify/index.ts:1628  .length === 360
+    src/thunder/verify/index.ts:1824  .length === 6
+    src/thunder/verify/index.ts:1894  .length === 6 * 2
+    src/thunder/verify/index.ts:1894  .length === 6 * 2
+    src/thunder/verify/index.ts:2017  .length === 7 * 6 * 5 * 4 * 3
+    src/1/9/index.ts:829  .length === 5 * 2 + 1
+    src/1/9/index.ts:899  .length === 6
+    src/1/9/index.ts:899  .length === 4
+    src/1/9/index.ts:978  .length === 2
+    src/1/9/index.ts:1079  .length >= 5
+    src/1/9/index.ts:1080  .length >= 3
+    src/1/9/index.ts:1671  .length === 6
+    src/1/9/index.ts:2093  .length === 2 + 2
+    src/1/9/index.ts:2093  .length === 2 + 2
+    src/1/9/index.ts:2252  .length === 2
+    src/1/9/index.ts:2258  .length === 6
+    src/1/9/index.ts:2413  .length === 6
+    src/1/9/index.ts:2413  .length === 3
+    src/1/9/index.ts:2556  .length === 6
+    src/1/9/index.ts:2557  .length === 4
+    src/1/9/index.ts:2559  .length === 4
+    src/mountain/source/index.ts:231  .length !== 3
+    src/mountain/source/index.ts:443  .length >= 6 * 8
+    src/mountain/source/index.ts:481  .length === 7
+    src/mountain/source/index.ts:725  .length < 6 * 16
+    src/mountain/source/index.ts:904  .length >= 2
+    src/mountain/source/index.ts:928  .length !== 2
+    src/mountain/source/index.ts:934  .length >= 2
+    src/mountain/source/index.ts:935  .length >= 2
+    src/mountain/source/index.ts:1069  .length < 6 * 16
+    src/mountain/source/index.ts:1074  .length < 6 * 8
+    src/mountain/source/index.ts:1951  .length === 4
+    src/mountain/source/index.ts:2087  .length === 9
+    src/mountain/source/index.ts:2470  .length >= 4
+    src/mountain/source/index.ts:2471  .length >= 8
+    src/mountain/source/index.ts:2472  .length >= 8
+    src/mountain/source/index.ts:2655  .length === 11
+    src/wind/site/index.ts:214  .length === 4
+    src/wind/site/index.ts:218  .length >= 8
+    src/wind/site/index.ts:371  .length >= 6
+    src/wind/site/index.ts:496  .length === 4
+    src/wind/site/index.ts:500  .length === 5
+    src/wind/site/index.ts:726  .length === 4
+    src/wind/site/index.ts:726  .length >= 9
+    src/wind/site/index.ts:854  .length >= 8
+    src/wind/site/index.ts:857  .length >= 6
+    src/wind/site/index.ts:857  .length >= 3
+    src/wind/site/index.ts:1124  .length === 2
+    src/wind/site/index.ts:1124  .length === 4
+    src/wind/site/index.ts:1282  .length === 6
+    src/wind/site/index.ts:1442  .length === 4
+    src/wind/site/index.ts:1884  .length === 5
+    src/wind/site/index.ts:1943  .length === 7
+    src/earth/architecture/index.ts:315  .length === 9
+    src/earth/architecture/index.ts:815  .length === 64
+    src/earth/architecture/index.ts:837  .length === 8
+    src/earth/architecture/index.ts:888  .length === 8
+    src/earth/architecture/index.ts:888  .length === 8
+    src/earth/architecture/index.ts:955  .length === 7
+    src/earth/architecture/index.ts:1011  .length >= 9
+    src/earth/architecture/index.ts:1467  .length >= 8
+    src/earth/architecture/index.ts:1557  .length === 3
+    src/earth/architecture/index.ts:1626  .length === 3
+    src/earth/architecture/index.ts:1728  .length === 3
+    src/earth/architecture/index.ts:1729  .length === 4
+    src/earth/architecture/index.ts:1729  .length === 3
+    src/earth/architecture/index.ts:1729  .length === 3
+    src/earth/architecture/index.ts:2324  .length === 8
+    src/heaven/laws/index.ts:108  .length === 5
+    src/heaven/laws/index.ts:134  .length === 4
+    src/heaven/laws/index.ts:180  .length >= 8
+    src/heaven/laws/index.ts:182  .length === 5
+    src/heaven/laws/index.ts:1015  .length >= 6
+    src/heaven/laws/index.ts:1050  .length === 5
+    src/heaven/laws/index.ts:1224  .length >= 4
+    src/heaven/laws/index.ts:1255  .length >= 2
+    src/heaven/laws/index.ts:1429  .length === 3
+    src/heaven/laws/index.ts:1431  .length >= 2
+    src/heaven/laws/index.ts:2160  .length >= 2
+    src/heaven/laws/index.ts:2166  .length >= 2
+    src/heaven/laws/index.ts:2168  .length === 3
+    src/heaven/laws/index.ts:2206  .length === 2
+    src/heaven/laws/index.ts:2766  .length >= 3
+    src/learning/index.ts:504  .length === 3
+    src/learning/index.ts:509  .length === 9
+    src/learning/index.ts:560  .length >= 3
+    src/learning/index.ts:652  .length === 5
+    src/learning/index.ts:701  .length === 8
+    src/learning/index.ts:748  .length === 4
+    src/learning/index.ts:748  .length === 4
+    src/learning/index.ts:807  .length === 8
+    src/learning/index.ts:892  .length >= 6
+    src/learning/index.ts:1251  .length === 7
+    src/learning/index.ts:1306  .length >= 2
+    src/learning/index.ts:1624  .length === 3
+    src/learning/index.ts:1700  .length === 2
+    src/learning/index.ts:1960  .length >= 7
+    src/learning/index.ts:2075  .length === 7
+    src/heaven/essence/index.ts:198  .length === 2
+    src/heaven/essence/index.ts:280  .length === 5
+    src/heaven/essence/index.ts:311  .length === 5
+    src/heaven/essence/index.ts:397  .length === 3
+    src/heaven/essence/index.ts:436  .length === 3
+    src/heaven/essence/index.ts:436  .length === 3
+    src/heaven/essence/index.ts:625  .length === 6
+    src/heaven/essence/index.ts:789  .length === 8
+    src/heaven/essence/index.ts:817  .length === 5
+    src/heaven/essence/index.ts:892  .length === 4
+    src/heaven/essence/index.ts:1061  .length === 3
+    src/heaven/essence/index.ts:1283  .length === 5
+    src/heaven/essence/index.ts:1577  .length === 4
+    src/mountain/og/index.ts:284  .length === 7
+    src/mountain/og/index.ts:313  .length === 4
+    src/mountain/og/index.ts:336  .length === 6
+    src/mountain/og/index.ts:363  .length === 3
+    src/mountain/og/index.ts:385  .length === 6
+    src/mountain/og/index.ts:477  .length === 2
+    src/mountain/og/index.ts:478  .length === 3
+    src/mountain/og/index.ts:665  .length === 6
+    src/mountain/og/index.ts:667  .length >= 7
+    src/mountain/og/index.ts:1003  .length === 4
+    src/mountain/og/index.ts:1339  .length >= 2
+    src/mountain/og/index.ts:1339  .length >= 4
+    src/mountain/og/index.ts:1452  .length >= 4
+    src/wind/language/index.ts:104  .length === 6
+    src/wind/language/index.ts:105  .length >= 2
+    src/wind/language/index.ts:106  .length === 6
+    src/wind/language/index.ts:107  .length === 4
+    src/wind/language/index.ts:170  .length === 5
+    src/wind/language/index.ts:174  .length === 5
+    src/wind/language/index.ts:235  .length === 2
+    src/wind/language/index.ts:235  .length === 3
+    src/wind/language/index.ts:236  .length === 5
+    src/wind/language/index.ts:467  .length >= 2
+    src/wind/language/index.ts:497  .length >= 4
+    src/wind/language/index.ts:549  .length === 5
+    src/wind/language/index.ts:581  .length === 5
+    src/pair/enforcement/gates/computational/index.ts:89  .length >= 3
+    src/pair/enforcement/gates/computational/index.ts:95  .length === 2
+    src/pair/enforcement/gates/computational/index.ts:453  .length < 8
+    src/pair/enforcement/gates/computational/index.ts:1067  .length > 4
+    src/pair/enforcement/gates/computational/index.ts:1240  .length > 8
+    src/pair/enforcement/gates/computational/index.ts:1666  .length >= 6 * 8
+    src/pair/enforcement/gates/computational/index.ts:1674  .length === 6
+    src/pair/enforcement/gates/computational/index.ts:1718  .length === 3
+    src/pair/enforcement/gates/computational/index.ts:1718  .length === 2
+    src/pair/enforcement/gates/computational/index.ts:1760  .length > 2
+    src/pair/enforcement/gates/computational/index.ts:1770  .length >= 6 * 8
+    src/pair/enforcement/gates/computational/index.ts:2301  .length >= 2
+    src/heaven/sky/astronomy/index.ts:158  .length === 16
+    src/heaven/sky/astronomy/index.ts:186  .length === 8
+    src/heaven/sky/astronomy/index.ts:191  .length === 6
+    src/heaven/sky/astronomy/index.ts:192  .length === 16
+    src/heaven/sky/astronomy/index.ts:399  .length === 5
+    src/heaven/sky/astronomy/index.ts:457  .length === 16
+    src/heaven/sky/astronomy/index.ts:542  .length === 16
+    src/heaven/sky/astronomy/index.ts:876  .length === 13
+    src/heaven/sky/astronomy/index.ts:931  .length === 13
+    src/heaven/sky/astronomy/index.ts:931  .length === 13
+    src/heaven/sky/astronomy/index.ts:1126  .length === 9
+    src/mountain/seals/index.ts:574  .length === 64
+    src/mountain/seals/index.ts:625  .length === 64
+    src/mountain/seals/index.ts:1190  .length === 3
+    src/mountain/seals/index.ts:1252  .length === 3
+    src/mountain/seals/index.ts:1285  .length === 3
+    src/mountain/seals/index.ts:1316  .length === 3
+    src/mountain/seals/index.ts:1362  .length === 3
+    src/mountain/seals/index.ts:1389  .length === 3
+    src/mountain/seals/index.ts:1427  .length === 3
+    src/mountain/seals/index.ts:1502  .length === 2
+    src/mountain/seals/index.ts:1503  .length === 5
+    src/earth/governance/index.ts:64  .length >= 5
+    src/earth/governance/index.ts:241  .length === 6
+    src/earth/governance/index.ts:295  .length === 6
+    src/earth/governance/index.ts:322  .length === 4
+    src/earth/governance/index.ts:562  .length === 4
+    src/earth/governance/index.ts:647  .length === 3
+    src/earth/governance/index.ts:649  .length === 2
+    src/earth/governance/index.ts:686  .length === 3
+    src/earth/governance/index.ts:729  .length === 9
+    src/earth/governance/index.ts:730  .length === 2 * 5
+    src/fire/features/index.ts:50  .length === 9
+    src/fire/features/index.ts:146  .length === 3
+    src/fire/features/index.ts:172  .length === 5
+    src/fire/features/index.ts:226  .length === 6
+    src/fire/features/index.ts:516  .length === 4
+    src/fire/features/index.ts:634  .length >= 5
+    src/fire/features/index.ts:634  .length >= 5
+    src/fire/features/index.ts:634  .length === 2
+    src/fire/features/index.ts:634  .length === 3
+    src/fire/features/index.ts:710  .length === 4
+    src/heaven/site/index.ts:397  .length >= 4
+    src/heaven/site/index.ts:398  .length >= 4
+    src/heaven/site/index.ts:529  .length >= 4
+    src/heaven/site/index.ts:594  .length >= 4
+    src/heaven/site/index.ts:596  .length >= 4
+    src/heaven/site/index.ts:627  .length === 3
+    src/heaven/site/index.ts:1133  .length === 8
+    src/heaven/site/index.ts:1133  .length === 8
+    src/heaven/site/index.ts:1387  .length > 2
+    src/heaven/site/index.ts:1463  .length === 3
+    src/quantum/water/cache/index.ts:58  .length === 3
+    src/quantum/water/cache/index.ts:59  .length >= 4
+    src/quantum/water/cache/index.ts:206  .length === 4
+    src/quantum/water/cache/index.ts:237  .length >= 5
+    src/quantum/water/cache/index.ts:270  .length >= 5
+    src/quantum/water/cache/index.ts:305  .length >= 5
+    src/quantum/water/cache/index.ts:364  .length === 3
+    src/quantum/water/cache/index.ts:364  .length === 3
+    src/quantum/water/cache/index.ts:397  .length === 3
+    src/quantum/water/cache/index.ts:397  .length === 2
+    src/2/8/index.ts:608  .length === 8
+    src/2/8/index.ts:810  .length === 2
+    src/2/8/index.ts:900  .length === 4
+    src/2/8/index.ts:964  .length === 27
+    src/2/8/index.ts:1107  .length === 4
+    src/2/8/index.ts:1107  .length === 4
+    src/2/8/index.ts:1227  .length === 4
+    src/2/8/index.ts:1606  .length === 3
+    src/2/8/index.ts:1773  .length >= 3
+    src/mountain/topology/index.ts:113  .length === 4
+    src/mountain/topology/index.ts:527  .length === 9
+    src/mountain/topology/index.ts:674  .length === 64
+    src/mountain/topology/index.ts:801  .length >= 8
+    src/mountain/topology/index.ts:957  .length === 8
+    src/mountain/topology/index.ts:978  .length === 4
+    src/mountain/topology/index.ts:1174  .length === 4
+    src/mountain/topology/index.ts:1174  .length === 4
+    src/mountain/topology/index.ts:1261  .length >= 4
+    src/9/1/index.ts:540  .length === 4 * 8
+    src/9/1/index.ts:554  .length === 4 * 8
+    src/9/1/index.ts:982  .length !== 3
+    src/9/1/index.ts:984  .length === 3
+    src/9/1/index.ts:1002  .length === 6
+    src/9/1/index.ts:1079  .length >= 2
+    src/9/1/index.ts:2056  .length === 4
+    src/9/1/index.ts:2156  .length !== 2
+    src/mountain/vortex/index.ts:92  .length === 4
+    src/mountain/vortex/index.ts:317  .length === 4
+    src/mountain/vortex/index.ts:317  .length === 4
+    src/mountain/vortex/index.ts:332  .length === 3
+    src/mountain/vortex/index.ts:400  .length === 9
+    src/mountain/vortex/index.ts:474  .length === 4
+    src/mountain/vortex/index.ts:594  .length === 9
+    src/mountain/vortex/index.ts:811  .length === 4
+    src/water/double/index.ts:692  .length === 2
+    src/water/double/index.ts:954  .length === 7
+    src/water/double/index.ts:1146  .length === 6
+    src/water/double/index.ts:1148  .length === 7
+    src/water/double/index.ts:1447  .length >= 3
+    src/water/double/index.ts:1448  .length >= 3
+    src/water/double/index.ts:1628  .length === 7
+    src/water/double/index.ts:1748  .length === 7
+    src/earth/iching/index.ts:52  .length === 8
+    src/earth/iching/index.ts:52  .length === 8
+    src/earth/iching/index.ts:157  .length === 2
+    src/earth/iching/index.ts:197  .length === 4 * 5
+    src/earth/iching/index.ts:198  .length === 16
+    src/earth/iching/index.ts:242  .length >= 6
+    src/earth/iching/index.ts:439  .length === 64
+    src/earth/life/index.ts:140  .length === 64
+    src/earth/life/index.ts:180  .length < 3
+    src/earth/life/index.ts:279  .length === 2
+    src/earth/life/index.ts:438  .length === 5
+    src/earth/life/index.ts:440  .length >= 2
+    src/earth/life/index.ts:612  .length >= 4
+    src/earth/life/index.ts:916  .length === 3
+    src/heaven/balance/index.ts:206  .length < 64
+    src/heaven/balance/index.ts:259  .length === 8
+    src/heaven/balance/index.ts:358  .length >= 3
+    src/heaven/balance/index.ts:362  .length >= 3
+    src/heaven/balance/index.ts:1380  .length === 8
+    src/heaven/balance/index.ts:1382  .length >= 4
+    src/heaven/balance/index.ts:1383  .length >= 7
+    src/ledger/index.ts:42  .length === 16
+    src/ledger/index.ts:104  .length === 9
+    src/ledger/index.ts:139  .length === 8
+    src/ledger/index.ts:229  .length >= 8
+    src/ledger/index.ts:296  .length === 10
+    src/ledger/index.ts:496  .length >= 8
+    src/ledger/index.ts:666  .length >= 8
+    src/quantum/dist/readme/index.ts:1187  .length <= 64 + 16
+    src/quantum/dist/readme/index.ts:1289  .length === 5
+    src/quantum/dist/readme/index.ts:1386  .length >= 6
+    src/quantum/dist/readme/index.ts:1431  .length >= 6
+    src/quantum/dist/readme/index.ts:1503  .length > 40
+    src/quantum/dist/readme/index.ts:1564  .length === 7
+    src/quantum/dist/readme/index.ts:1608  .length >= 2
+    src/quantum/index.ts:2216  .length === 4
+    src/quantum/index.ts:3491  .length < 10
+    src/quantum/index.ts:3526  .length < 10
+    src/quantum/index.ts:3553  .length < 10
+    src/quantum/index.ts:5741  .length >= 2
+    src/quantum/index.ts:7277  .length === 3
+    src/quantum/index.ts:8035  .length < 5
+    src/wind/routes/automount/index.ts:263  .length === 2
+    src/wind/routes/automount/index.ts:273  .length >= 3
+    src/wind/routes/automount/index.ts:295  .length <= 2
+    src/wind/routes/automount/index.ts:383  .length === 3
+    src/wind/routes/automount/index.ts:390  .length === 2
+    src/wind/routes/automount/index.ts:391  .length === 2
+    src/wind/routes/automount/index.ts:393  .length === 2
+    src/clean/index.ts:117  .length === 4
+    src/clean/index.ts:188  .length === 3
+    src/clean/index.ts:188  .length === 3
+    src/clean/index.ts:218  .length === 3
+    src/clean/index.ts:343  .length === 3
+    src/clean/index.ts:343  .length === 2
+    src/quantum/dynamics/index.ts:209  .length === 7
+    src/quantum/dynamics/index.ts:210  .length === 6
+    src/quantum/dynamics/index.ts:280  .length === 5
+    src/quantum/dynamics/index.ts:320  .length >= 2
+    src/quantum/dynamics/index.ts:456  .length === 6
+    src/quantum/dynamics/index.ts:807  .length >= 2
+    src/quantum/fire/experiments/index.ts:82  .length === 3
+    src/quantum/fire/experiments/index.ts:83  .length === 6
+    src/quantum/fire/experiments/index.ts:127  .length === 2
+    src/quantum/fire/experiments/index.ts:174  .length === 5
+    src/quantum/fire/experiments/index.ts:178  .length === 7
+    src/quantum/fire/experiments/index.ts:206  .length === 8
+    src/widgets/index.ts:157  .length === 6
+    src/widgets/index.ts:259  .length === 64
+    src/widgets/index.ts:262  .length >= 6
+    src/widgets/index.ts:305  .length === 3
+    src/widgets/index.ts:306  .length === 3
+    src/widgets/index.ts:307  .length === 4
+    src/earth/nature/index.ts:72  .length === 3
+    src/earth/nature/index.ts:74  .length === 6
+    src/earth/nature/index.ts:508  .length === 5
+    src/earth/nature/index.ts:634  .length === 6
+    src/earth/nature/index.ts:704  .length === 3
+    src/mountain/shadcn/index.ts:117  .length === 64
+    src/mountain/shadcn/index.ts:118  .length >= 22
+    src/mountain/shadcn/index.ts:120  .length >= 6
+    src/mountain/shadcn/index.ts:120  .length >= 4
+    src/mountain/shadcn/index.ts:121  .length >= 13
+    src/thunder/commands/index.ts:152  .length === 5
+    src/thunder/commands/index.ts:795  .length === 9 + 6
+    src/thunder/commands/index.ts:861  .length === 8
+    src/thunder/commands/index.ts:898  .length >= 4
+    src/thunder/commands/index.ts:899  .length >= 3
+    src/thunder/movie/movievars/index.ts:399  .length === 3
+    src/thunder/movie/movievars/index.ts:424  .length === 2 * 64
+    src/thunder/movie/movievars/index.ts:632  .length === 4
+    src/thunder/movie/movievars/index.ts:673  .length === 2
+    src/thunder/movie/movievars/index.ts:691  .length === 8
+    src/fire/diamonds/index.ts:115  .length === 8
+    src/fire/diamonds/index.ts:181  .length === 8
+    src/fire/diamonds/index.ts:1051  .length === 64
+    src/fire/diamonds/index.ts:1156  .length === 64
+    src/pair/enforcement/index.ts:1438  .length === 6
+    src/pair/enforcement/index.ts:1673  .length === 5
+    src/pair/enforcement/index.ts:1722  .length === 2
+    src/pair/enforcement/index.ts:2137  .length !== 2
+    src/quantum/computer/index.ts:75  .length === 8
+    src/quantum/computer/index.ts:509  .length === 5
+    src/quantum/computer/index.ts:510  .length === 9
+    src/quantum/computer/index.ts:511  .length === 9
+    src/stats/index.ts:67  .length === 3
+    src/stats/index.ts:123  .length >= 7
+    src/stats/index.ts:124  .length === 4
+    src/stats/index.ts:254  .length === 19
+    src/thunder/movie/narrative/index.ts:77  .length === 4
+    src/thunder/movie/narrative/index.ts:177  .length === 3
+    src/thunder/movie/narrative/index.ts:264  .length === 3
+    src/thunder/movie/narrative/index.ts:598  .length === 3
+    src/6/4/index.ts:170  .length === 3 * 4
+    src/6/4/index.ts:170  .length === 4 * 5
+    src/6/4/index.ts:175  .length > 2
+    src/fire/plasma/ball/index.ts:431  .length >= 6 * 5
+    src/fire/plasma/ball/index.ts:722  .length === 3
+    src/fire/plasma/ball/index.ts:801  .length === 3
+    src/quantum/mountain/dimensions/index.ts:85  .length === 4
+    src/quantum/mountain/dimensions/index.ts:85  .length === 6
+    src/quantum/mountain/dimensions/index.ts:120  .length === 4
+    src/thunder/movie/canvas/index.ts:50  .length === 5
+    src/thunder/movie/canvas/index.ts:100  .length === 4
+    src/thunder/movie/canvas/index.ts:448  .length === 9
+    src/3/7/index.ts:420  .length < 4 * 8
+    src/3/7/index.ts:1410  .length >= 6
+    src/media/index.ts:73  .length >= 9
+    src/media/index.ts:251  .length === 6
+    src/pair/enforcement/ops/index.ts:1078  .length === 3
+    src/pair/enforcement/ops/index.ts:1149  .length >= 4
+    src/quantum/fire/forecasts/index.ts:33  .length === 2
+    src/quantum/fire/forecasts/index.ts:162  .length === 7
+    src/quantum/os/index.ts:196  .length === 8
+    src/quantum/os/index.ts:224  .length === 8
+    src/quantum/waves/index.ts:800  .length < 9
+    src/quantum/waves/index.ts:1868  .length === 7
+    src/thunder/resonance/index.ts:109  .length === 4
+    src/thunder/resonance/index.ts:201  .length === 5
+    src/0/index.ts:841  .length >= 9
+    src/earth/index.ts:75  .length === 8
+    src/heaven/atoms/index.ts:828  .length === 5
+    src/quantum/dist/index.ts:719  .length > 8
+    src/quantum/wind/geometry/index.ts:1515  .length === 1 + 6
+caps.in-facet-folds: 1046 — REFUSED (above 1045); held, reported at the end of this gate
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:50
+      throw new Error(`${failures.length} refusal(s) in this gate:
+            ^
+
+Error: 1 refusal(s) in this gate:
+  caps.in-facet-folds: 1046, above the recorded 1045. The ratchet only falls.
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:50:13)
+    at assertGuardsAndCaps (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:202:3)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:73706:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1

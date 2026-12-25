@@ -1,0 +1,11 @@
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+  lake build: src/heaven/compute green in 723ms
+  theorems: 8, beyond propext: 0
+sparkle.theorems-beyond-propext: holds — no counterexample
+  trace: 42 rows (7 gates × 6 poles), hardware = spec = blochGate on 42
+sparkle.rows-disagreeing: holds — no counterexample
+  rtl: alu.sv regenerated, identical to the sealed module (75 lines)
+  yosys: 33 cells — $add 2, $adffe 3, $eq 6, $mul 2, $mux 13, $neg 3, $reduce_bool 3, $sub 1

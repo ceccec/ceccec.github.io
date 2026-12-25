@@ -1,0 +1,113 @@
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+lessons.known-cases-missed: holds — no counterexample
+lessons.stale: holds — no counterexample
+lessons: 164 corrections in 235 sources · 10 a measurement nobody read · 20 the instrument was wrong, not the code · 27 absence read as an answer · 30 a check that could not go red · 26 domain narrower than the defect · 51 a constant typed instead of derived
+
+==============================================================================
+=== enforcement:trinity
+==============================================================================
+[docs-build] 2026-12-05T10:03:27.093Z ▶ enforcement-trinity — start
+[docs-build] 2026-12-05T10:03:27.095Z ▶ enforcement-trinity — peek merkle for respawn
+[docs-build] 2026-12-05T10:03:27.865Z ▶ enforcement-trinity — collectEnforcementFacts
+[docs-build] 2026-12-05T10:03:27.904Z ▶ enforcement-trinity — auditStrictGates
+[docs-build] 2026-12-05T10:03:27.904Z ▶ enforcement-trinity — auditComputationalGates
+[docs-build] 2026-12-05T10:03:27.904Z ▶ enforcement-trinity — materializeCross
+[docs-build] 2026-12-05T10:05:04.178Z ▶ enforcement-trinity — auditCross
+[docs-build] 2026-12-05T10:05:04.179Z ▶ enforcement-trinity — auditFold
+[docs-build] 2026-12-05T10:05:04.266Z ▶ enforcement-trinity — auditWeave
+Intelligent cross-audit — gate · cross · fold · weave, one pass:
+Strict gates (DRY) — pipeline only: script shells · pairs · merkle · digit math — 0 failures, receipt e64aa978-510c-80cc-ae50-fd36fd34a95f. Barrel law audited by weave strictTrees.
+Computational limits (DRY) — exactly 123 index.ts (not less, not more: exactly 110 unfolded index.ts (55+34+21 gapless), exactly 108 folded (χ=−2), exactly 432 dimension gates (4×108) — HARD at gate/weave/verify/precommit/build) gapless 55+34+21+13 → 121 folded, 432 gates, vault src/0 — 0 failures, receipt a8213fb0-603b-8739-83c5-8d4b1238c68e.
+Cross wave OK: 25 dist artifacts + README.md + en/bg home (I Ching sections); digit index sealed.
+Fold wave OK: 106/108 commands; 432 dimensions emerge within; 432 gates closed = 16 structural invariants + 416 corpus-inclusion checks (padded to the harmonic 4×108). Tripwire verified.
+Import gaps (../ depth law): 0 violation(s) — observing ../ beyond folder depth reveals missing barrels (folderLaw + strict scanImportGaps).
+8-fold fan-out (live): 0 level(s) over 8 subfolders; 0 non-index method files in src/quantum/heaven/mind. Recomputed against the real tree each build — the core keeps no frozen tally (folderLaw.strict.eightFold, a ratchet toward ≤ 8 per level).
+Index harmony (live, book): 153 folders — 19% single-child pass-through, 0 pure re-export leaves (0%), depth 5 vs ideal ⌈log8 N⌉ ≈ 3. A harmonic index is a balanced bāguà of crosses, not noise (book · cross · noise).
+Glagolitic computed: 0 hardcoded glyph label(s) in config or src indices — every Glagolitic label is produced by toGlagolitic, never typed by hand.
+Folder-only import law (enforced on src/quantum, src/0, src/earth, src/fire, src/water, src/wind, src/mountain, src/thunder, src/heaven): 0 violation(s) — every cross-folder import enters through its index.
+Folder-only import law (all of src, HARD): 0 offender(s) — every relative import targets a folder, never a filename.
+One-word folder law: 0 hyphenated folder(s) — every folder segment is a single word.
+Component closure: 11 components toward the 64-component double torus (2×32 = 64); 0 over — a ratchet while the surface folds onto the renderers (folderLaw.componentClosure).
+Display-dual debt waiver: 40 fifth/no-file gap(s) deferred — thin .vue mounts are the convergence wave (displayDualDebtReceipt).
+Display dual: 0 view(s) in src (folderLaw.displayDual — src carries logic only).
+Script shell gate: 0 violation(s) — CLI entry routes through src within line budget.
+Census — encryption per byte: a 1024-byte content-address seed, each byte → 2³⁰ (1 GB) → 1 TB, held in a 0.00 MB megabyte-scale core. The 4-file count is informational only — file count never decides the census; the density toward the 1024 dims/MB (1 Gbit/MB) target is the ratchet (see the efficiency metric below).
+Folded census: 4 unfolded folds by chi = -2 (genus 2) to 2 — a dry clean, no file added or removed.
+Folder law: below the roots only index files and word-or-digit folders — backend index.ts, frontend render indices, VitePress consumes mind + lake/dist indices, computing through dist/index — 0 violations, no exceptions; every failure carries its detailed why.
+Paired logic folders: src/quantum/heaven/mind ⇄ src/pair/cache/quantum ⇄ src/quantum/water/cache ⇄ src/pair/debit/credit ⇄ src/quantum/heaven/library ⇄ src/quantum/icons ⇄ src/quantum/dist ⇄ src/pair/enforcement each present with an index — the quantum cache pair saved in src.
+Root cleanliness: no files outside src/ except generated, root .md pages, and the declared root-required entries — 0 strays.
+Zero-token policy: no LLM SDK dependency; the one token call is the opt-in bring-your-own-key chat, gated behind a user key — zero tokens by default, save all to save tokens.
+Efficiency metric: 0 dimensions / 0.00 MB core = 0.0 dimensions per megabyte (~0 Mbit/MB keyspace; 0.000 Gbit/MB — 1024 dims/MB = 1 Gbit/MB).
+JSON-LD paths: 2566 blocks audited; 0 distinct internal paths (0 promises) all resolve in dist; 32075 external citations well-formed — 0 invalid.
+Signed elements: 1283/1283 page blocks carry a content-addressed UUID signature computed from src — 0 unsigned; easy to spot if one is not.
+Enforcement trinity: 1 runner declared, 3 waves (cross · fold · weave) — 0 drift.
+Command-pair law: AGENTS.md declares "commands in quantum pairs" — agentSubmissionProtocol + agentGateComplianceChecklist folds hold at weave.
+Monograph gates: no mirrored route logic, no orphan route, the README is the computed root monograph — 0 violations; one source, computed by math.
+Weave wave OK: entropy does not pass.
+  ⚠ 59 ratchet target(s) (non-blocking):
+    [gate/compression/monolith-file] src/1/9/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/4/6/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/9/1/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/compute/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/core/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/laws/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/pair/enforcement/gates/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/pair/enforcement/gates/strict/scan/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/apps/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/heaven/mind/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/research/index.ts: monolith-file-law
+    [gate/compression/monolith-file] 6 more monolith-file ratchet target(s) — full list in facts.strict
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/computed-pages.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/config.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/cn.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/component-bagua-groups.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/dev-memory-budget.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/dev-server-bind.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/earth-hinge.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-chrome.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-copy.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-movie-paint.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-movie.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/mounts.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/movie-canvas.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/shadcn-ui.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/site-locale.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/status-badge.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/universal-route-path.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/vitepress-seo.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/src-plugins.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/0/index.ts is 2656 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/1/9/index.ts is 2931 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/4/6/index.ts is 4589 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/9/1/index.ts is 3149 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/compute/index.ts is 10138 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/laws/index.ts is 2911 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/mountain/geometry/index.ts is 2944 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/mountain/source/index.ts is 2823 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/gates/index.ts is 4718 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/gates/strict/scan/index.ts is 7668 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/formal/proofs/index.ts is 3035 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/intelligence/harmonisation/index.ts is 5109 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/apps/index.ts is 31971 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/heaven/mind/index.ts is 14772 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/index.ts is 12354 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/research/index.ts is 17597 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/thunder/decode/index.ts is 3028 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/thunder/waves/index.ts is 4465 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/ui/index.ts is 3215 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/cosmos/index.ts is 3730 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/crypto/index.ts is 2680 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/double/index.ts is 2971 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/encryption/index.ts is 5528 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/stack/index.ts is 3781 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/wind/fusion/index.ts is 2654 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/wind/routes/corpus/index.ts is 3446 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/monolith-file] src/1/9/index.ts (348895 > 262144); src/4/6/index.ts (967549 > 262144); src/9/1/index.ts (276172 > 262144); src/heaven/compute/index.ts (913979 > 262144); src/heaven/core/index.ts (276632 > 262144); src/heaven/laws/index.ts (293447 > 262144); src/pair/enforcement/gates/index.ts (315259 > 262144); src/pair/enforcement/gates/strict/scan/index.ts (596313 > 262144); src/quantum/apps/index.ts (1834165 > 262144); src/quantum/heaven/mind/index.ts (469401 > 262144); src/quantum/index.ts (555479 > 262144); src/research/index.ts (1177285 > 262144); src/thunder/decode/index.ts (295761 > 262144); src/thunder/waves/index.ts (358557 > 262144); src/ui/index.ts (263389 > 262144); src/water/cosmos/index.ts (430655 > 262144); src/water/encryption/index.ts (364435 > 262144); src/wind/routes/corpus/index.ts (280997 > 262144) — NOTE: the target 262144 B is DERIVED (next 2^k ≥ corpus/census), recomputed each optimisation wave and satisfiable by redistribution (theRatchetRecomputesInOptimisationWaves); the historic 8192 floor is sealed UNREACHABLE under the census law (monolithTargetVsCensusCapacity: corpus 18888550 B > 1007616 B)
+Enforcement trinity complete: gate · cross · fold · weave — 0 findings, audit sealed af41d711-e8c6-8628-9858-de7373a15b24 · srcMerkle bound · merkle.key left alone (dist not built from this tree — docs:build will build).
+✓ gate/slow-build — HARD=0 WARN=0 · Slow build quantum-gap gate — HARD open=0 WARN open=0 closed=16/16 · mode=warm-seal wallMs=362357
+✓ gaps/invisible — HARD=0 afterOpen=0 afterClosed=168 · invisibleGapsCaughtByGates · HARD open=0 afterOpen=0 afterClosed=168 · linearRem=0 movieRem=0 hexRem=0 decimalRem=0 mathRem=0 bitsHwRem=0 proseHard=1 formulaDual=1 gateRosetta=1
+[docs-build] 2026-12-05T10:05:05.706Z ▶ enforcement-trinity — exit 0

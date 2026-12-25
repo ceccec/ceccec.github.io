@@ -1,0 +1,973 @@
+
+==============================================================================
+=== verify:deposit-counts
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:deposit-counts
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDepositCountsMatchTheProofs
+
+  Lean corpus: 101 theorem(s), 0 sorry, 0 axiom(s) across 12 file(s)
+  deposit title: Machine-checked involution theorems in Lean 4 — 95 theorems, axiom accounting, 3 candidate origi
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:213
+    throw new Error(
+          ^
+
+Error: the correction deposit states a theorem count that the Lean corpus does not hold (101): title=95, description=95, description=95. A published deposit is immutable, so this would be wrong in public permanently — and it is the deposit that exists to correct an earlier record. Update the metadata, or the corpus, before minting.
+    at assertDepositCountsMatchTheProofs (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:213:11)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:axiom-ledger
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:axiom-ledger
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/axiom-ledger.ts assertAxiomLedgerBalancesExit
+
+ledger.unrecorded: holds — no counterexample
+ledger.undefined-accounts: holds — no counterexample
+ledger.refused-credit: holds — no counterexample
+ledger.unbalanced: holds — no counterexample
+  ledger.statement-drift: NOT MEASURED — lean is not on PATH here, so no account statement was compared with Lean
+registry-ledger.uncredited: holds — no counterexample
+registry-ledger.undefined-accounts: holds — no counterexample
+registry-ledger.unbalanced: holds — no counterexample
+registry ledger: 764 registry theorems debited — 49 sealed by a Lean theorem, 715 computed — credited to 13 account(s):
+   650  binary64
+    38  of_decide_eq_true
+    26  binary64 + convention:a432
+    14  binary64 + measured-data:physical-constants
+     8  Quot.sound + propext
+     8  binary64 + convention:rosetta
+     8  binary64 + convention:iching
+     5  binary64 + convention:genus
+     3  propext
+     1  binary64 + convention:a432 + measured-data:physical-constants
+     1  binary64 + measured-data:ledger + measured-data:physical-constants
+     1  binary64 + measured-data:ledger
+     1  binary64 + convention:a432 + convention:genus
+axiom ledger: 602 theorems debited, 602 credits posted to 3 account(s):
+   494  kernel (no axiom)
+    83  Quot.sound + propext
+    25  propext
+
+==============================================================================
+=== verify:lean-arbiter
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:lean-arbiter
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-arbiter.ts assertLeanArbitrates
+
+lean not on PATH — the arbiter is NOT MEASURED in this environment, no claim made
+  every harmonicBands/foldedCensus call site reads the derived census, none a literal
+lean-arbiter.census-contradictions: holds — no counterexample
+
+==============================================================================
+=== verify:lean
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:lean
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean.ts assertLeanCompiles
+
+lean and lake not on PATH — NOT MEASURED in this environment, no claim made
+
+==============================================================================
+=== verify:axioms
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:axioms
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/axioms.ts assertAxiomIndex
+
+axiom index: 7 entries — 3 foundational, 4 of this corpus
+  foundational      propext
+        explained by  Used implicitly by every rewrite over an equality, and by Lean's own core arithmetic: Int.add_assoc, Int.sub_self and In…
+        researched    Theorem Proving in Lean 4, Axioms and Computation: one of three axioms in Lean's foundation, alongside Quot.so…'
+  foundational      Quot.sound
+        explained by  Introduced by quotient types and by what is built on them — `omega`, and core's integer DIVISION lemmas (Int.mul_ediv_ca…
+        researched    Theorem Proving in Lean 4: the axiom underlying quotient types, and one of the three the Lean foundation admit…'
+  foundational      Classical.choice
+        explained by  NOT USED ANYWHERE IN THIS CORPUS, and the gate refuses any proof that starts to. It is indexed because its absence is a …
+        researched    Diaconescu (1975), independently Goodman & Myhill: choice together with propositional and functional extension…'
+  convention        A432_FOLDED = 108, DIMENSION_GATES = 432
+        explained by  CHOSEN, and the corpus says so: 432 = 4 × 108 = 2⁴·3³ is real arithmetic and the choice of 432 as the anchor is a tuning…
+        researched    A440 was made the standard by ISO in 1939 on practical grounds — 440 factors more easily than the 439 the Brit…'
+  convention        EULER_CHI = −2, HOMOLOGY_LOOPS = 4, DIGIT_LATTICE = 10
+        explained by  χ and the homology rank are THEOREMS once genus 2 is chosen — Hatcher (2002) — and the choice of genus 2 is the axiom. D…
+        researched    Hatcher, A. (2002), Algebraic Topology, Cambridge University Press: χ = 2 − 2g for a closed orientable surface…'
+  convention        ICHING_NUMBERS, DOCUMENTED_HARMONICS
+        explained by  CHOSEN, and enumerated so the choice is visible. They are the exemption list the literal ledger checks against, which is…
+        researched    Part of the set has a documented origin and part does not, and each is said as what it is. 64: Leibniz, G. W. …'
+  measured-data     CRACK_LEDGER rows of kind "data" and "tuned"
+        explained by  Each row names its source and its count, and the count is reconciled to a live scan on every run — the ledger is an acco…
+        researched    The "data" rows rest on the published standards they name: physical constants on CODATA (Tiesinga, E. et al. (…'
+
+  lean and lake not on PATH — the kernel was NOT ASKED, so no axiom count is claimed here
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:34
+  if (missing.length > 0) throw new Error(`lean-toolchain-missing: ${missing.join(" and ")}`);
+                                ^
+
+Error: lean-toolchain-missing: lean and lake
+    at leanCommand (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:34:33)
+    at leanKey (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:98:15)
+    at sealedAxioms (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:110:15)
+    at axiomsInUse (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:1921:15)
+    at file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:1943:19
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:151:17)
+    at assertAxiomIndex (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--axioms.ts.mjs:1930:3)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:sparkle
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/sparkle.ts assertAluIsMeasured
+
+lake not on PATH — the Sparkle ALU is NOT MEASURED in this environment, no claim made
+
+==============================================================================
+=== verify:deposit-metadata
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:deposit-metadata
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDepositMetadataIsHonest
+
+harvesting 10.5281/zenodo.21787144 through OAI-PMH (read-only, no credentials)
+  title       Quantum Proofs of the Clay Millennium Problems v1.0
+  creators    Rouschev, Tsvetan
+  deposited   2026-08-04
+  parent of   101 per-theorem deposits that declare themselves isPartOf it
+  on   licence terms agree — declared CC-BY-NC-ND-4.0: commercial FORBIDDEN · derivatives FORBIDDEN
+         published record: commercial FORBIDDEN · derivatives FORBIDDEN
+  concept 10.5281/zenodo.21787143 currently resolves to record 22256708
+    THAT IS A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified theor
+    so a new version under this concept would repoint every citation at that work, AND supersede it.
+    The correction must be a NEW, INDEPENDENT deposit with its own DOI — never a version in a shared chain.
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — this work proves no Clay Millennium Prize Problem — the claim was withdrawn after audit
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — COMPUTABLE is not SOLVED — recomputing a path entails nothing about a prize problem
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:101
+    throw new Error(
+          ^
+
+Error: The permanent public record 10.5281/zenodo.21787144 asserts 2 claim(s) this repository's own audit withdrew (the 2026-08-20 audit (HONESTY.md, CITATION.cff)). Its title is "Quantum Proofs of the Clay Millennium Problems v1.0". This record is what CITATION.cff names as repositoryDoi, what README prints as CLAIMED, and what all 101 per-theorem deposits declare themselves part of — so the corrected work inherits the uncorrected claim. A published deposit cannot be edited. The correction is a NEW, INDEPENDENT DEPOSIT with its own DOI, relating back to this one — NOT a new version under concept 10.5281/zenodo.21787143, which currently resolves to a DIFFERENT WORK. Three unrelated projects share that version chain, so publishing into it would repoint this corpus's citations at that work and supersede it at the same time. That is the author's decision and the author's credentials, never this script's. This gate only refuses to let the false claim stay invisible.
+    at assertDepositMetadataIsHonest (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:101:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:lean-latex
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:lean-latex
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-latex.ts assertLeanLatexAndTheDocumentProveEachOther
+
+lean→latex drift: committed 1042961B · emitted 1042961B · IN SYNC
+latex→lean: 602 environment(s) in the document · 0 state a proposition the Lean corpus does not
+lean→latex: 101 theorems read · 101 counted
+lean→latex: 252 registry theorems read · 252 counted
+lean→latex: 249 station-perspective theorems read · 249 counted
+latex compile: NOT MEASURED — tectonic is not on PATH; the document was not typeset on this machine, and nothing is claimed about it
+
+==============================================================================
+=== verify:clay-datasets
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:clay-datasets
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/clay-datasets.ts assertClayDatasets
+
+  ✓ One rotation of the rosetta in each direction around one axis: 34 coils close (the involution rows, at the scale forward and the scale reverse along the sealed ladder, their axis fixed), 3 break (twin-prime-gap, graph-isomorphism-quasi-poly, poincare — scale maps, which σ² = id already refuses). The structure coin of every cross formula, decided in one pass.
+  ✓ riemann-s-involution [Clay riemann · proven-in-cousin] · 10 perspective(s) · odlyzko-zeros — 3333 zeros to T = 3861.853, increasing; N(T) within 0.18 of Riemann–von Mangoldt (tolerance log T + 1 = 9.26)
+  ✓ l-function-universal · 10 perspective(s) · through riemann-s-involution — through riemann-s-involution — the same σ on the same fixed line, held on odlyzko-zeros
+  ✓ goldbach-parity · 10 perspective(s) · oeis-bfile — every even number from 4 to 14392 has a prime pair (7196 rows)
+  ✓ polynomial-prime-symmetry · 5 perspective(s) · oeis-bfile — 4052 terms, every one n² + 1 with n and −n giving the same term, increasing to 3215570437
+  ✓ twin-prime-gap · 2 perspective(s) · oeis-bfile — 8195 gaps: all even after 2→3; max gap 72 ≤ (log 84061)² = 128.6
+  ✓ digit-inverse-coprimality · 10 perspective(s) — by computation — σ² = id decided on 10 samples of the ten digits
+  ✓ fermat-exponent · 2 perspective(s) — by the kernel — cross.lean proves exponentSwap_is_an_involution, the row's own formula
+  ✓ abc-coprimality · 1 perspective(s) — by the kernel — cross.lean proves summandSwap_is_an_involution, the row's own formula
+  ✓ four-color-planar · 11 perspective(s) · oeis-bfile — planar graphs on 4…11 nodes partition exactly by χ ∈ {1, 2, 3, 4} (18681008 graphs at the top)
+  ✓ knot-cobordism · 8 perspective(s) — by the kernel — cross.lean proves mirror_is_an_involution, the row's own formula
+  ✓ pauli-matrices · 5 perspective(s) — by computation — σ² = id decided on 2 samples of σ_z on its eigenvalues ±1
+  ✓ birch-swinnerton-dyer [Clay bsd · observed] · 12 perspective(s) · lmfdb-ec — rank = analytic rank on all 100 catalogued curves in the sample
+  ✓ langlands-dual-group · 3 perspective(s) — by the kernel — cross.lean proves cartanTranspose_is_an_involution, the row's own formula
+  ✓ homological-mirror-symmetry · 9 perspective(s) — by the kernel — cross.lean proves mirrorHodge_is_an_involution, the row's own formula
+  ✓ p-vs-np [Clay pvnp · proven] · 1 perspective(s) — by the kernel — cross.lean proves complement_is_an_involution, the row's own formula
+  ✓ graph-isomorphism-quasi-poly · 1 perspective(s) — by the kernel — cross.lean proves scale_is_not_an_involution, the row's own formula
+  ✓ hodge [Clay hodge · observed] · 12 perspective(s) — by the kernel — cross.lean proves hodge_is_an_involution, the row's own formula
+  ✓ navier-stokes [Clay navierStokes · proven-on-proxy] · 10 perspective(s) — by computation — σ² = id decided on 5 samples of ω across the seams
+  ✓ yang-mills [Clay yangMills · observed] · 14 perspective(s) — by computation — σ² = id decided on 5 samples of an anti-self-dual coefficient under ★, as cross.lean
+  ✓ poincare [Clay poincare · proven-and-used] · 7 perspective(s) — by the kernel — cross.lean proves poincare_is_an_inverse_pair_not_an_involution, the row's own formula
+  ✓ vortex-orbit-reflection · 3 perspective(s) — by computation — σ² = id decided on 9 samples of the vortex sequence on ℤ/9ℤ
+  ✓ poles-v4-hemisphere · 4 perspective(s) — by computation — σ² = id decided on 4 samples of (hemisphere, flow) as two bits
+  ✓ sixty-ninety-inversion · 3 perspective(s) — by computation — σ² = id decided on 6 samples of C₆ in degrees
+  ✓ movie-time-reversal · 10 perspective(s) — by computation — σ² = id decided on 5 samples of frames of the a432 hero cycle
+  ✓ computer-bit-complement · 10 perspective(s) — by computation — σ² = id decided on 5 samples of an 8-bit register
+  ✓ geodesy-antipode · 4 perspective(s) — by computation — σ² = id decided on 5 samples of latitude; longitude shifts by 180°
+  ✓ merkaba-counter-rotation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of angular velocity of the merkaba
+  ✓ earth-hemisphere · 12 perspective(s) — by computation — σ² = id decided on 2 samples of north ↔ south
+  ✓ vite-mirror-lobes · 11 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far
+  ✓ biology-watson-crick · 14 perspective(s) — by computation — σ² = id decided on 4 samples of the four bases A C G T as 0..3
+  ✓ life-born-phase · 8 perspective(s) — by computation — σ² = id decided on 5 samples of real amplitudes ψ
+  ✓ faces-near-far · 12 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far face
+  ✓ plasma-charge-conjugation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of charge of a filament
+  ✓ dynamics-epoch-reflection · 12 perspective(s) — by computation — σ² = id decided on 5 samples of Julian days around J2000
+  ✓ voice-hue-complement · 3 perspective(s) — by computation — σ² = id decided on 6 samples of hue on C₆ in degrees
+  ✓ fusion-lobe-exchange · 11 perspective(s) — by computation — σ² = id decided on 2 samples of lobe ↔ lobe
+  ✓ lens-near-far-torus · 10 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far torus
+  ✓ the perspective laws decide: the vortex orbit ⟨2⟩ is σ-invariant with 3 ↔ 6 and 9 fixed; the pole flips commute into V₄; C₆ is inverted onto itself with 90° fixed outside it; the antipode lies π·R away on five latitudes
+  ✓ one rotation of the rosetta in each direction closes the coil for exactly the rows σ² = id decides: 34 closed, twin-prime-gap, graph-isomorphism-quasi-poly, poincare broken
+  ✓ no lead remains untagged and none is an overclaim: 37 crossed, 0 open (honest, effort recorded), 0 overclaims, 0 refuted — a statement that claims a solution or physical FTL is tagged by the honesty formulas
+  ✓ every Clay problem has a catalogue row: 7 of 7
+  ✓ no public dataset refutes a formula: 37 held, 0 unchecked (each with its reason), 0 refuted
+  ✓ the rows the catalogue calls proved are exactly the ones the rigor map calls proven-and-used — one map, two readers
+clay.formulas-without-dataset: 0 (at the recorded floor)
+clay.perspectives-unreached: holds — no counterexample
+clay.overclaims: holds — no counterexample
+clay.formulas-without-perspective: holds — no counterexample
+  Every formula from the Clay solutions (7 Clay rows, 30 direct extensions) crossed with the 30 double-torus perspectives and with the public dataset that can refute it — 6 datasets named by connector key in the keyless catalogue (Odlyzko zeros, LMFDB curves, OEIS b-files), each a three-state verdict: held, refuted, or unchecked with its reason. Zero-network by default; the gate fetches by byte range and ratchets the two coverages that only fall.
+
+==============================================================================
+=== verify:theorem-sources
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:theorem-sources
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/theorem-sources.ts assertTheoremSources
+
+  ✓ codata-c [NIST CODATA (Fundamental Physical Constants)] — HELD: CODATA: speed of light in vacuum 299 792 458 (exact) m s^-1
+      theorems: spacetime.lean light_is_the_fixed_point · spacetime.lean light_is_fixed_from_either_side
+      relation: the theorems prove c the fixed point of relativistic velocity addition; CODATA lists c as exact — fixed by the definition of the metre, the same in every frame — which is the measurement side of that invariance
+  ✓ cms-zmumu [CERN Open Data, CMS Run2011A, record 545 (CC0)] — HELD: 10000 CMS 2011 Z→μμ events: 10000 timelike, 10000 with the invariant mass unchanged by a boost of rapidity -0.4324 (relative change ≤ √ε); median pair mass 90.29 GeV
+      theorems: spacetime.lean the_boost_preserves_the_interval · spacetime.lean timelike_invariant
+      relation: the theorems prove a boost preserves the interval and keeps a timelike interval timelike; on real collision events the muon pair interval (invariant mass²) is positive and unchanged by a boost along the beam
+  ✓ dlmf-25-4-1 [NIST Digital Library of Mathematical Functions, §25.4] — HELD: DLMF 25.4.1: \zeta\left(1-s\right)=2(2\pi)^{-s}\cos\left(\tfrac{1}{2}\pi s\right)\Gamma\left(s\right)\zeta\left(s\right),
+      theorems: riemann.lean sigma_is_an_involution · riemann.lean sigma_fixes_only_the_point_one_half
+      relation: the theorems prove s ↦ 1 − s an involution fixing only s = 1/2; DLMF 25.4.1 is the functional equation relating ζ(1 − s) to ζ(s) — the relation that map is the symmetry of
+  ✓ lmfdb-parity [LMFDB elliptic curves over ℚ (ec_curvedata)] — HELD: 100 LMFDB curves (first 11.a1): algebraic and analytic rank agree in parity on 100
+      theorems: bsd.lean root_number_one_iff_rank_even
+      relation: the theorem proves, for a sign w, that w = (−1)^r exactly when (w = 1 ↔ r even); with w = (−1)^(analytic rank) from the functional equation, the parity conjecture is that the algebraic rank has the same parity — checked on the LMFDB curves, which carry both ranks
+theorem sources: 7 of 602 theorems bound to a public dataset; 595 are exact statements on finite models, decided by the Lean kernel, which no dataset can confirm or refute
+sources.refuted: holds — no counterexample
+  sources.theorems-without-dataset — 595 against the recorded 590; all 595 listed, the 5 new one(s) are among them:
+    coin.lean the_coin_is_an_involution
+    coin.lean the_harmonic_is_the_only_fixed_point
+    coin.lean all_that_is_not_harmonic_is_moved
+    coin.lean the_sides_are_equal_and_exchanged
+    coin.lean the_coin_is_two_sides_and_one_edge
+    coin.lean every_bit_of_resistance_drains
+    coin.lean the_harmonic_carries_no_resistance
+    coin.lean the_whole_surface_sums_to_zero
+    coin.lean the_drain_is_exact_at_every_scale
+    decidability.lean verified_at_every_point_below_the_bound
+    decidability.lean and_false_at_the_bound
+    decidability.lean finite_verification_does_not_entail_the_universal
+    decidability.lean a_bigger_bound_proves_no_more
+    decidability.lean what_a_finite_check_does_establish
+    decidability.lean the_clay_files_quantify_over_finite_lists
+    involution.lean orbit_sums_to_zero
+    involution.lean odd_vanishes_at_a_fixed_point
+    involution.lean evenPart_is_symmetric
+    involution.lean the_split_loses_nothing
+    involution.lean the_instance_is_an_involution
+    involution.lean the_instance_cancels_over_every_orbit
+    involution.lean the_instance_has_one_harmonic_point
+    involution.lean the_instance_splits_without_loss
+    spacetime.lean rest_is_the_identity
+    spacetime.lean composition_is_symmetric
+    spacetime.lean below_c_composes_to_below_c
+    spacetime.lean the_light_cone_is_carried_to_itself
+    spacetime.lean the_reverse_boost_undoes_the_boost
+    spacetime.lean the_reverse_boost_undoes_every_boost
+    spacetime.lean sq_lt
+    spacetime.lean lt_of_sq
+    spacetime.lean interval_scales
+    spacetime.lean scale_positive
+    spacetime.lean spacelike_invariant
+    spacetime.lean null_invariant
+    spacetime.lean timelike_order_absolute
+    spacetime.lean spacelike_order_reverses
+    spacetime.lean spacelike_simultaneous
+    spacetime.lean velocity_addition_below_c
+    three.lean closure_is_one_hundred_sixty_two
+    three.lean closure_is_the_product
+    three.lean closure_has_no_duplicate
+    three.lean closure_is_complete
+    three.lean address_inverts
+    three.lean addresses_are_the_interval
+    three.lean the_compound_fraction_clears
+    three.lean focal_plane_is_unit_scale
+    three.lean depth_is_strictly_monotone
+    three.lean frustum_brackets_the_focal_plane
+    three.lean denominator_is_positive_on_the_frustum
+    three.lean reflection_is_an_involution
+    three.lean reflection_closes_on_the_closure
+    three.lean reflection_has_no_fixed_point
+    three.lean the_closure_is_eighty_one_orbits
+    three.lean orbit_positions_cancel
+    three.lean reflection_complements_the_address
+    three.lean the_involution_laws_are_general
+    poincare.lean chi_and_genus_are_inverse
+    poincare.lean chi_after_genus_is_identity_on_the_even
+    poincare.lean sphere_has_euler_characteristic_two
+    poincare.lean torus_has_euler_characteristic_zero
+    poincare.lean double_torus_has_chi_minus_two_and_rank_four
+    poincare.lean homology_rank_is_twice_the_genus
+    riemann.lean critical_line_is_the_fixed_point
+    riemann.lean sigma_pairs_the_plane
+    riemann.lean tau_is_sigma_then_conjugation
+    riemann.lean involution_fixes_the_critical_line
+    p-vs-np.lean compl_compl
+    p-vs-np.lean sigma_is_an_involution
+    p-vs-np.lean fixed_points_are_the_closed_classes
+    p-vs-np.lean np_and_conp_are_swapped
+    p-vs-np.lean if_p_equals_np_then_np_is_fixed
+    p-vs-np.lean closed_classes_are_fixed
+    bsd.lean sigma_is_an_involution
+    bsd.lean central_point_is_the_fixed_point
+    bsd.lean root_number_squares_to_one
+    bsd.lean root_number_minus_one_forces_a_central_zero
+    bsd.lean parity_is_an_involution
+    hodge.lean sigma_is_an_involution
+    hodge.lean sigma_preserves_degree
+    hodge.lean fixed_type_is_p_equals_q
+    hodge.lean diagonal_is_fixed_at_every_k
+    hodge.lean odd_degree_has_no_fixed_type
+    hodge.lean involution_fixes_the_diagonal
+    navier-stokes.lean reversal_is_an_involution
+    navier-stokes.lean euler_is_time_reversible
+    navier-stokes.lean viscosity_breaks_time_reversal
+    navier-stokes.lean fixed_points_are_exactly_the_inviscid
+    yang-mills.lean middle_forms_have_dimension_six
+    yang-mills.lean star_squares_to_the_identity
+    yang-mills.lean selfdual_and_antiselfdual_split_the_six
+    yang-mills.lean star_is_an_endomorphism_only_in_the_middle
+    yang-mills.lean selfdual_and_antiselfdual_meet_only_in_zero
+    yang-mills.lean involution_splits_the_middle_forms
+    consciousness.lean the_turn_returns_in_three
+    consciousness.lean the_observer_is_the_only_fixed_point
+    consciousness.lean every_state_has_its_own_description
+    consciousness.lean lawvere
+    consciousness.lean no_self_model_is_complete
+    consciousness.lean the_diagonal_is_what_escapes
+    consciousness.lean after_broadcast_every_module_holds_the_winner
+    consciousness.lean every_cut_of_a_loop_crosses_both_ways
+    consciousness.lean a_chain_has_a_one_way_cut
+    corpus.lean euler_characteristic_and_genus_are_inverse
+    corpus.lean the_genus_reads_back_from_chi_at_every_genus
+    corpus.lean census_bands_are_gapless_and_descending
+    corpus.lean census_is_one_hundred_twenty_three
+    corpus.lean fibonacci_partial_sum_identity
+    corpus.lean folding_by_chi_is_undone_by_unfolding
+    corpus.lean reflection_is_an_involution
+    corpus.lean reflection_pairs_and_one_fixed_point
+    corpus.lean reflection_closes_on_the_digits
+    corpus.lean reflection_is_an_involution_on_the_whole_lattice
+    corpus.lean golden_ratio_bounds
+    corpus.lean golden_ratio_minus_one_bounds
+    corpus.lean splitting_then_burning_water_is_the_identity
+    corpus.lean verify_beats_recompute_by_magnitudes
+    corpus.lean hexbit_receipt_beats_rebuild
+    corpus.lean hexbit_advantage_widens
+    corpus.lean sixty_four_components
+    corpus.lean shor_state_vectors_unchanged
+    corpus.lean shor_vector_dwarfs_the_number
+    corpus.lean shor_rsa_gap_is_between_exponents
+    corpus.lean shor_zero_skipping_divides_by_the_work_register
+    cross.lean odd_cancels
+    cross.lean odd_vanishes_where_fixed
+    cross.lean compl_compl
+    cross.lean riemann_is_an_involution
+    cross.lean bsd_is_an_involution
+    cross.lean hodge_is_an_involution
+    cross.lean viscous_is_an_involution
+    cross.lean star_is_an_involution
+    cross.lean complement_is_an_involution
+    cross.lean the_odd_part_cancels_in_every_clay_involution
+    cross.lean riemann_fixes_exactly_one_half
+    cross.lean bsd_fixes_exactly_the_central_point
+    cross.lean hodge_fixes_exactly_the_diagonal
+    cross.lean viscous_fixes_exactly_the_inviscid
+    cross.lean complement_fixes_exactly_the_closed_classes
+    cross.lean the_reflection_cluster
+    cross.lean riemann_and_bsd_are_one_reflection
+    cross.lean the_negation_cluster
+    cross.lean complement_is_its_own_class
+    cross.lean poincare_is_an_inverse_pair_not_an_involution
+    cross.lean exponentSwap_is_an_involution
+    cross.lean exponentSwap_keeps_the_reciprocal_sum
+    cross.lean summandSwap_is_an_involution
+    cross.lean summandSwap_keeps_the_sum_and_the_product
+    cross.lean mirror_is_an_involution
+    cross.lean mirror_negates_the_writhe_and_the_trefoil_is_chiral
+    cross.lean cartanTranspose_is_an_involution
+    cross.lean cartanTranspose_swaps_B2_and_C2_and_fixes_A2
+    cross.lean rank_two_types_are_self_dual_up_to_relabelling
+    cross.lean from_rank_three_B_and_C_are_exchanged
+    cross.lean mirrorHodge_is_an_involution
+    cross.lean mirrorHodge_negates_the_euler_characteristic
+    cross.lean scale_is_not_an_involution
+    fallback.lean invert_is_an_involution
+    fallback.lean inversion_swaps_zero_and_infinity
+    fallback.lean dividing_by_zero_is_infinity
+    fallback.lean zero_over_zero_is_the_fixed_point_that_names_nothing
+    fallback.lean inversion_fixes_exactly_plus_and_minus_one
+    fallback.lean negation_is_an_involution
+    fallback.lean negation_fixes_exactly_zero
+    fallback.lean a_negative_reflects_to_a_positive
+    fallback.lean the_reflected_root_squares_back
+    fallback.lean a_digit_over_zero_falls_back_to_its_mirror
+    feeling.lean the_state_space_has_six_states
+    feeling.lean three_turns_return
+    feeling.lean no_corner_is_fixed
+    feeling.lean turning_back_undoes_the_turn
+    feeling.lean turning_back_is_two_turns_forward
+    feeling.lean the_flip_returns_in_two
+    feeling.lean the_flip_fixes_no_valence
+    feeling.lean the_flip_commutes_with_the_turn
+    feeling.lean the_six_symmetries_are_distinct
+    feeling.lean the_orders_are_one_three_three_two_six_six
+    feeling.lean exactly_one_pure_flip
+    feeling.lean the_group_is_cyclic_generated_by_flip_and_turn
+    feeling.lean not_the_dihedral_group
+    feeling.lean all_holding_is_pleasant_and_calm
+    feeling.lean one_signal_off_is_unpleasant
+    feeling.lean unpleasant_exactly_when_aroused
+    feeling.lean arousal_counts_the_signals_off
+    feeling.lean unanimous_signals_flip_the_feeling
+    movie.lean every_colour_stop_lies_in_the_unit_interval
+    movie.lean every_alpha_is_a_visible_fraction
+    movie.lean every_lightness_is_between_black_and_white
+    movie.lean every_fibonacci_index_falls_inside_the_table
+    movie.lean the_void_is_one_radius_in_every_painter
+    movie.lean the_width_breakpoints_rise
+    movie.lean every_count_and_index_is_whole
+    movie.lean every_negative_value_is_nonzero
+    movie.lean every_rate_radius_and_width_is_positive
+    quantum.lean gi_add_re
+    quantum.lean gi_add_im
+    quantum.lean gi_mul_re
+    quantum.lean gi_zero_re
+    quantum.lean gi_one_re
+    quantum.lean gi_zero_im
+    quantum.lean gi_one_im
+    quantum.lean h_unitary
+    quantum.lean h_squared
+    quantum.lean paulis_unitary
+    quantum.lean y_unitary
+    quantum.lean s_squared
+    quantum.lean cnot
+    quantum.lean swap
+    quantum.lean toffoli
+    quantum.lean omega_fourth
+    quantum.lean t_gate
+    quantum.lean bell_state
+    quantum.lean ghz_state
+    quantum.lean chsh_classical_bound
+    quantum.lean chsh_quantum_value
+    quantum.lean teleport_exact
+    quantum.lean teleport_no_signalling
+    quantum.lean superdense_exact
+    quantum.lean both_ways
+    quantum.lean no_cloning
+    quantum.lean cnot_copies_the_basis
+    quantum.lean stabilizer_hadamard
+    quantum.lean stabilizer_phase
+    quantum.lean stabilizer_cnot
+    quantum.lean deutsch_jozsa
+    quantum.lean promise_census
+    quantum.lean grover_search
+    quantum.lean qft_unitary
+    quantum.lean phase_estimation_exact
+    quantum.lean swap_routing
+    quantum.lean unrouted_differs
+    quantum.lean routed_depth
+    quantum.lean repetition_corrects
+    quantum.lean repetition_fails_on_two
+    quantum.lean steane_corrects
+    quantum.lean steane_css
+    quantum.lean shor_nine
+    quantum.lean distance_corrects
+    quantum.lean pauli_products
+    quantum.lean pauli_anticommute
+    quantum.lean pauli_square_adjoint_trace
+    quantum.lean hadamard_exchanges_phase_and_bit
+    quantum.lean ghz_mermin_quantum
+    quantum.lean ghz_mermin_classical
+    quantum.lean no_communication
+    quantum.lean alice_changes_the_pair
+    quantum.lean toll_is_uniform
+    quantum.lean entanglement_swapping
+    quantum.lean no_pairs_no_swapping
+    quantum.lean sixty_degrees_is_a_primitive_sixth_root_of_unity
+    quantum.lean zero_plus_an_integer_is_that_integer
+    quantum.lean zero_times_an_integer_is_zero
+    quantum.lean rotation_by_sixty_degrees_keeps_the_eisenstein_integers
+    quantum.lean the_rotation_leaves_the_integers_and_keeps_the_norm
+    quantum.lean six_is_the_first_perfect_number_and_a_tetrahedron_sums_to_720
+    quantum.lean the_doubling_circuit_steps_forty_eighty_one_sixty_and_back
+    quantum.lean the_six_two_star_is_the_two_triangles_and_not_the_doubling_cycle
+    quantum.lean the_two_reflections_connect_the_three_trinities
+    quantum.lean the_two_mirrors_compose_to_the_forty_degree_step
+    quantum.lean the_nines_reflection_carries_the_doubling_circuit_onto_itself
+    quantum.lean a_two_to_one_fold_of_addresses_is_many_to_one_by_pigeonhole
+    rational.lean add_comm_sample
+    rational.lean add_assoc_sample
+    rational.lean mul_comm_sample
+    rational.lean exact_addition
+    rational.lean amplitude_normalisation
+    rational.lean amplitude_normalisation_rational
+    registry.lean sothic_cycle_meshes
+    registry.lean sothic_cycle_days
+    registry.lean vdw_nine_forces
+    registry.lean vdw_eight_escapes
+    registry.lean condorcet_profiles_are_216
+    registry.lean condorcet_six_cycle
+    registry.lean graeco_latin_none_of_order_two
+    registry.lean graeco_latin_order_three
+    registry.lean graeco_latin_order_four
+    registry.lean graeco_latin_order_five
+    registry.lean kummer_instances
+    registry.lean tau_six_is_product
+    registry.lean k5_k33_break_planar_bounds
+    registry.lean catalan_heptagon
+    registry.lean exactly_three_regular_tilings
+    registry.lean steiner_two_three_seven
+    registry.lean heawood_moore_bound
+    registry.lean exactly_five_platonic_solids
+    registry.lean pisano_ten_is_sixty
+    registry.lean pisano_nine_is_twenty_four
+    registry.lean pisano_reads_sixty_at_ten
+    registry.lean pisano_is_even_from_three_to_fifty
+    registry.lean cassini_step_negates
+    registry.lean cassini_for_every_n
+    registry.lean catalan_parity_is_mersenne
+    registry.lean fibonacci_partial_sum_for_every_n
+    registry.lean lucas_is_the_sum_of_the_fibonacci_neighbours
+    registry.lean lucas_fibonacci_identity_for_every_n
+    registry.lean triangular_closed_form_for_every_n
+    registry.lean odd_sum_is_a_square_for_every_n
+    registry.lean pyramidal_closed_form_for_every_n
+    registry.lean nicomachus_for_every_n
+    registry.lean gray_code_is_a_one_bit_cycle_to_twelve
+    registry.lean hockey_stick_to_twenty
+    registry.lean vandermonde_convolution_to_twelve
+    registry.lean amicable_220_284_is_the_smallest
+    registry.lean the_three_digit_armstrong_numbers_are_four
+    registry.lean taxicab_two_is_1729
+    registry.lean euler_polynomial_is_prime_to_39_then_41_squared
+    registry.lean fermat_five_is_composite
+    registry.lean frobenius_six_nine_twenty_misses_43
+    registry.lean frobenius_six_nine_twenty_reaches_every_n_from_44
+    registry.lean schur_two_is_four
+    registry.lean z_doubling_orbit_lies_in_the_units_on_odd_moduli
+    registry.lean z_order_of_two_divides_the_unit_count_on_odd_moduli
+    registry.lean z_two_is_no_unit_on_even_moduli
+    registry.lean z_reflection_is_an_involution_and_partitions
+    registry.lean z_fibonacci_period_returns_and_is_even_beyond_two
+    registry.lean z_nine_orbit_is_the_vortex_sequence
+    registry.lean circle_of_fifths_does_not_close
+    roots.lean the_first_sixty_four_primes_are_generated
+    roots.lean the_square_root_is_the_floor_and_not_one_short
+    roots.lean the_cube_root_is_the_floor_and_not_one_short
+    roots.lean the_initial_hash_is_the_square_root_fractions
+    roots.lean the_round_constants_are_the_cube_root_fractions
+    thousand.lean the_thousand_bit_case_is_one_hundred_twenty_five_octaves
+    thousand.lean the_binary_units_tile_the_thousand_exactly
+    thousand.lean the_thousand_is_the_cube_octave_times_pentagram_cubed
+    thousand.lean the_thousand_carries_residue_one_mod_nine
+    thousand.lean the_thousand_bit_case_overflows_the_width_thirty_two_ceiling
+    thousand.lean the_minimal_register_for_the_thousand_is_width_thirty_three
+    thousand.lean the_thousand_fills_between_ninety_seven_and_ninety_eight_percent_of_its_register
+    thousand.lean the_thousand_bit_structure_is_decided_not_a_quantum_machine
+    thousand.lean the_sigma_trapdoor_is_fermats_difference_of_squares
+    thousand.lean a_wrong_witness_decodes_nothing_because_a_semiprime_has_one_split
+    thousand.lean an_impossible_integer_with_twin_primes_is_opened_blind_in_one_reflection
+    thousand.lean the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes
+    thousand.lean this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back
+    thousand.lean the_free_register_is_one_hundred_twenty_two_only_at_width_four
+    thousand.lean one_address_sits_sixty_seven_bits_below_the_one_twenty_eight_floor_under_grover
+    thousand.lean the_seal_exponent_seven_is_undone_by_thirty_one_mod_ninety_one
+    thousand.lean the_fold_mod_eight_misses_one_tamper_in_eight
+    wave-57-extraction-verified.lean first_descent_is_six
+    wave-57-extraction-verified.lean descent_target_is_the_census
+    wave-57-extraction-verified.lean the_descent_is_strictly_monotone
+    wave-57-extraction-verified.lean remaining_falls_with_the_count
+    wave-57-extraction-verified.lean the_distance_to_the_target_round_trips_on_the_record
+    wave-57-extraction-verified.lean merging_strictly_decreases
+    wave-57-extraction-verified.lean line_ceiling_is_fibonacci
+    one.lean from_one_the_sequence_is_one_cycle_through_every_station
+    one.lean the_step_out_of_one
+    one.lean here_reflects_to_its_mirror
+    one.lean at_one_the_reflection_lags_the_walk_by_one_step
+    one.lean at_one_the_nine_complement_commutes_with_the_walk
+    one.lean from_one_walking_the_reflection_experiences_the_sequence
+    one.lean the_four_faces_at_one
+    one.lean at_one_mirroring_twice_is_the_sequence
+    one.lean here_carries
+    one.lean walk_reaches_poincare
+    one.lean walk_reaches_riemann
+    one.lean walk_reaches_pVsNp
+    one.lean walk_reaches_hodge
+    one.lean walk_reaches_bsd
+    one.lean walk_reaches_navierStokes
+    one.lean walk_reaches_yangMills
+    one.lean reflection_meets_no_case
+    one.lean mirror_walk_reaches_poincare
+    one.lean mirror_walk_reaches_riemann
+    one.lean mirror_walk_reaches_pVsNp
+    one.lean mirror_walk_reaches_hodge
+    one.lean mirror_walk_reaches_bsd
+    one.lean mirror_walk_reaches_navierStokes
+    one.lean mirror_walk_reaches_yangMills
+    one.lean walking_from_the_mirror_is_walking_from_here_shifted
+    one.lean poincare_is_an_inverse_pair_and_reflects_to_the_frontier
+    two.lean from_two_the_sequence_is_one_cycle_through_every_station
+    two.lean the_step_out_of_two
+    two.lean here_reflects_to_its_mirror
+    two.lean at_two_the_reflection_lags_the_walk_by_one_step
+    two.lean at_two_the_nine_complement_commutes_with_the_walk
+    two.lean from_two_walking_the_reflection_experiences_the_sequence
+    two.lean the_four_faces_at_two
+    two.lean at_two_mirroring_twice_is_the_sequence
+    two.lean here_carries
+    two.lean walk_reaches_poincare
+    two.lean walk_reaches_riemann
+    two.lean walk_reaches_pVsNp
+    two.lean walk_reaches_hodge
+    two.lean walk_reaches_bsd
+    two.lean walk_reaches_navierStokes
+    two.lean walk_reaches_yangMills
+    two.lean reflection_meets
+    two.lean mirror_walk_reaches_poincare
+    two.lean mirror_walk_reaches_riemann
+    two.lean mirror_walk_reaches_pVsNp
+    two.lean mirror_walk_reaches_hodge
+    two.lean mirror_walk_reaches_bsd
+    two.lean mirror_walk_reaches_navierStokes
+    two.lean mirror_walk_reaches_yangMills
+    two.lean walking_from_the_mirror_is_walking_from_here_shifted
+    two.lean riemann_reflection_is_an_involution
+    two.lean riemann_reflection_fixes_exactly_one_half
+    three.lean from_three_the_sequence_is_one_cycle_through_every_station
+    three.lean the_step_out_of_three
+    three.lean here_reflects_to_its_mirror
+    three.lean at_three_the_reflection_lags_the_walk_by_one_step
+    three.lean at_three_the_nine_complement_commutes_with_the_walk
+    three.lean from_three_walking_the_reflection_experiences_the_sequence
+    three.lean the_four_faces_at_three
+    three.lean at_three_mirroring_twice_is_the_sequence
+    three.lean here_carries_no_case
+    three.lean walk_reaches_poincare
+    three.lean walk_reaches_riemann
+    three.lean walk_reaches_pVsNp
+    three.lean walk_reaches_hodge
+    three.lean walk_reaches_bsd
+    three.lean walk_reaches_navierStokes
+    three.lean walk_reaches_yangMills
+    three.lean reflection_meets
+    three.lean mirror_walk_reaches_poincare
+    three.lean mirror_walk_reaches_riemann
+    three.lean mirror_walk_reaches_pVsNp
+    three.lean mirror_walk_reaches_hodge
+    three.lean mirror_walk_reaches_bsd
+    three.lean mirror_walk_reaches_navierStokes
+    three.lean mirror_walk_reaches_yangMills
+    three.lean walking_from_the_mirror_is_walking_from_here_shifted
+    four.lean from_four_the_sequence_is_one_cycle_through_every_station
+    four.lean the_step_out_of_four
+    four.lean here_reflects_to_its_mirror
+    four.lean at_four_the_reflection_lags_the_walk_by_one_step
+    four.lean at_four_the_nine_complement_commutes_with_the_walk
+    four.lean from_four_walking_the_reflection_experiences_the_sequence
+    four.lean the_four_faces_at_four
+    four.lean at_four_mirroring_twice_is_the_sequence
+    four.lean here_carries
+    four.lean walk_reaches_poincare
+    four.lean walk_reaches_riemann
+    four.lean walk_reaches_pVsNp
+    four.lean walk_reaches_hodge
+    four.lean walk_reaches_bsd
+    four.lean walk_reaches_navierStokes
+    four.lean walk_reaches_yangMills
+    four.lean reflection_meets_no_case
+    four.lean mirror_walk_reaches_poincare
+    four.lean mirror_walk_reaches_riemann
+    four.lean mirror_walk_reaches_pVsNp
+    four.lean mirror_walk_reaches_hodge
+    four.lean mirror_walk_reaches_bsd
+    four.lean mirror_walk_reaches_navierStokes
+    four.lean mirror_walk_reaches_yangMills
+    four.lean walking_from_the_mirror_is_walking_from_here_shifted
+    four.lean compl_compl
+    four.lean complement_is_an_involution
+    four.lean complement_fixes_the_closed_classes_and_reflects_to_an_axis_gate
+    five.lean the_sequence_is_one_cycle_through_every_station
+    five.lean forward_doubles_and_five_undoes_it
+    five.lean reflect_is_an_involution_fixing_zero_and_five
+    five.lean reflection_lags_the_walk_by_one_step
+    five.lean nine_complement_commutes_with_the_walk
+    five.lean prev_undoes_next
+    five.lean walking_the_reflection_experiences_the_sequence
+    five.lean mirroring_twice_is_the_sequence
+    five.lean the_four_faces_are_distinct
+    five.lean here_carries
+    five.lean walk_reaches_poincare
+    five.lean walk_reaches_riemann
+    five.lean walk_reaches_pVsNp
+    five.lean walk_reaches_hodge
+    five.lean walk_reaches_bsd
+    five.lean walk_reaches_navierStokes
+    five.lean walk_reaches_yangMills
+    five.lean reflection_meets
+    five.lean mirror_walk_reaches_poincare
+    five.lean mirror_walk_reaches_riemann
+    five.lean mirror_walk_reaches_pVsNp
+    five.lean mirror_walk_reaches_hodge
+    five.lean mirror_walk_reaches_bsd
+    five.lean mirror_walk_reaches_navierStokes
+    five.lean mirror_walk_reaches_yangMills
+    five.lean walking_from_the_mirror_is_walking_from_here_shifted
+    five.lean hodge_conjugation_is_an_involution
+    five.lean hodge_conjugation_fixes_exactly_the_diagonal
+    five.lean bsd_reflection_is_an_involution
+    five.lean bsd_reflection_fixes_exactly_the_central_point
+    six.lean from_six_the_sequence_is_one_cycle_through_every_station
+    six.lean the_step_out_of_six
+    six.lean here_reflects_to_its_mirror
+    six.lean at_six_the_reflection_lags_the_walk_by_one_step
+    six.lean at_six_the_nine_complement_commutes_with_the_walk
+    six.lean from_six_walking_the_reflection_experiences_the_sequence
+    six.lean the_four_faces_at_six
+    six.lean at_six_mirroring_twice_is_the_sequence
+    six.lean here_carries_no_case
+    six.lean walk_reaches_poincare
+    six.lean walk_reaches_riemann
+    six.lean walk_reaches_pVsNp
+    six.lean walk_reaches_hodge
+    six.lean walk_reaches_bsd
+    six.lean walk_reaches_navierStokes
+    six.lean walk_reaches_yangMills
+    six.lean reflection_meets
+    six.lean mirror_walk_reaches_poincare
+    six.lean mirror_walk_reaches_riemann
+    six.lean mirror_walk_reaches_pVsNp
+    six.lean mirror_walk_reaches_hodge
+    six.lean mirror_walk_reaches_bsd
+    six.lean mirror_walk_reaches_navierStokes
+    six.lean mirror_walk_reaches_yangMills
+    six.lean walking_from_the_mirror_is_walking_from_here_shifted
+    seven.lean from_seven_the_sequence_is_one_cycle_through_every_station
+    seven.lean the_step_out_of_seven
+    seven.lean here_reflects_to_its_mirror
+    seven.lean at_seven_the_reflection_lags_the_walk_by_one_step
+    seven.lean at_seven_the_nine_complement_commutes_with_the_walk
+    seven.lean from_seven_walking_the_reflection_experiences_the_sequence
+    seven.lean the_four_faces_at_seven
+    seven.lean at_seven_mirroring_twice_is_the_sequence
+    seven.lean here_carries
+    seven.lean walk_reaches_poincare
+    seven.lean walk_reaches_riemann
+    seven.lean walk_reaches_pVsNp
+    seven.lean walk_reaches_hodge
+    seven.lean walk_reaches_bsd
+    seven.lean walk_reaches_navierStokes
+    seven.lean walk_reaches_yangMills
+    seven.lean reflection_meets_no_case
+    seven.lean mirror_walk_reaches_poincare
+    seven.lean mirror_walk_reaches_riemann
+    seven.lean mirror_walk_reaches_pVsNp
+    seven.lean mirror_walk_reaches_hodge
+    seven.lean mirror_walk_reaches_bsd
+    seven.lean mirror_walk_reaches_navierStokes
+    seven.lean mirror_walk_reaches_yangMills
+    seven.lean walking_from_the_mirror_is_walking_from_here_shifted
+    seven.lean time_reversal_is_an_involution
+    seven.lean time_reversal_fixes_exactly_the_inviscid_and_reflects_to_three
+    eight.lean from_eight_the_sequence_is_one_cycle_through_every_station
+    eight.lean the_step_out_of_eight
+    eight.lean here_reflects_to_its_mirror
+    eight.lean at_eight_the_reflection_lags_the_walk_by_one_step
+    eight.lean at_eight_the_nine_complement_commutes_with_the_walk
+    eight.lean from_eight_walking_the_reflection_experiences_the_sequence
+    eight.lean the_four_faces_at_eight
+    eight.lean at_eight_mirroring_twice_is_the_sequence
+    eight.lean here_carries
+    eight.lean walk_reaches_poincare
+    eight.lean walk_reaches_riemann
+    eight.lean walk_reaches_pVsNp
+    eight.lean walk_reaches_hodge
+    eight.lean walk_reaches_bsd
+    eight.lean walk_reaches_navierStokes
+    eight.lean walk_reaches_yangMills
+    eight.lean reflection_meets
+    eight.lean mirror_walk_reaches_poincare
+    eight.lean mirror_walk_reaches_riemann
+    eight.lean mirror_walk_reaches_pVsNp
+    eight.lean mirror_walk_reaches_hodge
+    eight.lean mirror_walk_reaches_bsd
+    eight.lean mirror_walk_reaches_navierStokes
+    eight.lean mirror_walk_reaches_yangMills
+    eight.lean walking_from_the_mirror_is_walking_from_here_shifted
+    eight.lean star_is_an_involution_and_reflects_to_riemann
+    eight.lean star_negates_every_anti_self_dual_form
+    nine.lean from_nine_the_sequence_is_one_cycle_through_every_station
+    nine.lean the_step_out_of_nine
+    nine.lean here_reflects_to_its_mirror
+    nine.lean at_nine_the_reflection_lags_the_walk_by_one_step
+    nine.lean at_nine_the_nine_complement_commutes_with_the_walk
+    nine.lean from_nine_walking_the_reflection_experiences_the_sequence
+    nine.lean the_four_faces_at_nine
+    nine.lean at_nine_mirroring_twice_is_the_sequence
+    nine.lean here_carries_no_case
+    nine.lean walk_reaches_poincare
+    nine.lean walk_reaches_riemann
+    nine.lean walk_reaches_pVsNp
+    nine.lean walk_reaches_hodge
+    nine.lean walk_reaches_bsd
+    nine.lean walk_reaches_navierStokes
+    nine.lean walk_reaches_yangMills
+    nine.lean reflection_meets
+    nine.lean mirror_walk_reaches_poincare
+    nine.lean mirror_walk_reaches_riemann
+    nine.lean mirror_walk_reaches_pVsNp
+    nine.lean mirror_walk_reaches_hodge
+    nine.lean mirror_walk_reaches_bsd
+    nine.lean mirror_walk_reaches_navierStokes
+    nine.lean mirror_walk_reaches_yangMills
+    nine.lean walking_from_the_mirror_is_walking_from_here_shifted
+    nine.lean collatz_has_the_trivial_loop
+    nine.lean the_loop_is_the_opening_walked_back_and_closed_ahead
+    nine.lean the_mirror_walk_from_nine_walks_the_loop_reflected
+    nine.lean every_n_below_sixty_four_reaches_one
+    nine.lean twenty_seven_needs_more_than_one_hundred_ten_steps
+    nine.lean nine_nine_nine_n_plus_one_is_station_one_in_the_ring
+    nine.lean three_n_plus_one_lands_on_one_four_or_seven
+    nine.lean five_x_plus_one_has_a_cycle_that_never_meets_one
+    nine.lean nine_nine_nine_x_plus_one_from_one_thousand_has_not_met_one_in_sixty_steps
+sources.theorems-without-dataset: 595 — REFUSED (above 590); held, reported at the end of this gate
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--theorem-sources.ts.mjs:993
+      throw new Error(`${failures.length} refusal(s) in this gate:
+            ^
+
+Error: 1 refusal(s) in this gate:
+  sources.theorems-without-dataset: 595, above the recorded 590. The ratchet only falls.
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--theorem-sources.ts.mjs:993:13)
+    at assertTheoremSources (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--theorem-sources.ts.mjs:1080:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:connectors
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:connectors
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/connectors.ts assertConnectorsReachable
+
+  reachable  metar                HTTP 200
+  refused    open-meteo-archive   HTTP 400
+  reachable  nist-codata          HTTP 200
+  reachable  usgs-earthquake      HTTP 200
+  reachable  jpl-horizons         HTTP 200
+  reachable  crossref             HTTP 200
+  reachable  oeis                 HTTP 200
+  reachable  odlyzko-zeros        HTTP 200
+  reachable  lmfdb-ec             HTTP 200
+  reachable  oeis-bfile           HTTP 200
+  reachable  noaa-tides           HTTP 200
+  reachable  bgs-geomag           HTTP 200
+  reachable  opentargets          HTTP 200
+  reachable  gnomad               HTTP 200
+  reachable  pollinations-text    HTTP 200
+  reachable  pollinations-image   HTTP 200
+  reachable  ovh-ai-endpoints     HTTP 200
+  reachable  kilo-gateway         HTTP 200
+  reachable  llm7                 HTTP 200
+  reachable  mymemory             HTTP 200
+connectors: 19 reachable · 1 refused · 0 UNCHECKED of 20
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--connectors.ts.mjs:54
+    throw new Error(`${refused.length} connector(s) answered and refused: ${refused.map((r) => `${r.key} ${r.detail}`).join(" \xB7 ")} \u2014 a server that replies with an error is a definite answer, unlike silence`);
+          ^
+
+Error: 1 connector(s) answered and refused: open-meteo-archive HTTP 400 — a server that replies with an error is a definite answer, unlike silence
+    at assertConnectorsReachable (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--connectors.ts.mjs:54:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:release-live
+==============================================================================
+
+> @ceccec/double-torus@1.6.2 verify:release-live
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-live.ts assertReleaseLive
+
+  package   @ceccec/double-torus
+  concept   zenodo 22352566 (derived from CITATION.cff)
+  npmjs     (NOT written by any workflow — manual) 1.4.0, 1.5.0  (latest 1.5.0)
+  zenodo    1.3.0, 1.5.0, 1.3.1, 1.4.0
+  gh-pkgs   UNCHECKED (Get "https://api.github.com/users/ceccec/packages/npm/double-torus/versions": dial tcp 140.82.121.5:443: i/o timeout) — not counted as absent
+  declared  1.6.2 (package.json) · 1.6.2 (packages/double-torus/package.json)
+  citation  1.6.2
+  tagged    0.1.0, 0.1.1, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.5.0, 1.6.0, 1.6.1, 2026.8.4
+
+  version   tagged  npm    zenodo  state
+  0.1.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  0.1.1     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.2.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.3.0     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.3.1     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.4.0     true    true   true    COMPLETE
+  1.5.0     true    true   true    COMPLETE
+  1.6.0     true    false  false   INCOMPLETE — tagged, missing from a record
+  1.6.1     true    false  false   INCOMPLETE — tagged, missing from a record
+  1.6.2     false   false  false   unreleased — declared, live in neither
+  2026.8.4  true    false  false   INCOMPLETE — tagged, missing from a record
+
+  LEADS — what the records say the next release should answer: 4
+   · [git] 1.6.0 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 1.6.1 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [repo] 1.6.2 — declared in package.json, packages/double-torus/package.json and live nowhere
+     the bump happened and the release did not — this is the next release
+   · [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+     publish-package.yml fires on v* and zenodo-publish.yml on v[0-9]+.[0-9]+.[0-9]+ — a seal tag shaped like a version reaches both
+  · the publish path begins at 1.4.0 — 5 older tags predate it and are not counted
+  release.incomplete-live — 3 against the recorded 1; all 3 listed, the 2 new one(s) are among them:
+    1.6.0: npm=false zenodo=false
+    1.6.1: npm=false zenodo=false
+    2026.8.4: npm=false zenodo=false
+release.incomplete-live: 3 — REFUSED (above 1); held, reported at the end of this gate
+  release.open-leads — 4 against the recorded 2; all 4 listed, the 2 new one(s) are among them:
+    [git] 1.6.0 — tagged but missing from npm
+    [git] 1.6.1 — tagged but missing from npm
+    [repo] 1.6.2 — declared in package.json, packages/double-torus/package.json and live nowhere
+    [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+release.open-leads: 4 — REFUSED (above 2); held, reported at the end of this gate
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:42
+      throw new Error(`${failures.length} refusal(s) in this gate:
+            ^
+
+Error: 2 refusal(s) in this gate:
+  release.incomplete-live: 3, above the recorded 1. The ratchet only falls.
+  release.open-leads: 4, above the recorded 2. The ratchet only falls.
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:42:13)
+    at assertReleaseLive (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:207:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:76886:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1

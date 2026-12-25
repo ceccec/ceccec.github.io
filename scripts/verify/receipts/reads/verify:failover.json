@@ -1,0 +1,1 @@
+{"inputDigest":"3be2dbb85ac2510a","reads":["package.json","scripts/verify/_reads.ts","scripts/verify/failover.ts","scripts/verify/status.ts","src/pair/cache/quantum/index.ts","src/pair/enforcement/failover/index.ts","src/pair/enforcement/ops/index.ts","src/pair/enforcement/script/cli/bootstrap/index.ts","src/pair/lean/proofs/failover.lean"],"address":"49a038331cfef3f7"}

@@ -1,0 +1,9 @@
+
+==============================================================================
+=== verify:citation
+==============================================================================
+
+> @ceccec/double-torus@1.5.1 verify:citation
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts assertCitationIsCurrent
+
+citation: CITATION.cff is exactly what its sources write (131 lines)

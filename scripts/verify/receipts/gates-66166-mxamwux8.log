@@ -1,0 +1,19 @@
+
+==============================================================================
+=== manifest:check
+==============================================================================
+MANIFEST.md: computed=88d47cc8 committed=88d47cc8 IN SYNC
+public/site.webmanifest: computed=e306d6d0 committed=e306d6d0 IN SYNC
+README.md: computed=6488d415 committed=d16f3c17 DRIFTED (56024 bytes)
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--manifest.ts.mjs:47350
+  if (!ok) throw new Error("README.md has drifted from readmeMarkdown() \u2014 run the readme sync; it is generated, not written");
+                 ^
+
+Error: README.md has drifted from readmeMarkdown() — run the readme sync; it is generated, not written
+    at readmeDrift (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--manifest.ts.mjs:47350:18)
+    at manifestDrift (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--manifest.ts.mjs:47342:3)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:72758:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1

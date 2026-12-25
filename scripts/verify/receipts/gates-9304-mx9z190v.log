@@ -1,0 +1,2746 @@
+
+==============================================================================
+=== verify:binary
+==============================================================================
+NUL-byte scan over src, scripts and .vitepress: 0 offender(s)
+  every text file under src, scripts and .vitepress is readable by the finders that scan it
+
+==============================================================================
+=== verify:bagua
+==============================================================================
+bagua vocabulary (derived from the sealed eight): earth - fire - water - wind - mountain - thunder - heaven
+  dissolved and excluded: lake
+  parallel tables still spelling it by hand: 7
+bagua.parallel-tables: 7 (at the recorded floor)
+bagua -- every ray names a folder that exists
+
+==============================================================================
+=== verify:build-time
+==============================================================================
+build timing (mode=quantum-respawn): wall 1s · merkle 1s
+  wall-clock is MEASURED, not ratcheted — it varies with machine load, not with the build
+build weight: 3267 pages, 144750 KiB — deterministic, and the actual cause of the duration above
+  44 KiB per page (mean) — MEASURED, not gated: a mean shifts whenever what you add is not average
+  ⚠ THE DIST IS NOT THIS TREE'S — 36 source file(s) are newer than the newest built asset, the most recent by 451 minute(s) (src/research/statement-manifest.json).
+    The numbers above describe the LAST build, not this tree. The build.* ratchets are SKIPPED rather than
+    recorded from another tree's output — run `npm run docs:build` and this gate again to measure this one.
+    (land runs this gate a second time after docs:build, which is where these floors are actually enforced.)
+
+==============================================================================
+=== verify:axiom-ledger
+==============================================================================
+ledger.unrecorded: holds — no counterexample
+ledger.undefined-accounts: holds — no counterexample
+ledger.refused-credit: holds — no counterexample
+ledger.unbalanced: holds — no counterexample
+ledger.statement-drift: holds — no counterexample
+registry-ledger.uncredited: holds — no counterexample
+registry-ledger.undefined-accounts: holds — no counterexample
+registry-ledger.unbalanced: holds — no counterexample
+registry ledger: 764 registry theorems debited — 49 sealed by a Lean theorem, 715 computed — credited to 13 account(s):
+   650  binary64
+    38  of_decide_eq_true
+    26  binary64 + convention:a432
+    14  binary64 + measured-data:physical-constants
+     8  Quot.sound + propext
+     8  binary64 + convention:rosetta
+     8  binary64 + convention:iching
+     5  binary64 + convention:genus
+     3  propext
+     1  binary64 + convention:a432 + measured-data:physical-constants
+     1  binary64 + measured-data:ledger + measured-data:physical-constants
+     1  binary64 + measured-data:ledger
+     1  binary64 + convention:a432 + convention:genus
+axiom ledger: 602 theorems debited, 602 credits posted to 3 account(s):
+   494  kernel (no axiom)
+    83  Quot.sound + propext
+    25  propext
+
+==============================================================================
+=== verify:citation
+==============================================================================
+citation: CITATION.cff is exactly what its sources write (131 lines)
+
+==============================================================================
+=== verify:claims
+==============================================================================
+claims: 0 label(s) spelling a comparison the code does not make · 0 cost claim(s) tested only by difference
+claims.spelled-comparison: holds — no counterexample
+claims.cost-vs-evidence: holds — no counterexample
+claims: 5332 published statement(s) tried — 3085 refuse rather than assert, 1916 come from a fold with a facet that can fail, 331 from a fold with nothing in it that can
+  [untried] src/0/index.ts:863  decodeVortexDashAngles
+      The sequence 1\\2\\4\\8/7/5/3\\6\\9/0/1\\ decodes when dashes carry ±60°: / forward +60°, \\ dual −60°; weight
+  [untried] src/0/index.ts:1020  decodeVortexOperations
+      Every dash IS an operation: `/` (folder-compatible) is a regular fold — merge into the next address, the gener
+  [untried] src/0/index.ts:1022  decodeVortexOperations
+      A fold edge is merge(d, next); a reflect edge is negation mod 10. Generativity is unfoldWithinRing (endless di
+  [untried] src/0/index.ts:1261  ringEquilibrium
+      The double torus balances: torus-1 σ (180° fold, sum 10) and torus-2 ν (90° fold, sum 9) each leave fixed poin
+  [untried] src/0/index.ts:1263  ringEquilibrium
+      σ∘ν=+1 is exact on units 1..8; at 9 it lands on 0 (void) and the seam 9→0→1 reopens the orbit (two-step return
+  [untried] src/0/index.ts:1380  foldVortex
+      Folding forward (1-2-4-8-7-5-3-6-9) onto reverse (9-6-3-5-7-8-4-2-1) at each depth gives sums whose digital ro
+  [untried] src/1/9/index.ts:210  digitFold
+      One opens the doubling circuit: 1×2=2, 2×2=4, 4×2=8, 8×2=16→7, 7×2=14→5, 5×2=10→1 — the period-6 orbit under ×
+  [untried] src/clean/index.ts:91  boundaryAudit
+      The honesty spine: ${boundaries.length} distinct boundaries, collected from the live commands and folded into 
+claims.untried-published: 331 (at the recorded floor)
+
+==============================================================================
+=== verify:clay-cross
+==============================================================================
+clay-cross.false-facets: holds — no counterexample
+  riemann       riemann     involution reflection       law applied
+  bsd           bsd         involution reflection       law applied
+  pvnp          complement  involution own:p-vs-np      law applied
+  hodge         hodge       involution reflection       law applied
+  navierStokes  viscous     involution negation         law applied
+  yangMills     star        involution negation         law applied
+  poincare      chi         scale-map  own:poincare     law not applied
+clay-cross: The seven Clay cases crossed with their Lean: 6 maps are involutions and share one law, 1 is a bijection proved not to be one; clustered by the thunder spread over 66 declarations of src/pair/lean/proofs/cross.lean — 6/6 facets hold.
+
+==============================================================================
+=== verify:comments
+==============================================================================
+
+=== COMMENT BALANCE — scripts, src, .vitepress ===
+  0 unterminated block comment(s)
+  0 export(s) sitting inside a comment body
+  clean — no comment is eating code
+
+
+==============================================================================
+=== verify:components
+==============================================================================
+components: 18 on disk, 18 reached from the pages, the layout and the theme entry
+components.catalog-is-disk: holds — no counterexample
+components.unreached: holds — no counterexample
+
+==============================================================================
+=== verify:canon
+==============================================================================
+  1  an expression compared with itself — cannot fail; the floor holds the adversarial fixtures
+      src/mountain/og/index.ts:1168  x + y === x + y
+  0  a conjunct on a typed boolean — `X === false` where X is `false as const`
+  0  a facet with no `on` — reds its fold silently and takes the theorem's witness with it
+  0  an empty `[] as const` read for its length — the clay and FTL construction
+canon.self-comparison: 1 (at the recorded floor)
+canon.typed-boolean-conjunct: holds — no counterexample
+canon.facet-missing-on: holds — no counterexample
+  2  a filter re-tested by its own predicate — `X = Y.filter(p)` then `X.every(p)` holds for every Y
+      src/4/6/index.ts:3175  spurious.every((row) => (row.degree ?? 0) < PROVEN_CROSSLINK_DEGREE)
+      src/4/6/index.ts:3210  approved.every((row) => (row.degree ?? 0) >= 1)
+canon.filter-then-every: 2 (at the recorded floor)
+  149  a math error overridden by a constant — `d === 0 ? 0 : n / d`, `n / (d || 1)`: 1 / 0 answered 0, 0 / 0 answered as a measurement
+      src/0/index.ts:2368  g === 0 ? 0 : Math.abs((a / g) * b)
+      src/0/index.ts:2456  wSync === 0 ? 0 : (wSync - wRotor) / wSync
+      src/1/9/index.ts:2300  (hi - lo) / (abs(hi) + abs(lo) || 1)
+      src/6/4/index.ts:89  wSync === 0 ? 0 : (wSync - wRotor) / wSync
+canon.silent-math-fallback: 149 (at the recorded floor)
+canon.math-fallback-holds: holds — no counterexample
+  0  a predicate over a collection that never sees an element — holds for an empty list and a wrong one alike
+canon.empty-as-const-read: holds — no counterexample
+  0  a claim gated on an unmovable `true` — a name that is never reassigned, so nothing can withdraw the claim
+ratchets.mute: 26 (at the recorded floor)
+canon.element-blind-predicate: holds — no counterexample
+canon.unfalsifiable-facet: holds — no counterexample
+  0  a facet padded with a conjunct that can never be false — it reads as a guard and guards nothing
+canon.decorative-conjunct: holds — no counterexample
+  0  a facet whose TEXT carries a measured duration or a rate derived from one — sealFacets seals the text, so the receipt is a timestamp and the address moves when nothing changed
+canon.facet-seals-a-measurement: holds — no counterexample
+  0  a generated artefact nothing checks against its generator — "do not edit" enforced by nobody
+canon.generated-unverified: holds — no counterexample
+  0  a gate nothing on the commit path can run — written, chained nowhere, green by never being asked
+    src/4/6/index.ts:2914  "STUCK" WOULD BE A FIXED POINT — a centre that only binds is the identity — NAMES stuckIsFixedPoint but GATES ON notStuck
+    src/heaven/compute/index.ts:1990  ZERO LLM TOKENS BY CONSTRUCTION — ${audit.capabilities.filter((cap) => ca — NAMES answers but GATES ON audit.supported
+    src/pair/enforcement/gates/strict/scan/index.ts:7089  majority honest — ${majorityNotTheorem ? 'most labelled rows are NOT theo — NAMES majorityNotTheorem but GATES ON totalRegistry > 0
+    src/pair/enforcement/index.ts:2271  pair/chat base computes · hologramGrows=${base.hologramGrows ? 1 : 0}` — NAMES hologramGrows but GATES ON base.computes
+    src/quantum/apps/index.ts:3638  qpuRequired=${qpuRequired} · classical-64bit (prove/no-qpu tip)` — NAMES qpuRequired but GATES ON noQpu.runsOnClassical64Bit
+    src/quantum/apps/index.ts:30096  qpuRequired=${qpuRequired} — COMPUTED: classical-64bit both lobes` — NAMES qpuRequired but GATES ON noQpu.runsOnClassical64Bit
+    src/quantum/science/index.ts:2095  DIMENSIONFUL CONSTANTS HIDE INACCURACY: c is ${cCgs.toExponential(3)} in  — NAMES numberIsUnitDependent but GATES ON unitIndependentRatio
+    src/quantum/science/index.ts:2121  EARNED BOUNDARY: inverted-pair testing is adversarial build+break (red te — NAMES agreeingPairTestsNothing but GATES ON manifests && alwaysOpposite
+canon.facet-gates-elsewhere: 11 (at the recorded floor)
+canon.gate-unreachable: holds — no counterexample
+  0  true duplicate body groups (0 redundant copies) — the same computation at two addresses
+canon.duplicate-body-groups: holds — no counterexample
+canon.duplicate-body-copies: holds — no counterexample
+
+==============================================================================
+=== verify:clay-datasets
+==============================================================================
+  ✓ One rotation of the rosetta in each direction around one axis: 34 coils close (the involution rows, at the scale forward and the scale reverse along the sealed ladder, their axis fixed), 3 break (twin-prime-gap, graph-isomorphism-quasi-poly, poincare — scale maps, which σ² = id already refuses). The structure coin of every cross formula, decided in one pass.
+  ✓ riemann-s-involution [Clay riemann · proven-in-cousin] · 10 perspective(s) · odlyzko-zeros — 3333 zeros to T = 3861.853, increasing; N(T) within 0.18 of Riemann–von Mangoldt (tolerance log T + 1 = 9.26)
+  ✓ l-function-universal · 10 perspective(s) · through riemann-s-involution — through riemann-s-involution — the same σ on the same fixed line, held on odlyzko-zeros
+  ✓ goldbach-parity · 10 perspective(s) · oeis-bfile — every even number from 4 to 14392 has a prime pair (7196 rows)
+  ✓ polynomial-prime-symmetry · 5 perspective(s) · oeis-bfile — 4052 terms, every one n² + 1 with n and −n giving the same term, increasing to 3215570437
+  ✓ twin-prime-gap · 2 perspective(s) · oeis-bfile — 8195 gaps: all even after 2→3; max gap 72 ≤ (log 84061)² = 128.6
+  ✓ digit-inverse-coprimality · 10 perspective(s) — by computation — σ² = id decided on 10 samples of the ten digits
+  ✓ fermat-exponent · 2 perspective(s) — by the kernel — cross.lean proves exponentSwap_is_an_involution, the row's own formula
+  ✓ abc-coprimality · 1 perspective(s) — by the kernel — cross.lean proves summandSwap_is_an_involution, the row's own formula
+  ✓ four-color-planar · 11 perspective(s) · oeis-bfile — planar graphs on 4…11 nodes partition exactly by χ ∈ {1, 2, 3, 4} (18681008 graphs at the top)
+  ✓ knot-cobordism · 8 perspective(s) — by the kernel — cross.lean proves mirror_is_an_involution, the row's own formula
+  ✓ pauli-matrices · 5 perspective(s) — by computation — σ² = id decided on 2 samples of σ_z on its eigenvalues ±1
+  ✓ birch-swinnerton-dyer [Clay bsd · observed] · 12 perspective(s) · lmfdb-ec — rank = analytic rank on all 100 catalogued curves in the sample
+  ✓ langlands-dual-group · 3 perspective(s) — by the kernel — cross.lean proves cartanTranspose_is_an_involution, the row's own formula
+  ✓ homological-mirror-symmetry · 9 perspective(s) — by the kernel — cross.lean proves mirrorHodge_is_an_involution, the row's own formula
+  ✓ p-vs-np [Clay pvnp · proven] · 1 perspective(s) — by the kernel — cross.lean proves complement_is_an_involution, the row's own formula
+  ✓ graph-isomorphism-quasi-poly · 1 perspective(s) — by the kernel — cross.lean proves scale_is_not_an_involution, the row's own formula
+  ✓ hodge [Clay hodge · observed] · 12 perspective(s) — by the kernel — cross.lean proves hodge_is_an_involution, the row's own formula
+  ✓ navier-stokes [Clay navierStokes · proven-on-proxy] · 10 perspective(s) — by computation — σ² = id decided on 5 samples of ω across the seams
+  ✓ yang-mills [Clay yangMills · observed] · 14 perspective(s) — by computation — σ² = id decided on 5 samples of an anti-self-dual coefficient under ★, as cross.lean
+  ✓ poincare [Clay poincare · proven-and-used] · 7 perspective(s) — by the kernel — cross.lean proves poincare_is_an_inverse_pair_not_an_involution, the row's own formula
+  ✓ vortex-orbit-reflection · 3 perspective(s) — by computation — σ² = id decided on 9 samples of the vortex sequence on ℤ/9ℤ
+  ✓ poles-v4-hemisphere · 4 perspective(s) — by computation — σ² = id decided on 4 samples of (hemisphere, flow) as two bits
+  ✓ sixty-ninety-inversion · 3 perspective(s) — by computation — σ² = id decided on 6 samples of C₆ in degrees
+  ✓ movie-time-reversal · 10 perspective(s) — by computation — σ² = id decided on 5 samples of frames of the a432 hero cycle
+  ✓ computer-bit-complement · 10 perspective(s) — by computation — σ² = id decided on 5 samples of an 8-bit register
+  ✓ geodesy-antipode · 4 perspective(s) — by computation — σ² = id decided on 5 samples of latitude; longitude shifts by 180°
+  ✓ merkaba-counter-rotation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of angular velocity of the merkaba
+  ✓ earth-hemisphere · 12 perspective(s) — by computation — σ² = id decided on 2 samples of north ↔ south
+  ✓ vite-mirror-lobes · 11 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far
+  ✓ biology-watson-crick · 14 perspective(s) — by computation — σ² = id decided on 4 samples of the four bases A C G T as 0..3
+  ✓ life-born-phase · 8 perspective(s) — by computation — σ² = id decided on 5 samples of real amplitudes ψ
+  ✓ faces-near-far · 12 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far face
+  ✓ plasma-charge-conjugation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of charge of a filament
+  ✓ dynamics-epoch-reflection · 12 perspective(s) — by computation — σ² = id decided on 5 samples of Julian days around J2000
+  ✓ voice-hue-complement · 3 perspective(s) — by computation — σ² = id decided on 6 samples of hue on C₆ in degrees
+  ✓ fusion-lobe-exchange · 11 perspective(s) — by computation — σ² = id decided on 2 samples of lobe ↔ lobe
+  ✓ lens-near-far-torus · 10 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far torus
+  ✓ the perspective laws decide: the vortex orbit ⟨2⟩ is σ-invariant with 3 ↔ 6 and 9 fixed; the pole flips commute into V₄; C₆ is inverted onto itself with 90° fixed outside it; the antipode lies π·R away on five latitudes
+  ✓ one rotation of the rosetta in each direction closes the coil for exactly the rows σ² = id decides: 34 closed, twin-prime-gap, graph-isomorphism-quasi-poly, poincare broken
+  ✓ no lead remains untagged and none is an overclaim: 37 crossed, 0 open (honest, effort recorded), 0 overclaims, 0 refuted — a statement that claims a solution or physical FTL is tagged by the honesty formulas
+  ✓ every Clay problem has a catalogue row: 7 of 7
+  ✓ no public dataset refutes a formula: 37 held, 0 unchecked (each with its reason), 0 refuted
+  ✓ the rows the catalogue calls proved are exactly the ones the rigor map calls proven-and-used — one map, two readers
+clay.formulas-without-dataset: 0 (at the recorded floor)
+clay.perspectives-unreached: holds — no counterexample
+clay.overclaims: holds — no counterexample
+clay.formulas-without-perspective: holds — no counterexample
+  Every formula from the Clay solutions (7 Clay rows, 30 direct extensions) crossed with the 30 double-torus perspectives and with the public dataset that can refute it — 6 datasets named by connector key in the keyless catalogue (Odlyzko zeros, LMFDB curves, OEIS b-files), each a three-state verdict: held, refuted, or unchecked with its reason. Zero-network by default; the gate fetches by byte range and ratchets the two coverages that only fall.
+
+==============================================================================
+=== verify:credits
+==============================================================================
+  redirect stubs: 1984, each to a real page of this build that is checked here itself
+credits: 1282/1282 published pages carry author, ORCID, DOI, licence and a citation
+  exempt, named not guessed: 404.html — an error page is not a publication
+credits.uncredited-pages: holds — no counterexample
+
+==============================================================================
+=== verify:cross-repo-detection
+==============================================================================
+cross-repo detection control over 545 keys (from 549 statements):
+  on   the corpus operand is POPULATED — an empty one makes every other half vacuous
+  on   POSITIVE — a planted peer statement is surfaced
+  on   NEGATIVE — a peer statement absent here is NOT surfaced
+  on   the planted statement is genuinely absent before planting
+  both halves hold — a zero from this comparison is a measurement
+
+==============================================================================
+=== verify:cross-repo-pin
+==============================================================================
+cross-repo pin: computed 9b7cc563-1d97-8dc2-b439-32322d3b9987
+                pinned   9b7cc563-1d97-8dc2-b439-32322d3b9987  (millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94)
+  this corpus and millennium-solutions compute the same key
+
+==============================================================================
+=== verify:barrel
+==============================================================================
+barrel exports: every name .vitepress/render/index.ts re-exports resolves in its source module
+
+==============================================================================
+=== verify:decisions
+==============================================================================
+  ✓ ANCHORED — 12/12 judged names resolve to an atom row (witness · prover fold · home)
+  ✓ KIND FROM THE WITNESS — law 7 · method 2 · process 3: every decision names why it carries no identity
+  ✓ RESTS ON ALGEBRA — 12/12 decisions rest on identities proved in the same home or by the same fold (the indirect relation, folder gravity); 0
+  ✓ NOT REFUTED — 0 decisions hide an extractable identity (a refuted judgment is a gap to solve, not a decision to keep)
+decisions.refuted: holds — no counterexample
+decisions.unanchored: holds — no counterexample
+decisions.unsealed: 8 (at the recorded floor)
+
+==============================================================================
+=== verify:cross
+==============================================================================
+cross: 5 unreviewed · 3 read and judged self-contained · theorem fold(s) nothing reads — stated, proved, and consumed by no other fold
+  src/2/8/index.ts  theQuantumToffoliIsTheClassicalReversibleToffoliEmbeddedTheorem
+  src/heaven/laws/index.ts  theTheoremsTraceToTheInvertedAlgebraEveryNonzeroHasAnExactInverse
+  src/heaven/laws/index.ts  searchKnownTheoremsToDiscoverTheUnknownAxiomsAreTheInDegreeZeroSourcesOfTheDep
+  src/heaven/laws/index.ts  forecastIsASelfProvingTheoremDeterministicWithAChaosBoundedHorizon
+  src/thunder/decode/index.ts  theologySourcesDecodedInTheoremAxiomVortex
+cross.parked-theorems: 5 (at the recorded floor)
+
+==============================================================================
+=== verify:deposit-counts
+==============================================================================
+  Lean corpus: 101 theorem(s), 0 sorry, 0 axiom(s) across 12 file(s)
+  deposit title: Machine-checked involution theorems in Lean 4 — 101 theorems, axiom accounting, 3 candidate orig
+  3 field(s) state the count and all match the proofs (101): title, description
+
+==============================================================================
+=== verify:discoveries
+==============================================================================
+  generated deposits in sync: 101 records match the sealed sources
+theorem deposits: 101, each part of 10.5281/zenodo.21787144
+  formalisation, prior art cited           98
+  CANDIDATE ORIGINAL — search found none    3
+  formalisation, no search on record        0  ← no novelty claimed
+  every record's description matches its ledger status
+  13 referenced repository path(s) all resolve on disk
+  101/101 landing pages are generated by the /lean/ route — computed from the sources, not read from a build
+  dist not read — the build is older than the sources it would have to show; the verdict above stands on the sources
+
+==============================================================================
+=== manifest:check
+==============================================================================
+MANIFEST.md: computed=b1d5ad8d committed=b1d5ad8d IN SYNC
+public/site.webmanifest: computed=e306d6d0 committed=e306d6d0 IN SYNC
+README.md: computed=001efb8a committed=001efb8a IN SYNC (56008 bytes)
+
+==============================================================================
+=== verify:deposit-metadata
+==============================================================================
+harvesting 10.5281/zenodo.21787144 through OAI-PMH (read-only, no credentials)
+  title       Quantum Proofs of the Clay Millennium Problems v1.0
+  creators    Rouschev, Tsvetan
+  deposited   2026-08-04
+  parent of   101 per-theorem deposits that declare themselves isPartOf it
+  on   licence terms agree — declared CC-BY-NC-ND-4.0: commercial FORBIDDEN · derivatives FORBIDDEN
+         published record: commercial FORBIDDEN · derivatives FORBIDDEN
+  concept 10.5281/zenodo.21787143 currently resolves to record 22256708
+    THAT IS A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified theor
+    so a new version under this concept would repoint every citation at that work, AND supersede it.
+    The correction must be a NEW, INDEPENDENT deposit with its own DOI — never a version in a shared chain.
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — this work proves no Clay Millennium Prize Problem — the claim was withdrawn after audit
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — COMPUTABLE is not SOLVED — recomputing a path entails nothing about a prize problem
+  ANSWERED  the staged correction "Machine-checked involution theorems in Lean 4 — 101 theorems, axiom accounting, 3 candidate orig" obsoletes 10.5281/zenodo.21787144 — the next step is visible; the withdrawn claims stay listed until it is published
+
+==============================================================================
+=== verify:deploy-live
+==============================================================================
+deploy-live: 12 served · 0 broken · 0 UNCHECKED of 12 sampled from 1282 published routes
+
+==============================================================================
+=== verify:every-fold
+==============================================================================
+modules walked 117 — 117 reproduced by seal (import closure unchanged: 2158 folds, 3534 calls carried as reports), 0 executed — VERIFY_FRESH=1 walks everything
+called 0 zero-arg exports · 0 returned facets · 0 threw
+skipped 0 alias call(s) — the same function reached through another barrel, which cannot discover a fold the first call did not
+FOLDS WITH A FALSE VERDICT OR AN OFF FACET: 0  (facets off: 0)
+tree digest unchanged across the walk: a80d45f80484b609 — the census read and wrote nothing
+counts (REPORTED, not ratcheted — order-dependent, see above): false-verdict 0 · facets-off 0 · threw 0
+folds whose off-facet count CHANGED when called a second time in the same process: 0/0 distinct fold functions (0 facet-returning names, 0 of them aliases)  (warm-to-warm only — a LOWER BOUND on hidden state, never a clearance)
+  the 0 above are REPORTED, not ratcheted — see the note at this line for the three definitions tried and why none held
+
+==============================================================================
+=== verify:connectors
+==============================================================================
+  reachable  metar                HTTP 200
+  reachable  open-meteo-archive   HTTP 200
+  reachable  nist-codata          HTTP 200
+  reachable  usgs-earthquake      HTTP 200
+  reachable  jpl-horizons         HTTP 200
+  reachable  crossref             HTTP 200
+  reachable  oeis                 HTTP 200
+  reachable  odlyzko-zeros        HTTP 200
+  reachable  lmfdb-ec             HTTP 200
+  reachable  oeis-bfile           HTTP 200
+  reachable  noaa-tides           HTTP 200
+  reachable  bgs-geomag           HTTP 200
+  reachable  opentargets          HTTP 200
+  reachable  gnomad               HTTP 200
+  reachable  pollinations-text    HTTP 200
+  reachable  pollinations-image   HTTP 200
+  reachable  ovh-ai-endpoints     HTTP 200
+  reachable  kilo-gateway         HTTP 200
+  reachable  llm7                 HTTP 200
+  reachable  mymemory             HTTP 200
+connectors: 20 reachable · 0 refused · 0 UNCHECKED of 20
+
+==============================================================================
+=== verify:fabrication
+==============================================================================
+invented measurements: 0
+fabrication.invented-measurements: holds — no counterexample
+
+==============================================================================
+=== verify:figures
+==============================================================================
+
+=== PAGE FIGURES — a number typed into a page is a claim nothing recomputes ===
+  0 claim-shaped figure(s) across the published pages
+  0 stamped with a source · 0 typed, traceable to nothing
+  pages.unstamped-figures: 0 (at the recorded floor)
+
+
+==============================================================================
+=== verify:hashes
+==============================================================================
+
+=== HASHES — sha256Sync against the standard and against an independent implementation ===
+  FIPS 180-4 anchors: 3 · differential vs WebCrypto: 137 messages (every length 0-129, every residue mod 64 twice, + UTF-8/NUL)
+  RFC 8032 Ed25519 through ed25519Verify: 2 vectors, each with a flipped-signature and a changed-message negative
+  RFC 8032 TV3 (message af82): not expressible through a string API — a scope limit, not a pass
+  quantum uuid: 20 theorems read from the kernel record (measured), 30720 single-digit tampers of sealed addresses
+  hashes.quantum-uuid-counterexamples: holds — no counterexample
+  clean
+
+
+==============================================================================
+=== verify:guards
+==============================================================================
+guards: 0 browser degradations · 0 filesystem-absent empties · caps: 1046 literal length bars in 83 facet-bearing files
+    53  src/heaven/compute/index.ts
+    39  src/water/encryption/index.ts
+    36  src/research/index.ts
+    36  src/thunder/waves/index.ts
+    34  src/pair/enforcement/gates/strict/scan/index.ts
+guards.browser-degrades: holds — no counterexample
+guards.no-filesystem-empty: 0 (at the recorded floor)
+  caps.in-facet-folds — 1046 against the recorded 1045; all 1046 listed, the 1 new one(s) are among them:
+    src/heaven/compute/index.ts:310  .length === 4
+    src/heaven/compute/index.ts:609  .length === 8
+    src/heaven/compute/index.ts:704  .length === 5
+    src/heaven/compute/index.ts:895  .length === 4
+    src/heaven/compute/index.ts:895  .length === 4
+    src/heaven/compute/index.ts:1008  .length === 3
+    src/heaven/compute/index.ts:1015  .length >= 11
+    src/heaven/compute/index.ts:1202  .length === 9
+    src/heaven/compute/index.ts:1202  .length === 6
+    src/heaven/compute/index.ts:1203  .length >= 3
+    src/heaven/compute/index.ts:1293  .length === 4
+    src/heaven/compute/index.ts:1695  .length > 2
+    src/heaven/compute/index.ts:1696  .length >= 2
+    src/heaven/compute/index.ts:1907  .length >= 2
+    src/heaven/compute/index.ts:1956  .length >= 2
+    src/heaven/compute/index.ts:2188  .length === 2
+    src/heaven/compute/index.ts:2192  .length === 2
+    src/heaven/compute/index.ts:2218  .length >= 4
+    src/heaven/compute/index.ts:2436  .length >= 4
+    src/heaven/compute/index.ts:2452  .length >= 2
+    src/heaven/compute/index.ts:2580  .length >= 2
+    src/heaven/compute/index.ts:2695  .length >= 3 + 2
+    src/heaven/compute/index.ts:2735  .length >= 4
+    src/heaven/compute/index.ts:2741  .length >= 3
+    src/heaven/compute/index.ts:2766  .length >= 3
+    src/heaven/compute/index.ts:2891  .length >= 3
+    src/heaven/compute/index.ts:2946  .length >= 3
+    src/heaven/compute/index.ts:2947  .length >= 2 + 2
+    src/heaven/compute/index.ts:2980  .length >= 3
+    src/heaven/compute/index.ts:4023  .length > 2
+    src/heaven/compute/index.ts:4701  .length >= 3
+    src/heaven/compute/index.ts:4854  .length > 2
+    src/heaven/compute/index.ts:5668  .length >= 3
+    src/heaven/compute/index.ts:6675  .length >= 3
+    src/heaven/compute/index.ts:6687  .length >= 3
+    src/heaven/compute/index.ts:6720  .length >= 3
+    src/heaven/compute/index.ts:6889  .length >= 3
+    src/heaven/compute/index.ts:7039  .length >= 3
+    src/heaven/compute/index.ts:7276  .length > 4
+    src/heaven/compute/index.ts:7309  .length === 3 * 5
+    src/heaven/compute/index.ts:7314  .length >= 3
+    src/heaven/compute/index.ts:8130  .length >= 3
+    src/heaven/compute/index.ts:8468  .length >= 2 * 3
+    src/heaven/compute/index.ts:8469  .length >= 5
+    src/heaven/compute/index.ts:8522  .length === 5
+    src/heaven/compute/index.ts:8569  .length === 6
+    src/heaven/compute/index.ts:8646  .length === 3
+    src/heaven/compute/index.ts:8758  .length >= 3
+    src/heaven/compute/index.ts:9397  .length >= 3
+    src/heaven/compute/index.ts:9430  .length === 4
+    src/heaven/compute/index.ts:9847  .length >= 7
+    src/heaven/compute/index.ts:9957  .length >= 7
+    src/heaven/compute/index.ts:10028  .length === 4
+    src/water/encryption/index.ts:750  .length === 2 + 2 + 3
+    src/water/encryption/index.ts:1303  .length >= 3
+    src/water/encryption/index.ts:1304  .length === 5
+    src/water/encryption/index.ts:1404  .length === 3
+    src/water/encryption/index.ts:1557  .length === 2 * 5
+    src/water/encryption/index.ts:1642  .length === 3
+    src/water/encryption/index.ts:2156  .length >= 2
+    src/water/encryption/index.ts:2256  .length === 5
+    src/water/encryption/index.ts:2256  .length === 5
+    src/water/encryption/index.ts:2257  .length === 2
+    src/water/encryption/index.ts:2258  .length === 4
+    src/water/encryption/index.ts:2258  .length === 3
+    src/water/encryption/index.ts:2261  .length >= 3
+    src/water/encryption/index.ts:2576  .length === 6
+    src/water/encryption/index.ts:2589  .length === 3
+    src/water/encryption/index.ts:2596  .length === 5
+    src/water/encryption/index.ts:2625  .length >= 2
+    src/water/encryption/index.ts:2626  .length >= 3
+    src/water/encryption/index.ts:2736  .length >= 4 * 6
+    src/water/encryption/index.ts:2736  .length >= 6
+    src/water/encryption/index.ts:2738  .length >= 6
+    src/water/encryption/index.ts:2739  .length >= 6
+    src/water/encryption/index.ts:2740  .length >= 4
+    src/water/encryption/index.ts:2833  .length >= 8
+    src/water/encryption/index.ts:2835  .length >= 6 * 8
+    src/water/encryption/index.ts:2836  .length >= 4 * 6
+    src/water/encryption/index.ts:2836  .length >= 5
+    src/water/encryption/index.ts:3327  .length === 3 * 3
+    src/water/encryption/index.ts:3506  .length === 3
+    src/water/encryption/index.ts:3630  .length === 3
+    src/water/encryption/index.ts:3635  .length === 5
+    src/water/encryption/index.ts:4071  .length === 4
+    src/water/encryption/index.ts:4076  .length === 4
+    src/water/encryption/index.ts:4093  .length === 1 + 6
+    src/water/encryption/index.ts:4116  .length === 3
+    src/water/encryption/index.ts:4119  .length === 3
+    src/water/encryption/index.ts:4214  .length === 4
+    src/water/encryption/index.ts:4216  .length === 2
+    src/water/encryption/index.ts:4491  .length === 4
+    src/research/index.ts:312  .length >= 4
+    src/research/index.ts:773  .length === 5
+    src/research/index.ts:842  .length >= 5
+    src/research/index.ts:974  .length === 2
+    src/research/index.ts:1000  .length === 2 + 3
+    src/research/index.ts:1038  .length === 6
+    src/research/index.ts:1084  .length === 6
+    src/research/index.ts:1158  .length === 7
+    src/research/index.ts:1872  .length === 2
+    src/research/index.ts:3043  .length === 3
+    src/research/index.ts:3345  .length === 9
+    src/research/index.ts:3393  .length >= 7
+    src/research/index.ts:3851  .length >= 5
+    src/research/index.ts:4719  .length >= 3
+    src/research/index.ts:4901  .length >= 3
+    src/research/index.ts:4902  .length >= 6
+    src/research/index.ts:5742  .length >= 8
+    src/research/index.ts:6373  .length === 9
+    src/research/index.ts:8392  .length >= 2 * 4
+    src/research/index.ts:8519  .length === 6
+    src/research/index.ts:9028  .length === 9
+    src/research/index.ts:9149  .length === 3
+    src/research/index.ts:9257  .length === 9
+    src/research/index.ts:11234  .length >= 4
+    src/research/index.ts:11235  .length >= 5
+    src/research/index.ts:14274  .length === 9
+    src/research/index.ts:15620  .length === 9
+    src/research/index.ts:16024  .length === 6
+    src/research/index.ts:16598  .length === 9
+    src/research/index.ts:16939  .length === 4
+    src/research/index.ts:16940  .length === 4
+    src/research/index.ts:16970  .length >= 3
+    src/research/index.ts:17072  .length === 5
+    src/research/index.ts:17123  .length === 2
+    src/research/index.ts:17126  .length >= 3
+    src/research/index.ts:17288  .length >= 3
+    src/thunder/waves/index.ts:68  .length === 5
+    src/thunder/waves/index.ts:237  .length === 11
+    src/thunder/waves/index.ts:256  .length === 5
+    src/thunder/waves/index.ts:280  .length === 6
+    src/thunder/waves/index.ts:303  .length === 5
+    src/thunder/waves/index.ts:326  .length === 4
+    src/thunder/waves/index.ts:348  .length === 3
+    src/thunder/waves/index.ts:641  .length === 9
+    src/thunder/waves/index.ts:835  .length === 11
+    src/thunder/waves/index.ts:835  .length === 6
+    src/thunder/waves/index.ts:1149  .length === 3 * 8
+    src/thunder/waves/index.ts:1149  .length === 2 * 5
+    src/thunder/waves/index.ts:1289  .length === 5
+    src/thunder/waves/index.ts:1300  .length === 6
+    src/thunder/waves/index.ts:1516  .length === 4
+    src/thunder/waves/index.ts:1571  .length === 2
+    src/thunder/waves/index.ts:1753  .length === 6
+    src/thunder/waves/index.ts:1762  .length === 3
+    src/thunder/waves/index.ts:1930  .length === 360
+    src/thunder/waves/index.ts:2004  .length === 3
+    src/thunder/waves/index.ts:2418  .length >= 2
+    src/thunder/waves/index.ts:2428  .length > 3 * 5 - 6
+    src/thunder/waves/index.ts:2438  .length === 3
+    src/thunder/waves/index.ts:2443  .length === 5
+    src/thunder/waves/index.ts:2522  .length >= 6
+    src/thunder/waves/index.ts:2714  .length === 7
+    src/thunder/waves/index.ts:2749  .length >= 3 * 4
+    src/thunder/waves/index.ts:2752  .length <= 2
+    src/thunder/waves/index.ts:2766  .length >= 3 * 4
+    src/thunder/waves/index.ts:2767  .length <= 2
+    src/thunder/waves/index.ts:2771  .length === 4
+    src/thunder/waves/index.ts:3115  .length === 4
+    src/thunder/waves/index.ts:3280  .length === 2 * 4
+    src/thunder/waves/index.ts:3737  .length === 4
+    src/thunder/waves/index.ts:3837  .length === 4
+    src/thunder/waves/index.ts:4019  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:1096  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:1222  .length > 432
+    src/pair/enforcement/gates/strict/scan/index.ts:1487  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:1596  .length < 64
+    src/pair/enforcement/gates/strict/scan/index.ts:1714  .length === 8
+    src/pair/enforcement/gates/strict/scan/index.ts:1886  .length > 27
+    src/pair/enforcement/gates/strict/scan/index.ts:2011  .length === 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2061  .length === 7
+    src/pair/enforcement/gates/strict/scan/index.ts:2145  .length === 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2146  .length > 27
+    src/pair/enforcement/gates/strict/scan/index.ts:2322  .length < 4
+    src/pair/enforcement/gates/strict/scan/index.ts:2857  .length === 64
+    src/pair/enforcement/gates/strict/scan/index.ts:3383  .length === 9 + 1
+    src/pair/enforcement/gates/strict/scan/index.ts:3823  .length >= 4
+    src/pair/enforcement/gates/strict/scan/index.ts:4202  .length === 2 + 8
+    src/pair/enforcement/gates/strict/scan/index.ts:4203  .length >= 9
+    src/pair/enforcement/gates/strict/scan/index.ts:4921  .length === 6 * 6
+    src/pair/enforcement/gates/strict/scan/index.ts:5204  .length === 6
+    src/pair/enforcement/gates/strict/scan/index.ts:5212  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:5341  .length >= 6
+    src/pair/enforcement/gates/strict/scan/index.ts:6214  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6544  .length >= 5
+    src/pair/enforcement/gates/strict/scan/index.ts:6616  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6758  .length === 2
+    src/pair/enforcement/gates/strict/scan/index.ts:6759  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:6942  .length > 12
+    src/pair/enforcement/gates/strict/scan/index.ts:6998  .length >= 6
+    src/pair/enforcement/gates/strict/scan/index.ts:7003  .length > 240
+    src/pair/enforcement/gates/strict/scan/index.ts:7004  .length > 120
+    src/pair/enforcement/gates/strict/scan/index.ts:7016  .length < 120
+    src/pair/enforcement/gates/strict/scan/index.ts:7033  .length > 180
+    src/pair/enforcement/gates/strict/scan/index.ts:7343  .length === 6
+    src/pair/enforcement/gates/strict/scan/index.ts:7349  .length >= 3
+    src/pair/enforcement/gates/strict/scan/index.ts:7648  .length <= HAND_LISTED_ROSTER_BASELINE (= 1923)
+    src/fire/li/index.ts:294  .length === 6
+    src/fire/li/index.ts:345  .length === 3
+    src/fire/li/index.ts:367  .length === 4
+    src/fire/li/index.ts:421  .length <= 3
+    src/fire/li/index.ts:552  .length === 8
+    src/fire/li/index.ts:578  .length === 3
+    src/fire/li/index.ts:603  .length === 4
+    src/fire/li/index.ts:631  .length === 5
+    src/fire/li/index.ts:659  .length === 6
+    src/fire/li/index.ts:686  .length === 6
+    src/fire/li/index.ts:711  .length === 4
+    src/fire/li/index.ts:758  .length === 3
+    src/fire/li/index.ts:806  .length === 4
+    src/fire/li/index.ts:830  .length === 4
+    src/fire/li/index.ts:852  .length === 5
+    src/fire/li/index.ts:877  .length === 3
+    src/fire/li/index.ts:1154  .length === 5
+    src/fire/li/index.ts:1175  .length === 3
+    src/fire/li/index.ts:1419  .length === 3
+    src/fire/li/index.ts:1449  .length >= 3
+    src/fire/li/index.ts:1472  .length === 16
+    src/fire/li/index.ts:1489  .length === 3
+    src/fire/li/index.ts:1576  .length === 6
+    src/fire/li/index.ts:1703  .length === 6
+    src/fire/li/index.ts:1894  .length === 5
+    src/fire/li/index.ts:1991  .length === 3
+    src/fire/li/index.ts:1991  .length === 3
+    src/fire/li/index.ts:2069  .length >= 5
+    src/fire/li/index.ts:2134  .length === 6
+    src/fire/li/index.ts:2282  .length >= 5
+    src/fire/li/index.ts:2282  .length >= 5
+    src/thunder/decode/index.ts:502  .length > 80
+    src/thunder/decode/index.ts:681  .length === 4
+    src/thunder/decode/index.ts:827  .length === 5
+    src/thunder/decode/index.ts:960  .length === 8
+    src/thunder/decode/index.ts:961  .length === 8
+    src/thunder/decode/index.ts:967  .length >= 8
+    src/thunder/decode/index.ts:1093  .length === 8
+    src/thunder/decode/index.ts:1093  .length === 8
+    src/thunder/decode/index.ts:1100  .length === 7
+    src/thunder/decode/index.ts:1144  .length === 3
+    src/thunder/decode/index.ts:1144  .length === 3
+    src/thunder/decode/index.ts:1146  .length === 4
+    src/thunder/decode/index.ts:1356  .length === 10
+    src/thunder/decode/index.ts:1475  .length === 9
+    src/thunder/decode/index.ts:1574  .length >= 4
+    src/thunder/decode/index.ts:1594  .length >= 2
+    src/thunder/decode/index.ts:1692  .length === 5
+    src/thunder/decode/index.ts:1870  .length >= 4
+    src/thunder/decode/index.ts:1875  .length === 4
+    src/thunder/decode/index.ts:2040  .length === 3
+    src/thunder/decode/index.ts:2042  .length === 4
+    src/thunder/decode/index.ts:2251  .length > 3 * 100
+    src/thunder/decode/index.ts:2251  .length === 3
+    src/thunder/decode/index.ts:2287  .length === 5
+    src/thunder/decode/index.ts:2288  .length === 4
+    src/thunder/decode/index.ts:2666  .length === 2
+    src/thunder/decode/index.ts:2710  .length === 3
+    src/thunder/decode/index.ts:2710  .length === 3
+    src/thunder/decode/index.ts:2908  .length >= 9
+    src/water/digit/index.ts:211  .length === 36
+    src/water/digit/index.ts:211  .length === 4
+    src/water/digit/index.ts:263  .length === 2
+    src/water/digit/index.ts:264  .length === 2
+    src/water/digit/index.ts:265  .length === 4
+    src/water/digit/index.ts:385  .length === 10
+    src/water/digit/index.ts:385  .length === 10
+    src/water/digit/index.ts:459  .length === 10
+    src/water/digit/index.ts:800  .length === 6
+    src/water/digit/index.ts:835  .length === 4
+    src/water/digit/index.ts:837  .length === 10
+    src/water/digit/index.ts:1050  .length === 16
+    src/water/digit/index.ts:1051  .length === 4
+    src/water/digit/index.ts:1053  .length === 4
+    src/water/digit/index.ts:1101  .length === 4
+    src/water/digit/index.ts:1176  .length === 16
+    src/water/digit/index.ts:1179  .length === 10
+    src/water/digit/index.ts:1252  .length === 8
+    src/water/digit/index.ts:1258  .length === 14
+    src/water/digit/index.ts:1315  .length === 14
+    src/water/digit/index.ts:1325  .length === 6
+    src/water/digit/index.ts:1508  .length === 8
+    src/water/digit/index.ts:1613  .length === 9
+    src/water/digit/index.ts:1659  .length === 108
+    src/water/digit/index.ts:1659  .length === 150
+    src/water/digit/index.ts:1721  .length >= 6
+    src/water/digit/index.ts:2242  .length === 2
+    src/water/digit/index.ts:2244  .length === 2
+    src/water/digit/index.ts:2371  .length >= 11
+    src/quantum/apps/index.ts:1682  .length > 8
+    src/quantum/apps/index.ts:3243  .length >= 2
+    src/quantum/apps/index.ts:3399  .length === 3
+    src/quantum/apps/index.ts:4439  .length === 6
+    src/quantum/apps/index.ts:4539  .length === 8
+    src/quantum/apps/index.ts:11806  .length === 2
+    src/quantum/apps/index.ts:11989  .length >= 5
+    src/quantum/apps/index.ts:12161  .length === 3
+    src/quantum/apps/index.ts:14102  .length === 5
+    src/quantum/apps/index.ts:16100  .length === 7
+    src/quantum/apps/index.ts:23846  .length === 3
+    src/quantum/apps/index.ts:26757  .length !== 2
+    src/quantum/apps/index.ts:26853  .length !== 2
+    src/quantum/apps/index.ts:27241  .length >= 6
+    src/quantum/apps/index.ts:27260  .length >= 4
+    src/quantum/apps/index.ts:27425  .length >= 12
+    src/quantum/apps/index.ts:27427  .length !== 2
+    src/quantum/apps/index.ts:27722  .length >= 6
+    src/quantum/apps/index.ts:28923  .length === 5
+    src/quantum/apps/index.ts:28968  .length === 6
+    src/quantum/apps/index.ts:30227  .length >= 2
+    src/quantum/apps/index.ts:30578  .length === 7
+    src/quantum/apps/index.ts:30926  .length === 5
+    src/quantum/apps/index.ts:31000  .length === 5
+    src/quantum/apps/index.ts:31096  .length >= 3
+    src/quantum/apps/index.ts:31420  .length >= 6
+    src/4/6/index.ts:426  .length === 4
+    src/4/6/index.ts:476  .length === 6
+    src/4/6/index.ts:1882  .length === 5 * 2
+    src/4/6/index.ts:1935  .length >= SIGNIFICANT_WORD_MIN (= 5)
+    src/4/6/index.ts:2029  .length >= 4
+    src/4/6/index.ts:2112  .length >= 3
+    src/4/6/index.ts:2153  .length >= 3 + 1
+    src/4/6/index.ts:2617  .length >= 3 + 1
+    src/4/6/index.ts:2782  .length < 6
+    src/4/6/index.ts:3361  .length >= 2
+    src/4/6/index.ts:3397  .length > 9
+    src/4/6/index.ts:3422  .length === 5 * 2
+    src/4/6/index.ts:3506  .length >= 5
+    src/4/6/index.ts:3571  .length === 2
+    src/4/6/index.ts:3573  .length > 3 * 100
+    src/4/6/index.ts:3615  .length === 4
+    src/4/6/index.ts:3616  .length === 4
+    src/4/6/index.ts:3654  .length === 3
+    src/4/6/index.ts:3658  .length >= 6
+    src/4/6/index.ts:3700  .length > 3 * 100
+    src/4/6/index.ts:3740  .length === 5
+    src/4/6/index.ts:4068  .length > 432
+    src/4/6/index.ts:4348  .length === 4
+    src/music/index.ts:71  .length === 4
+    src/music/index.ts:118  .length === 8
+    src/music/index.ts:272  .length === 4
+    src/music/index.ts:272  .length === 3
+    src/music/index.ts:272  .length === 3
+    src/music/index.ts:495  .length === 6
+    src/music/index.ts:552  .length === 5
+    src/music/index.ts:578  .length === 5
+    src/music/index.ts:673  .length === 5
+    src/music/index.ts:1078  .length === 7
+    src/music/index.ts:1362  .length === 5
+    src/music/index.ts:1486  .length >= 5
+    src/music/index.ts:1487  .length === 5
+    src/music/index.ts:1795  .length === 2
+    src/music/index.ts:1846  .length === 6
+    src/music/index.ts:1847  .length === 2
+    src/music/index.ts:1894  .length === 4
+    src/music/index.ts:1905  .length === 6
+    src/music/index.ts:1997  .length === 3
+    src/music/index.ts:2274  .length >= 2
+    src/music/index.ts:2307  .length === 4 * 5
+    src/music/index.ts:2308  .length === 5
+    src/music/index.ts:2309  .length === 3 * 5
+    src/fire/physics/index.ts:145  .length === 6
+    src/fire/physics/index.ts:149  .length === 8
+    src/fire/physics/index.ts:201  .length === 5
+    src/fire/physics/index.ts:267  .length === 5
+    src/fire/physics/index.ts:267  .length === 4
+    src/fire/physics/index.ts:334  .length === 4
+    src/fire/physics/index.ts:477  .length === 8
+    src/fire/physics/index.ts:481  .length === 9
+    src/fire/physics/index.ts:485  .length === 5
+    src/fire/physics/index.ts:592  .length >= 8
+    src/fire/physics/index.ts:595  .length >= 9
+    src/fire/physics/index.ts:631  .length === 5
+    src/fire/physics/index.ts:1083  .length === 5
+    src/fire/physics/index.ts:1085  .length === 3
+    src/fire/physics/index.ts:1110  .length === 3
+    src/fire/physics/index.ts:1541  .length === 3
+    src/fire/physics/index.ts:1586  .length === 3
+    src/fire/physics/index.ts:1942  .length >= 2
+    src/fire/physics/index.ts:1945  .length === 5
+    src/fire/physics/index.ts:2056  .length === 4
+    src/fire/physics/index.ts:2061  .length === 22
+    src/fire/physics/index.ts:2170  .length === 6
+    src/heaven/core/index.ts:578  .length === 11
+    src/heaven/core/index.ts:647  .length === 4
+    src/heaven/core/index.ts:716  .length === 8
+    src/heaven/core/index.ts:716  .length === 8
+    src/heaven/core/index.ts:1144  .length > 100
+    src/heaven/core/index.ts:1267  .length === 3
+    src/heaven/core/index.ts:1268  .length === 8
+    src/heaven/core/index.ts:1360  .length === 27
+    src/heaven/core/index.ts:1441  .length === 5
+    src/heaven/core/index.ts:1441  .length === 5
+    src/heaven/core/index.ts:1528  .length >= 6
+    src/heaven/core/index.ts:1529  .length >= 6
+    src/heaven/core/index.ts:1601  .length >= 108
+    src/heaven/core/index.ts:1671  .length === 8
+    src/heaven/core/index.ts:2009  .length >= 4
+    src/heaven/core/index.ts:2039  .length === 5
+    src/heaven/core/index.ts:2041  .length === 2
+    src/heaven/core/index.ts:2066  .length > 2
+    src/heaven/core/index.ts:2093  .length > 3
+    src/heaven/core/index.ts:2132  .length === 3
+    src/heaven/core/index.ts:2289  .length === 3
+    src/heaven/core/index.ts:2448  .length >= 2 * 3
+    src/mountain/geometry/index.ts:780  .length === 6
+    src/mountain/geometry/index.ts:816  .length === 64
+    src/mountain/geometry/index.ts:1010  .length === 64
+    src/mountain/geometry/index.ts:1118  .length === 4
+    src/mountain/geometry/index.ts:1292  .length >= 5
+    src/mountain/geometry/index.ts:1292  .length >= 5
+    src/mountain/geometry/index.ts:1360  .length === 5
+    src/mountain/geometry/index.ts:1423  .length === 6
+    src/mountain/geometry/index.ts:1428  .length === 4
+    src/mountain/geometry/index.ts:1514  .length === 64
+    src/mountain/geometry/index.ts:1840  .length === 4
+    src/mountain/geometry/index.ts:1974  .length === 4
+    src/mountain/geometry/index.ts:1976  .length === 4
+    src/mountain/geometry/index.ts:1977  .length === 3
+    src/mountain/geometry/index.ts:2012  .length === 3
+    src/mountain/geometry/index.ts:2012  .length === 3
+    src/mountain/geometry/index.ts:2088  .length === 4
+    src/mountain/geometry/index.ts:2149  .length === 4
+    src/mountain/geometry/index.ts:2155  .length === 4
+    src/mountain/geometry/index.ts:2161  .length === 4
+    src/mountain/geometry/index.ts:2169  .length === 4
+    src/mountain/geometry/index.ts:2614  .length >= 5
+    src/wind/routes/corpus/index.ts:56  .length >= 3
+    src/wind/routes/corpus/index.ts:98  .length === 864
+    src/wind/routes/corpus/index.ts:100  .length === 432
+    src/wind/routes/corpus/index.ts:250  .length === 432
+    src/wind/routes/corpus/index.ts:251  .length === 432
+    src/wind/routes/corpus/index.ts:495  .length >= 2
+    src/wind/routes/corpus/index.ts:554  .length >= 2
+    src/wind/routes/corpus/index.ts:554  .length >= 2
+    src/wind/routes/corpus/index.ts:1641  .length >= 4
+    src/wind/routes/corpus/index.ts:1642  .length >= 3
+    src/wind/routes/corpus/index.ts:1645  .length >= 5
+    src/wind/routes/corpus/index.ts:1745  .length > 2
+    src/wind/routes/corpus/index.ts:1912  .length > 3 * 100
+    src/wind/routes/corpus/index.ts:2056  .length === 9
+    src/wind/routes/corpus/index.ts:2058  .length === 9
+    src/wind/routes/corpus/index.ts:2071  .length >= 6
+    src/wind/routes/corpus/index.ts:2115  .length === 3 + 1
+    src/wind/routes/corpus/index.ts:2430  .length >= 4
+    src/wind/routes/corpus/index.ts:2764  .length >= 2
+    src/wind/routes/corpus/index.ts:2945  .length === 7
+    src/wind/routes/corpus/index.ts:3036  .length === 3
+    src/earth/world/index.ts:98  .length === 6
+    src/earth/world/index.ts:99  .length === 6
+    src/earth/world/index.ts:100  .length === 2
+    src/earth/world/index.ts:185  .length >= 5
+    src/earth/world/index.ts:443  .length === 6
+    src/earth/world/index.ts:528  .length === 5
+    src/earth/world/index.ts:555  .length === 6
+    src/earth/world/index.ts:578  .length === 2
+    src/earth/world/index.ts:621  .length >= 6
+    src/earth/world/index.ts:621  .length >= 6
+    src/earth/world/index.ts:674  .length === 4
+    src/earth/world/index.ts:720  .length === 5
+    src/earth/world/index.ts:799  .length === 4
+    src/earth/world/index.ts:879  .length === 3
+    src/earth/world/index.ts:1079  .length === 8
+    src/earth/world/index.ts:1080  .length === 8
+    src/earth/world/index.ts:1154  .length === 9
+    src/earth/world/index.ts:1154  .length === 3
+    src/earth/world/index.ts:1185  .length === 6
+    src/earth/world/index.ts:1185  .length === 2
+    src/quantum/science/index.ts:74  .length === 7
+    src/quantum/science/index.ts:94  .length === 7
+    src/quantum/science/index.ts:145  .length === 4
+    src/quantum/science/index.ts:159  .length === 3
+    src/quantum/science/index.ts:183  .length === 4
+    src/quantum/science/index.ts:184  .length === 4
+    src/quantum/science/index.ts:253  .length >= 7
+    src/quantum/science/index.ts:423  .length >= 8 * 5
+    src/quantum/science/index.ts:457  .length === 64
+    src/quantum/science/index.ts:466  .length === 2
+    src/quantum/science/index.ts:721  .length >= 6
+    src/quantum/science/index.ts:835  .length === 6
+    src/quantum/science/index.ts:837  .length === 4
+    src/quantum/science/index.ts:1175  .length === 2
+    src/quantum/science/index.ts:1175  .length === 3
+    src/quantum/science/index.ts:1321  .length === 3
+    src/quantum/science/index.ts:1559  .length === 2
+    src/quantum/science/index.ts:1614  .length === 3
+    src/quantum/science/index.ts:1918  .length >= 4
+    src/quantum/science/index.ts:2029  .length >= 2
+    src/water/cosmos/index.ts:556  .length === 6
+    src/water/cosmos/index.ts:556  .length === 2 + 3
+    src/water/cosmos/index.ts:814  .length === 16
+    src/water/cosmos/index.ts:1208  .length === 8
+    src/water/cosmos/index.ts:1327  .length === 6
+    src/water/cosmos/index.ts:1663  .length >= 6
+    src/water/cosmos/index.ts:1664  .length >= 4
+    src/water/cosmos/index.ts:1784  .length === 4
+    src/water/cosmos/index.ts:2256  .length === 7
+    src/water/cosmos/index.ts:2257  .length === 8
+    src/water/cosmos/index.ts:2777  .length === 3
+    src/water/cosmos/index.ts:2777  .length === 7
+    src/water/cosmos/index.ts:2852  .length === 9
+    src/water/cosmos/index.ts:2874  .length === 7
+    src/water/cosmos/index.ts:2902  .length === 4
+    src/water/cosmos/index.ts:2991  .length === 2 + 8
+    src/water/cosmos/index.ts:3400  .length >= 4
+    src/water/cosmos/index.ts:3500  .length < 6
+    src/water/cosmos/index.ts:3553  .length === 2
+    src/water/cosmos/index.ts:3649  .length === 3
+    src/water/crypto/index.ts:471  .length === 3
+    src/water/crypto/index.ts:517  .length === 5
+    src/water/crypto/index.ts:577  .length === 9
+    src/water/crypto/index.ts:603  .length === 5
+    src/water/crypto/index.ts:663  .length >= 5
+    src/water/crypto/index.ts:663  .length >= 5
+    src/water/crypto/index.ts:663  .length === 3
+    src/water/crypto/index.ts:663  .length === 5
+    src/water/crypto/index.ts:734  .length >= 4
+    src/water/crypto/index.ts:734  .length >= 3
+    src/water/crypto/index.ts:870  .length === 8
+    src/water/crypto/index.ts:1159  .length >= 5
+    src/water/crypto/index.ts:1159  .length >= 6
+    src/water/crypto/index.ts:1250  .length === 2
+    src/water/crypto/index.ts:1690  .length >= 3
+    src/water/crypto/index.ts:1934  .length === 4
+    src/water/crypto/index.ts:1972  .length === 2
+    src/water/crypto/index.ts:2426  .length >= 2
+    src/water/crypto/index.ts:2429  .length >= 5
+    src/water/crypto/index.ts:2598  .length === 2
+    src/pair/enforcement/gates/index.ts:2251  .length >= 2
+    src/pair/enforcement/gates/index.ts:2375  .length > 2
+    src/pair/enforcement/gates/index.ts:2378  .length > 2
+    src/pair/enforcement/gates/index.ts:2486  .length === 2
+    src/pair/enforcement/gates/index.ts:2600  .length >= 3
+    src/pair/enforcement/gates/index.ts:2604  .length === 2
+    src/pair/enforcement/gates/index.ts:2642  .length === 5
+    src/pair/enforcement/gates/index.ts:3400  .length >= 3
+    src/pair/enforcement/gates/index.ts:3416  .length > 3 * 3
+    src/pair/enforcement/gates/index.ts:3422  .length === 2
+    src/pair/enforcement/gates/index.ts:3438  .length > 432
+    src/pair/enforcement/gates/index.ts:3604  .length === 5
+    src/pair/enforcement/gates/index.ts:3676  .length !== 16
+    src/pair/enforcement/gates/index.ts:3707  .length === 4
+    src/pair/enforcement/gates/index.ts:3874  .length === 6 * 6
+    src/pair/enforcement/gates/index.ts:3962  .length > 8
+    src/pair/enforcement/gates/index.ts:4072  .length === 2
+    src/pair/enforcement/gates/index.ts:4500  .length === 6 * 6
+    src/pair/enforcement/gates/index.ts:4644  .length >= 4
+    src/thunder/trading/index.ts:72  .length === 5
+    src/thunder/trading/index.ts:97  .length === 4
+    src/thunder/trading/index.ts:123  .length === 4
+    src/thunder/trading/index.ts:146  .length === 5
+    src/thunder/trading/index.ts:229  .length === 3
+    src/thunder/trading/index.ts:258  .length >= 6
+    src/thunder/trading/index.ts:284  .length >= 5
+    src/thunder/trading/index.ts:459  .length > 64
+    src/thunder/trading/index.ts:460  .length === 5
+    src/thunder/trading/index.ts:461  .length >= 6
+    src/thunder/trading/index.ts:490  .length === 64
+    src/thunder/trading/index.ts:572  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:590  .length === 3
+    src/thunder/trading/index.ts:591  .length > 64
+    src/thunder/trading/index.ts:629  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:630  .length >= MIN_PUBLIC_SOURCES (= 6)
+    src/thunder/trading/index.ts:667  .length > 432
+    src/thunder/trading/index.ts:668  .length === 5
+    src/thunder/trading/index.ts:839  .length > 64
+    src/ui/index.ts:177  .length === 11
+    src/ui/index.ts:220  .length >= 2
+    src/ui/index.ts:302  .length === 5
+    src/ui/index.ts:424  .length === 3
+    src/ui/index.ts:613  .length === 5
+    src/ui/index.ts:1005  .length === 6
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1413  .length === 8
+    src/ui/index.ts:1414  .length === 64
+    src/ui/index.ts:1516  .length === 3
+    src/ui/index.ts:1585  .length >= 7
+    src/ui/index.ts:1630  .length <= 8
+    src/ui/index.ts:1659  .length === 8
+    src/ui/index.ts:1661  .length === 64
+    src/ui/index.ts:2174  .length >= 97
+    src/ui/index.ts:2175  .length === 6
+    src/ui/index.ts:2518  .length === 3
+    src/ui/index.ts:2601  .length === 7
+    src/quantum/spirit/index.ts:24  .length === 3
+    src/quantum/spirit/index.ts:24  .length === 5
+    src/quantum/spirit/index.ts:24  .length === 8
+    src/quantum/spirit/index.ts:54  .length === 3
+    src/quantum/spirit/index.ts:54  .length === 5
+    src/quantum/spirit/index.ts:54  .length === 8
+    src/quantum/spirit/index.ts:158  .length === 9
+    src/quantum/spirit/index.ts:158  .length === 64
+    src/quantum/spirit/index.ts:159  .length === 36
+    src/quantum/spirit/index.ts:160  .length === 4
+    src/quantum/spirit/index.ts:210  .length === 64
+    src/quantum/spirit/index.ts:215  .length === 13
+    src/quantum/spirit/index.ts:216  .length === 64
+    src/quantum/spirit/index.ts:249  .length === 3
+    src/quantum/spirit/index.ts:249  .length === 5
+    src/quantum/spirit/index.ts:249  .length === 8
+    src/quantum/spirit/index.ts:264  .length === 3
+    src/quantum/spirit/index.ts:285  .length === 16
+    src/water/stack/index.ts:266  .length >= 8
+    src/water/stack/index.ts:267  .length === 9
+    src/water/stack/index.ts:432  .length === 3
+    src/water/stack/index.ts:576  .length >= 4
+    src/water/stack/index.ts:605  .length === 4
+    src/water/stack/index.ts:644  .length >= 4
+    src/water/stack/index.ts:760  .length >= 3
+    src/water/stack/index.ts:936  .length === 5
+    src/water/stack/index.ts:1204  .length < 16
+    src/water/stack/index.ts:1489  .length === 3
+    src/water/stack/index.ts:1611  .length === 3
+    src/water/stack/index.ts:1656  .length === 2
+    src/water/stack/index.ts:2004  .length === 8
+    src/water/stack/index.ts:2251  .length === 5
+    src/water/stack/index.ts:2583  .length === 4
+    src/water/stack/index.ts:3041  .length === 2 * 4
+    src/water/stack/index.ts:3307  .length >= 3
+    src/water/stack/index.ts:3679  .length === 4
+    src/wind/fusion/index.ts:309  .length === 13
+    src/wind/fusion/index.ts:439  .length === 4
+    src/wind/fusion/index.ts:468  .length === 4
+    src/wind/fusion/index.ts:523  .length === 4
+    src/wind/fusion/index.ts:546  .length === 8
+    src/wind/fusion/index.ts:759  .length === 64
+    src/wind/fusion/index.ts:788  .length === 64
+    src/wind/fusion/index.ts:968  .length === 8
+    src/wind/fusion/index.ts:969  .length === 7
+    src/wind/fusion/index.ts:970  .length === 4
+    src/wind/fusion/index.ts:1024  .length === 8
+    src/wind/fusion/index.ts:1125  .length === 3
+    src/wind/fusion/index.ts:1127  .length === 2
+    src/wind/fusion/index.ts:1219  .length === 4
+    src/wind/fusion/index.ts:1221  .length === 4
+    src/wind/fusion/index.ts:1321  .length >= 5
+    src/wind/fusion/index.ts:1417  .length === 4
+    src/wind/fusion/index.ts:2339  .length === 9
+    src/thunder/verify/index.ts:523  .length === 6
+    src/thunder/verify/index.ts:710  .length === 5
+    src/thunder/verify/index.ts:721  .length === 7
+    src/thunder/verify/index.ts:896  .length === 8
+    src/thunder/verify/index.ts:1071  .length === 5
+    src/thunder/verify/index.ts:1100  .length === 8 * 7
+    src/thunder/verify/index.ts:1122  .length === 3
+    src/thunder/verify/index.ts:1268  .length === 8 * 3
+    src/thunder/verify/index.ts:1375  .length === 8 * 7 * 3
+    src/thunder/verify/index.ts:1468  .length === 6
+    src/thunder/verify/index.ts:1507  .length === 54 + 6
+    src/thunder/verify/index.ts:1611  .length === 7 * 8 * 9
+    src/thunder/verify/index.ts:1628  .length === 360
+    src/thunder/verify/index.ts:1824  .length === 6
+    src/thunder/verify/index.ts:1894  .length === 6 * 2
+    src/thunder/verify/index.ts:1894  .length === 6 * 2
+    src/thunder/verify/index.ts:2017  .length === 7 * 6 * 5 * 4 * 3
+    src/1/9/index.ts:829  .length === 5 * 2 + 1
+    src/1/9/index.ts:899  .length === 6
+    src/1/9/index.ts:899  .length === 4
+    src/1/9/index.ts:978  .length === 2
+    src/1/9/index.ts:1079  .length >= 5
+    src/1/9/index.ts:1080  .length >= 3
+    src/1/9/index.ts:1671  .length === 6
+    src/1/9/index.ts:2093  .length === 2 + 2
+    src/1/9/index.ts:2093  .length === 2 + 2
+    src/1/9/index.ts:2252  .length === 2
+    src/1/9/index.ts:2258  .length === 6
+    src/1/9/index.ts:2413  .length === 6
+    src/1/9/index.ts:2413  .length === 3
+    src/1/9/index.ts:2556  .length === 6
+    src/1/9/index.ts:2557  .length === 4
+    src/1/9/index.ts:2559  .length === 4
+    src/mountain/source/index.ts:231  .length !== 3
+    src/mountain/source/index.ts:443  .length >= 6 * 8
+    src/mountain/source/index.ts:481  .length === 7
+    src/mountain/source/index.ts:725  .length < 6 * 16
+    src/mountain/source/index.ts:904  .length >= 2
+    src/mountain/source/index.ts:928  .length !== 2
+    src/mountain/source/index.ts:934  .length >= 2
+    src/mountain/source/index.ts:935  .length >= 2
+    src/mountain/source/index.ts:1069  .length < 6 * 16
+    src/mountain/source/index.ts:1074  .length < 6 * 8
+    src/mountain/source/index.ts:1951  .length === 4
+    src/mountain/source/index.ts:2087  .length === 9
+    src/mountain/source/index.ts:2470  .length >= 4
+    src/mountain/source/index.ts:2471  .length >= 8
+    src/mountain/source/index.ts:2472  .length >= 8
+    src/mountain/source/index.ts:2655  .length === 11
+    src/wind/site/index.ts:214  .length === 4
+    src/wind/site/index.ts:218  .length >= 8
+    src/wind/site/index.ts:371  .length >= 6
+    src/wind/site/index.ts:496  .length === 4
+    src/wind/site/index.ts:500  .length === 5
+    src/wind/site/index.ts:726  .length === 4
+    src/wind/site/index.ts:726  .length >= 9
+    src/wind/site/index.ts:854  .length >= 8
+    src/wind/site/index.ts:857  .length >= 6
+    src/wind/site/index.ts:857  .length >= 3
+    src/wind/site/index.ts:1124  .length === 2
+    src/wind/site/index.ts:1124  .length === 4
+    src/wind/site/index.ts:1282  .length === 6
+    src/wind/site/index.ts:1442  .length === 4
+    src/wind/site/index.ts:1884  .length === 5
+    src/wind/site/index.ts:1943  .length === 7
+    src/earth/architecture/index.ts:315  .length === 9
+    src/earth/architecture/index.ts:815  .length === 64
+    src/earth/architecture/index.ts:837  .length === 8
+    src/earth/architecture/index.ts:888  .length === 8
+    src/earth/architecture/index.ts:888  .length === 8
+    src/earth/architecture/index.ts:955  .length === 7
+    src/earth/architecture/index.ts:1011  .length >= 9
+    src/earth/architecture/index.ts:1467  .length >= 8
+    src/earth/architecture/index.ts:1557  .length === 3
+    src/earth/architecture/index.ts:1626  .length === 3
+    src/earth/architecture/index.ts:1728  .length === 3
+    src/earth/architecture/index.ts:1729  .length === 4
+    src/earth/architecture/index.ts:1729  .length === 3
+    src/earth/architecture/index.ts:1729  .length === 3
+    src/earth/architecture/index.ts:2324  .length === 8
+    src/heaven/laws/index.ts:108  .length === 5
+    src/heaven/laws/index.ts:134  .length === 4
+    src/heaven/laws/index.ts:180  .length >= 8
+    src/heaven/laws/index.ts:182  .length === 5
+    src/heaven/laws/index.ts:1015  .length >= 6
+    src/heaven/laws/index.ts:1050  .length === 5
+    src/heaven/laws/index.ts:1224  .length >= 4
+    src/heaven/laws/index.ts:1255  .length >= 2
+    src/heaven/laws/index.ts:1429  .length === 3
+    src/heaven/laws/index.ts:1431  .length >= 2
+    src/heaven/laws/index.ts:2160  .length >= 2
+    src/heaven/laws/index.ts:2166  .length >= 2
+    src/heaven/laws/index.ts:2168  .length === 3
+    src/heaven/laws/index.ts:2206  .length === 2
+    src/heaven/laws/index.ts:2766  .length >= 3
+    src/learning/index.ts:504  .length === 3
+    src/learning/index.ts:509  .length === 9
+    src/learning/index.ts:560  .length >= 3
+    src/learning/index.ts:652  .length === 5
+    src/learning/index.ts:701  .length === 8
+    src/learning/index.ts:748  .length === 4
+    src/learning/index.ts:748  .length === 4
+    src/learning/index.ts:807  .length === 8
+    src/learning/index.ts:892  .length >= 6
+    src/learning/index.ts:1251  .length === 7
+    src/learning/index.ts:1306  .length >= 2
+    src/learning/index.ts:1624  .length === 3
+    src/learning/index.ts:1700  .length === 2
+    src/learning/index.ts:1960  .length >= 7
+    src/learning/index.ts:2075  .length === 7
+    src/heaven/essence/index.ts:198  .length === 2
+    src/heaven/essence/index.ts:280  .length === 5
+    src/heaven/essence/index.ts:311  .length === 5
+    src/heaven/essence/index.ts:397  .length === 3
+    src/heaven/essence/index.ts:436  .length === 3
+    src/heaven/essence/index.ts:436  .length === 3
+    src/heaven/essence/index.ts:625  .length === 6
+    src/heaven/essence/index.ts:789  .length === 8
+    src/heaven/essence/index.ts:817  .length === 5
+    src/heaven/essence/index.ts:892  .length === 4
+    src/heaven/essence/index.ts:1061  .length === 3
+    src/heaven/essence/index.ts:1283  .length === 5
+    src/heaven/essence/index.ts:1577  .length === 4
+    src/mountain/og/index.ts:284  .length === 7
+    src/mountain/og/index.ts:313  .length === 4
+    src/mountain/og/index.ts:336  .length === 6
+    src/mountain/og/index.ts:363  .length === 3
+    src/mountain/og/index.ts:385  .length === 6
+    src/mountain/og/index.ts:477  .length === 2
+    src/mountain/og/index.ts:478  .length === 3
+    src/mountain/og/index.ts:665  .length === 6
+    src/mountain/og/index.ts:667  .length >= 7
+    src/mountain/og/index.ts:1003  .length === 4
+    src/mountain/og/index.ts:1339  .length >= 2
+    src/mountain/og/index.ts:1339  .length >= 4
+    src/mountain/og/index.ts:1452  .length >= 4
+    src/wind/language/index.ts:104  .length === 6
+    src/wind/language/index.ts:105  .length >= 2
+    src/wind/language/index.ts:106  .length === 6
+    src/wind/language/index.ts:107  .length === 4
+    src/wind/language/index.ts:170  .length === 5
+    src/wind/language/index.ts:174  .length === 5
+    src/wind/language/index.ts:235  .length === 2
+    src/wind/language/index.ts:235  .length === 3
+    src/wind/language/index.ts:236  .length === 5
+    src/wind/language/index.ts:467  .length >= 2
+    src/wind/language/index.ts:497  .length >= 4
+    src/wind/language/index.ts:549  .length === 5
+    src/wind/language/index.ts:581  .length === 5
+    src/pair/enforcement/gates/computational/index.ts:89  .length >= 3
+    src/pair/enforcement/gates/computational/index.ts:95  .length === 2
+    src/pair/enforcement/gates/computational/index.ts:453  .length < 8
+    src/pair/enforcement/gates/computational/index.ts:1067  .length > 4
+    src/pair/enforcement/gates/computational/index.ts:1240  .length > 8
+    src/pair/enforcement/gates/computational/index.ts:1666  .length >= 6 * 8
+    src/pair/enforcement/gates/computational/index.ts:1674  .length === 6
+    src/pair/enforcement/gates/computational/index.ts:1718  .length === 3
+    src/pair/enforcement/gates/computational/index.ts:1718  .length === 2
+    src/pair/enforcement/gates/computational/index.ts:1760  .length > 2
+    src/pair/enforcement/gates/computational/index.ts:1770  .length >= 6 * 8
+    src/pair/enforcement/gates/computational/index.ts:2301  .length >= 2
+    src/heaven/sky/astronomy/index.ts:158  .length === 16
+    src/heaven/sky/astronomy/index.ts:186  .length === 8
+    src/heaven/sky/astronomy/index.ts:191  .length === 6
+    src/heaven/sky/astronomy/index.ts:192  .length === 16
+    src/heaven/sky/astronomy/index.ts:399  .length === 5
+    src/heaven/sky/astronomy/index.ts:457  .length === 16
+    src/heaven/sky/astronomy/index.ts:542  .length === 16
+    src/heaven/sky/astronomy/index.ts:876  .length === 13
+    src/heaven/sky/astronomy/index.ts:931  .length === 13
+    src/heaven/sky/astronomy/index.ts:931  .length === 13
+    src/heaven/sky/astronomy/index.ts:1126  .length === 9
+    src/mountain/seals/index.ts:574  .length === 64
+    src/mountain/seals/index.ts:625  .length === 64
+    src/mountain/seals/index.ts:1190  .length === 3
+    src/mountain/seals/index.ts:1252  .length === 3
+    src/mountain/seals/index.ts:1285  .length === 3
+    src/mountain/seals/index.ts:1316  .length === 3
+    src/mountain/seals/index.ts:1362  .length === 3
+    src/mountain/seals/index.ts:1389  .length === 3
+    src/mountain/seals/index.ts:1427  .length === 3
+    src/mountain/seals/index.ts:1502  .length === 2
+    src/mountain/seals/index.ts:1503  .length === 5
+    src/earth/governance/index.ts:64  .length >= 5
+    src/earth/governance/index.ts:241  .length === 6
+    src/earth/governance/index.ts:295  .length === 6
+    src/earth/governance/index.ts:322  .length === 4
+    src/earth/governance/index.ts:562  .length === 4
+    src/earth/governance/index.ts:647  .length === 3
+    src/earth/governance/index.ts:649  .length === 2
+    src/earth/governance/index.ts:686  .length === 3
+    src/earth/governance/index.ts:729  .length === 9
+    src/earth/governance/index.ts:730  .length === 2 * 5
+    src/fire/features/index.ts:50  .length === 9
+    src/fire/features/index.ts:146  .length === 3
+    src/fire/features/index.ts:172  .length === 5
+    src/fire/features/index.ts:226  .length === 6
+    src/fire/features/index.ts:516  .length === 4
+    src/fire/features/index.ts:634  .length >= 5
+    src/fire/features/index.ts:634  .length >= 5
+    src/fire/features/index.ts:634  .length === 2
+    src/fire/features/index.ts:634  .length === 3
+    src/fire/features/index.ts:710  .length === 4
+    src/heaven/site/index.ts:397  .length >= 4
+    src/heaven/site/index.ts:398  .length >= 4
+    src/heaven/site/index.ts:529  .length >= 4
+    src/heaven/site/index.ts:594  .length >= 4
+    src/heaven/site/index.ts:596  .length >= 4
+    src/heaven/site/index.ts:627  .length === 3
+    src/heaven/site/index.ts:1133  .length === 8
+    src/heaven/site/index.ts:1133  .length === 8
+    src/heaven/site/index.ts:1387  .length > 2
+    src/heaven/site/index.ts:1463  .length === 3
+    src/quantum/water/cache/index.ts:58  .length === 3
+    src/quantum/water/cache/index.ts:59  .length >= 4
+    src/quantum/water/cache/index.ts:206  .length === 4
+    src/quantum/water/cache/index.ts:237  .length >= 5
+    src/quantum/water/cache/index.ts:270  .length >= 5
+    src/quantum/water/cache/index.ts:305  .length >= 5
+    src/quantum/water/cache/index.ts:364  .length === 3
+    src/quantum/water/cache/index.ts:364  .length === 3
+    src/quantum/water/cache/index.ts:397  .length === 3
+    src/quantum/water/cache/index.ts:397  .length === 2
+    src/2/8/index.ts:608  .length === 8
+    src/2/8/index.ts:810  .length === 2
+    src/2/8/index.ts:900  .length === 4
+    src/2/8/index.ts:964  .length === 27
+    src/2/8/index.ts:1107  .length === 4
+    src/2/8/index.ts:1107  .length === 4
+    src/2/8/index.ts:1227  .length === 4
+    src/2/8/index.ts:1606  .length === 3
+    src/2/8/index.ts:1773  .length >= 3
+    src/mountain/topology/index.ts:113  .length === 4
+    src/mountain/topology/index.ts:527  .length === 9
+    src/mountain/topology/index.ts:674  .length === 64
+    src/mountain/topology/index.ts:801  .length >= 8
+    src/mountain/topology/index.ts:957  .length === 8
+    src/mountain/topology/index.ts:978  .length === 4
+    src/mountain/topology/index.ts:1174  .length === 4
+    src/mountain/topology/index.ts:1174  .length === 4
+    src/mountain/topology/index.ts:1261  .length >= 4
+    src/9/1/index.ts:540  .length === 4 * 8
+    src/9/1/index.ts:554  .length === 4 * 8
+    src/9/1/index.ts:982  .length !== 3
+    src/9/1/index.ts:984  .length === 3
+    src/9/1/index.ts:1002  .length === 6
+    src/9/1/index.ts:1079  .length >= 2
+    src/9/1/index.ts:2056  .length === 4
+    src/9/1/index.ts:2156  .length !== 2
+    src/mountain/vortex/index.ts:92  .length === 4
+    src/mountain/vortex/index.ts:317  .length === 4
+    src/mountain/vortex/index.ts:317  .length === 4
+    src/mountain/vortex/index.ts:332  .length === 3
+    src/mountain/vortex/index.ts:400  .length === 9
+    src/mountain/vortex/index.ts:474  .length === 4
+    src/mountain/vortex/index.ts:594  .length === 9
+    src/mountain/vortex/index.ts:811  .length === 4
+    src/water/double/index.ts:692  .length === 2
+    src/water/double/index.ts:954  .length === 7
+    src/water/double/index.ts:1146  .length === 6
+    src/water/double/index.ts:1148  .length === 7
+    src/water/double/index.ts:1447  .length >= 3
+    src/water/double/index.ts:1448  .length >= 3
+    src/water/double/index.ts:1628  .length === 7
+    src/water/double/index.ts:1748  .length === 7
+    src/earth/iching/index.ts:52  .length === 8
+    src/earth/iching/index.ts:52  .length === 8
+    src/earth/iching/index.ts:157  .length === 2
+    src/earth/iching/index.ts:197  .length === 4 * 5
+    src/earth/iching/index.ts:198  .length === 16
+    src/earth/iching/index.ts:242  .length >= 6
+    src/earth/iching/index.ts:439  .length === 64
+    src/earth/life/index.ts:140  .length === 64
+    src/earth/life/index.ts:180  .length < 3
+    src/earth/life/index.ts:279  .length === 2
+    src/earth/life/index.ts:438  .length === 5
+    src/earth/life/index.ts:440  .length >= 2
+    src/earth/life/index.ts:612  .length >= 4
+    src/earth/life/index.ts:916  .length === 3
+    src/heaven/balance/index.ts:206  .length < 64
+    src/heaven/balance/index.ts:259  .length === 8
+    src/heaven/balance/index.ts:358  .length >= 3
+    src/heaven/balance/index.ts:362  .length >= 3
+    src/heaven/balance/index.ts:1380  .length === 8
+    src/heaven/balance/index.ts:1382  .length >= 4
+    src/heaven/balance/index.ts:1383  .length >= 7
+    src/ledger/index.ts:42  .length === 16
+    src/ledger/index.ts:104  .length === 9
+    src/ledger/index.ts:139  .length === 8
+    src/ledger/index.ts:229  .length >= 8
+    src/ledger/index.ts:296  .length === 10
+    src/ledger/index.ts:496  .length >= 8
+    src/ledger/index.ts:666  .length >= 8
+    src/quantum/dist/readme/index.ts:1187  .length <= 64 + 16
+    src/quantum/dist/readme/index.ts:1289  .length === 5
+    src/quantum/dist/readme/index.ts:1386  .length >= 6
+    src/quantum/dist/readme/index.ts:1431  .length >= 6
+    src/quantum/dist/readme/index.ts:1503  .length > 40
+    src/quantum/dist/readme/index.ts:1564  .length === 7
+    src/quantum/dist/readme/index.ts:1608  .length >= 2
+    src/quantum/index.ts:2216  .length === 4
+    src/quantum/index.ts:3491  .length < 10
+    src/quantum/index.ts:3526  .length < 10
+    src/quantum/index.ts:3553  .length < 10
+    src/quantum/index.ts:5741  .length >= 2
+    src/quantum/index.ts:7277  .length === 3
+    src/quantum/index.ts:8035  .length < 5
+    src/wind/routes/automount/index.ts:263  .length === 2
+    src/wind/routes/automount/index.ts:273  .length >= 3
+    src/wind/routes/automount/index.ts:295  .length <= 2
+    src/wind/routes/automount/index.ts:383  .length === 3
+    src/wind/routes/automount/index.ts:390  .length === 2
+    src/wind/routes/automount/index.ts:391  .length === 2
+    src/wind/routes/automount/index.ts:393  .length === 2
+    src/clean/index.ts:117  .length === 4
+    src/clean/index.ts:188  .length === 3
+    src/clean/index.ts:188  .length === 3
+    src/clean/index.ts:218  .length === 3
+    src/clean/index.ts:343  .length === 3
+    src/clean/index.ts:343  .length === 2
+    src/quantum/dynamics/index.ts:209  .length === 7
+    src/quantum/dynamics/index.ts:210  .length === 6
+    src/quantum/dynamics/index.ts:280  .length === 5
+    src/quantum/dynamics/index.ts:320  .length >= 2
+    src/quantum/dynamics/index.ts:456  .length === 6
+    src/quantum/dynamics/index.ts:807  .length >= 2
+    src/quantum/fire/experiments/index.ts:82  .length === 3
+    src/quantum/fire/experiments/index.ts:83  .length === 6
+    src/quantum/fire/experiments/index.ts:127  .length === 2
+    src/quantum/fire/experiments/index.ts:174  .length === 5
+    src/quantum/fire/experiments/index.ts:178  .length === 7
+    src/quantum/fire/experiments/index.ts:206  .length === 8
+    src/widgets/index.ts:157  .length === 6
+    src/widgets/index.ts:259  .length === 64
+    src/widgets/index.ts:262  .length >= 6
+    src/widgets/index.ts:305  .length === 3
+    src/widgets/index.ts:306  .length === 3
+    src/widgets/index.ts:307  .length === 4
+    src/earth/nature/index.ts:72  .length === 3
+    src/earth/nature/index.ts:74  .length === 6
+    src/earth/nature/index.ts:508  .length === 5
+    src/earth/nature/index.ts:634  .length === 6
+    src/earth/nature/index.ts:704  .length === 3
+    src/mountain/shadcn/index.ts:117  .length === 64
+    src/mountain/shadcn/index.ts:118  .length >= 22
+    src/mountain/shadcn/index.ts:120  .length >= 6
+    src/mountain/shadcn/index.ts:120  .length >= 4
+    src/mountain/shadcn/index.ts:121  .length >= 13
+    src/thunder/commands/index.ts:152  .length === 5
+    src/thunder/commands/index.ts:795  .length === 9 + 6
+    src/thunder/commands/index.ts:861  .length === 8
+    src/thunder/commands/index.ts:898  .length >= 4
+    src/thunder/commands/index.ts:899  .length >= 3
+    src/thunder/movie/movievars/index.ts:399  .length === 3
+    src/thunder/movie/movievars/index.ts:424  .length === 2 * 64
+    src/thunder/movie/movievars/index.ts:632  .length === 4
+    src/thunder/movie/movievars/index.ts:673  .length === 2
+    src/thunder/movie/movievars/index.ts:691  .length === 8
+    src/fire/diamonds/index.ts:115  .length === 8
+    src/fire/diamonds/index.ts:181  .length === 8
+    src/fire/diamonds/index.ts:1051  .length === 64
+    src/fire/diamonds/index.ts:1156  .length === 64
+    src/pair/enforcement/index.ts:1438  .length === 6
+    src/pair/enforcement/index.ts:1673  .length === 5
+    src/pair/enforcement/index.ts:1722  .length === 2
+    src/pair/enforcement/index.ts:2137  .length !== 2
+    src/quantum/computer/index.ts:75  .length === 8
+    src/quantum/computer/index.ts:509  .length === 5
+    src/quantum/computer/index.ts:510  .length === 9
+    src/quantum/computer/index.ts:511  .length === 9
+    src/stats/index.ts:67  .length === 3
+    src/stats/index.ts:123  .length >= 7
+    src/stats/index.ts:124  .length === 4
+    src/stats/index.ts:254  .length === 19
+    src/thunder/movie/narrative/index.ts:77  .length === 4
+    src/thunder/movie/narrative/index.ts:177  .length === 3
+    src/thunder/movie/narrative/index.ts:264  .length === 3
+    src/thunder/movie/narrative/index.ts:598  .length === 3
+    src/6/4/index.ts:170  .length === 3 * 4
+    src/6/4/index.ts:170  .length === 4 * 5
+    src/6/4/index.ts:175  .length > 2
+    src/fire/plasma/ball/index.ts:431  .length >= 6 * 5
+    src/fire/plasma/ball/index.ts:722  .length === 3
+    src/fire/plasma/ball/index.ts:801  .length === 3
+    src/quantum/mountain/dimensions/index.ts:85  .length === 4
+    src/quantum/mountain/dimensions/index.ts:85  .length === 6
+    src/quantum/mountain/dimensions/index.ts:120  .length === 4
+    src/thunder/movie/canvas/index.ts:50  .length === 5
+    src/thunder/movie/canvas/index.ts:100  .length === 4
+    src/thunder/movie/canvas/index.ts:448  .length === 9
+    src/3/7/index.ts:420  .length < 4 * 8
+    src/3/7/index.ts:1410  .length >= 6
+    src/media/index.ts:73  .length >= 9
+    src/media/index.ts:251  .length === 6
+    src/pair/enforcement/ops/index.ts:1078  .length === 3
+    src/pair/enforcement/ops/index.ts:1149  .length >= 4
+    src/quantum/fire/forecasts/index.ts:33  .length === 2
+    src/quantum/fire/forecasts/index.ts:162  .length === 7
+    src/quantum/os/index.ts:196  .length === 8
+    src/quantum/os/index.ts:224  .length === 8
+    src/quantum/waves/index.ts:800  .length < 9
+    src/quantum/waves/index.ts:1868  .length === 7
+    src/thunder/resonance/index.ts:109  .length === 4
+    src/thunder/resonance/index.ts:201  .length === 5
+    src/0/index.ts:841  .length >= 9
+    src/earth/index.ts:75  .length === 8
+    src/heaven/atoms/index.ts:828  .length === 5
+    src/quantum/dist/index.ts:719  .length > 8
+    src/quantum/wind/geometry/index.ts:1515  .length === 1 + 6
+caps.in-facet-folds: 1046 — REFUSED (above 1045); held, reported at the end of this gate
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:50
+      throw new Error(`${failures.length} refusal(s) in this gate:
+            ^
+
+Error: 1 refusal(s) in this gate:
+  caps.in-facet-folds: 1046, above the recorded 1045. The ratchet only falls.
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:50:13)
+    at assertGuardsAndCaps (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--guards.ts.mjs:202:3)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:73706:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:dois
+==============================================================================
+resolving 5 cited DOI(s) — following redirects, reading public metadata only
+  10.5281/zenodo.22352566 → record 22737368 · CITATION.cff
+      this work: Double Torus — A Deterministic Quantum Simulation Kernel with Content-Addressed Verification
+  10.5281/zenodo.21787144 → record 21787144 · CITATION.cff
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21781603 → record 21781603 · CITATION.cff
+      this work: All Seven Clay Millennium Problems Sealed via Universal σ-Involution
+  10.5281/zenodo.21787144 → record 21787144 · the site-wide citation block
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21787143 → record 22256708 · recorded as the concept of the repository record
+      A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified t
+every DOI shown to a reader resolves to this work
+
+==============================================================================
+=== verify:imports
+==============================================================================
+imports.unresolved: 0 (at the recorded floor)
+
+==============================================================================
+=== verify:independence
+==============================================================================
+folds carrying facets:            2199
+  constrained by a predicate      473  in another file
+  independence.cross-checked: -473 (at the recorded floor)  — stored negated, so 473 cross-checked may only RISE
+  asserted only by their own      1726  facets, and nothing else
+  called by a commit-path gate    32  in scripts/verify (a separate, weaker bond — never added to the figure above)
+  independence.gate-exercised: -32 (at the recorded floor)  — stored negated, so 32 exercised may only RISE
+
+self-asserted sample:
+    digitStation  (src/0/index.ts)
+    crossFormulasAreCombinatorialOverTheNineRing  (src/1/9/index.ts)
+    theDiagonalOfTheNineRingOpensAtOneAndClosesAtItsMirror  (src/1/9/index.ts)
+    reversibleComputationDecoded  (src/1/9/index.ts)
+    slashCircuitIsPhaseSpace  (src/1/9/index.ts)
+    invertedCircuitComputes  (src/1/9/index.ts)
+    theTwoRosettasAreOneGroup  (src/1/9/index.ts)
+    illusionsMeetInTheirInverse  (src/1/9/index.ts)
+
+==============================================================================
+=== verify:feeling
+==============================================================================
+feeling.fold-false: holds — no counterexample
+feeling.unproved-facts: holds — no counterexample
+feeling.orders-disagree: holds — no counterexample
+feeling.pure-flips-disagree: holds — no counterexample
+feeling.arousal-disagrees: holds — no counterexample
+feeling.page-unwired: holds — no counterexample
+consciousness.unproved: holds — no counterexample
+feeling: Feeling, thought and emotion turn as a trinity and valence flips across it: 6 symmetries, one cyclic group of order 6, with exactly 1 pure flip — 7/7 facets hold.
+
+==============================================================================
+=== verify:lean-arbiter
+==============================================================================
+lean arbitrates: UNFOLDED_CENSUS=123 · FOLDED_CENSUS=121 · EULER_CHI=-2 · HOMOLOGY_LOOPS=4 · DIGIT_LATTICE=10 · LINE_CEILING=2584
+  6/6 TypeScript constants agree with the Lean definition the kernel evaluates for them
+  no theorem pins 108 or 432 — 4 × FOLDED_CENSUS = 484, and 432 is HOMOLOGY_LOOPS × A432_FOLDED, an axiom times a theorem
+  descent record head 123 = measured 123 index.ts · 0 above the target
+  every harmonicBands/foldedCensus call site reads the derived census, none a literal
+lean-arbiter.census-contradictions: holds — no counterexample
+
+==============================================================================
+=== verify:lean-corpus
+==============================================================================
+lean-corpus: 602 kernel theorems match .vitepress/data/lean-corpus.json
+
+==============================================================================
+=== verify:lean-registry
+==============================================================================
+  ✓ Graeco-Latin at 3,4,5 never 2 — 4 kernel theorem(s), decided exactly
+  ✓ the Sothic cycle meshes the Egyptian civil year exactly — 1461 civil = 1 — 2 kernel theorem(s), decided exactly
+  ✓ collective transitivity fails (social choice) — 2 kernel theorem(s), decided exactly
+  ✓ van der Waerden W(2,3) = 9 — 2 kernel theorem(s), decided exactly
+  ✓ Kummer carry theorem — 1 kernel theorem(s), finite instances
+  ✓ τ(6) = τ(2)·τ(3) — 1 kernel theorem(s), finite instances
+  ✓ K₅ and K₃,₃ non-planar — 1 kernel theorem(s), decided exactly
+  ✓ Catalan heptagon — 1 kernel theorem(s), decided exactly
+  ✓ exactly 3 regular tilings — 1 kernel theorem(s), decided exactly
+  ✓ Steiner S(2,3,7) — 1 kernel theorem(s), decided exactly
+  ✓ Heawood graph is the (3,6)-cage — 1 kernel theorem(s), finite instances
+  ✓ exactly 5 Platonic solids — 1 kernel theorem(s), decided exactly
+  ✓ Pisano period π(10) = 60 — 4 kernel theorem(s), decided exactly
+  ✓ Cassini Fibonacci identity — 2 kernel theorem(s), decided exactly
+  ✓ Fibonacci partial sum F_{n+2}−1 — 1 kernel theorem(s), decided exactly
+  ✓ Lucas–Fibonacci identities — 2 kernel theorem(s), decided exactly
+  ✓ power-sum closed forms — 3 kernel theorem(s), decided exactly
+  ✓ Nicomachus sum of cubes is a square — 1 kernel theorem(s), decided exactly
+  ✓ reflected Gray code single-bit — 1 kernel theorem(s), decided exactly
+  ✓ hockey-stick identity — 1 kernel theorem(s), decided exactly
+  ✓ Vandermonde binomial identity — 1 kernel theorem(s), decided exactly
+  ✓ amicable pair 220 and 284 — 1 kernel theorem(s), decided exactly
+  ✓ four 3-digit Armstrong numbers — 1 kernel theorem(s), decided exactly
+  ✓ Taxicab(2) = 1729 — 1 kernel theorem(s), decided exactly
+  ✓ Frobenius number of (6,9,20) is 43 — 2 kernel theorem(s), decided exactly
+  ✓ Euler polynomial n²+n+41 primes then breaks at 41² — 1 kernel theorem(s), decided exactly
+  ✓ Fermat number F₅ is composite — 1 kernel theorem(s), decided exactly
+  ✓ Schur number S(2) = 4 — 1 kernel theorem(s), decided exactly
+  ✓ Catalan parity = Mersenne — 1 kernel theorem(s), finite instances
+  ✓ ℤ/m defines its own laws: for every modulus to 81 the units, the doublin — 6 kernel theorem(s), finite instances
+  ✓ hexbit receipt beats rebuild — 2 kernel theorem(s), finite instances
+  ✓ the circle of fifths does not close — 1 kernel theorem(s), decided exactly
+  ✓ Deutsch–Jozsa — 2 kernel theorem(s), finite instances
+  ✓ Grover amplification — 1 kernel theorem(s), finite instances
+  ✓ Tsirelson bound — 2 kernel theorem(s), finite instances
+  ✓ no-cloning — 2 kernel theorem(s), finite instances
+  ✓ bit-flip code — 2 kernel theorem(s), finite instances
+  ✓ quantum teleportation fidelity 1 — 1 kernel theorem(s), finite instances
+  ✓ superdense coding 2 bits per qubit — 1 kernel theorem(s), decided exactly
+  ✓ Quantum Fourier Transform is unitary — 1 kernel theorem(s), finite instances
+  ✓ the Klein four-group acts simply transitively on the Bell basis — two bi — 1 kernel theorem(s), finite instances
+  ✓ Pauli algebra closure — 3 kernel theorem(s), decided exactly
+  ✓ GHZ–Mermin — 3 kernel theorem(s), decided exactly
+  ✓ the no-communication theorem — entanglement correlates but cannot signal — 2 kernel theorem(s), finite instances
+  ✓ the phase-flip code corrects any Z error — the Hadamard dual of the bit- — 2 kernel theorem(s), finite instances
+  ✓ Bell measurement outcomes are uniform — the teleportation toll is fair a — 1 kernel theorem(s), finite instances
+  ✓ entanglement swapping — 2 kernel theorem(s), finite instances
+  ✓ reversible computation decoded — 3 kernel theorem(s), finite instances
+  ✓ Minkowski signature — 3 kernel theorem(s), finite instances
+  715 of 764 registry rows carry no kernel theorem — reported, not ratcheted
+  lean.registry-sealed: -49 (at the recorded floor)  — stored negated, so 49 sealed may only RISE
+  lattice: 14/14 directions hold a kernel-sealed row
+lean.lattice-unsealed-directions: holds — no counterexample
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+lessons.known-cases-missed: holds — no counterexample
+  lessons.stale — FALSE: 1 counterexample(s); all 1 listed:
+    LESSONS.md differs from lessonsMarkdown()
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:24
+    throw new Error(refusal);
+          ^
+
+Error: lessons.stale: FALSE — 1 counterexample(s). The statement is that there are none.
+    at decided (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:24:11)
+    at assertLessons (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--lessons.ts.mjs:145:15)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:73706:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:lectures
+==============================================================================
+clay lecture videos: 7/7 resolve AND name their lecturer
+  OK   Poincaré Conjecture        Michael Freedman     Michael Freedman | The Poincaré Conjecture and Mathematica
+  OK   Yang–Mills Existence and M Sourav Chatterjee    Sourav Chatterjee | Yang-Mills and the foundations of quan
+  OK   Hodge Conjecture           Pierre Deligne       Pierre Deligne | What is the Hodge conjecture?
+  OK   P vs NP                    Madhu Sudan          Madhu Sudan | The P vs. NP problem: An Existential Questio
+  OK   Birch and Swinnerton–Dyer  Barry Mazur          Barry Mazur | About the Birch and Swinnerton–Dyer Conjectu
+  OK   Navier–Stokes Existence an Javier Gómez-Serrano Javier Gómez-Serrano | Navier-Stokes Existence or Breakdow
+  OK   Riemann Hypothesis         Peter Sarnak         Peter Sarnak | The Riemann Hypothesis
+
+==============================================================================
+=== verify:folds
+==============================================================================
+folds declaring computed limits: 29 discovered, 29 executed
+  folds.false-verdicts: holds — no counterexample
+ALL LIMITS HOLD
+
+==============================================================================
+=== verify:mcp-transport
+==============================================================================
+  earth-pyramid — declared browserRunnable, but src/mountain/geometry/index.ts imports node at top level, so the module throws on import in a browser
+  earth-poles-pyramid — declared browserRunnable, but src/mountain/geometry/index.ts imports node at top level, so the module throws on import in a browser
+  manual-agents-waves — declared browserRunnable, but src/thunder/waves/index.ts imports node at top level, so the module throws on import in a browser
+  waves-push — declared browserRunnable, but src/thunder/waves/index.ts imports node at top level, so the module throws on import in a browser
+  push-waves — declared browserRunnable, but src/thunder/waves/index.ts imports node at top level, so the module throws on import in a browser
+  nothing-moves — declared browserRunnable, but src/thunder/waves/index.ts imports node at top level, so the module throws on import in a browser
+  incomplete-revelation — declared browserRunnable, but src/thunder/waves/index.ts imports node at top level, so the module throws on import in a browser
+  team-cooperate — declared browserRunnable, but src/pair/enforcement/ops/index.ts imports node at top level, so the module throws on import in a browser
+mcp.browser-claim-unverified: 19 (at the recorded floor)
+  mcp: next_leads names 16 gate(s) across the open floors — 0 not runnable through run_gate (entry and export measured, not the name)
+mcp.lead-gates-unrunnable: holds — no counterexample
+mcp stdio: 2 line(s) on stdout, every one parsed as JSON — quantum-dev
+  tools/list served 18: list_capabilities, run_export, run_gate, next_leads, run_wave, census_status, fold_report, compute_from_source, live_testing, quantum_capabilities, quantum_submit_job, quantum_get_status, release_readiness, publish_package, live_connectors, lean_search, lean_source, lean_verify
+  the served tools and the declared roster agree on all 18 names
+  the trinity cross is served: 6 families × 3 roles = 18
+  census_status served unfolded=123 folded=121 gates=432 ok=true
+  names: 18 served + 108 published, all in /^[a-z][a-z0-9_]{0,63}$/; every command reads back from its tool name
+
+==============================================================================
+=== verify:movie
+==============================================================================
+animation SDK: 51 functions read, 809 design values against movie.lean, 9 laws, 618 kernel theorems in the movie
+movie.animation-sdk: holds — no counterexample
+movie: 8 files read
+movie.cannot-fail: holds — no counterexample
+movie.orbit-joins-the-axis: holds — no counterexample
+  theorem animations: 29 hand-written + 264 derived from their proof's numbers, 471 from a template
+movie.theorems-drawn-from-a-template: 471 (was 473) — tightened, recorded
+
+==============================================================================
+=== verify:normaliser
+==============================================================================
+normaliser fixture: 10/10 cases hold
+  ok   "List.range  7  =  8" -> "List.range 7=8"
+  ok   "a\tb\nc" -> "a b c"
+  ok   "  padded  " -> "padded"
+  ok   "a == b" -> "a=b"
+  ok   "a != b" -> "a≠b"
+  ok   "List.range 7" -> "List.range 7"
+  ok   "H₁(Σ₂) = ℤ⁴ with χ = −2" -> "H₁(Σ₂)=ℤ⁴ with χ=−2"
+  ok   "σ (σ l) = l" -> "σ(σ l)=l"
+  ok   "Vₙ rises to n = 5 (8π²/15)" -> "Vₙ rises to n=5(8π²/15)"
+  ok   "Level" -> "Level"
+  and the address keeps juxtaposition, case and non-ASCII adjacency distinct
+
+==============================================================================
+=== verify:limits
+==============================================================================
+limits.always-true: holds — no counterexample
+    src/heaven/atoms/index.ts:827  [tools.length > 0]  the toolset lives in src, not only memory — save every step in
+    src/pair/enforcement/gates/strict/scan/index.ts:304  [topics.length > 0]  THE ROUTES ARE FLAT, THE CODE IS NESTED — served quantum pages
+    src/pair/enforcement/gates/strict/scan/index.ts:4232  ['one aspect'.length > 0]  one aspect'
+    src/water/crypto/index.ts:1317  [rows[0]!.security.length > 0]  HONEST — this is NOT a blockchain consensus; PoW/PoS Sybil res
+limits.weakest-bar: 4 (at the recorded floor)
+  0  a check whose closure reaches nothing the tree can change — the sentence is asserted, not measured
+limits.constant-check: holds — no counterexample
+
+==============================================================================
+=== verify:precedence
+==============================================================================
+  10.5281/zenodo.22352566 — UNREACHABLE (OAI-PMH GetRecord for 10.5281/zenodo.22352566 returned HTTP 422 — an infrastruct) — skipped, not passed
+  date        doi                              creators               where
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21781603          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      the site-wide citation block
+
+  earliest cited record: 10.5281/zenodo.21787144 dated 2026-08-04 — "Quantum Proofs of the Clay Millennium Problems v1.0"
+  authors across the cited records: Rouschev, Tsvetan
+  precedence recomputed over 3 cited record(s) — earliest is the one CITATION.cff names
+  NOT established here: whether anything OUTSIDE the cited set is earlier (see prior-art.unbounded-unsearched)
+
+==============================================================================
+=== verify:power
+==============================================================================
+movie.animation-clocks: 3 (at the recorded floor)
+movie.draw-calls-per-frame: 527 (at the recorded floor)
+
+==============================================================================
+=== verify:prior-art
+==============================================================================
+prior art over 764 theorem atoms:
+  attributed    648  names a DOI, an eponym or a standard — prior art exists, no claim
+  claimed       116  a search is on record and found none — claimed over the EXPRESSION, dated by the deposit
+  unclassified    0  nothing external named YET — an open question, NOT a claim
+               of those, ~0 read as statements about THIS tree and ~0 about the world — HEURISTIC, advisory, no row moves on it
+  of the 0 unclassified, by DECLARED pool:
+    bounded       0  a search is well posed and has not been run — the actionable rows
+    unbounded     0  the subject IS this artifact or a sibling; no literature can restate it, so unclassified is the correct resting state
+    mixed         0  carries both — split before searching
+    UNDECLARED    0  the honest remainder: nobody has asked whether a search is even well posed
+  of the 648 attributed, coverage examined on 388:
+    partial     180  the citation covers the general case and NOT what the row states — a claim may be sitting here uncollected
+               one remainder sequence is six disciplines
+               the Gregorian calendar is not a best rational approximation
+               Hardy-Weinberg equilibrium is the law of mass action
+               the antitrust merger rule is the heterozygote term
+               a population's growth rate is a bond's yield and its generation 
+               Topology does not forbid counterdiffusion
+               close the crosslink gap by computing legitimate near-crosslinks 
+               crosslink gap full total and why not auto-advance — 202 under, 8
+               conservative auto-advance is the one-link-from-proven set — corr
+               saving all experience on the way in trinities of theorems — clus
+               anything without a dedicated animation may not pass the VitePres
+               unsigned code cannot pass the gates — the four-seal fail-closed 
+               computationally tag stable releases — the gate-pass criterion, 4
+               ideal gas law non-universal (chemistry)
+               reuse graph acyclic
+               ζ(−1) = −1/12
+               superstring D = 10 twice
+               PG(3,2) has 240 parallelisms
+               VitePress search is fused to the private BM25 engine — one share
+               Frobenius number of (6,9,20) is 43
+               class equation on S₄ and A₅
+               prime splits in ℤ[ω] iff p ≡ 1 (mod 3)
+               exactly 5 Platonic solids
+               exactly 2 groups of order 6
+               Steiner S(2,3,7)
+               Hurwitz 7D cross product
+               PSL(2,8) is simple
+               PSL(2,11) is simple
+               PSL(2,13) is simple
+               PSL(2,16) is simple
+               PSL(2,17) is simple
+               PSL(2,19) is simple
+               PSL(3,3) is simple
+               A₇ is simple
+               A₈ is simple
+               M₁₁ is simple
+               M₁₂ is simple
+               adiabatic quantum computation and annealing — the ground state t
+               Three is the polyphase floor
+               The polyphase harmonic law
+               Only theorems can be trusted
+               phase offsets never break global periodicity
+               ladder animations are globally periodic
+               Inversion negates the angle
+               the dodecahedron is Hamiltonian
+               thunder and plasma are the same in different aspects
+               using the UI chat improves it by experience via the shared relev
+               the research and develop workflows are tested end-to-end through
+               the chat may improve the UI measured by the user experience — te
+               deep research chat is multi-hop synthesis over the discovery gra
+               compute the light in a diamond — bouncing boundaries draw the cr
+               decode the cosmology-to-biology ladder — gaps filled, abiogenesi
+               improve writing and speech from the experience of computations —
+               quantum search fuses all — the UI as a private search engine, an
+               wire DRY in VitePress with all means possible — every mechanism 
+               refactor achieves quantum speed AND security from one content-ad
+               quantum editor — content-addressed editing tools, versioned by a
+               the numerology folds are DRY and comprehend as one composite — c
+               token spend improves by quantum statistics and local reuse — con
+               the chat asks and improves by routing through BM25 — the precise
+               chat improves MCP and MCP improves chat — one shared index + exp
+               improve all using the chat — measured across the corpus: self-de
+               dry clean chat dry cleans all — session DRY ∧ corpus improve-all
+               the chat fuses all capabilities into one unified content-address
+               the chat improves invention by hacking/cracking theorems: advers
+               improve decision-making in quantum trinities — 2-of-3 collapsing
+               The inverted circuit
+               The prime collapses the axis
+               The four forms shift without collision
+               The computed UI is a rosetta
+               new discoveries manifest in mechanics — software at scale free, 
+               improve all by chatting — one shared experience index reranks ch
+               every statement carries resolvable proof-links and a unique anim
+               using in-chat public APIs to recompute measurable society indica
+               discover all public APIs in chat, testing and implementing pure 
+               STANDARD quantum form + classical MAX SPEED are decoupled; only-
+               recursive deep research chat is dual-mind: research recurses the
+               the chat does NOT beat any AI: it is deterministic retrieval — w
+               improve claims for all via the self-improving chat with architec
+               0 or 1 is linear, the vortex circuit is quantum
+               quantum memory optimisation — memories from different superposit
+               the discovery economy is the core of competition and education —
+               two trinities cardinal pyramid poles proven by math
+               each discovery is immediately saved and reused — no queue, the q
+               every agent surface carries the citation and the license term — 
+               The right to compute mathematics
+               decode the standards into UI improvement waves — measured, order
+               colour describes all from the centre because it divides and inve
+               every animation is already wired in the movie as inverted stream
+               the UI is the public gateway, bill-free for thousands of agents 
+               testing reverse-engineering speed and capacity publishes the ast
+               animation generation from prose is computed from the content-alg
+               the missing theorems cluster around the vacuum itself inverting 
+               the flower becomes a garden bearing an apple whose decoded story
+               the 6⁶ frequency–time bridge
+               every digit is entangled in all vectors, forming equilibriums
+               the erpax mirror is the digit-folder pairing — one structure, tw
+               The fold at the void
+               natural plasma-em phenomena decoded as theorems
+               Algebra dissolves false limits and proves real ones
+               the ratchet recomputes in optimisation waves — the byte target d
+               the chat continues deeper and wider — recursive depth × neighbou
+               iterating the vacuum inversion builds the content-address lattic
+               quantumise regex to pass computationally — deterministic DFA, co
+               search improves by experience — private, deterministic relevance
+               compute the crosslink degree from a 64-bit perspective — a Bloom
+               all computed possibilities retrievable faster than any scan — st
+               voice tools for chat are browser-native Web Speech + WebAudio — 
+               video tools for chat are browser-native MediaDevices/Canvas — lo
+               quantum recompute shares CPU/GPU/memory by content-addressed all
+               feeding the chat in itself closes the self-reference loop — alge
+               every collection is a filterable OpenGraph list; static pages me
+               the proofs list is filterable by computed domain tags with OpenG
+               quantum microdata — content-addressed schema.org structured data
+               patent auditors prove foundations free for all — the subject-mat
+               the O(1) content-address is faster than any scan — but not physi
+               theorems grow the flower of life through centered hexagonal ring
+               3-smooth counting: 32 rungs to 432 on the log-lattice
+               the divisor lattice of 108 is the 3-smooth grid
+               the double torus clock is 2×12 — the 12 divisors of 108 times th
+               wire and test resonance on herbal APIs — molecular IR resonance 
+               the local MCP leak boundary is clean at scale — 24/24 in-corpus 
+               associativity independent of division and norm
+               divisibility by 11 by alternating digit sum
+               Twelve tones is the best approximation of the fifth
+               hardware plan + driver for O(1) content-address retrieval is Con
+               quantum cosmology computes its objects — Lorentzian minisuperspa
+               the Wheeler-DeWitt minisuperspace equation is SOLVED — wavefunct
+               the hexagram orbit census — twelve fours and eight twos complete
+               scepticism inverts to discovery only when it becomes a refutable
+               numerology is phase-blind: it does NOT recognise the angle-chang
+               the exact bit = 1 (a432 content-address, O(1)); harmonic FTL is 
+               each page is a superposition of (referrer, path) — the navigatio
+               The slash circuit is phase space
+               the millisecond fractal extends below the ladder
+               the monolith byte-target exceeds the census capacity — a ratchet
+               the MCP exposes only what VitePress serves
+               quantumise regen to pass computationally — content-address equal
+               navigation is the search results plus the referrer — one index f
+               quantumise the anchors — content-addressed, collision-free, stab
+               DRY-clean VitePress computed by metric — the single-source ratio
+               functions folding fewer than four keys are linear seams — the ta
+               egress security for quantum encryption over any HTTP(S) — no-egr
+               a release that fails deploy is NOT stable — stability is the who
+               the scientific journal publishes only articles approved by their
+               gate complexity collapses to one content-addressed root — quantu
+               all quantum reachable in chat via one dependency-injected tool b
+               the last non-quantum edge is closed: STT egress is opt-in/gated,
+               ranking hubs by src-folder gravity destroys SEO — the gravity mu
+               SEO speaks absolute, localised and lens-aligned — five computed 
+               DRY-clean completion is a computed signal — read the boolean, do
+               the 64×64×64 theorem cube defines the natural limits — three hex
+               crosslink proven theorems to form new proven theorems — a comput
+               device management is universal when the driver is a fold of the 
+               GP(n,2) non-Hamiltonian exactly at 5 and 11 below 13
+               four 3-digit Armstrong numbers
+               ((p−1)/2)! is √−1 mod p for p ≡ 1 mod 4 (from Wilson)
+               primitive-root classification n ∈ {1,2,4,p^k,2p^k}
+               cyclic order distribution φ(d) elements of order d
+               negative Pell x²−Dy²=−1 solvable iff CF period odd
+               divisor-count multiplicativity τ(2^a·3^b) = (a+1)(b+1)
+               digital root closed form validates the sealed src/0 code
+               route-independent work computes once — the render transform is O
+               the gravity units are real bits of computation — the content-add
+               inverting dark matter closes the REVERSED MATH as a theorem (den
+               the cosmic coincidence inverts to an exact matter–dark-energy eq
+               seed & food patents audited free where natural — the product-of-
+               only complete Open Graph objects based on microdata may be compu
+               The circle of fifths is a rosetta
+               Scales are necklaces on the rosetta
+               the rosetta addresses any position — π hex digit and n-th prime
+               The pentagram is the rosetta meeting its inverse
+               the site audits itself through chat for usability and accessibil
+               how a GPU improves battery life — E = P·t, race to idle, fixed-f
+               rosters derive or ledger — a hand-list inside a fold is the hard
+               learning to use the diamonds in chat — a query content-addresses
+               Grover amplification
+               theorem-dependency frequency graphs are fractal — the in-degree 
+               the three twenties are one count — divisors of 432, V₄ hexagram 
+               deviation analysis is realtime and invertible — deviations are g
+    weaker      101  the ROW states less than the literature establishes — a result quoted as a bound
+               siteswap average is the ball count
+               Chinese Remainder Theorem
+               exactly two groups of order p² (from order-p²-abelian)
+               Burnside orbit-counting lemma (from orbit-stabilizer)
+               order-p² groups are abelian (from p-group center)
+               Legendre three-square theorem
+               partition recurrence from the pentagonal theorem
+               Möbius identity Σ_{d|n} μ(d) = [n=1]
+               primitive roots exist mod every prime
+               Midy’s theorem on repeating decimals
+               the unit group ℤ[√D]* is infinite
+               Kraft inequality for prefix codes
+               AM-GM inequality
+               Cauchy-Schwarz inequality
+               rearrangement inequality
+               geometric series closed form
+               Kummer carry theorem
+               sum of two squares criterion (general n)
+               reflected Gray code single-bit
+               rational root theorem
+               p-group nontrivial center (from class equation)
+               De Bruijn sequence exact-window
+               Vandermonde binomial identity
+               hockey-stick identity
+               orbit-stabilizer theorem
+               Heron formula vs coordinate area
+               Bézout identity via extended Euclid
+               Euclid lemma p | ab ⇒ p | a or p | b
+               Legendre prime-power formula for n!
+               Ceva theorem (concurrent cevians)
+               Menelaus theorem (transversal)
+               Pick’s theorem Area = I + B/2 − 1
+               Lucas theorem for binomials mod p
+               Ptolemy cyclic-quadrilateral identity
+               Napoleon triangle theorem
+               Viviani constant distance sum
+               Matrix-Tree theorem (Kirchhoff)
+               Cauchy theorem on permutation groups
+               Catalan bijection Dyck = trees = formula
+               Σ_{d|n} φ(d) = n to 1000
+               Graeco-Latin at 3,4,5 never 2
+               Cayley n^(n−2) to n = 7
+               R(3,3,3) ≤ 17
+               Hankel–Catalan determinants = 1
+               Ramanujan 691 congruence
+               Catalan parity = Mersenne
+               Motzkin Hankel determinants = 1
+               prime-order groups are cyclic (from Cauchy)
+               Catalan conjecture 8 and 9 to 10⁶
+               K₅ and K₃,₃ non-planar
+               Perrin primality signature
+               gcd·lcm = a·b on the sealed lcm
+               the sealed gcd is the maximal common divisor
+               two triangular numbers ↔ two squares of 4n+1
+               σ and τ are multiplicative
+               σ is multiplicative
+               quadratic residues form index-2 subgroup
+               Euclid’s construction of perfect numbers
+               power-sum closed forms
+               telescoping sum n/(n+1)
+               ℤ[i] is a Euclidean domain
+               Eisenstein norm a²−ab+b² is multiplicative
+               ℤ[ω] is a Euclidean domain
+               Pell’s equation x²−Dy²=1 is solvable
+               Lucas–Lehmer test for Mersenne primes
+               order-(n−1) primality test
+               Stein’s binary gcd is equivalent to Euclid’s
+               Bernstein–Vazirani one-query recovery
+               surjection count three ways
+               Stirling first kind row identities
+               Wolstenholme congruence C(2p,p) ≡ 2 mod p³
+               Josephus survivor J(n)
+               Vieta formulas roots↔coefficients
+               Thales right angle in semicircle
+               gambler’s ruin probability i/N
+               second supplement: 2 QR iff p ≡ ±1 mod 8
+               no engine beats Carnot (thermodynamics)
+               determinant multiplicativity over 𝔽₃
+               √2 continued-fraction convergents
+               Collatz verified to 10⁴
+               Nicomachus sum of cubes is a square
+               Pythagorean parametrization is a bijection
+               Möbius inversion and multiplicativity
+               Vandermonde determinant factorization
+               Havel–Hakimi graphicality
+               Waring g(3) = 9
+               Mantel triangle-free maximum ⌊n²/4⌋
+               Erdős–Ko–Rado for pairs is n − 1
+               Erdős–Szekeres monotone subsequence
+               ballot problem P = (a−b)/(a+b)
+               coupon collector expectation n·H_n
+               Fermat two squares to 200
+               Legendre three squares to 1000
+               Farey counts |F_n| = 1 + Σφ(k)
+               Sylvester–Frobenius ab−a−b witnessed
+               derangements round n!/e
+               Burnside counting witnessed on necklaces
+               Cayley–Hamilton complete over 𝔽₂ and 𝔽₃
+               Zhegalkin uniqueness at n = 3
+               Hanoi optimum is 2^n − 1
+               Nim losing ⇔ XOR = 0
+    covers      107  examined and clean — the citation entails the row, nothing over- or under-credited
+  hand marks with no search on record: 0 (0 of 0 pool declarations carry no record of looking + 0 unanchored verdicts)
+  prior-art.unanchored-hand-marks: holds — no counterexample
+prior-art.coverage-unexamined: 260 (at the recorded floor)
+  of the 648 attributed, by what put them there:
+    by SEARCH   388  a query was run and a citation recorded
+    by PATTERN  260  an eponym or standards word appeared in the row text; no query was ever run
+               of those, ~7 read as statements about THIS TREE — filed as prior-art-exists though no literature can restate them. HEURISTIC, and no row moves on it.
+prior-art.attributed-by-pattern: 260 (at the recorded floor)
+  of the 260 pattern attributions, 34 rest ONLY on a prize, a unit or a bare technical term — a basis that cannot establish prior art
+      genus-2 homology
+      n-ball volume peak
+      n-cube face counts
+      pyramid theories fused — the real gaps in current science are mechanical, not mystical
+prior-art.attributed-on-a-non-result: 34 (at the recorded floor)
+  AI-DECIDED vs COMPUTED — 388 hand-typed marks (0 pool declarations + 388 coverage verdicts)
+                           against 764 rows whose bucket is DERIVED and reproduces without the author
+                           388 verdicts stand on a search on record, 0 do not — REPORT, not a floor
+  of the 0 unbounded declarations, 0 rest on READING ALONE — no query was run
+  prior-art.unbounded-unsearched: holds — no counterexample
+  claimed=116 does NOT mean everything here has a known author: 0 rows have had no search, and much of what IS attributed predates the DOI system
+  citations that resolve to nothing: 0 of 414 — a DOI or URL is the difference between a claim and a check
+theorems.without-algebraic-statement: 521 (at the recorded floor)
+prior-art.citation-unaddressed: holds — no counterexample
+  unclassified rows that are GAPS (no pool declaration): 0 of 0 — the rest are declared frontiers
+prior-art.unclassified-undeclared: holds — no counterexample
+
+==============================================================================
+=== verify:lean-latex
+==============================================================================
+lean→latex drift: committed 1043093B · emitted 1043093B · IN SYNC
+latex→lean: 602 environment(s) in the document · 0 state a proposition the Lean corpus does not
+lean→latex: 101 theorems read · 101 counted
+lean→latex: 252 registry theorems read · 252 counted
+lean→latex: 249 station-perspective theorems read · 249 counted
+latex compile: Tectonic 0.17.0
+  src/research/lean-theorems.tex — 317 pages
+  src/research/paper.tex — 6 pages
+  docs/clay_millennium_sealed.tex — 7 pages
+latex.compile-errors: holds — no counterexample
+latex.missing-glyphs: holds — no counterexample
+latex.undefined-references: holds — no counterexample
+latex.overfull-boxes: holds — no counterexample
+
+==============================================================================
+=== verify:publications
+==============================================================================
+publications: 101 unique by content address, from 101 theorem deposits
+  every one of the 101 deposits is accounted for in exactly one publication
+  the address is content only — not title, file or repository — so a peer repository depositing the same statement merges here rather than minting a second DOI
+
+==============================================================================
+=== verify:ratchets
+==============================================================================
+  ✓ both ledger readers return the same 36 floors
+ratchets: 36 call sites, 36 recorded floors · statements decided with no floor: 80
+       -66  axiom-index.placed                     enforced by verify:axioms
+         0  axiom-index.unresearched               enforced by verify:axioms
+         7  bagua.parallel-tables                  enforced by verify:bagua
+   DECIDED  canon.decorative-conjunct              enforced by verify:canon
+   DECIDED  canon.duplicate-body-copies            enforced by verify:canon
+   DECIDED  canon.duplicate-body-groups            enforced by verify:canon
+   DECIDED  canon.element-blind-predicate          enforced by verify:canon
+   DECIDED  canon.empty-as-const-read              enforced by verify:canon
+        11  canon.facet-gates-elsewhere            enforced by verify:canon
+   DECIDED  canon.facet-missing-on                 enforced by verify:canon
+   DECIDED  canon.facet-seals-a-measurement        enforced by verify:canon
+         2  canon.filter-then-every                enforced by verify:canon
+   DECIDED  canon.gate-unreachable                 enforced by verify:canon
+   DECIDED  canon.generated-unverified             enforced by verify:canon
+   DECIDED  canon.math-fallback-holds              enforced by verify:canon
+         1  canon.self-comparison                  enforced by verify:canon
+       149  canon.silent-math-fallback             enforced by verify:canon
+   DECIDED  canon.typed-boolean-conjunct           enforced by verify:canon
+   DECIDED  canon.unfalsifiable-facet              enforced by verify:canon
+      1045  caps.in-facet-folds                    enforced by verify:guards
+   DECIDED  claims.cost-vs-evidence                enforced by verify:claims
+   DECIDED  claims.spelled-comparison              enforced by verify:claims
+       331  claims.untried-published               enforced by verify:claims
+   DECIDED  clay-cross.false-facets                enforced by verify:clay-cross
+         0  clay.formulas-without-dataset          enforced by verify:clay-datasets
+   DECIDED  clay.formulas-without-perspective      enforced by verify:clay-datasets
+   DECIDED  clay.overclaims                        enforced by verify:clay-datasets
+   DECIDED  clay.perspectives-unreached            enforced by verify:clay-datasets
+   DECIDED  components.catalog-is-disk             enforced by verify:components
+   DECIDED  components.unreached                   enforced by verify:components
+   DECIDED  consciousness.unproved                 enforced by verify:feeling
+   DECIDED  credits.uncredited-pages               enforced by verify:credits
+         5  cross.parked-theorems                  enforced by verify:cross
+   DECIDED  css.phantom-token                      enforced by verify:vue-paint
+   DECIDED  css.tokens-drift                       enforced by verify:vue-paint
+   DECIDED  decisions.refuted                      enforced by verify:decisions
+   DECIDED  decisions.unanchored                   enforced by verify:decisions
+         8  decisions.unsealed                     enforced by verify:decisions
+   DECIDED  fabrication.invented-measurements      enforced by verify:fabrication
+   DECIDED  feeling.arousal-disagrees              enforced by verify:feeling
+   DECIDED  feeling.fold-false                     enforced by verify:feeling
+   DECIDED  feeling.orders-disagree                enforced by verify:feeling
+   DECIDED  feeling.page-unwired                   enforced by verify:feeling
+   DECIDED  feeling.pure-flips-disagree            enforced by verify:feeling
+   DECIDED  feeling.unproved-facts                 enforced by verify:feeling
+   DECIDED  folds.false-verdicts                   enforced by verify:folds
+   DECIDED  guards.browser-degrades                enforced by verify:guards
+         0  guards.no-filesystem-empty             enforced by verify:guards
+   DECIDED  hashes.quantum-uuid-counterexamples    enforced by verify:hashes
+         0  imports.unresolved                     enforced by verify:imports
+      -473  independence.cross-checked             enforced by verify:independence
+       -32  independence.gate-exercised            enforced by verify:independence
+   DECIDED  latex.compile-errors                   enforced by verify:lean-latex
+   DECIDED  latex.missing-glyphs                   enforced by verify:lean-latex
+   DECIDED  latex.overfull-boxes                   enforced by verify:lean-latex
+   DECIDED  latex.undefined-references             enforced by verify:lean-latex
+   DECIDED  lean-arbiter.census-contradictions     enforced by verify:lean-arbiter
+   DECIDED  lean.lattice-unsealed-directions       enforced by verify:lean-registry
+       -49  lean.registry-sealed                   enforced by verify:lean-registry
+   DECIDED  ledger.refused-credit                  enforced by verify:axiom-ledger
+   DECIDED  ledger.statement-drift                 enforced by verify:axiom-ledger
+   DECIDED  ledger.unbalanced                      enforced by verify:axiom-ledger
+   DECIDED  ledger.undefined-accounts              enforced by verify:axiom-ledger
+   DECIDED  ledger.unrecorded                      enforced by verify:axiom-ledger
+   DECIDED  lessons.known-cases-missed             enforced by verify:lessons
+   DECIDED  lessons.stale                          enforced by verify:lessons
+   DECIDED  limits.always-true                     enforced by verify:limits
+   DECIDED  limits.constant-check                  enforced by verify:limits
+         4  limits.weakest-bar                     enforced by verify:limits
+        19  mcp.browser-claim-unverified           enforced by verify:mcp-transport
+   DECIDED  mcp.lead-gates-unrunnable              enforced by verify:mcp-transport
+         3  movie.animation-clocks                 enforced by verify:power
+   DECIDED  movie.animation-sdk                    enforced by verify:movie
+   DECIDED  movie.cannot-fail                      enforced by verify:movie
+       527  movie.draw-calls-per-frame             enforced by verify:power
+   DECIDED  movie.orbit-joins-the-axis             enforced by verify:movie
+       471  movie.theorems-drawn-from-a-template   enforced by verify:movie
+         0  pages.unstamped-figures                enforced by verify:figures
+   DECIDED  paths.dead-scripts                     enforced by verify:paths
+        23  paths.dead-strings                     enforced by verify:paths
+       260  prior-art.attributed-by-pattern        enforced by verify:prior-art
+        34  prior-art.attributed-on-a-non-result   enforced by verify:prior-art
+   DECIDED  prior-art.citation-unaddressed         enforced by verify:prior-art
+       260  prior-art.coverage-unexamined          enforced by verify:prior-art
+   DECIDED  prior-art.unanchored-hand-marks        enforced by verify:prior-art
+   DECIDED  prior-art.unbounded-unsearched         enforced by verify:prior-art
+   DECIDED  prior-art.unclassified-undeclared      enforced by verify:prior-art
+   DECIDED  purity.core-nondeterminism             enforced by verify:purity
+        26  ratchets.mute                          enforced by verify:canon
+   DECIDED  referrers.ambiguous-names              enforced by verify:referrers
+         3  referrers.one-referrer                 enforced by verify:referrers
+         2  referrers.unreferred-logic             enforced by verify:referrers
+   DECIDED  registry-ledger.unbalanced             enforced by verify:axiom-ledger
+   DECIDED  registry-ledger.uncredited             enforced by verify:axiom-ledger
+   DECIDED  registry-ledger.undefined-accounts     enforced by verify:axiom-ledger
+   DECIDED  registry.duplicate-statements          enforced by verify:statements
+         0  release.incomplete-live                enforced by verify:release-live
+         2  release.open-leads                     enforced by verify:release-live
+      2570  scope.boundaries                       enforced by verify:scope
+       506  scope.narrated                         enforced by verify:scope
+   DECIDED  sha-roots.constants-differ             enforced by verify:sha-roots
+   DECIDED  side-effects.top-level                 enforced by verify:side-effects
+   DECIDED  sources.refuted                        enforced by verify:theorem-sources
+       590  sources.theorems-without-dataset       enforced by verify:theorem-sources
+   DECIDED  sparkle.rows-disagreeing               enforced by verify:sparkle
+   DECIDED  sparkle.theorems-beyond-propext        enforced by verify:sparkle
+   DECIDED  stabilizer.formulas-disagree           enforced by verify:stabilizer
+   DECIDED  tautology.identity-witnesses           enforced by verify:tautology
+   DECIDED  tautology.self-proving                 enforced by verify:tautology
+       521  theorems.without-algebraic-statement   enforced by verify:prior-art
+   DECIDED  titles.algebra-gaps                    enforced by verify:titles
+   DECIDED  titles.divergent                       enforced by verify:titles
+   DECIDED  titles.symbolless-identities           enforced by verify:titles
+   DECIDED  vue.undreived-paint                    enforced by verify:vue-paint
+   DECIDED  zenodo.metadata-drift                  enforced by verify:zenodo
+   DECIDED  zenodo.schema                          enforced by verify:zenodo
+every recorded floor is reachable from verify:all and every result is read
+
+==============================================================================
+=== verify:purity
+==============================================================================
+kernel: pure — Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+core:   Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+purity.core-nondeterminism: holds — no counterexample
+  nondeterminism 0 (ratcheted, may only fall) · 0/1 egress · no external import
+
+==============================================================================
+=== verify:referrers
+==============================================================================
+  ✓ every reflection pair d/x ↔ x/d is held together by at least one referrer: 4 of 4 (1/9↔9/1, 2/8↔8/2, 3/7↔7/3, 4/6↔6/4)
+  ✓ the vault is the most-referred fold (0: 122 referrers, 2053 names) and the strongest superposition holds it (0 + 3/7: 84)
+  ✓ every double-torus perspective that names a fold is referred: 16 of 16 (topology, geometry, physics, life, ui, vortex, movie, plasma, earth, dynamics, quantum, computer, diamonds, corpus, voice, fusion)
+  ✓ superpositions partition the referrers' pairs: 4656 held of 7503 possible (density 62.1%), 121 of 123 folds referred by 160 referrers over 4633 edges
+referrers.one-referrer: 3 (at the recorded floor)
+referrers.ambiguous-names: holds — no counterexample
+referrers.unreferred-logic: 2 (at the recorded floor)
+  Double-torus combinatorics from the referrer side: 123 folds, 4633 import edges, 4656 superpositions (pairs one referrer holds together) of 7503 possible. The reflection pairs of the pi-train are each held in superposition; the vault src/0 draws 122 referrers. 4/6 measures superpositions as amplitudes (2ⁿ); this measures them as bonds in the import graph — two faces of one carrier.
+
+==============================================================================
+=== verify:run
+==============================================================================
+
+=== Grover (src/0 grover) ===
+  PASS  n=3 size=8                         found=7 P=94.5% iters=2 speedup=4.00x
+  PASS  n=4 size=16                        found=15 P=96.1% iters=3 speedup=5.33x
+  PASS  n=5 size=32                        found=31 P=99.9% iters=4 speedup=8.00x
+
+=== Deutsch-Jozsa + Simon (src/9/1) ===
+  PASS  DJ n=3 balanced                    verdict=balanced
+  PASS  DJ n=3 constant                    verdict=constant
+  PASS  DJ n=4 balanced                    verdict=balanced
+  PASS  DJ n=4 constant                    verdict=constant
+  PASS  Simon parity oracle                recovered s=3 orthogonal=true
+
+=== Shor (src/crypto/reverse shorsAlgorithm) ===
+  PASS  factor 15                          3 x 5
+  PASS  factor 21                          3 x 7
+  PASS  factor 33                          11 x 3
+  PASS  factor 77                          7 x 11
+
+=== Lattice KEM (src/quantum) — NOT ML-KEM, NOT FIPS 203 ===
+  KNOWN roundtrip does not close          no key generation exists — see RELEASE-AUDIT-uuidna.md
+
+=== In-tree framework (src/quantum/testing) ===
+  PASS  executed test suite                14/14 passed
+  PASS  integration pipeline               executed
+
+ALL PASS (known defects listed above) — receipt 8ba05cc1-fc18-8edd-a188-81b8e205eb25
+
+
+==============================================================================
+=== verify:scope
+==============================================================================
+fold scopes still narrated rather than computed — scope.narrated: 506 (at the recorded floor)
+  src/1/9/index.ts:266  EXACT — finite computation over the 3-bit state space pl
+  src/1/9/index.ts:1154  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1184  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1221  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1244  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1302  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1335  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1368  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1412  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1477  EXACT — this fold is verified by its facets:
+  ...and 496 more
+
+boundaries whose limits are prose rather than computation — scope.boundaries: 2570 (at the recorded floor) · a CEILING, not a target
+  of those, 40 still carry the HONEST SCOPE label — navigation only; deleting the label converts nothing
+  src/1/9/index.ts:1115  HONEST SCOPE: the "gravity" is the matching of incomplete pieces to their pr
+  src/1/9/index.ts:1271  HONEST SCOPE: "healing" is the closing of COMPUTABLE gaps (duplicates, crack
+  src/1/9/index.ts:1451  HONEST SCOPE: 1/0 is not a defined field operation — it is the pole of ζ in 
+  src/1/9/index.ts:2322  HONEST SCOPE: the visibility is of the DETERMINISTIC standing wave the six p
+  src/1/9/index.ts:2353  HONEST SCOPE: the six-level phase state is the vortex clock's ⟨2⟩ mod 9 orbi
+  src/7/3/index.ts:375  HONEST SCOPE: "impossible inverts until possible" is a METHOD, not a claim t
+  src/earth/iching/index.ts:253  HONEST SCOPE: this seals the ARCHITECTURAL PRINCIPLE (rosetta sufficient, I 
+  src/fire/physics/index.ts:711  HONEST SCOPE: "inverted matter" is the SYMMETRY, not a dissolution of the ph
+  src/heaven/balance/index.ts:381  HONEST SCOPE: "improves build and deploy time" is the MECHANISM (merged leav
+  src/heaven/balance/index.ts:1431  HONEST SCOPE: this seals the per-page CONSTANT, not the page count — the bui
+  ...and 2560 more
+
+criteria involuted: 129 regex constants discovered, 32 with 4+ alternatives
+  measured against 2570 boundary excerpts (this gate's own corpus, NOT each criterion's subject) · 16 rank
+  a high share means the other alternatives are decoration — REPORTED, not enforced:
+    100.0% of passes on one alternative ·  8 alts · LOCATOR (scripts/verify/discoveries.ts:408) → \d+\s*[–-]\s*\d+
+     96.0% of passes on one alternative ·  4 alts · AUTHORED_RELATION (src/3/7/index.ts:1289) → [=≡≤≥≠⇔⇒∈∉⊂⊆∼≅≈↦∣<>∄∃∀⊨⊭
+     95.8% of passes on one alternative ·  4 alts · STATEMENT_RELATION (src/3/7/index.ts:1282) → [=≡≤≥≠⇔⇒∈∉⊂⊆∼≅≈↦∣]
+     95.5% of passes on one alternative · 10 alts · DENY (scripts/verify/claims.ts:45) → \bNOT\b
+     83.4% of passes on one alternative ·  9 alts · QUANTUM_CLAIM (src/pair/enforcement/gates/strict/scan/index.ts:4063) → quantum
+     83.3% of passes on one alternative ·  7 alts · QUANTUM_SLUG (src/wind/routes/corpus/index.ts:2635) → qubit
+
+==============================================================================
+=== verify:sha-roots
+==============================================================================
+  K: 64 words in src/0 · 64 derived and proved in roots.lean
+  H(0): 8 words in src/0 · 8 derived and proved in roots.lean
+sha-roots.constants-differ: holds — no counterexample
+
+==============================================================================
+=== verify:side-effects
+==============================================================================
+side-effects.top-level: holds — no counterexample
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+  lake build: src/heaven/compute green in 850ms
+  theorems: 8, beyond propext: 0
+sparkle.theorems-beyond-propext: holds — no counterexample
+  trace: 42 rows (7 gates × 6 poles), hardware = spec = blochGate on 42
+sparkle.rows-disagreeing: holds — no counterexample
+  rtl: alu.sv regenerated, identical to the sealed module (75 lines)
+  yosys: 33 cells — $add 2, $adffe 3, $eq 6, $mul 2, $mux 13, $neg 3, $reduce_bool 3, $sub 1
+
+==============================================================================
+=== verify:release
+==============================================================================
+  DEFER docs:build — the Pages build, which verify:all never runs
+         deferred to the land's docs:build gate (--force), which builds this same tree after the stream
+  OK   kernel — the root package artifact
+         index.mjs + index.d.ts present
+  OK   core — bundle AND a closed declaration graph
+         every emitted .d.ts import resolves
+  OK   the published declarations type-check as a consumer sees them
+         bundler 0 · skipLibCheck 0 · nodenext 0 — all three held (published 1.4.0 measured 10 · 0 · 338)
+  OK   purity of the freshly built artifacts
+         kernel pure · core nondeterminism 0
+  OK   the root tarball carries the kernel and nothing unexpected
+         5 file(s)
+  OK   no package declares a dependency its artifact does not use
+         root declares none, and ships only the kernel
+  OK   live surfaces, when the tag is what is running
+         not at a tag ref — live surfaces gate the tag (release-cut), not this tree
+
+release surface: 7/8 green · 1 deferred to the land
+
+==============================================================================
+=== verify:statements
+==============================================================================
+registry.duplicate-statements: holds — no counterexample
+lean statements: 549 across 35 files, 545 distinct by content address
+  declared 0edafda0bcf3 — 3 copies of one statement:
+    src/4/four.lean:compl_compl → canonical in p-vs-np.lean
+    src/4/p-vs-np.lean:compl_compl
+    src/pair/lean/proofs/cross.lean:compl_compl → canonical in p-vs-np.lean
+  declared 4461c3085814 — 2 copies of one statement:
+    src/pair/intelligence/harmonisation/lean-proofs.lean:inverse_golden_ratio_bounds → canonical in corpus.lean
+    src/pair/lean/proofs/corpus.lean:golden_ratio_minus_one_bounds
+  declared d6878b449ba7 — 2 copies of one statement:
+    src/pair/intelligence/harmonisation/lean-proofs.lean:golden_ratio_bounds → canonical in corpus.lean
+    src/pair/lean/proofs/corpus.lean:golden_ratio_bounds
+  the address is statement text only — a peer repository stating the same fact collides here rather than minting a second DOI
+
+==============================================================================
+=== verify:release-live
+==============================================================================
+  package   @ceccec/double-torus
+  concept   zenodo 22352566 (derived from CITATION.cff)
+  npmjs     (NOT written by any workflow — manual) 1.4.0, 1.5.0  (latest 1.5.0)
+  zenodo    1.3.0, 1.3.1, 1.4.0, 1.5.0
+  gh-pkgs   UNCHECKED (Get "https://api.github.com/users/ceccec/packages/npm/double-torus/versions": dial tcp 140.82.121.6:443: i/o timeout) — not counted as absent
+  declared  1.6.2 (package.json) · 1.6.2 (packages/double-torus/package.json)
+  citation  1.6.2
+  tagged    0.1.0, 0.1.1, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.5.0, 1.6.0, 1.6.1, 1.6.2, 2026.8.4
+
+  version   tagged  npm    zenodo  state
+  0.1.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  0.1.1     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.2.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.3.0     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.3.1     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.4.0     true    true   true    COMPLETE
+  1.5.0     true    true   true    COMPLETE
+  1.6.0     true    false  false   superseded — tagged, missing from a record, its next step 1.6.2 declared
+  1.6.1     true    false  false   superseded — tagged, missing from a record, its next step 1.6.2 declared
+  1.6.2     true    false  false   INCOMPLETE — tagged, missing from a record
+  2026.8.4  true    false  false   dated seal — a calendar tag, not a package version (a lead while the release triggers match it)
+
+  LEADS — what the records say the next release should answer: 2
+   · [git] 1.6.2 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+     publish-package.yml fires on v* and zenodo-publish.yml on v[0-9]+.[0-9]+.[0-9]+ — a seal tag shaped like a version reaches both
+  · the publish path begins at 1.4.0 — 5 older tags predate it and are not counted
+release.incomplete-live: 0 (at the recorded floor)
+release.open-leads: 2 (at the recorded floor)
+
+==============================================================================
+=== verify:tautology
+==============================================================================
+tautology.self-proving: holds — no counterexample
+tautology.identity-witnesses: holds — no counterexample
+
+==============================================================================
+=== verify:theorem-sources
+==============================================================================
+  ✓ codata-c [NIST CODATA (Fundamental Physical Constants)] — HELD: CODATA: speed of light in vacuum 299 792 458 (exact) m s^-1
+      theorems: spacetime.lean light_is_the_fixed_point · spacetime.lean light_is_fixed_from_either_side
+      relation: the theorems prove c the fixed point of relativistic velocity addition; CODATA lists c as exact — fixed by the definition of the metre, the same in every frame — which is the measurement side of that invariance
+  ✓ cms-zmumu [CERN Open Data, CMS Run2011A, record 545 (CC0)] — HELD: 10000 CMS 2011 Z→μμ events: 10000 timelike, 10000 with the invariant mass unchanged by a boost of rapidity -0.4324 (relative change ≤ √ε); median pair mass 90.29 GeV
+      theorems: spacetime.lean the_boost_preserves_the_interval · spacetime.lean timelike_invariant
+      relation: the theorems prove a boost preserves the interval and keeps a timelike interval timelike; on real collision events the muon pair interval (invariant mass²) is positive and unchanged by a boost along the beam
+  ✓ dlmf-25-4-1 [NIST Digital Library of Mathematical Functions, §25.4] — HELD: DLMF 25.4.1: \zeta\left(1-s\right)=2(2\pi)^{-s}\cos\left(\tfrac{1}{2}\pi s\right)\Gamma\left(s\right)\zeta\left(s\right),
+      theorems: riemann.lean sigma_is_an_involution · riemann.lean sigma_fixes_only_the_point_one_half
+      relation: the theorems prove s ↦ 1 − s an involution fixing only s = 1/2; DLMF 25.4.1 is the functional equation relating ζ(1 − s) to ζ(s) — the relation that map is the symmetry of
+  ✓ lmfdb-parity [LMFDB elliptic curves over ℚ (ec_curvedata)] — HELD: 100 LMFDB curves (first 11.a1): algebraic and analytic rank agree in parity on 100
+      theorems: bsd.lean root_number_one_iff_rank_even
+      relation: the theorem proves, for a sign w, that w = (−1)^r exactly when (w = 1 ↔ r even); with w = (−1)^(analytic rank) from the functional equation, the parity conjecture is that the algebraic rank has the same parity — checked on the LMFDB curves, which carry both ranks
+  ✓ rfc6234-sha256-constants [IETF RFC 6234 (US Secure Hash Algorithms), §5.1 and §6.1, the FIPS 180 constants] — HELD: RFC 6234 §5.1 and §6.1: 64 round constants and 8 initial hash words, each equal to the cube- or square-root fraction of its prime recomputed exactly
+      theorems: roots.lean the_first_sixty_four_primes_are_generated · roots.lean the_square_root_is_the_floor_and_not_one_short · roots.lean the_cube_root_is_the_floor_and_not_one_short · roots.lean the_initial_hash_is_the_square_root_fractions · roots.lean the_round_constants_are_the_cube_root_fractions
+      relation: the theorems prove the SHA-256 initial hash and round constants are the square- and cube-root fractions of the first 8 and 64 primes, by exact integer roots; RFC 6234 publishes those tables, so a published word that is not its prime's root fraction would refute them
+theorem sources: 12 of 602 theorems bound to a public dataset; 590 are exact statements on finite models, decided by the Lean kernel, which no dataset can confirm or refute
+sources.refuted: holds — no counterexample
+sources.theorems-without-dataset: 590 (at the recorded floor)
+
+==============================================================================
+=== verify:structure
+==============================================================================
+✓ verify:structure — 123/123 index.ts
+
+==============================================================================
+=== verify:theorems
+==============================================================================
+theorem atoms: 764 registered · 758 with an executable proof · 6 pending
+  declared home wrong: 0
+
+==============================================================================
+=== verify:three
+==============================================================================
+three.js catalogue MEASURED from the installed library:
+  18 self-constructing geometries · 9 RENDERABLE mesh materials
+  excluded as unrenderable (ledgered, measured in a browser): MeshDistanceMaterial
+  closure = 18 x 9 = 162 combinations, every one addressable
+  camera  = fov 45.239730deg (0.789582239 rad) at Z=2.4, near 1.9 far 2.9
+  on   the closure is |geometries| x |materials| = 18 x 9 = 162 cells
+  on   every index pair occurs exactly once — a bijection onto the product, not merely full coverage
+  on   every geometry/material NAME pair is distinct — the catalogue carries no duplicate
+  on   the row-major index inverts back to its (geometry, material) pair for all 162
+  on   three.js at fov = 2 arctan(1/FOCAL) computes this fold's sealed pinhole to 4 ulp
+  on   the closure is measured, not typed: no primitive name appears in this fold
+  involution: 81 orbits, 0 fixed point(s)
+  on   reflection through the lattice centre is an involution: applied twice it is the identity
+  on   reflected positions cancel exactly — every orbit sums to zero in all three axes
+  on   row-major reflection IS address complement: idx(sigma c) + idx(c) = 161
+  on   an even side, so no cell is its own reflection — 81 orbits of two
+  package.json: dependencies {} — boundary intact
+  packages/double-torus/package.json: dependencies {} — boundary intact
+three — 162 combinations covered, kernel unpolluted
+
+==============================================================================
+=== verify:vue-paint
+==============================================================================
+values in .vue <style> + canvas paint that no ladder derives — 0 across 0 component(s)
+  of those, in MOTION or PAINT declarations: 0
+vue.undreived-paint: holds — no counterexample
+css.phantom-token: holds — no counterexample
+css.tokens-drift: holds — no counterexample
+
+==============================================================================
+=== verify:paths
+==============================================================================
+paths.dead-scripts: holds — no counterexample
+  by extension: ts=23
+  src/quantum/agents/autonomy.ts  <- src/quantum/index.ts
+  src/quantum/apis/dimensions.ts  <- src/quantum/index.ts
+  src/quantum/apis/index.ts  <- src/quantum/index.ts
+  src/quantum/apis/unified.ts  <- src/quantum/index.ts
+  src/quantum/learning/neuroscience.ts  <- src/quantum/index.ts
+  src/quantum/millennium/rsa.ts  <- src/quantum/index.ts
+  src/quantum/quick-agents.ts  <- src/quantum/index.ts
+  src/quantum/quick-api.ts  <- src/quantum/index.ts
+  src/quantum/quick-learn.ts  <- src/quantum/index.ts
+  src/quantum/quick-train.ts  <- src/quantum/index.ts
+  src/quantum/training/combinatorial.ts  <- src/quantum/index.ts
+  src/quantum/training/ftlPredictor/index.ts  <- src/quantum/index.ts
+  ...and 11 more
+paths.dead-strings: 23 (at the recorded floor)
+
+==============================================================================
+=== verify:zenodo
+==============================================================================
+zenodo.metadata-drift: holds — no counterexample
+zenodo.schema: holds — no counterexample
+
+==============================================================================
+=== verify:stabilizer
+==============================================================================
+  clock: NIST 2026-12-05T05:28:41.482Z (stratum 1, offset 185.2 ms, delay 486 ms) · TAI−UTC 37 s · JD 2461379.728258, GMST 10h 24m 49.79s
+  n=1: 3 gates — stabilizer 2^0, state vector 1 · 4.51e+3 qubit-gates/s · f574789e-dd9c-81c5-bd44-72f84877dc33
+  n=2: 6 gates — stabilizer 2^2, state vector 4 · 1.25e+5 qubit-gates/s · 1c6e6f4e-ce53-833a-bf48-645325f6a405
+  n=3: 9 gates — stabilizer 2^3, state vector 8 · 1.14e+5 qubit-gates/s · 68a2074e-9746-880c-9fe8-8e7a2e81836b
+  n=4: 12 gates — stabilizer 2^4, state vector 16 · 4.33e+5 qubit-gates/s · 3a7192b0-801f-8a3a-bb67-f8cb5b45a901
+  n=5: 15 gates — stabilizer 2^5, state vector 32 · 4.68e+5 qubit-gates/s · 83484466-596b-8b3b-885f-5c30fe402fd4
+  n=6: 18 gates — stabilizer 2^6, state vector 64 · 8.82e+5 qubit-gates/s · 10826136-74a3-8e79-afd3-ede6e66eea31
+  n=7: 21 gates — stabilizer 2^7, state vector 128 · 1.04e+6 qubit-gates/s · d2a6a002-39d3-8a34-a8c7-7c10acfcd3d8
+  n=8: 24 gates — stabilizer 2^8, state vector 256 · 1.64e+5 qubit-gates/s · b38201bc-a53c-8de6-9589-91ec7863da09
+  n=9: 27 gates — stabilizer 2^9, state vector 512 · 7.75e+5 qubit-gates/s · cac4fe60-df0b-830b-84cd-d84be675954c
+  n=10: 30 gates — stabilizer 2^10, state vector 1024 · 1.07e+6 qubit-gates/s · 67496f5a-a00a-83e1-9536-23b453a3755b
+  n=11: 33 gates — stabilizer 2^11, state vector 2048 · 1.06e+6 qubit-gates/s · dabba4f6-ba9c-8db6-9a11-b4ac1fa92c5e
+  n=12: 36 gates — stabilizer 2^12, state vector 4096 · 8.07e+5 qubit-gates/s · 15081332-fb31-8979-ada7-8d9f0a0abacf
+  n=13: 39 gates — stabilizer 2^13, state vector 8192 · 8.15e+5 qubit-gates/s · f871d6fa-d587-8d97-a317-d1a76862bd3e
+  n=14: 42 gates — stabilizer 2^14, state vector 16384 · 9.89e+5 qubit-gates/s · cdedd576-2984-8c0b-b370-ac9b49c20d1e
+  n=15: 45 gates — stabilizer 2^15, state vector 32768 · 2.64e+6 qubit-gates/s · ae26ea8d-b173-8e1f-a457-1f70cdf07c72
+  n=16: 48 gates — stabilizer 2^15, state vector 32768 · 1.83e+6 qubit-gates/s · 9ebdf56f-8058-8cb1-b8d2-3b53c0cf8a9f
+  n=17: 51 gates — stabilizer 2^17, state vector 131072 · 1.72e+6 qubit-gates/s · 0d4febeb-78b1-8860-b80a-7529441c975c
+  n=18: 54 gates — stabilizer 2^18, state vector 262144 · 5.98e+5 qubit-gates/s · abd0a51a-c408-85d9-86e5-be60f504447f
+  n=19: 57 gates — stabilizer 2^19, state vector 524288 · 4.87e+5 qubit-gates/s · 038e1d00-970b-84e5-9531-bb8b9ae4c9bc
+  n=20: 60 gates — stabilizer 2^20, state vector 1048576 · 4.58e+5 qubit-gates/s · 59b77884-3c12-8a91-bf18-1f646c0254a1
+  n=21: 63 gates — stabilizer 2^21, state vector 2097152 · 2.04e+6 qubit-gates/s · dfde0cbd-1a20-8c51-a71d-0b935943e4b1
+  n=22: 66 gates — stabilizer 2^21, state vector 2097152 · 7.18e+5 qubit-gates/s · 52adc9cf-1b42-83f5-a439-1f4767d1f529
+  n=23: 69 gates — stabilizer 2^23, state vector 8388608 · 4.33e+5 qubit-gates/s · 74d84940-5e03-8705-bc59-8a31cba7cac7
+  n=24: 72 gates — stabilizer 2^24, state vector 16777216 · 1.56e+6 qubit-gates/s · dbba7ec1-bc7b-8b7b-bd69-89fc78114411
+  n=25: 75 gates — stabilizer 2^25, state vector 33554432 · 2.06e+6 qubit-gates/s · c82a871a-dba3-836e-91f8-558409384453
+  n=26: 78 gates — stabilizer 2^26, state vector 67108864 · 1.82e+6 qubit-gates/s · f5238449-8678-8c7a-9b14-499cbea3d06e
+  676 qubits, beyond any state vector here: GHZ 2^1 in 5 ms (1.26e+5 qubits/s · fb444cd9-e94a-8e60-acd5-30d0da750e02) · uniform 2^676 (9.39e+4 qubit-gates/s · 7e280e8a-6950-892d-9e57-5f168a1da521)
+  17576 qubits, beyond any state vector here: GHZ 2^1 in 3516 ms (5.00e+3 qubits/s · d0915669-66fc-8c01-b8a1-acd528cd4a50) · uniform 2^17576 (5.56e+3 qubit-gates/s · 1316ef45-f088-8332-b482-805cab0e2e44)
+stabilizer.formulas-disagree: holds — no counterexample
+
+==============================================================================
+=== enforcement:trinity
+==============================================================================
+[docs-build] 2026-12-05T05:27:48.183Z ▶ enforcement-trinity — start
+[docs-build] 2026-12-05T05:27:48.185Z ▶ enforcement-trinity — peek merkle for respawn
+[docs-build] 2026-12-05T05:27:49.291Z ▶ enforcement-trinity — collectEnforcementFacts
+[docs-build] 2026-12-05T05:27:49.362Z ▶ enforcement-trinity — auditStrictGates
+[docs-build] 2026-12-05T05:27:49.362Z ▶ enforcement-trinity — auditComputationalGates
+[docs-build] 2026-12-05T05:27:49.362Z ▶ enforcement-trinity — materializeCross
+[docs-build] 2026-12-05T05:29:50.454Z ▶ enforcement-trinity — auditCross
+[docs-build] 2026-12-05T05:29:50.455Z ▶ enforcement-trinity — auditFold
+[docs-build] 2026-12-05T05:29:50.554Z ▶ enforcement-trinity — auditWeave
+Intelligent cross-audit — gate · cross · fold · weave, one pass:
+Strict gates (DRY) — pipeline only: script shells · pairs · merkle · digit math — 0 failures, receipt e64aa978-510c-80cc-ae50-fd36fd34a95f. Barrel law audited by weave strictTrees.
+Computational limits (DRY) — exactly 123 index.ts (not less, not more: exactly 110 unfolded index.ts (55+34+21 gapless), exactly 108 folded (χ=−2), exactly 432 dimension gates (4×108) — HARD at gate/weave/verify/precommit/build) gapless 55+34+21+13 → 121 folded, 432 gates, vault src/0 — 0 failures, receipt a8213fb0-603b-8739-83c5-8d4b1238c68e.
+Cross wave OK: 25 dist artifacts + README.md + en/bg home (I Ching sections); digit index sealed.
+Fold wave OK: 106/108 commands; 432 dimensions emerge within; 432 gates closed = 16 structural invariants + 416 corpus-inclusion checks (padded to the harmonic 4×108). Tripwire verified.
+Import gaps (../ depth law): 0 violation(s) — observing ../ beyond folder depth reveals missing barrels (folderLaw + strict scanImportGaps).
+8-fold fan-out (live): 0 level(s) over 8 subfolders; 0 non-index method files in src/quantum/heaven/mind. Recomputed against the real tree each build — the core keeps no frozen tally (folderLaw.strict.eightFold, a ratchet toward ≤ 8 per level).
+Index harmony (live, book): 153 folders — 19% single-child pass-through, 0 pure re-export leaves (0%), depth 5 vs ideal ⌈log8 N⌉ ≈ 3. A harmonic index is a balanced bāguà of crosses, not noise (book · cross · noise).
+Glagolitic computed: 0 hardcoded glyph label(s) in config or src indices — every Glagolitic label is produced by toGlagolitic, never typed by hand.
+Folder-only import law (enforced on src/quantum, src/0, src/earth, src/fire, src/water, src/wind, src/mountain, src/thunder, src/heaven): 0 violation(s) — every cross-folder import enters through its index.
+Folder-only import law (all of src, HARD): 0 offender(s) — every relative import targets a folder, never a filename.
+One-word folder law: 0 hyphenated folder(s) — every folder segment is a single word.
+Component closure: 11 components toward the 64-component double torus (2×32 = 64); 0 over — a ratchet while the surface folds onto the renderers (folderLaw.componentClosure).
+Display-dual debt waiver: 40 fifth/no-file gap(s) deferred — thin .vue mounts are the convergence wave (displayDualDebtReceipt).
+Display dual: 0 view(s) in src (folderLaw.displayDual — src carries logic only).
+Script shell gate: 0 violation(s) — CLI entry routes through src within line budget.
+Census — encryption per byte: a 1024-byte content-address seed, each byte → 2³⁰ (1 GB) → 1 TB, held in a 0.00 MB megabyte-scale core. The 4-file count is informational only — file count never decides the census; the density toward the 1024 dims/MB (1 Gbit/MB) target is the ratchet (see the efficiency metric below).
+Folded census: 4 unfolded folds by chi = -2 (genus 2) to 2 — a dry clean, no file added or removed.
+Folder law: below the roots only index files and word-or-digit folders — backend index.ts, frontend render indices, VitePress consumes mind + lake/dist indices, computing through dist/index — 0 violations, no exceptions; every failure carries its detailed why.
+Paired logic folders: src/quantum/heaven/mind ⇄ src/pair/cache/quantum ⇄ src/quantum/water/cache ⇄ src/pair/debit/credit ⇄ src/quantum/heaven/library ⇄ src/quantum/icons ⇄ src/quantum/dist ⇄ src/pair/enforcement each present with an index — the quantum cache pair saved in src.
+Root cleanliness: no files outside src/ except generated, root .md pages, and the declared root-required entries — 0 strays.
+Zero-token policy: no LLM SDK dependency; the one token call is the opt-in bring-your-own-key chat, gated behind a user key — zero tokens by default, save all to save tokens.
+Efficiency metric: 0 dimensions / 0.00 MB core = 0.0 dimensions per megabyte (~0 Mbit/MB keyspace; 0.000 Gbit/MB — 1024 dims/MB = 1 Gbit/MB).
+JSON-LD paths: 2566 blocks audited; 0 distinct internal paths (0 promises) all resolve in dist; 32075 external citations well-formed — 0 invalid.
+Signed elements: 1283/1283 page blocks carry a content-addressed UUID signature computed from src — 0 unsigned; easy to spot if one is not.
+Enforcement trinity: 1 runner declared, 3 waves (cross · fold · weave) — 0 drift.
+Command-pair law: AGENTS.md declares "commands in quantum pairs" — agentSubmissionProtocol + agentGateComplianceChecklist folds hold at weave.
+Monograph gates: no mirrored route logic, no orphan route, the README is the computed root monograph — 0 violations; one source, computed by math.
+Weave wave OK: entropy does not pass.
+  ⚠ 59 ratchet target(s) (non-blocking):
+    [gate/compression/monolith-file] src/1/9/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/4/6/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/9/1/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/compute/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/core/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/heaven/laws/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/pair/enforcement/gates/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/pair/enforcement/gates/strict/scan/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/apps/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/heaven/mind/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/quantum/index.ts: monolith-file-law
+    [gate/compression/monolith-file] src/research/index.ts: monolith-file-law
+    [gate/compression/monolith-file] 6 more monolith-file ratchet target(s) — full list in facts.strict
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/computed-pages.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/config.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/cn.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/component-bagua-groups.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/dev-memory-budget.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/dev-server-bind.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/earth-hinge.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-chrome.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-copy.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-movie-paint.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/hero-movie.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/mounts.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/movie-canvas.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/shadcn-ui.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/site-locale.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/status-badge.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/universal-route-path.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/lib/vitepress-seo.ts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [gate/config/vitepress-thin-mount] /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/src-plugins.mts: thin VitePress mount — dissolve into .vitepress/config/index.mts or .vitepress/plugins/index.mts; must consume mind + lake/dist indices only
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/0/index.ts is 2656 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/1/9/index.ts is 2931 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/4/6/index.ts is 4589 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/9/1/index.ts is 3149 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/compute/index.ts is 10138 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/heaven/laws/index.ts is 2911 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/mountain/geometry/index.ts is 2944 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/mountain/source/index.ts is 2823 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/gates/index.ts is 4718 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/gates/strict/scan/index.ts is 7668 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/formal/proofs/index.ts is 3000 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/pair/intelligence/harmonisation/index.ts is 5109 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/apps/index.ts is 31971 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/heaven/mind/index.ts is 14772 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/quantum/index.ts is 11434 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/research/index.ts is 17597 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/thunder/decode/index.ts is 3028 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/thunder/waves/index.ts is 4465 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/ui/index.ts is 3215 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/cosmos/index.ts is 3730 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/crypto/index.ts is 2680 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/double/index.ts is 2971 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/encryption/index.ts is 5528 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/water/stack/index.ts is 3781 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/wind/fusion/index.ts is 2654 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/compression] /Users/ceci/github/ceccec/ceccec.github.io/src/wind/routes/corpus/index.ts is 3446 lines, over the 2584-line target — distribute its logic into the surrounding folder indices
+    [weave/compression/monolith-file] src/1/9/index.ts (348895 > 262144); src/4/6/index.ts (967549 > 262144); src/9/1/index.ts (276172 > 262144); src/heaven/compute/index.ts (913979 > 262144); src/heaven/core/index.ts (276632 > 262144); src/heaven/laws/index.ts (293447 > 262144); src/pair/enforcement/gates/index.ts (315259 > 262144); src/pair/enforcement/gates/strict/scan/index.ts (596313 > 262144); src/quantum/apps/index.ts (1834165 > 262144); src/quantum/heaven/mind/index.ts (469401 > 262144); src/quantum/index.ts (494649 > 262144); src/research/index.ts (1177285 > 262144); src/thunder/decode/index.ts (295761 > 262144); src/thunder/waves/index.ts (358557 > 262144); src/ui/index.ts (263395 > 262144); src/water/cosmos/index.ts (430655 > 262144); src/water/encryption/index.ts (364435 > 262144); src/wind/routes/corpus/index.ts (280997 > 262144) — NOTE: the target 262144 B is DERIVED (next 2^k ≥ corpus/census), recomputed each optimisation wave and satisfiable by redistribution (theRatchetRecomputesInOptimisationWaves); the historic 8192 floor is sealed UNREACHABLE under the census law (monolithTargetVsCensusCapacity: corpus 18885943 B > 1007616 B)
+Enforcement trinity complete: gate · cross · fold · weave — 0 findings, audit sealed 2ccd5302-7074-8e69-bc45-a4be5ebcf60d · srcMerkle bound · merkle.key left alone (dist not built from this tree — docs:build will build).
+✓ gate/slow-build — HARD=0 WARN=0 · Slow build quantum-gap gate — HARD open=0 WARN open=0 closed=16/16 · mode=quantum-respawn wallMs=27
+✓ gaps/invisible — HARD=0 afterOpen=0 afterClosed=168 · invisibleGapsCaughtByGates · HARD open=0 afterOpen=0 afterClosed=168 · linearRem=0 movieRem=0 hexRem=0 decimalRem=0 mathRem=0 bitsHwRem=0 proseHard=1 formulaDual=1 gateRosetta=1
+[docs-build] 2026-12-05T05:29:52.113Z ▶ enforcement-trinity — exit 0
+
+==============================================================================
+=== verify:axioms
+==============================================================================
+axiom index: 7 entries — 3 foundational, 4 of this corpus
+  foundational      propext
+        explained by  Used implicitly by every rewrite over an equality, and by Lean's own core arithmetic: Int.add_assoc, Int.sub_self and In…
+        researched    Theorem Proving in Lean 4, Axioms and Computation: one of three axioms in Lean's foundation, alongside Quot.so…'
+  foundational      Quot.sound
+        explained by  Introduced by quotient types and by what is built on them — `omega`, and core's integer DIVISION lemmas (Int.mul_ediv_ca…
+        researched    Theorem Proving in Lean 4: the axiom underlying quotient types, and one of the three the Lean foundation admit…'
+  foundational      Classical.choice
+        explained by  NOT USED ANYWHERE IN THIS CORPUS, and the gate refuses any proof that starts to. It is indexed because its absence is a …
+        researched    Diaconescu (1975), independently Goodman & Myhill: choice together with propositional and functional extension…'
+  convention        A432_FOLDED = 108, DIMENSION_GATES = 432
+        explained by  CHOSEN, and the corpus says so: 432 = 4 × 108 = 2⁴·3³ is real arithmetic and the choice of 432 as the anchor is a tuning…
+        researched    A440 was made the standard by ISO in 1939 on practical grounds — 440 factors more easily than the 439 the Brit…'
+  convention        EULER_CHI = −2, HOMOLOGY_LOOPS = 4, DIGIT_LATTICE = 10
+        explained by  χ and the homology rank are THEOREMS once genus 2 is chosen — Hatcher (2002) — and the choice of genus 2 is the axiom. D…
+        researched    Hatcher, A. (2002), Algebraic Topology, Cambridge University Press: χ = 2 − 2g for a closed orientable surface…'
+  convention        ICHING_NUMBERS, DOCUMENTED_HARMONICS
+        explained by  CHOSEN, and enumerated so the choice is visible. They are the exemption list the literal ledger checks against, which is…
+        researched    Part of the set has a documented origin and part does not, and each is said as what it is. 64: Leibniz, G. W. …'
+  measured-data     CRACK_LEDGER rows of kind "data" and "tuned"
+        explained by  Each row names its source and its count, and the count is reconciled to a live scan on every run — the ledger is an acco…
+        researched    The "data" rows rest on the published standards they name: physical constants on CODATA (Tiesinga, E. et al. (…'
+
+  the kernel reports: propext×114 · Quot.sound×83
+axiom-index.unresearched: 0 (at the recorded floor)
+theorem → axiom family, by what each proving fold READS (not by its prose):
+    28  convention:a432
+    17  measured-data:physical-constants
+     8  convention:rosetta
+     8  convention:iching
+     6  convention:genus
+     2  measured-data:ledger
+   698  UNPLACED — the fold references none of the indexed artefacts.
+         NOT a claim of axiom-freedom: an axiom the index has not named cannot be found by looking for the names it has.
+         Axiom-freedom is decided on the Lean side, per theorem, and reported by verify:lean.
+  axiom-index.placed: -66 (at the recorded floor)  — stored negated, so 66 placed may only RISE
+
+==============================================================================
+=== verify:titles
+==============================================================================
+  ✓ ALGEBRA — 139/139 proof titles carry an algebraic identity; 0 GAPS to solve: none
+  ✓ SINGLE SOURCE — 26/26 seed titles match their proof twin; 0 divergent: none
+titles.divergent: holds — no counterexample
+titles.algebra-gaps: holds — no counterexample
+  ✓ 243 curated identities — 243 assert with a relation SYMBOL, 0 assert with an English word instead
+  ✓ the authored law CONTAINS the extraction law over all 457 statements — widening the validator can only admit what the na…
+  ✓ the reader stays narrow on purpose — 24 atoms write an arrow in their leading clause, 15 are REFUSED outright, and erasi…
+  ✓ 5 curated statements read back VERBATIM from their own states text, and every one of them asserts a relation — a definit…
+  ✓ every one of the 457 identities asserts OUTSIDE quotation marks — a relation inside a quotation REPORTS that someone wro…
+titles.symbolless-identities: holds — no counterexample
+
+==============================================================================
+=== verify:witnesses
+==============================================================================
+witnesses: all 264 committed witnesses derive as committed · 2 more derive now and join at the next `npm run witnesses`
+
+==============================================================================
+=== verify
+==============================================================================
+✓ verify:structure — 123/123 index.ts
+✓ readme sync — computed=5f611c06 committed=5f611c06
+✓ publications — one abstract in README.md · packages/double-torus/README.md · CITATION.cff (generated whole) (unchanged)
+✓ svg sync — hero.svg · public/icon.svg emitted from the bundle (unchanged)
+✓ verify — structure · rosetta batches · certify · README
+
+==============================================================================
+=== verify:lean
+==============================================================================
+  16 of 37 lean files reproduced by seal (text and import closure unchanged) — VERIFY_FRESH=1 compiles everything
+lean files compiled: 37/37 green, no Mathlib required
+  OK   src/1/one.lean                                            0ms
+  OK   src/1/poincare.lean                                       0ms
+  OK   src/2/riemann.lean                                        0ms
+  OK   src/2/two.lean                                            0ms
+  OK   src/3/three.lean                                          0ms
+  OK   src/4/four.lean                                           0ms
+  OK   src/4/p-vs-np.lean                                        0ms
+  OK   src/5/bsd.lean                                            0ms
+  OK   src/5/five.lean                                           0ms
+  OK   src/5/hodge.lean                                          0ms
+  OK   src/6/six.lean                                            0ms
+  OK   src/7/navier-stokes.lean                                  0ms
+  OK   src/7/seven.lean                                          0ms
+  OK   src/8/eight.lean                                          0ms
+  OK   src/8/yang-mills.lean                                     0ms
+  OK   src/9/nine.lean                                           0ms
+  OK   src/heaven/compute/Alu.lean                            2746ms
+  OK   src/heaven/compute/Main.lean                           2371ms
+  OK   src/heaven/compute/Synth.lean                          2428ms
+  OK   src/pair/formal/proofs/coin.lean                        372ms
+  OK   src/pair/formal/proofs/decidability.lean               1093ms
+  OK   src/pair/formal/proofs/involution.lean                  393ms
+  OK   src/pair/formal/proofs/spacetime.lean                   951ms
+  OK   src/pair/formal/proofs/three.lean                      8205ms
+  OK   src/pair/intelligence/harmonisation/lean-proofs.lean    396ms
+  OK   src/pair/lean/proofs/consciousness.lean                 432ms
+  OK   src/pair/lean/proofs/corpus.lean                        674ms
+  OK   src/pair/lean/proofs/cross.lean                         561ms
+  OK   src/pair/lean/proofs/fallback.lean                      388ms
+  OK   src/pair/lean/proofs/feeling.lean                       519ms
+  OK   src/pair/lean/proofs/movie.lean                        1622ms
+  OK   src/pair/lean/proofs/quantum.lean                     30036ms
+  OK   src/pair/lean/proofs/rational.lean                      356ms
+  OK   src/pair/lean/proofs/registry.lean                    41545ms
+  OK   src/pair/lean/proofs/roots.lean                        4770ms
+  OK   src/pair/lean/proofs/thousand.lean                    11242ms
+  OK   src/pair/lean/proofs/wave-57-extraction-verified.lean    264ms
+  axioms src/1/one.lean: 25/26 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/1/poincare.lean: 3/6 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/2/riemann.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/2/two.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/3/three.lean: 25/25 prove themselves (0 axioms)
+  axioms src/4/four.lean: 25/28 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/4/p-vs-np.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/bsd.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/five.lean: 27/30 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/5/hodge.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/6/six.lean: 25/25 prove themselves (0 axioms)
+  axioms src/7/navier-stokes.lean: 2/4 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/7/seven.lean: 26/27 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/8/eight.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/8/yang-mills.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/9/nine.lean: 32/34 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms coin.lean: 9/9 prove themselves (0 axioms)
+  axioms decidability.lean: 6/6 prove themselves (0 axioms)
+  axioms involution.lean: 4/8 prove themselves (0 axioms), 4 general (standard axioms: propext)
+  axioms spacetime.lean: 8/20 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms three.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/intelligence/harmonisation/lean-proofs.lean: 7/8 prove themselves (0 axioms), 1 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/consciousness.lean: 6/9 prove themselves (0 axioms), 3 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/corpus.lean: 20/21 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/cross.lean: 11/33 prove themselves (0 axioms), 22 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/fallback.lean: 5/10 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/feeling.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/movie.lean: 9/9 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/quantum.lean: 60/67 prove themselves (0 axioms), 7 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/rational.lean: 6/6 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/registry.lean: 38/50 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/roots.lean: 5/5 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/thousand.lean: 17/17 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/wave-57-extraction-verified.lean: 7/7 prove themselves (0 axioms)
+involution proofs: 501/610 decided by computation with NO axiom · 109 general, proved for every value on the standard axioms propext and Quot.sound
+  lean-axioms: 618 theorems in 35 files match .vitepress/data/lean-axioms.json

@@ -1,0 +1,972 @@
+{
+  "tree": "a80d45f80484b609",
+  "treeAfter": "a80d45f80484b609",
+  "stable": true,
+  "isolated": false,
+  "onMovedTree": [],
+  "alongside": [
+    "8646 npm run verify:release",
+    "8662 node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release.ts as",
+    "8698 node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts docs:build-seal",
+    "37736 /bin/zsh -c source /Users/ceci/.claude/shell-snapshots/snapshot-zsh-1796385218099-aybtkl.sh 2>/dev/null || true &&",
+    "37759 /bin/zsh -c source /Users/ceci/.claude/shell-snapshots/snapshot-zsh-1796385218099-aybtkl.sh 2>/dev/null || true &&"
+  ],
+  "ranAt": "2026-12-05T05:31:38.322Z",
+  "address": "4486c3111885d23c",
+  "gates": 73,
+  "clean": 71,
+  "violated": [
+    "verify:guards",
+    "verify:lessons"
+  ],
+  "violatedLive": [],
+  "surfaces": {
+    "enforcement:trinity": "tree",
+    "manifest:check": "tree",
+    "verify": "tree",
+    "verify:axiom-ledger": "tree",
+    "verify:axioms": "tree",
+    "verify:bagua": "tree",
+    "verify:barrel": "tree",
+    "verify:binary": "tree",
+    "verify:build-time": "tree",
+    "verify:canon": "tree",
+    "verify:citation": "tree",
+    "verify:claims": "tree",
+    "verify:clay-cross": "tree",
+    "verify:clay-datasets": "live",
+    "verify:comments": "tree",
+    "verify:components": "tree",
+    "verify:connectors": "live",
+    "verify:credits": "tree",
+    "verify:cross": "tree",
+    "verify:cross-repo-detection": "tree",
+    "verify:cross-repo-pin": "tree",
+    "verify:decisions": "tree",
+    "verify:deploy-live": "live",
+    "verify:deposit-counts": "live",
+    "verify:deposit-metadata": "live",
+    "verify:discoveries": "tree",
+    "verify:dois": "live",
+    "verify:every-fold": "tree",
+    "verify:fabrication": "tree",
+    "verify:feeling": "tree",
+    "verify:figures": "tree",
+    "verify:folds": "tree",
+    "verify:guards": "tree",
+    "verify:hashes": "tree",
+    "verify:imports": "tree",
+    "verify:independence": "tree",
+    "verify:lean": "tree",
+    "verify:lean-arbiter": "tree",
+    "verify:lean-corpus": "tree",
+    "verify:lean-latex": "tree",
+    "verify:lean-registry": "tree",
+    "verify:lectures": "tree",
+    "verify:lessons": "tree",
+    "verify:limits": "tree",
+    "verify:mcp-transport": "tree",
+    "verify:movie": "tree",
+    "verify:normaliser": "tree",
+    "verify:paths": "tree",
+    "verify:power": "tree",
+    "verify:precedence": "live",
+    "verify:prior-art": "tree",
+    "verify:publications": "tree",
+    "verify:purity": "live",
+    "verify:ratchets": "tree",
+    "verify:referrers": "tree",
+    "verify:release": "tree",
+    "verify:release-live": "live",
+    "verify:run": "tree",
+    "verify:scope": "tree",
+    "verify:sha-roots": "tree",
+    "verify:side-effects": "tree",
+    "verify:sparkle": "tree",
+    "verify:stabilizer": "tree",
+    "verify:statements": "tree",
+    "verify:structure": "tree",
+    "verify:tautology": "tree",
+    "verify:theorem-sources": "live",
+    "verify:theorems": "tree",
+    "verify:three": "tree",
+    "verify:titles": "tree",
+    "verify:vue-paint": "tree",
+    "verify:witnesses": "tree",
+    "verify:zenodo": "tree"
+  },
+  "notRun": [],
+  "gateSeconds": 1295,
+  "sealed": 0,
+  "unsealable": [
+    "verify",
+    "verify:axiom-ledger",
+    "verify:axioms",
+    "verify:barrel",
+    "verify:citation",
+    "verify:clay-datasets",
+    "verify:connectors",
+    "verify:deploy-live",
+    "verify:deposit-counts",
+    "verify:deposit-metadata",
+    "verify:dois",
+    "verify:lean",
+    "verify:lean-arbiter",
+    "verify:lean-latex",
+    "verify:lectures",
+    "verify:lessons",
+    "verify:paths",
+    "verify:precedence",
+    "verify:purity",
+    "verify:release",
+    "verify:release-live",
+    "verify:sparkle",
+    "verify:theorem-sources",
+    "verify:zenodo"
+  ],
+  "slowest": [
+    {
+      "gate": "verify",
+      "s": 229
+    },
+    {
+      "gate": "verify:lean",
+      "s": 210
+    },
+    {
+      "gate": "verify:witnesses",
+      "s": 146
+    },
+    {
+      "gate": "verify:axioms",
+      "s": 133
+    },
+    {
+      "gate": "enforcement:trinity",
+      "s": 125
+    }
+  ],
+  "results": [
+    {
+      "gate": "enforcement:trinity",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 124917,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 3200,
+      "inputDigest": "62b539d62fd4665c"
+    },
+    {
+      "gate": "manifest:check",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 15990,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 298,
+      "inputDigest": "49e270d0de03aff2"
+    },
+    {
+      "gate": "verify",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 229460,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 3189,
+      "inputDigest": null,
+      "unsealable": [
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io/ tag --list v1.6.2",
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io/ log -1 --format=%cs v1.6.2",
+        "git add -- README.md hero.svg public/icon.svg CITATION.cff packages/double-torus/README.md"
+      ]
+    },
+    {
+      "gate": "verify:axiom-ledger",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 3294,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 112,
+      "inputDigest": null,
+      "unsealable": [
+        "lean --version",
+        "lean /var/folders/t7/z8jy71qj7k7cp0jhd937m4qr0000gn/T/axiom-ledger-VMJcFN/Accounts.lean"
+      ]
+    },
+    {
+      "gate": "verify:axioms",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 132792,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 290,
+      "inputDigest": null,
+      "unsealable": [
+        "lean --version",
+        "lake --version",
+        "lean /var/folders/t7/z8jy71qj7k7cp0jhd937m4qr0000gn/T/axprobe-MMWZgj/probe-26-9768.lean"
+      ]
+    },
+    {
+      "gate": "verify:bagua",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1162,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 338,
+      "inputDigest": "d1fc1eadee816fdd"
+    },
+    {
+      "gate": "verify:barrel",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 13460,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 500,
+      "inputDigest": null,
+      "unsealable": [
+        "sh -c 'tsc' --noEmit --ignoreConfig --skipLibCheck --target es2022 --module preserve --moduleResolution bundler --allowImportingTsExtensions .vitepress/render/index.ts"
+      ]
+    },
+    {
+      "gate": "verify:binary",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 888,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 485,
+      "inputDigest": "98f3d54c33909ab5"
+    },
+    {
+      "gate": "verify:build-time",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1804,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 400,
+      "inputDigest": "d627f772490f6a9d"
+    },
+    {
+      "gate": "verify:canon",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 7474,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 421,
+      "inputDigest": "304ba4dd9d120455"
+    },
+    {
+      "gate": "verify:citation",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 866,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 153,
+      "inputDigest": null,
+      "unsealable": [
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io tag --list v1.6.2",
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io log -1 --format=%cs v1.6.2"
+      ]
+    },
+    {
+      "gate": "verify:claims",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1110,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 282,
+      "inputDigest": "feced4f821107e3d"
+    },
+    {
+      "gate": "verify:clay-cross",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1054,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 117,
+      "inputDigest": "aa7ea91017593a67"
+    },
+    {
+      "gate": "verify:clay-datasets",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 4419,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 118,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:comments",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 919,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 388,
+      "inputDigest": "75288640346fc39a"
+    },
+    {
+      "gate": "verify:components",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1068,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 161,
+      "inputDigest": "b96e8d64bc01542d"
+    },
+    {
+      "gate": "verify:connectors",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 10744,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 367,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:credits",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2792,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 116,
+      "inputDigest": "17b32abddb0cf6d0"
+    },
+    {
+      "gate": "verify:cross",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 5290,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 394,
+      "inputDigest": "5922b2a3941ab213"
+    },
+    {
+      "gate": "verify:cross-repo-detection",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 896,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 327,
+      "inputDigest": "65b1b6ead28a3700"
+    },
+    {
+      "gate": "verify:cross-repo-pin",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 572,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 13,
+      "inputDigest": "27ed577e90f4f7f6"
+    },
+    {
+      "gate": "verify:decisions",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1006,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 117,
+      "inputDigest": "fe0e095bd48a0671"
+    },
+    {
+      "gate": "verify:deploy-live",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2885,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 6,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:deposit-counts",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 528,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 20,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:deposit-metadata",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1983,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 9,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:discoveries",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 985,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 61,
+      "inputDigest": "f8af5bbf7529be4d"
+    },
+    {
+      "gate": "verify:dois",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 4559,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 7,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:every-fold",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1576,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 3023,
+      "inputDigest": "4ee6c4a7a298ab89"
+    },
+    {
+      "gate": "verify:fabrication",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1918,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 332,
+      "inputDigest": "264b61488e6c8a65"
+    },
+    {
+      "gate": "verify:feeling",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 5839,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 161,
+      "inputDigest": "31f4a913dac1d414"
+    },
+    {
+      "gate": "verify:figures",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 594,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 21,
+      "inputDigest": "bb3f0ec1b06ceb8b"
+    },
+    {
+      "gate": "verify:folds",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 8177,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 356,
+      "inputDigest": "0dd6a1213a26e20c"
+    },
+    {
+      "gate": "verify:guards",
+      "verdict": "violated",
+      "code": 1,
+      "ms": 1897,
+      "detail": "1 refusal(s) in this gate:",
+      "tree": "a80d45f80484b609",
+      "inputs": 2871,
+      "inputDigest": "5f142a78d0dbc072"
+    },
+    {
+      "gate": "verify:hashes",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1454,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 119,
+      "inputDigest": "bfdd5b67e04d6f8e"
+    },
+    {
+      "gate": "verify:imports",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 909,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 615,
+      "inputDigest": "79fb159a8a58ad9c"
+    },
+    {
+      "gate": "verify:independence",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2318,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 357,
+      "inputDigest": "507cda621e05b543"
+    },
+    {
+      "gate": "verify:lean",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 210409,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 367,
+      "inputDigest": null,
+      "unsealable": [
+        "lean --version",
+        "lake --version",
+        "lake build"
+      ]
+    },
+    {
+      "gate": "verify:lean-arbiter",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2874,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 286,
+      "inputDigest": null,
+      "unsealable": [
+        "lean --version",
+        "lean /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/arbiter-6-10683.lean",
+        "lean /Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/descent-4925.lean"
+      ]
+    },
+    {
+      "gate": "verify:lean-corpus",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1240,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 55,
+      "inputDigest": "f9a887d3614d0080"
+    },
+    {
+      "gate": "verify:lean-latex",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 9730,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 59,
+      "inputDigest": null,
+      "unsealable": [
+        "tectonic --version",
+        "tectonic --keep-logs doc0.tex",
+        "tectonic --keep-logs doc1.tex"
+      ]
+    },
+    {
+      "gate": "verify:lean-registry",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1150,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 122,
+      "inputDigest": "3bcb1d166f18040a"
+    },
+    {
+      "gate": "verify:lectures",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1971,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 115,
+      "inputDigest": null,
+      "unsealable": [
+        "curl -s -w \\n%{http_code} --max-time 20 https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=60X5M1FhmUc&format=json",
+        "curl -s -w \\n%{http_code} --max-time 20 https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qVoEUFvDqWk&format=json",
+        "curl -s -w \\n%{http_code} --max-time 20 https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=d23FICTAC1Y&format=json"
+      ]
+    },
+    {
+      "gate": "verify:lessons",
+      "verdict": "violated",
+      "code": 1,
+      "ms": 755,
+      "detail": "lessons.stale: FALSE — 1 counterexample(s). The statement is that there are none.",
+      "tree": "a80d45f80484b609",
+      "inputs": 237,
+      "inputDigest": null,
+      "unsealable": [
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io ls-files src/**/*.ts scripts/**/*.ts src/**/*.lean scripts/*.ts"
+      ]
+    },
+    {
+      "gate": "verify:limits",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 3656,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 333,
+      "inputDigest": "c7973e740a63886f"
+    },
+    {
+      "gate": "verify:mcp-transport",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2146,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 183,
+      "inputDigest": "7d6ed39fdecc88dd"
+    },
+    {
+      "gate": "verify:movie",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2529,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 2911,
+      "inputDigest": "a3c77ec19b6a9861"
+    },
+    {
+      "gate": "verify:normaliser",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 674,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 13,
+      "inputDigest": "27ed577e90f4f7f6"
+    },
+    {
+      "gate": "verify:paths",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 57027,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 512,
+      "inputDigest": null,
+      "unsealable": [
+        "git ls-files --error-unmatch src/pair/enforcement/script/cli/bootstrap/index.ts",
+        "git ls-files --error-unmatch scripts/verify/axiom-ledger.ts",
+        "git ls-files --error-unmatch scripts/verify/clay-cross.ts"
+      ]
+    },
+    {
+      "gate": "verify:power",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 3381,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 2908,
+      "inputDigest": "a9360a48d5cb9653"
+    },
+    {
+      "gate": "verify:precedence",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2187,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 7,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:prior-art",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 726,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 12,
+      "inputDigest": "66cf53f8d2055803"
+    },
+    {
+      "gate": "verify:publications",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 746,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 46,
+      "inputDigest": "49d6354be282937c"
+    },
+    {
+      "gate": "verify:purity",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1573,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 9,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:ratchets",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 806,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 88,
+      "inputDigest": "c921677534de5d11"
+    },
+    {
+      "gate": "verify:referrers",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1876,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 2954,
+      "inputDigest": "c2f4a844ba7e3482"
+    },
+    {
+      "gate": "verify:release",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 28555,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 915,
+      "inputDigest": null,
+      "unsealable": [
+        "sh -c rm -rf packages/kernel && esbuild src/0/index.ts --bundle --format=esm --platform=neutral --outfile=packages/kernel/index.mjs && tsc -p tsconfig.package.json"
+      ]
+    },
+    {
+      "gate": "verify:release-live",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 33198,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 10,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:run",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1024,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 116,
+      "inputDigest": "3dbbf5dbfe96d160"
+    },
+    {
+      "gate": "verify:scope",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 3617,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 410,
+      "inputDigest": "982d665981e13bcc"
+    },
+    {
+      "gate": "verify:sha-roots",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 582,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 9,
+      "inputDigest": "d25ab3902c27f5ce"
+    },
+    {
+      "gate": "verify:side-effects",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 2213,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 332,
+      "inputDigest": "a66147e01e1e6e0f"
+    },
+    {
+      "gate": "verify:sparkle",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 10393,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 119,
+      "inputDigest": null,
+      "unsealable": [
+        "lake --version",
+        "lake build",
+        "lake env lean /var/folders/t7/z8jy71qj7k7cp0jhd937m4qr0000gn/T/alu-axioms-uQNSy5/probe.lean"
+      ]
+    },
+    {
+      "gate": "verify:stabilizer",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 39293,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 117,
+      "inputDigest": "1b2add950173af23"
+    },
+    {
+      "gate": "verify:statements",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 645,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 327,
+      "inputDigest": "65b1b6ead28a3700"
+    },
+    {
+      "gate": "verify:structure",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 12097,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 607,
+      "inputDigest": "1c7e7cfc5300ae25"
+    },
+    {
+      "gate": "verify:tautology",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1796,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 2869,
+      "inputDigest": "d7d3379d3fcdfae3"
+    },
+    {
+      "gate": "verify:theorem-sources",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 5394,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 56,
+      "inputDigest": null,
+      "unsealable": [
+        "(live surface)"
+      ]
+    },
+    {
+      "gate": "verify:theorems",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1006,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 331,
+      "inputDigest": "b6b6ec3a188e6a9f"
+    },
+    {
+      "gate": "verify:three",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1042,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 339,
+      "inputDigest": "b1e24141eba73764"
+    },
+    {
+      "gate": "verify:titles",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 103124,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 3056,
+      "inputDigest": "ca84f57af491deea"
+    },
+    {
+      "gate": "verify:vue-paint",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 1029,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 291,
+      "inputDigest": "b01f2d7b7b45e2b8"
+    },
+    {
+      "gate": "verify:witnesses",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 146458,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 3161,
+      "inputDigest": "b58097a73c76b2bc"
+    },
+    {
+      "gate": "verify:zenodo",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 970,
+      "detail": "",
+      "tree": "a80d45f80484b609",
+      "inputs": 154,
+      "inputDigest": null,
+      "unsealable": [
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io tag --list v1.6.2",
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io log -1 --format=%cs v1.6.2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "tree": "289e164e6769d344",
+  "treeAfter": "289e164e6769d344",
+  "stable": true,
+  "isolated": true,
+  "onMovedTree": [],
+  "alongside": [],
+  "ranAt": "2026-12-05T07:18:40.624Z",
+  "address": "c561b062ba7bfde0",
+  "gates": 73,
+  "clean": 73,
+  "violated": [],
+  "violatedLive": [],
+  "surfaces": {
+    "enforcement:trinity": "tree",
+    "manifest:check": "tree",
+    "verify": "tree",
+    "verify:axiom-ledger": "tree",
+    "verify:axioms": "tree",
+    "verify:bagua": "tree",
+    "verify:barrel": "tree",
+    "verify:binary": "tree",
+    "verify:build-time": "tree",
+    "verify:canon": "tree",
+    "verify:citation": "tree",
+    "verify:claims": "tree",
+    "verify:clay-cross": "tree",
+    "verify:clay-datasets": "live",
+    "verify:comments": "tree",
+    "verify:components": "tree",
+    "verify:connectors": "live",
+    "verify:credits": "tree",
+    "verify:cross": "tree",
+    "verify:cross-repo-detection": "tree",
+    "verify:cross-repo-pin": "tree",
+    "verify:decisions": "tree",
+    "verify:deploy-live": "live",
+    "verify:deposit-counts": "live",
+    "verify:deposit-metadata": "live",
+    "verify:discoveries": "tree",
+    "verify:dois": "live",
+    "verify:every-fold": "tree",
+    "verify:fabrication": "tree",
+    "verify:feeling": "tree",
+    "verify:figures": "tree",
+    "verify:folds": "tree",
+    "verify:guards": "tree",
+    "verify:hashes": "tree",
+    "verify:imports": "tree",
+    "verify:independence": "tree",
+    "verify:lean": "tree",
+    "verify:lean-arbiter": "tree",
+    "verify:lean-corpus": "tree",
+    "verify:lean-latex": "tree",
+    "verify:lean-registry": "tree",
+    "verify:lectures": "tree",
+    "verify:lessons": "tree",
+    "verify:limits": "tree",
+    "verify:mcp-transport": "tree",
+    "verify:movie": "tree",
+    "verify:normaliser": "tree",
+    "verify:paths": "tree",
+    "verify:power": "tree",
+    "verify:precedence": "live",
+    "verify:prior-art": "tree",
+    "verify:publications": "tree",
+    "verify:purity": "live",
+    "verify:ratchets": "tree",
+    "verify:referrers": "tree",
+    "verify:release": "tree",
+    "verify:release-live": "live",
+    "verify:run": "tree",
+    "verify:scope": "tree",
+    "verify:sha-roots": "tree",
+    "verify:side-effects": "tree",
+    "verify:sparkle": "tree",
+    "verify:stabilizer": "tree",
+    "verify:statements": "tree",
+    "verify:structure": "tree",
+    "verify:tautology": "tree",
+    "verify:theorem-sources": "live",
+    "verify:theorems": "tree",
+    "verify:three": "tree",
+    "verify:titles": "tree",
+    "verify:vue-paint": "tree",
+    "verify:witnesses": "tree",
+    "verify:zenodo": "tree"
+  },
+  "notRun": [],
+  "gateSeconds": 4,
+  "sealed": 0,
+  "unsealable": [
+    "verify:zenodo"
+  ],
+  "slowest": [
+    {
+      "gate": "verify:zenodo",
+      "s": 4
+    },
+    {
+      "gate": "enforcement:trinity",
+      "s": 0
+    },
+    {
+      "gate": "manifest:check",
+      "s": 0
+    },
+    {
+      "gate": "verify",
+      "s": 0
+    },
+    {
+      "gate": "verify:axiom-ledger",
+      "s": 0
+    }
+  ],
+  "results": [
+    {
+      "gate": "enforcement:trinity",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "manifest:check",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:axiom-ledger",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:axioms",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:bagua",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:barrel",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:binary",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:build-time",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:canon",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:citation",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:claims",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:clay-cross",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:clay-datasets",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:comments",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:components",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:connectors",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:credits",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:cross",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:cross-repo-detection",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:cross-repo-pin",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:decisions",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:deploy-live",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:deposit-counts",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:deposit-metadata",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:discoveries",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:dois",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:every-fold",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:fabrication",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:feeling",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:figures",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:folds",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:guards",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:hashes",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:imports",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:independence",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lean",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lean-arbiter",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lean-corpus",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lean-latex",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lean-registry",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lectures",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:lessons",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:limits",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:mcp-transport",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:movie",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:normaliser",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:paths",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:power",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:precedence",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:prior-art",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:publications",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:purity",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:ratchets",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:referrers",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:release",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:release-live",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:run",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:scope",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:sha-roots",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:side-effects",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:sparkle",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:stabilizer",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:statements",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:structure",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:tautology",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:theorem-sources",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:theorems",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:three",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:titles",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:vue-paint",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:witnesses",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 0,
+      "detail": "reproduced from receipt 8b431cc36d732d97",
+      "tree": "289e164e6769d344",
+      "reproduced": true
+    },
+    {
+      "gate": "verify:zenodo",
+      "verdict": "clean",
+      "code": 0,
+      "ms": 4292,
+      "detail": "",
+      "tree": "289e164e6769d344",
+      "inputs": 154,
+      "inputDigest": null,
+      "unsealable": [
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io tag --list v1.6.3",
+        "git -C /Users/ceci/github/ceccec/ceccec.github.io log -S\"version\": \"1.6.3\" --format=%cs -- package.json"
+      ]
+    }
+  ]
+}

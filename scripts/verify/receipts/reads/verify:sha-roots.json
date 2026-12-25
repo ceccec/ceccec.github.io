@@ -1,0 +1,1 @@
+{"inputDigest":"c40b61423d51d322","reads":["package.json","scripts/verify/_reads.ts","scripts/verify/sha-roots.ts","scripts/verify/status.ts","src/0/index.ts","src/pair/cache/quantum/index.ts","src/pair/enforcement/ops/index.ts","src/pair/enforcement/script/cli/bootstrap/index.ts","src/pair/lean/proofs/roots.lean"],"address":"49a038331cfef3f7"}

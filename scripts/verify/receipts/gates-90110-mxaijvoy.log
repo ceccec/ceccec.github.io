@@ -1,0 +1,19 @@
+
+==============================================================================
+=== verify:citation
+==============================================================================
+
+> @ceccec/double-torus@1.5.1 verify:citation
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts assertCitationIsCurrent
+
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--citation.ts.mjs:47240
+  throw new Error(`CITATION.cff has drifted from its sources at line ${at + 1}: committed "${(a[at] ?? "(end of file)").slice(0, 90)}" \xB7 sources "${(b[at] ?? "(end of file)").slice(0, 90)}" \u2014 run \`npm run citation\``);
+        ^
+
+Error: CITATION.cff has drifted from its sources at line 57: committed "repository-artifact: "https://github.com/ceccec/ceccec.github.io/releases/tag/v1.5.1"" · sources "" — run `npm run citation`
+    at assertCitationIsCurrent (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--citation.ts.mjs:47240:9)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:72758:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1

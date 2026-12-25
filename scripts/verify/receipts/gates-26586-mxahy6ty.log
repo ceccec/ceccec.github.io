@@ -1,0 +1,474 @@
+
+==============================================================================
+=== verify
+==============================================================================
+verify: reproduced from stream receipt 0a76a7f83a2ab125 over this same tree 5bd337dd9d1efa1d — not re-run (VERIFY_FRESH=1 runs it)
+
+==============================================================================
+=== verify:citation
+==============================================================================
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--citation.ts.mjs:47240
+  throw new Error(`CITATION.cff has drifted from its sources at line ${at + 1}: committed "${(a[at] ?? "(end of file)").slice(0, 90)}" \xB7 sources "${(b[at] ?? "(end of file)").slice(0, 90)}" \u2014 run \`npm run citation\``);
+        ^
+
+Error: CITATION.cff has drifted from its sources at line 57: committed "repository-artifact: "https://github.com/ceccec/ceccec.github.io/releases/tag/v1.5.1"" · sources "" — run `npm run citation`
+    at assertCitationIsCurrent (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--citation.ts.mjs:47240:9)
+    at runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:72758:61)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== enforcement:trinity
+==============================================================================
+[docs-build] 2026-12-05T14:17:19.440Z ▶ enforcement-trinity — start
+[docs-build] 2026-12-05T14:17:19.446Z ▶ enforcement-trinity — peek merkle for respawn
+[docs-build] 2026-12-05T14:17:22.995Z ▶ enforcement-trinity — quantum respawn — merkle e56dde86ee14… sealed clean
+
+==============================================================================
+=== verify:axiom-ledger
+==============================================================================
+ledger.unrecorded: holds — no counterexample
+ledger.undefined-accounts: holds — no counterexample
+ledger.refused-credit: holds — no counterexample
+ledger.unbalanced: holds — no counterexample
+ledger.statement-drift: holds — no counterexample
+registry-ledger.uncredited: holds — no counterexample
+registry-ledger.undefined-accounts: holds — no counterexample
+registry-ledger.unbalanced: holds — no counterexample
+registry ledger: 764 registry theorems debited — 49 sealed by a Lean theorem, 715 computed — credited to 13 account(s):
+   650  binary64
+    38  of_decide_eq_true
+    26  binary64 + convention:a432
+    14  binary64 + measured-data:physical-constants
+     8  Quot.sound + propext
+     8  binary64 + convention:rosetta
+     8  binary64 + convention:iching
+     5  binary64 + convention:genus
+     3  propext
+     1  binary64 + convention:a432 + measured-data:physical-constants
+     1  binary64 + measured-data:ledger + measured-data:physical-constants
+     1  binary64 + measured-data:ledger
+     1  binary64 + convention:a432 + convention:genus
+axiom ledger: 602 theorems debited, 602 credits posted to 3 account(s):
+   494  kernel (no axiom)
+    83  Quot.sound + propext
+    25  propext
+
+==============================================================================
+=== verify:deposit-counts
+==============================================================================
+  Lean corpus: 101 theorem(s), 0 sorry, 0 axiom(s) across 12 file(s)
+  deposit title: Machine-checked involution theorems in Lean 4 — 101 theorems, axiom accounting, 3 candidate orig
+  3 field(s) state the count and all match the proofs (101): title, description
+
+==============================================================================
+=== verify:clay-datasets
+==============================================================================
+  ✓ One rotation of the rosetta in each direction around one axis: 34 coils close (the involution rows, at the scale forward and the scale reverse along the sealed ladder, their axis fixed), 3 break (twin-prime-gap, graph-isomorphism-quasi-poly, poincare — scale maps, which σ² = id already refuses). The structure coin of every cross formula, decided in one pass.
+  ✓ riemann-s-involution [Clay riemann · proven-in-cousin] · 10 perspective(s) · odlyzko-zeros — 3333 zeros to T = 3861.853, increasing; N(T) within 0.18 of Riemann–von Mangoldt (tolerance log T + 1 = 9.26)
+  ✓ l-function-universal · 10 perspective(s) · through riemann-s-involution — through riemann-s-involution — the same σ on the same fixed line, held on odlyzko-zeros
+  ✓ goldbach-parity · 10 perspective(s) · oeis-bfile — every even number from 4 to 14392 has a prime pair (7196 rows)
+  ✓ polynomial-prime-symmetry · 5 perspective(s) · oeis-bfile — 4052 terms, every one n² + 1 with n and −n giving the same term, increasing to 3215570437
+  ✓ twin-prime-gap · 2 perspective(s) · oeis-bfile — 8195 gaps: all even after 2→3; max gap 72 ≤ (log 84061)² = 128.6
+  ✓ digit-inverse-coprimality · 10 perspective(s) — by computation — σ² = id decided on 10 samples of the ten digits
+  ✓ fermat-exponent · 2 perspective(s) — by the kernel — cross.lean proves exponentSwap_is_an_involution, the row's own formula
+  ✓ abc-coprimality · 1 perspective(s) — by the kernel — cross.lean proves summandSwap_is_an_involution, the row's own formula
+  ✓ four-color-planar · 11 perspective(s) · oeis-bfile — planar graphs on 4…11 nodes partition exactly by χ ∈ {1, 2, 3, 4} (18681008 graphs at the top)
+  ✓ knot-cobordism · 8 perspective(s) — by the kernel — cross.lean proves mirror_is_an_involution, the row's own formula
+  ✓ pauli-matrices · 5 perspective(s) — by computation — σ² = id decided on 2 samples of σ_z on its eigenvalues ±1
+  ✓ birch-swinnerton-dyer [Clay bsd · observed] · 12 perspective(s) · lmfdb-ec — rank = analytic rank on all 100 catalogued curves in the sample
+  ✓ langlands-dual-group · 3 perspective(s) — by the kernel — cross.lean proves cartanTranspose_is_an_involution, the row's own formula
+  ✓ homological-mirror-symmetry · 9 perspective(s) — by the kernel — cross.lean proves mirrorHodge_is_an_involution, the row's own formula
+  ✓ p-vs-np [Clay pvnp · proven] · 1 perspective(s) — by the kernel — cross.lean proves complement_is_an_involution, the row's own formula
+  ✓ graph-isomorphism-quasi-poly · 1 perspective(s) — by the kernel — cross.lean proves scale_is_not_an_involution, the row's own formula
+  ✓ hodge [Clay hodge · observed] · 12 perspective(s) — by the kernel — cross.lean proves hodge_is_an_involution, the row's own formula
+  ✓ navier-stokes [Clay navierStokes · proven-on-proxy] · 10 perspective(s) — by computation — σ² = id decided on 5 samples of ω across the seams
+  ✓ yang-mills [Clay yangMills · observed] · 14 perspective(s) — by computation — σ² = id decided on 5 samples of an anti-self-dual coefficient under ★, as cross.lean
+  ✓ poincare [Clay poincare · proven-and-used] · 7 perspective(s) — by the kernel — cross.lean proves poincare_is_an_inverse_pair_not_an_involution, the row's own formula
+  ✓ vortex-orbit-reflection · 3 perspective(s) — by computation — σ² = id decided on 9 samples of the vortex sequence on ℤ/9ℤ
+  ✓ poles-v4-hemisphere · 4 perspective(s) — by computation — σ² = id decided on 4 samples of (hemisphere, flow) as two bits
+  ✓ sixty-ninety-inversion · 3 perspective(s) — by computation — σ² = id decided on 6 samples of C₆ in degrees
+  ✓ movie-time-reversal · 10 perspective(s) — by computation — σ² = id decided on 5 samples of frames of the a432 hero cycle
+  ✓ computer-bit-complement · 10 perspective(s) — by computation — σ² = id decided on 5 samples of an 8-bit register
+  ✓ geodesy-antipode · 4 perspective(s) — by computation — σ² = id decided on 5 samples of latitude; longitude shifts by 180°
+  ✓ merkaba-counter-rotation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of angular velocity of the merkaba
+  ✓ earth-hemisphere · 12 perspective(s) — by computation — σ² = id decided on 2 samples of north ↔ south
+  ✓ vite-mirror-lobes · 11 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far
+  ✓ biology-watson-crick · 14 perspective(s) — by computation — σ² = id decided on 4 samples of the four bases A C G T as 0..3
+  ✓ life-born-phase · 8 perspective(s) — by computation — σ² = id decided on 5 samples of real amplitudes ψ
+  ✓ faces-near-far · 12 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far face
+  ✓ plasma-charge-conjugation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of charge of a filament
+  ✓ dynamics-epoch-reflection · 12 perspective(s) — by computation — σ² = id decided on 5 samples of Julian days around J2000
+  ✓ voice-hue-complement · 3 perspective(s) — by computation — σ² = id decided on 6 samples of hue on C₆ in degrees
+  ✓ fusion-lobe-exchange · 11 perspective(s) — by computation — σ² = id decided on 2 samples of lobe ↔ lobe
+  ✓ lens-near-far-torus · 10 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far torus
+  ✓ the perspective laws decide: the vortex orbit ⟨2⟩ is σ-invariant with 3 ↔ 6 and 9 fixed; the pole flips commute into V₄; C₆ is inverted onto itself with 90° fixed outside it; the antipode lies π·R away on five latitudes
+  ✓ one rotation of the rosetta in each direction closes the coil for exactly the rows σ² = id decides: 34 closed, twin-prime-gap, graph-isomorphism-quasi-poly, poincare broken
+  ✓ no lead remains untagged and none is an overclaim: 37 crossed, 0 open (honest, effort recorded), 0 overclaims, 0 refuted — a statement that claims a solution or physical FTL is tagged by the honesty formulas
+  ✓ every Clay problem has a catalogue row: 7 of 7
+  ✓ no public dataset refutes a formula: 37 held, 0 unchecked (each with its reason), 0 refuted
+  ✓ the rows the catalogue calls proved are exactly the ones the rigor map calls proven-and-used — one map, two readers
+clay.formulas-without-dataset: 0 (at the recorded floor)
+clay.perspectives-unreached: holds — no counterexample
+clay.overclaims: holds — no counterexample
+clay.formulas-without-perspective: holds — no counterexample
+  Every formula from the Clay solutions (7 Clay rows, 30 direct extensions) crossed with the 30 double-torus perspectives and with the public dataset that can refute it — 6 datasets named by connector key in the keyless catalogue (Odlyzko zeros, LMFDB curves, OEIS b-files), each a three-state verdict: held, refuted, or unchecked with its reason. Zero-network by default; the gate fetches by byte range and ratchets the two coverages that only fall.
+
+==============================================================================
+=== verify:deploy-live
+==============================================================================
+deploy-live: 12 served · 0 broken · 0 UNCHECKED of 12 sampled from 1282 published routes
+
+==============================================================================
+=== verify:deposit-metadata
+==============================================================================
+harvesting 10.5281/zenodo.21787144 through OAI-PMH (read-only, no credentials)
+  title       Quantum Proofs of the Clay Millennium Problems v1.0
+  creators    Rouschev, Tsvetan
+  deposited   2026-08-04
+  parent of   101 per-theorem deposits that declare themselves isPartOf it
+  on   licence terms agree — declared CC-BY-NC-ND-4.0: commercial FORBIDDEN · derivatives FORBIDDEN
+         published record: commercial FORBIDDEN · derivatives FORBIDDEN
+  concept 10.5281/zenodo.21787143 currently resolves to record 22256708
+    THAT IS A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified theor
+    so a new version under this concept would repoint every citation at that work, AND supersede it.
+    The correction must be a NEW, INDEPENDENT deposit with its own DOI — never a version in a shared chain.
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — this work proves no Clay Millennium Prize Problem — the claim was withdrawn after audit
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — COMPUTABLE is not SOLVED — recomputing a path entails nothing about a prize problem
+  ANSWERED  the staged correction "Machine-checked involution theorems in Lean 4 — 101 theorems, axiom accounting, 3 candidate orig" obsoletes 10.5281/zenodo.21787144 — the next step is visible; the withdrawn claims stay listed until it is published
+
+==============================================================================
+=== verify:every-fold
+==============================================================================
+modules walked 117 — 117 reproduced by seal (import closure unchanged: 2158 folds, 3536 calls carried as reports), 0 executed — VERIFY_FRESH=1 walks everything
+called 0 zero-arg exports · 0 returned facets · 0 threw
+skipped 0 alias call(s) — the same function reached through another barrel, which cannot discover a fold the first call did not
+FOLDS WITH A FALSE VERDICT OR AN OFF FACET: 0  (facets off: 0)
+tree digest unchanged across the walk: 5bd337dd9d1efa1d — the census read and wrote nothing
+counts (REPORTED, not ratcheted — order-dependent, see above): false-verdict 0 · facets-off 0 · threw 0
+folds whose off-facet count CHANGED when called a second time in the same process: 0/0 distinct fold functions (0 facet-returning names, 0 of them aliases)  (warm-to-warm only — a LOWER BOUND on hidden state, never a clearance)
+  the 0 above are REPORTED, not ratcheted — see the note at this line for the three definitions tried and why none held
+
+==============================================================================
+=== verify:dois
+==============================================================================
+resolving 5 cited DOI(s) — following redirects, reading public metadata only
+  10.5281/zenodo.22352566 → record 22737368 · CITATION.cff
+      this work: Double Torus — A Deterministic Quantum Simulation Kernel with Content-Addressed Verification
+  10.5281/zenodo.21787144 → record 21787144 · CITATION.cff
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21781603 → record 21781603 · CITATION.cff
+      this work: All Seven Clay Millennium Problems Sealed via Universal σ-Involution
+  10.5281/zenodo.21787144 → record 21787144 · the site-wide citation block
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21787143 → record 22256708 · recorded as the concept of the repository record
+      A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified t
+every DOI shown to a reader resolves to this work
+
+==============================================================================
+=== verify:lean-arbiter
+==============================================================================
+lean arbitrates: UNFOLDED_CENSUS=123 · FOLDED_CENSUS=121 · EULER_CHI=-2 · HOMOLOGY_LOOPS=4 · DIGIT_LATTICE=10 · LINE_CEILING=2584
+  6/6 TypeScript constants agree with the Lean definition the kernel evaluates for them
+  no theorem pins 108 or 432 — 4 × FOLDED_CENSUS = 484, and 432 is HOMOLOGY_LOOPS × A432_FOLDED, an axiom times a theorem
+  descent record head 123 = measured 123 index.ts · 0 above the target
+  every harmonicBands/foldedCensus call site reads the derived census, none a literal
+lean-arbiter.census-contradictions: holds — no counterexample
+
+==============================================================================
+=== verify:lectures
+==============================================================================
+clay lecture videos: 7/7 resolve AND name their lecturer
+  OK   Poincaré Conjecture        Michael Freedman     Michael Freedman | The Poincaré Conjecture and Mathematica
+  OK   Yang–Mills Existence and M Sourav Chatterjee    Sourav Chatterjee | Yang-Mills and the foundations of quan
+  OK   Hodge Conjecture           Pierre Deligne       Pierre Deligne | What is the Hodge conjecture?
+  OK   P vs NP                    Madhu Sudan          Madhu Sudan | The P vs. NP problem: An Existential Questio
+  OK   Birch and Swinnerton–Dyer  Barry Mazur          Barry Mazur | About the Birch and Swinnerton–Dyer Conjectu
+  OK   Navier–Stokes Existence an Javier Gómez-Serrano Javier Gómez-Serrano | Navier-Stokes Existence or Breakdow
+  OK   Riemann Hypothesis         Peter Sarnak         Peter Sarnak | The Riemann Hypothesis
+
+==============================================================================
+=== verify:connectors
+==============================================================================
+  reachable  metar                HTTP 200
+  reachable  open-meteo-archive   HTTP 200
+  reachable  nist-codata          HTTP 200
+  reachable  usgs-earthquake      HTTP 200
+  reachable  jpl-horizons         HTTP 200
+  unchecked  crossref             HTTP 429 — the endpoint declined THIS caller, which says nothing about the resource
+  reachable  crossref-funders     HTTP 200
+  reachable  oeis                 HTTP 200
+  reachable  odlyzko-zeros        HTTP 200
+  reachable  lmfdb-ec             HTTP 200
+  reachable  oeis-bfile           HTTP 200
+  reachable  noaa-tides           HTTP 200
+  reachable  bgs-geomag           HTTP 200
+  reachable  opentargets          HTTP 200
+  reachable  gnomad               HTTP 200
+  reachable  pollinations-text    HTTP 200
+  reachable  pollinations-image   HTTP 200
+  reachable  ovh-ai-endpoints     HTTP 200
+  reachable  kilo-gateway         HTTP 200
+  reachable  llm7                 HTTP 200
+  reachable  mymemory             HTTP 200
+connectors: 20 reachable · 0 refused · 1 UNCHECKED of 21
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+lessons.known-cases-missed: holds — no counterexample
+lessons.stale: holds — no counterexample
+lessons: 165 corrections in 236 sources · 10 a measurement nobody read · 20 the instrument was wrong, not the code · 27 absence read as an answer · 31 a check that could not go red · 26 domain narrower than the defect · 51 a constant typed instead of derived
+
+==============================================================================
+=== verify:purity
+==============================================================================
+kernel: pure — Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+core:   Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+purity.core-nondeterminism: holds — no counterexample
+  nondeterminism 0 (ratcheted, may only fall) · 0/1 egress · no external import
+
+==============================================================================
+=== verify:precedence
+==============================================================================
+  10.5281/zenodo.22352566 — UNREACHABLE (OAI-PMH GetRecord for 10.5281/zenodo.22352566 returned HTTP 422 — an infrastruct) — skipped, not passed
+  date        doi                              creators               where
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21781603          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      the site-wide citation block
+
+  earliest cited record: 10.5281/zenodo.21787144 dated 2026-08-04 — "Quantum Proofs of the Clay Millennium Problems v1.0"
+  authors across the cited records: Rouschev, Tsvetan
+  precedence recomputed over 3 cited record(s) — earliest is the one CITATION.cff names
+  NOT established here: whether anything OUTSIDE the cited set is earlier (see prior-art.unbounded-unsearched)
+
+==============================================================================
+=== verify:barrel
+==============================================================================
+barrel exports: every name .vitepress/render/index.ts re-exports resolves in its source module
+
+==============================================================================
+=== verify:lean-latex
+==============================================================================
+lean→latex drift: committed 1043093B · emitted 1043093B · IN SYNC
+latex→lean: 602 environment(s) in the document · 0 state a proposition the Lean corpus does not
+lean→latex: 101 theorems read · 101 counted
+lean→latex: 252 registry theorems read · 252 counted
+lean→latex: 249 station-perspective theorems read · 249 counted
+latex compile: Tectonic 0.17.0
+  src/research/lean-theorems.tex — 317 pages
+  src/research/paper.tex — 6 pages
+  docs/clay_millennium_sealed.tex — 7 pages
+latex.compile-errors: holds — no counterexample
+latex.missing-glyphs: holds — no counterexample
+latex.undefined-references: holds — no counterexample
+latex.overfull-boxes: holds — no counterexample
+
+==============================================================================
+=== verify:zenodo
+==============================================================================
+zenodo.metadata-drift: holds — no counterexample
+zenodo.schema: holds — no counterexample
+
+==============================================================================
+=== manifest:check
+==============================================================================
+MANIFEST.md: computed=88d47cc8 committed=88d47cc8 IN SYNC
+public/site.webmanifest: computed=e306d6d0 committed=e306d6d0 IN SYNC
+README.md: computed=84861830 committed=84861830 IN SYNC (56008 bytes)
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+  lake build: src/heaven/compute green in 2237ms
+  theorems: 8, beyond propext: 0
+sparkle.theorems-beyond-propext: holds — no counterexample
+  trace: 42 rows (7 gates × 6 poles), hardware = spec = blochGate on 42
+sparkle.rows-disagreeing: holds — no counterexample
+  rtl: alu.sv regenerated, identical to the sealed module (75 lines)
+  yosys: 33 cells — $add 2, $adffe 3, $eq 6, $mul 2, $mux 13, $neg 3, $reduce_bool 3, $sub 1
+
+==============================================================================
+=== verify:theorem-sources
+==============================================================================
+  ✓ codata-c [NIST CODATA (Fundamental Physical Constants)] — HELD: CODATA: speed of light in vacuum 299 792 458 (exact) m s^-1
+      theorems: spacetime.lean light_is_the_fixed_point · spacetime.lean light_is_fixed_from_either_side
+      relation: the theorems prove c the fixed point of relativistic velocity addition; CODATA lists c as exact — fixed by the definition of the metre, the same in every frame — which is the measurement side of that invariance
+  ✓ cms-zmumu [CERN Open Data, CMS Run2011A, record 545 (CC0)] — HELD: 10000 CMS 2011 Z→μμ events: 10000 timelike, 10000 with the invariant mass unchanged by a boost of rapidity -0.4324 (relative change ≤ √ε); median pair mass 90.29 GeV
+      theorems: spacetime.lean the_boost_preserves_the_interval · spacetime.lean timelike_invariant
+      relation: the theorems prove a boost preserves the interval and keeps a timelike interval timelike; on real collision events the muon pair interval (invariant mass²) is positive and unchanged by a boost along the beam
+  ✓ dlmf-25-4-1 [NIST Digital Library of Mathematical Functions, §25.4] — HELD: DLMF 25.4.1: \zeta\left(1-s\right)=2(2\pi)^{-s}\cos\left(\tfrac{1}{2}\pi s\right)\Gamma\left(s\right)\zeta\left(s\right),
+      theorems: riemann.lean sigma_is_an_involution · riemann.lean sigma_fixes_only_the_point_one_half
+      relation: the theorems prove s ↦ 1 − s an involution fixing only s = 1/2; DLMF 25.4.1 is the functional equation relating ζ(1 − s) to ζ(s) — the relation that map is the symmetry of
+  ✓ lmfdb-parity [LMFDB elliptic curves over ℚ (ec_curvedata)] — HELD: 100 LMFDB curves (first 11.a1): algebraic and analytic rank agree in parity on 100
+      theorems: bsd.lean root_number_one_iff_rank_even
+      relation: the theorem proves, for a sign w, that w = (−1)^r exactly when (w = 1 ↔ r even); with w = (−1)^(analytic rank) from the functional equation, the parity conjecture is that the algebraic rank has the same parity — checked on the LMFDB curves, which carry both ranks
+  ✓ rfc6234-sha256-constants [IETF RFC 6234 (US Secure Hash Algorithms), §5.1 and §6.1, the FIPS 180 constants] — HELD: RFC 6234 §5.1 and §6.1: 64 round constants and 8 initial hash words, each equal to the cube- or square-root fraction of its prime recomputed exactly
+      theorems: roots.lean the_first_sixty_four_primes_are_generated · roots.lean the_square_root_is_the_floor_and_not_one_short · roots.lean the_cube_root_is_the_floor_and_not_one_short · roots.lean the_initial_hash_is_the_square_root_fractions · roots.lean the_round_constants_are_the_cube_root_fractions
+      relation: the theorems prove the SHA-256 initial hash and round constants are the square- and cube-root fractions of the first 8 and 64 primes, by exact integer roots; RFC 6234 publishes those tables, so a published word that is not its prime's root fraction would refute them
+theorem sources: 12 of 602 theorems bound to a public dataset; 590 are exact statements on finite models, decided by the Lean kernel, which no dataset can confirm or refute
+sources.refuted: holds — no counterexample
+sources.theorems-without-dataset: 590 (at the recorded floor)
+
+==============================================================================
+=== verify:release
+==============================================================================
+  DEFER docs:build — the Pages build, which verify:all never runs
+         deferred to the land's docs:build gate (--force), which builds this same tree after the stream
+  OK   kernel — the root package artifact
+         index.mjs + index.d.ts present
+  OK   core — bundle AND a closed declaration graph
+         every emitted .d.ts import resolves
+  OK   the published declarations type-check as a consumer sees them
+         bundler 0 · skipLibCheck 0 · nodenext 0 — all three held (published 1.4.0 measured 10 · 0 · 338)
+  OK   purity of the freshly built artifacts
+         kernel pure · core nondeterminism 0
+  OK   the root tarball carries the kernel and nothing unexpected
+         5 file(s)
+  OK   no package declares a dependency its artifact does not use
+         root declares none, and ships only the kernel
+  OK   live surfaces, when the tag is what is running
+         not at a tag ref — live surfaces gate the tag (release-cut), not this tree
+
+release surface: 7/8 green · 1 deferred to the land
+
+==============================================================================
+=== verify:paths
+==============================================================================
+paths.dead-scripts: holds — no counterexample
+  by extension: ts=23
+  src/quantum/agents/autonomy.ts  <- src/quantum/index.ts
+  src/quantum/apis/dimensions.ts  <- src/quantum/index.ts
+  src/quantum/apis/index.ts  <- src/quantum/index.ts
+  src/quantum/apis/unified.ts  <- src/quantum/index.ts
+  src/quantum/learning/neuroscience.ts  <- src/quantum/index.ts
+  src/quantum/millennium/rsa.ts  <- src/quantum/index.ts
+  src/quantum/quick-agents.ts  <- src/quantum/index.ts
+  src/quantum/quick-api.ts  <- src/quantum/index.ts
+  src/quantum/quick-learn.ts  <- src/quantum/index.ts
+  src/quantum/quick-train.ts  <- src/quantum/index.ts
+  src/quantum/training/combinatorial.ts  <- src/quantum/index.ts
+  src/quantum/training/ftlPredictor/index.ts  <- src/quantum/index.ts
+  ...and 11 more
+paths.dead-strings: 23 (at the recorded floor)
+
+==============================================================================
+=== verify:axioms
+==============================================================================
+axiom index: 7 entries — 3 foundational, 4 of this corpus
+  foundational      propext
+        explained by  Used implicitly by every rewrite over an equality, and by Lean's own core arithmetic: Int.add_assoc, Int.sub_self and In…
+        researched    Theorem Proving in Lean 4, Axioms and Computation: one of three axioms in Lean's foundation, alongside Quot.so…'
+  foundational      Quot.sound
+        explained by  Introduced by quotient types and by what is built on them — `omega`, and core's integer DIVISION lemmas (Int.mul_ediv_ca…
+        researched    Theorem Proving in Lean 4: the axiom underlying quotient types, and one of the three the Lean foundation admit…'
+  foundational      Classical.choice
+        explained by  NOT USED ANYWHERE IN THIS CORPUS, and the gate refuses any proof that starts to. It is indexed because its absence is a …
+        researched    Diaconescu (1975), independently Goodman & Myhill: choice together with propositional and functional extension…'
+  convention        A432_FOLDED = 108, DIMENSION_GATES = 432
+        explained by  CHOSEN, and the corpus says so: 432 = 4 × 108 = 2⁴·3³ is real arithmetic and the choice of 432 as the anchor is a tuning…
+        researched    A440 was made the standard by ISO in 1939 on practical grounds — 440 factors more easily than the 439 the Brit…'
+  convention        EULER_CHI = −2, HOMOLOGY_LOOPS = 4, DIGIT_LATTICE = 10
+        explained by  χ and the homology rank are THEOREMS once genus 2 is chosen — Hatcher (2002) — and the choice of genus 2 is the axiom. D…
+        researched    Hatcher, A. (2002), Algebraic Topology, Cambridge University Press: χ = 2 − 2g for a closed orientable surface…'
+  convention        ICHING_NUMBERS, DOCUMENTED_HARMONICS
+        explained by  CHOSEN, and enumerated so the choice is visible. They are the exemption list the literal ledger checks against, which is…
+        researched    Part of the set has a documented origin and part does not, and each is said as what it is. 64: Leibniz, G. W. …'
+  measured-data     CRACK_LEDGER rows of kind "data" and "tuned"
+        explained by  Each row names its source and its count, and the count is reconciled to a live scan on every run — the ledger is an acco…
+        researched    The "data" rows rest on the published standards they name: physical constants on CODATA (Tiesinga, E. et al. (…'
+
+  the kernel reports: propext×114 · Quot.sound×83
+axiom-index.unresearched: 0 (at the recorded floor)
+theorem → axiom family, by what each proving fold READS (not by its prose):
+    28  convention:a432
+    17  measured-data:physical-constants
+     8  convention:rosetta
+     8  convention:iching
+     6  convention:genus
+     2  measured-data:ledger
+   698  UNPLACED — the fold references none of the indexed artefacts.
+         NOT a claim of axiom-freedom: an axiom the index has not named cannot be found by looking for the names it has.
+         Axiom-freedom is decided on the Lean side, per theorem, and reported by verify:lean.
+  axiom-index.placed: -66 (at the recorded floor)  — stored negated, so 66 placed may only RISE
+
+==============================================================================
+=== verify:lean
+==============================================================================
+  5 of 37 lean files reproduced by seal (text and import closure unchanged) — VERIFY_FRESH=1 compiles everything
+lean files compiled: 37/37 green, no Mathlib required
+  OK   src/1/one.lean                                            0ms
+  OK   src/1/poincare.lean                                       0ms
+  OK   src/2/riemann.lean                                        0ms
+  OK   src/2/two.lean                                            0ms
+  OK   src/3/three.lean                                          0ms
+  OK   src/4/four.lean                                        1379ms
+  OK   src/4/p-vs-np.lean                                      878ms
+  OK   src/5/bsd.lean                                          831ms
+  OK   src/5/five.lean                                        1404ms
+  OK   src/5/hodge.lean                                        478ms
+  OK   src/6/six.lean                                         1230ms
+  OK   src/7/navier-stokes.lean                                630ms
+  OK   src/7/seven.lean                                       1615ms
+  OK   src/8/eight.lean                                       2095ms
+  OK   src/8/yang-mills.lean                                   997ms
+  OK   src/9/nine.lean                                        1698ms
+  OK   src/heaven/compute/Alu.lean                            7341ms
+  OK   src/heaven/compute/Main.lean                           3687ms
+  OK   src/heaven/compute/Synth.lean                          2877ms
+  OK   src/pair/formal/proofs/coin.lean                        449ms
+  OK   src/pair/formal/proofs/decidability.lean               1479ms
+  OK   src/pair/formal/proofs/involution.lean                  407ms
+  OK   src/pair/formal/proofs/spacetime.lean                   920ms
+  OK   src/pair/formal/proofs/three.lean                     11584ms
+  OK   src/pair/intelligence/harmonisation/lean-proofs.lean    460ms
+  OK   src/pair/lean/proofs/consciousness.lean                 423ms
+  OK   src/pair/lean/proofs/corpus.lean                       1481ms
+  OK   src/pair/lean/proofs/cross.lean                         741ms
+  OK   src/pair/lean/proofs/fallback.lean                      472ms
+  OK   src/pair/lean/proofs/feeling.lean                       701ms
+  OK   src/pair/lean/proofs/movie.lean                        2284ms
+  OK   src/pair/lean/proofs/quantum.lean                     44950ms
+  OK   src/pair/lean/proofs/rational.lean                      455ms
+  OK   src/pair/lean/proofs/registry.lean                    86733ms
+  OK   src/pair/lean/proofs/roots.lean                       10675ms
+  OK   src/pair/lean/proofs/thousand.lean                    22510ms
+  OK   src/pair/lean/proofs/wave-57-extraction-verified.lean    266ms
+  axioms src/1/one.lean: 25/26 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/1/poincare.lean: 3/6 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/2/riemann.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/2/two.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/3/three.lean: 25/25 prove themselves (0 axioms)
+  axioms src/4/four.lean: 25/28 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/4/p-vs-np.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/bsd.lean: 1/6 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/5/five.lean: 27/30 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/5/hodge.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/6/six.lean: 25/25 prove themselves (0 axioms)
+  axioms src/7/navier-stokes.lean: 2/4 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/7/seven.lean: 26/27 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/8/eight.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/8/yang-mills.lean: 2/6 prove themselves (0 axioms), 4 general (standard axioms: propext, Quot.sound)
+  axioms src/9/nine.lean: 32/34 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms coin.lean: 9/9 prove themselves (0 axioms)
+  axioms decidability.lean: 6/6 prove themselves (0 axioms)
+  axioms involution.lean: 4/8 prove themselves (0 axioms), 4 general (standard axioms: propext)
+  axioms spacetime.lean: 8/20 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms three.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/intelligence/harmonisation/lean-proofs.lean: 7/8 prove themselves (0 axioms), 1 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/consciousness.lean: 6/9 prove themselves (0 axioms), 3 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/corpus.lean: 20/21 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/cross.lean: 11/33 prove themselves (0 axioms), 22 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/fallback.lean: 5/10 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/feeling.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/movie.lean: 9/9 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/quantum.lean: 60/67 prove themselves (0 axioms), 7 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/rational.lean: 6/6 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/registry.lean: 38/50 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/roots.lean: 5/5 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/thousand.lean: 17/17 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/wave-57-extraction-verified.lean: 7/7 prove themselves (0 axioms)
+involution proofs: 501/610 decided by computation with NO axiom · 109 general, proved for every value on the standard axioms propext and Quot.sound
+  lean-axioms: 618 theorems in 35 files match .vitepress/data/lean-axioms.json

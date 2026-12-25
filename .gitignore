@@ -28,9 +28,12 @@
 /docs
 .ssh
 
-# A receipt describes ONE RUN of one tree, not the source. It is written by verify:stream and
-# would dirty the tree on every run; the verdict it carries belongs in the commit message.
-scripts/verify/receipts/
+# SEALED EVIDENCE IS TRACKED. Every line of scripts/verify/receipts/quantum-runs.jsonl carries a receipt UUID,
+# a NIST-stamped clock (time.nist.gov, stratum 1) and the hardware it ran on; every file under receipts/reads
+# carries the tree address and the input digest of the gate that wrote it. Ignoring them cost the release 15
+# minutes: CI checks out a tree with no receipts, so verify:stream reproduces nothing and re-runs every gate,
+# against the tree's own theorem verify_beats_recompute_by_magnitudes. No gate reads this folder — 0 of the
+# 3503 paths the 52 sealed receipts record — so tracking them moves no address and invalidates nothing.
 
 # The Lake build of the Sparkle ALU package (src/heaven/compute) is TRACKED: the owner's ruling, 2026-12-24 — the
 # build output is part of the proof, not a by-product, so the tree carries it and anybody can check it without

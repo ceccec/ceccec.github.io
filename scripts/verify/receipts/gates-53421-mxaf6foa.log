@@ -1,0 +1,72 @@
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+lessons.known-cases-missed: holds — no counterexample
+lessons.stale: holds — no counterexample
+lessons: 165 corrections in 236 sources · 10 a measurement nobody read · 20 the instrument was wrong, not the code · 27 absence read as an answer · 31 a check that could not go red · 26 domain narrower than the defect · 51 a constant typed instead of derived
+
+==============================================================================
+=== verify:release-live
+==============================================================================
+  package   @ceccec/double-torus
+  concept   zenodo 22352566 (derived from CITATION.cff)
+  npmjs     (NOT written by any workflow — manual) 1.4.0, 1.5.0  (latest 1.5.0)
+  zenodo    1.3.0, 1.4.0, 1.3.1, 1.5.0
+  gh-pkgs   UNCHECKED (gh: You need at least read:packages scope to get a package's versions. (HTTP 403)) — not counted as absent
+  declared  1.5.1 (package.json) · 1.5.1 (packages/double-torus/package.json)
+  citation  1.5.1
+  tagged    0.1.0, 0.1.1, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.5.0, 1.6.0, 1.6.1, 1.6.2, 2026.8.4
+
+  version   tagged  npm    zenodo  state
+  0.1.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  0.1.1     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.2.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.3.0     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.3.1     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.4.0     true    true   true    COMPLETE
+  1.5.0     true    true   true    COMPLETE
+  1.5.1     false   false  false   unreleased — declared, live in neither
+  1.6.0     true    false  false   INCOMPLETE — tagged, missing from a record
+  1.6.1     true    false  false   INCOMPLETE — tagged, missing from a record
+  1.6.2     true    false  false   INCOMPLETE — tagged, missing from a record
+  2026.8.4  true    false  false   dated seal — a calendar tag, not a package version (a lead while the release triggers match it)
+
+  LEADS — what the records say the next release should answer: 5
+   · [repo] 1.5.1 — declared in package.json, packages/double-torus/package.json and live nowhere
+     the bump happened and the release did not — this is the next release
+   · [git] 1.6.0 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 1.6.1 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 1.6.2 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+     publish-package.yml fires on v* and zenodo-publish.yml on v[0-9]+.[0-9]+.[0-9]+ — a seal tag shaped like a version reaches both
+  · the publish path begins at 1.4.0 — 5 older tags predate it and are not counted
+  release.incomplete-live — 3 against the recorded 0; all 3 listed, the 3 new one(s) are among them:
+    1.6.0: npm=false zenodo=false
+    1.6.1: npm=false zenodo=false
+    1.6.2: npm=false zenodo=false
+release.incomplete-live: 3 — REFUSED (above 0); held, reported at the end of this gate
+  release.open-leads — 5 against the recorded 2; all 5 listed, the 3 new one(s) are among them:
+    [repo] 1.5.1 — declared in package.json, packages/double-torus/package.json and live nowhere
+    [git] 1.6.0 — tagged but missing from npm
+    [git] 1.6.1 — tagged but missing from npm
+    [git] 1.6.2 — tagged but missing from npm
+    [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+release.open-leads: 5 — REFUSED (above 2); held, reported at the end of this gate
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:42
+      throw new Error(`${failures.length} refusal(s) in this gate:
+            ^
+
+Error: 2 refusal(s) in this gate:
+  release.incomplete-live: 3, above the recorded 0. The ratchet only falls.
+  release.open-leads: 5, above the recorded 2. The ratchet only falls.
+    at everyRatchet (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:42:13)
+    at assertReleaseLive (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--release-live.ts.mjs:208:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:72758:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
