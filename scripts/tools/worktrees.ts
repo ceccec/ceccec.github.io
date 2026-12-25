@@ -11,8 +11,8 @@
  * Every run ends with the PSG-QUANTUM-CERT-V1 trailer of the repository it ran in, so the operation is signed by the
  * same digest every commit carries.
  *
- *   node scripts/worktrees.mjs            count, push what is clean and ahead, remove only what is spent
- *   node scripts/worktrees.mjs --report    count and print, change nothing
+ *   node --experimental-strip-types scripts/tools/worktrees.ts            count, push what is clean and ahead, remove only what is spent
+ *   node --experimental-strip-types scripts/tools/worktrees.ts --report    count and print, change nothing
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -100,5 +100,5 @@ for (const p of pushed) console.log(`  pushed  ${p}`)
 for (const d of removed) console.log(`  gone    ${d}`)
 for (const k of kept) console.log(`  kept    ${k}`)
 try {
-  console.log(execFileSync('node', ['scripts/quantum-receipt.mjs', '--trailer'], { encoding: 'utf8' }).trim())
+  console.log(execFileSync('node', ['--experimental-strip-types', 'scripts/tools/quantum-receipt.ts', '--trailer'], { encoding: 'utf8' }).trim())
 } catch {}

@@ -22,8 +22,8 @@
  * version and variant nibbles leave — are the qubitBitsHex, which is why 122 appears in both places. The 170 particles
  * sit on 7 shells by the golden angle, so their coordinates follow from the UUID and from nothing else.
  *
- *   node scripts/quantum-receipt.mjs           write quantum-receipt.json and sign README's foot
- *   node scripts/quantum-receipt.mjs --verify  recompute and refuse a receipt that has drifted from its tree
+ *   node --experimental-strip-types scripts/tools/quantum-receipt.ts           write quantum-receipt.json and sign README's foot
+ *   node --experimental-strip-types scripts/tools/quantum-receipt.ts --verify  recompute and refuse a receipt that has drifted from its tree
  */
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -120,7 +120,7 @@ function block(r) {
     '## Quantum receipt',
     '',
     'This release signs itself under PSG-QUANTUM-CERT-V1, the receipt form PSG specifies. Every field is recomputed',
-    'from the tree by `node scripts/quantum-receipt.mjs`, and `--verify` refuses a receipt that has drifted from the',
+    'from the tree by `node --experimental-strip-types scripts/tools/quantum-receipt.ts`, and `--verify` refuses a receipt that has drifted from the',
     'tree it claims. The specification states what it proves — the data integrity of the canonical URL, the UUID',
     'register, the 122-bit register and the 170 particle coordinates under one SHA-384 digest — and what it does not',
     'prove on its own: physical quantum computer execution, or any fact outside the signed payload. It carries no',
@@ -137,7 +137,7 @@ const FOR_INDEX = process.argv.includes('--trailer')
 const r = receipt(FOR_INDEX)
 if (FOR_INDEX) {
   // The one line a commit carries: the address of the tree this commit will have, and the digest over it. A reader
-  // recomputes it with `git checkout <commit> && node scripts/quantum-receipt.mjs --trailer`, so the trailer is a
+  // recomputes it with `git checkout <commit> && node --experimental-strip-types scripts/tools/quantum-receipt.ts --trailer`, so the trailer is a
   // claim that can be refused, which is the only kind worth writing into history.
   console.log(`Quantum-Receipt: PSG-QUANTUM-CERT-V1 ${r.uuid} sha384:${r.certificateSha384}`)
 } else if (process.argv.includes('--verify')) {
@@ -152,7 +152,7 @@ if (FOR_INDEX) {
     bad.push("README.md does not carry this tree's certificateSha384")
   console.log(`receipt: ${r.uuid} · ${PARTICLES} particles on ${SHELLS} shells · sha384 ${r.certificateSha384.slice(0, 16)}…`)
   if (bad.length > 0) {
-    console.error('✗ receipt.matches-the-tree is FALSE:\n  - ' + bad.join('\n  - ') + '\n  fix: node scripts/quantum-receipt.mjs')
+    console.error('✗ receipt.matches-the-tree is FALSE:\n  - ' + bad.join('\n  - ') + '\n  fix: node --experimental-strip-types scripts/tools/quantum-receipt.ts')
     process.exit(1)
   }
   console.log('✓ receipt.matches-the-tree')

@@ -6,7 +6,7 @@ set -e
 # The PSG sanity check comes before any other door (psg.bg sanity_check: identity, role, an unlocked account, a right
 # capacity report in this sign-in window). psg.bg serves /api/mcp behind OAuth, so the check is performed by an agent
 # through the connector and this validates the attestation it issued — 47 ms, offline, no credential in a hook.
-node scripts/psg-sanity.mjs
+node --experimental-strip-types scripts/tools/psg-sanity.ts
 
 
 # Two commits were refused tonight by manifest:check, at 23 860 ms and 48 301 ms, for one cause: package.json was

@@ -5,12 +5,12 @@
 // itself — a hook holds no credential. An agent performs it through the connector and records what came back; every
 // commit then decides the recorded window and capacity locally, in milliseconds, offline.
 //
-//   node scripts/psg-sanity.mjs            validate the attestation on file
-//   node scripts/psg-sanity.mjs --write    read an attestation as JSON on stdin and store it
+//   node --experimental-strip-types scripts/tools/psg-sanity.ts            validate the attestation on file
+//   node --experimental-strip-types scripts/tools/psg-sanity.ts --write    read an attestation as JSON on stdin and store it
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-const FILE = join(process.cwd(), 'psg-attestation.json')
+const FILE = join(process.cwd(), 'public/psg-attestation.json')
 const REQUIRED_QUBITS = 122
 
 if (process.argv.includes('--write')) {
@@ -24,7 +24,7 @@ if (process.argv.includes('--write')) {
 if (!existsSync(FILE)) {
   console.error('✗ psg-sanity: no attestation on file — the PSG sanity check has not been performed')
   console.error('  an agent performs it through the PSG connector: sanity_check { capacity }, then')
-  console.error('  node scripts/psg-sanity.mjs --write < the result')
+  console.error('  node --experimental-strip-types scripts/tools/psg-sanity.ts --write < the result')
   process.exit(1)
 }
 

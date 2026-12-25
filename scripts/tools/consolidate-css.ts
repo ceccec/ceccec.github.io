@@ -12,8 +12,8 @@
  * and leaves the markup untouched. It is a codemod and not a pair of hands: run it again and it finds nothing to move,
  * which is what `npm run verify:css` then holds at zero.
  *
- *   node scripts/consolidate-css.mjs           move every block into the sheet
- *   node scripts/consolidate-css.mjs --check    count what is still outside the sheet, move nothing
+ *   node --experimental-strip-types scripts/tools/consolidate-css.ts           move every block into the sheet
+ *   node --experimental-strip-types scripts/tools/consolidate-css.ts --check    count what is still outside the sheet, move nothing
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -21,7 +21,7 @@ import { join } from 'node:path'
 const ROOT = process.cwd()
 const DIR = '.vitepress/theme/components'
 const SHEET = 'src/render/ui/style.css'
-const MARK = '/* === consolidated from components — moved by scripts/consolidate-css.mjs, do not re-scope === */'
+const MARK = '/* === consolidated from components — moved by scripts/tools/consolidate-css.ts, do not re-scope === */'
 
 const blockOf = (src) => {
   const open = src.search(/<style[^>]*>/)

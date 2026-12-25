@@ -21,9 +21,9 @@
  * with the names that hold it there printed — a file left behind for a stated reason is a finding; one moved blind is
  * a bug with a seal on it.
  *
- *   node scripts/distribute.mjs src/9/1 --report    group, test, print; move nothing
- *   node scripts/distribute.mjs src/9/1             move every group that passes
- *   node scripts/distribute.mjs --check             recompute the three digit seals
+ *   node --experimental-strip-types scripts/tools/distribute.ts src/9/1 --report    group, test, print; move nothing
+ *   node --experimental-strip-types scripts/tools/distribute.ts src/9/1             move every group that passes
+ *   node --experimental-strip-types scripts/tools/distribute.ts --check             recompute the three digit seals
  */
 // REFUSES. This tool writes <station>/<group>/index.ts — a NEW module — and src carries exactly UNFOLDED_CENSUS of
 // them: 123, the sum of four consecutive Fibonacci terms (55+34+21+13 = F10..F7, src/3/7/index.ts censusBands).
@@ -83,7 +83,7 @@ if (process.argv.includes('--check')) {
 
 const station = process.argv[2]
 if (!station) {
-  console.error('usage: node scripts/distribute.mjs src/9/1 [--report]')
+  console.error('usage: node --experimental-strip-types scripts/tools/distribute.ts src/9/1 [--report]')
   process.exit(2)
 }
 const REPORT = process.argv.includes('--report')
@@ -266,4 +266,4 @@ writeFileSync(
   `${backImports ? `${backImports}\n` : ''}${remaining}\n\n// The logic distributed out of this station; every export above and below is reached by the same path as before.\n${barrel}\n`,
 )
 console.log(`  wrote ${moved.length} module(s), imported ${stillUsed.length} name(s) back, and the barrel`)
-console.log('  now run: node scripts/distribute.mjs --check')
+console.log('  now run: node --experimental-strip-types scripts/tools/distribute.ts --check')

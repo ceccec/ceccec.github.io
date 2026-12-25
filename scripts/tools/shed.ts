@@ -21,7 +21,7 @@ if (!process.argv.includes('--braces-are-counted-now')) {
 // So nothing new is created here. The fewest leaf declarations move, the source re-exports them so its public
 // surface is unchanged, and it imports back whatever the remainder still names.
 //
-//   node scripts/shed.mjs <source-dir> <target-dir> <line-target> [--write]
+//   node --experimental-strip-types scripts/tools/shed.ts <source-dir> <target-dir> <line-target> [--write]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -29,7 +29,7 @@ const [, , srcDir, dstDir, limitArg, ...rest] = process.argv
 const write = rest.includes('--write')
 const limit = Number(limitArg)
 if (!srcDir || !dstDir || !Number.isFinite(limit)) {
-  console.error('  usage: node scripts/shed.mjs <source-dir> <target-dir> <line-target> [--write]')
+  console.error('  usage: node --experimental-strip-types scripts/tools/shed.ts <source-dir> <target-dir> <line-target> [--write]')
   process.exit(1)
 }
 

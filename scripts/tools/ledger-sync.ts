@@ -5,7 +5,7 @@
 // — but only for a file that already has a row, so a file with none gets one at zero first and the second pass reads
 // the number off the gate. Two passes, no number of mine anywhere.
 //
-//   node scripts/ledger-sync.mjs            measure, write the rows, measure again
+//   node --experimental-strip-types scripts/tools/ledger-sync.ts            measure, write the rows, measure again
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 
