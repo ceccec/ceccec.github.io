@@ -158,7 +158,21 @@ export function verifyReceipt(root: string = process.cwd()): void {
     if (held !== JSON.stringify(r, null, 2)) counterexamples.push(`${RECEIPT} differs from what this tree computes`)
   }
   const readme = existsSync(join(root, 'README.md')) ? readFileSync(join(root, 'README.md'), 'utf8') : ''
-  if (!readme.includes(r.certificateSha384)) counterexamples.push("README.md does not carry this build's certificateSha384")
+  if (!readme.includes(r.certificateSha384)) {
+    // WHAT THIS GATE READ, IN THE INSTANT IT REFUSED. Ten release runs refused here, and a probe placed between the
+    // receipt and the stream printed "carries it YES · block present" with the certificate this line recomputes. So
+    // README changed under the stream, and guessing which way cost nine runs: the block dropped (fixed: the trinity
+    // gate wrote readmeMarkdown() over the file whole), a half-written file (fixed: the write is a rename now), and
+    // still this. The refusal now carries the length, the markers, and the digest README DOES carry beside the one
+    // recomputed here — which says, without another run, whether the file is short, unmarked, or simply older.
+    const marked = readme.includes('<!-- quantum-receipt:start -->') && readme.includes('<!-- quantum-receipt:end -->')
+    const carried = /certificateSha384[^0-9a-f]{0,12}([0-9a-f]{96})/.exec(readme)?.[1]
+    counterexamples.push(
+      `README.md does not carry this build's certificateSha384 ${r.certificateSha384.slice(0, 16)}… — ` +
+        `the file is ${readme.length} character(s), its markers are ${marked ? 'present' : 'ABSENT'}, and it carries ` +
+        (carried === undefined ? 'no certificate at all' : `${carried.slice(0, 16)}…`),
+    )
+  }
   console.log(`  receipt: ${r.uuid} · ${r.particleCount} particles on ${r.shellCount} shells · sha384 ${r.certificateSha384.slice(0, 16)}…`)
   decided('receipt.matches-the-build', counterexamples.length, {
     evidence: () => counterexamples,
