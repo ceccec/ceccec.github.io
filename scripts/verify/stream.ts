@@ -38,7 +38,7 @@ const TRACES = join(ROOT, '.vitepress', 'cache', 'stream-traces')
 
 /** clean = ran and passed. violated = ran and refused. NOT RUN = never asked, or could not answer. */
 type Verdict = 'clean' | 'violated' | 'NOT RUN'
-type Result = { readonly gate: string; readonly verdict: Verdict; readonly code: number | null; readonly ms: number; readonly detail: string; readonly tree?: string; readonly reproduced?: boolean; readonly sealed?: boolean; readonly inputs?: number; readonly inputDigest?: string | null; readonly unsealable?: readonly string[] }
+type Result = { readonly gate: string; readonly verdict: Verdict; readonly code: number | null; readonly ms: number; readonly detail: string; readonly said?: string; readonly tree?: string; readonly reproduced?: boolean; readonly sealed?: boolean; readonly inputs?: number; readonly inputDigest?: string | null; readonly unsealable?: readonly string[] }
 
 /**
  * THE GATE LIST IS DERIVED FROM package.json, NOT TYPED HERE. A hand-copied list would drift from
@@ -91,7 +91,12 @@ function classify(gate: string, status: number | null, ms: number, out: string, 
     return gap ? { gate, verdict: 'violated', code: 0, ms, detail: `a measurement gap — ${gap.slice(0, 120)}` } : { gate, verdict: 'clean', code: 0, ms, detail: '' }
   }
   if (crashed(out)) return { gate, verdict: 'NOT RUN', code: status, ms, detail: `the loader failed, so nothing was measured — ${message(out).slice(0, 100)}` }
-  return { gate, verdict: 'violated', code: status, ms, detail: message(out).slice(0, 140) }
+  // THE WHOLE REFUSAL IS CARRIED, NOT ONLY THE 140 CHARACTERS THE TABLE SHOWS. A gate that refuses and cannot say
+  // why is a gate no one can act on: verify:receipt refused every release run with "receipt.matches-the-build:
+  // FALSE — 1 counterexample(s). The statement is that there are none. Run `npm run receipt` — the file is
+  // generated," and the sentence ended there, 140 characters in, so which of its three counterexamples held was
+  // unreadable from CI. `detail` still keeps the line one line; `said` is printed under it when a gate refuses.
+  return { gate, verdict: 'violated', code: status, ms, detail: message(out).slice(0, 140), said: message(out) }
 }
 
 /**
@@ -295,6 +300,10 @@ async function runPool(gates: readonly string[], dir: string, width: number, tra
       results[i] = r
       const mark = r.verdict === 'clean' ? '✓' : r.verdict === 'violated' ? '✗' : '?'
       console.log(`  ${mark} ${gate.padEnd(30)} ${r.verdict.padEnd(9)} ${String(Math.round(r.ms / 1000)).padStart(4)}s ${r.detail}`)
+      // What the gate said past the table's width, so a refusal can be read where it happened.
+      if (r.verdict === 'violated' && typeof r.said === 'string' && r.said.length > r.detail.length) {
+        for (const line of r.said.trim().split('\n')) console.log(`      ${line}`)
+      }
     }
   }
   await Promise.all(Array.from({ length: Math.max(1, width) }, worker))
