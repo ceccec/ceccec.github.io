@@ -80,7 +80,17 @@ jobs:
       # three counterexamples held, so the refusal could not be read from CI at all. Run here, the gate prints its own
       # stdout. It also guards the step above: the receipt is cut and then decided, before the heavy verify.
       - name: The receipt holds over this build
-        run: npm run verify:receipt
+        run: |
+          npm run verify:receipt
+          # WHICH FILES THE RECEIPT DEPENDS ON ARE DIRTY HERE, named rather than guessed. The gate holds as its own
+          # step and the same gate refuses inside the cut's verify:stream, which also checks gates on a moved tree
+          # (its receipts carry isolated / onMovedTree / alongside). If the certificate's input, the committed
+          # .vitepress/data/proof-witnesses.json, is not what CI holds, the committed README carries a digest of
+          # another tree's witnesses and no order of generators can reconcile the two.
+          echo "--- dirty among the receipt's inputs:"
+          git status --porcelain .vitepress/data/proof-witnesses.json public/quantum-receipt.json README.md || true
+          echo "--- certificate in the file vs in README:"
+          node -e "const j=require('./public/quantum-receipt.json'),r=require('fs').readFileSync('README.md','utf8');console.log('file  ',j.certificateSha384.slice(0,32));console.log('readme',(r.match(/[0-9a-f]{96}/)||['(absent)'])[0].slice(0,32));console.log('uuid  ',j.uuid)"
 
       - name: Identify the committer for the annotated tag
         run: |
