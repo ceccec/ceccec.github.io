@@ -19,6 +19,7 @@
   "publicationRead": true,
   "publicationFile": ".vitepress/data/cnsa-2.0.txt",
   "holds": false,
+  "uncollected": 3,
   "axes": {
     "grover": {
       "holds": false,
@@ -76,6 +77,29 @@
     ]
   },
   "addressFile": "src/research/statement-manifest.json",
+  "debtsFile": ".vitepress/data/debts.json",
+  "collecting": [
+    {
+      "subject": "XMSS",
+      "rule": "owed",
+      "collectedAt": "https://github.com/ceccec/psg/issues/174"
+    },
+    {
+      "subject": "tools/list: HTTP 401",
+      "rule": "gateway-closed",
+      "collectedAt": null
+    },
+    {
+      "subject": "SHA-256 at src/0/index.ts:2166 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "rule": "address-protocol",
+      "collectedAt": null
+    },
+    {
+      "subject": "sha256 at scripts/verify/statements.ts:310 · owed to millennium-solutions-e5, corrected 2026-09-05; independently reproduced by erpax-94",
+      "rule": "address-protocol",
+      "collectedAt": null
+    }
+  ],
   "kernelCounts": [
     {
       "file": "cnsa2_approved_count.lean",

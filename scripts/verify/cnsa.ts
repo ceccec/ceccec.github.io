@@ -92,6 +92,8 @@ export type CnsaVerdict = {
   holds: boolean; approved: number; served: number
   /** Rows where a credit stands behind a debit NSA states, and rows served under the proposal alone. */
   balanced: number; outside: number; ledger: LedgerRow[]
+  /** How many blocking rows have nowhere recorded to collect them. */
+  uncollected: number
   /** Rows this repository carries but cannot discharge: below the floor, and load-bearing for the peers. */
   owes: { subject: string; rule: string; to: string | null; reproduces: string | null }[]
   /** The two sides counted: debits, the credits that answer them, and the liabilities that carry the rest. */
@@ -223,6 +225,29 @@ export const thousandBitOf = (json: string | null, width: number): ThousandBit |
  * receipt; the books go unsealed until someone takes the new text through the connector and pins what comes back.
  * No argument made here can restore them, because no argument here computes a SHA-384 that psg.bg did not.
  */
+/**
+ * A DEBT NEEDS SOMEWHERE TO BE COLLECTED (owner, 2026-12-25: "тръгни по XMSS", and the standing law of this tree:
+ * use github issues to coordinate work between the repos).
+ *
+ * Naming the debtor was the first step and blocking was the second; neither of them collects anything. XMSS is
+ * owed by https://psg.bg/api/agencies?pqc=1 — the suite there fills a role it labels "Stateful hash-based
+ * signatures" with HSS/LMS alone, while the NIST SP 800-208 it cites specifies LMS/HSS and XMSS/XMSS^MT, and
+ * NSA's Table I names both — and that measurement is now filed where the door's own repository can answer it.
+ *
+ * DEBTS_FILE records, per blocking row, where it is being collected. The key is the gate's own rule and subject,
+ * so a row whose wording changes loses its reference and reports as uncollected rather than silently inheriting
+ * another row's. Nothing here excuses a debt: the row still blocks, and the reference is reported beside it so a
+ * reader can see whether anyone has actually asked the debtor.
+ */
+export const DEBTS_FILE = '.vitepress/data/debts.json'
+/** Where one row is being collected, by the gate's own rule and subject; null when nowhere. */
+export const collectedFor = (f: { rule: string; subject: string | null }, collecting: Record<string, string>): string | null =>
+  collecting[`${f.rule}:${f.subject}`] ?? null
+
+export const collectingOf = (json: string | null): Record<string, string> => {
+  try { const c = JSON.parse(json ?? '')?.collecting; return c && typeof c === 'object' ? c : {} } catch { return {} }
+}
+
 export const BOOKS_FILE = '.vitepress/receipts/cnsa-books.json'
 
 /** The canonical text of the books: the rows as they stand, then the two sides, then what the kernel states. */
@@ -567,10 +592,12 @@ export function cnsaVerdict(input: {
   readonly booksSeal?: { sha384: string; address: string } | null
   /** The cross-repository address protocol as recomputed against the peers' published anchor; null when unread. */
   readonly address?: AddressProtocol | null
+  /** Where each blocking row is being collected, keyed by rule and subject; empty while nothing is filed. */
+  readonly collecting?: Record<string, string>
   /** The members the kernel decides to be approved, one name at a time; empty while that theorem is unreadable. */
   readonly kernelDecides?: readonly string[]
 }): CnsaVerdict {
-  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [], booksSeal = null, address = null } = input
+  const { approved, receipt, doors, publication, uses = [], gatewayClosed = null, superseded = [], owedBy = PSG_PQC, thousandBit = null, kernelCounts = [], kernelDecides = [], booksSeal = null, address = null, collecting = {} } = input
   const publicationRead = publication !== null
   const said = letters(publication ?? '')
   // A publication states a member when its name appears as one run, or when every part of three letters or more does:
@@ -723,8 +750,14 @@ export function cnsaVerdict(input: {
   const owedRows = owes.map((o) => ({ subject: `${o.subject} · owed to ${o.to ?? 'a peer'}`, rule: o.rule }))
   const both = [...groverFailing, ...shorFailing, ...bookkeeping, ...thousand, ...kernelFailing, ...unsealed, ...owedRows]
 
+  // THE REFERENCE RIDES BESIDE THE ROW, NOT INSIDE IT. Attaching it to every failing changed the shape of a row
+  // that a dozen cases compare literally, and a counterexample is what it is whether or not anyone has filed it.
+  // So the count lives here and the lookup is one function both this gate and its cases call.
+  const uncollected = both.filter((f) => collectedFor(f, collecting) === null).length
+
   return {
     holds: both.length === 0,
+    uncollected,
     axes: {
       grover: { holds: groverFailing.length === 0, failing: groverFailing },
       shor: { holds: shorFailing.length === 0, failing: shorFailing, removes },
@@ -735,6 +768,8 @@ export function cnsaVerdict(input: {
     outside: ledger.filter((r) => r.status === 'unapproved').length,
     books, booksFile: BOOKS_FILE,
     address, addressFile: MANIFEST_FILE,
+    debtsFile: DEBTS_FILE,
+    collecting: both.map((f) => ({ ...f, collectedAt: collectedFor(f, collecting) })),
     kernelCounts: [...kernelCounts], kernelDecides: [...kernelDecides],
     ledger, owes,
     failing: both,
@@ -818,6 +853,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   const address = addressProtocolOf(read(MANIFEST_FILE), {
     statements: statementUuid, srcZero: toUuid, normalise: normaliseStatement,
   })
+  const collecting = collectingOf(read(DEBTS_FILE))
   const thousandWidth = 1000
   const thousandBit = thousandBitOf(read(THOUSAND_BIT_FILE), thousandWidth)
   const pinnedSeal = ((): { sha384: string; address: string } | null => {
@@ -875,7 +911,7 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     receipt === null && serving.length === 0 ? null : { ...(receipt ?? { phase: 'cnsa' }), suite: serving }
   const rows = rowsOf(publication ?? '')
   const uses = usesOf(sourcesOf(root), rows)
-  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides, booksSeal: pinnedSeal, address })
+  const verdict = cnsaVerdict({ approved, receipt: measured, doors, publication, uses, gatewayClosed: unanswered, superseded, owedBy: PSG_PQC, thousandBit, kernelCounts, kernelDecides, booksSeal: pinnedSeal, address, collecting })
   const out = {
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
@@ -974,6 +1010,35 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = sealedVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // WHERE A DEBT IS COLLECTED, and what it means when that is nowhere.
+  assert.deepEqual(collectingOf('{"collecting":{"owed:XMSS":"issue-174"}}'), { 'owed:XMSS': 'issue-174' }, 'the file is read as it is written')
+  assert.deepEqual(collectingOf('{"collecting":"issue-174"}'), {}, 'a string where a map belongs records nothing')
+  assert.deepEqual(collectingOf('not json'), {}, 'and a file that does not parse collects nothing, without throwing')
+  assert.deepEqual(collectingOf(null), {}, 'with no file at all there is nowhere recorded, which is the honest default')
+
+  // the fixture's standard names AES-256, so withholding it from the door is this list's own way to owe something
+  const SHORT = { ...whole, suite: approved.filter((a) => a !== 'AES-256') }
+  const nothingOwed = sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT })
+  assert.ok(nothingOwed.holds && nothingOwed.uncollected === 0, 'a verdict with nothing owed has nothing to collect')
+
+  const filed = sealedVerdict({
+    approved, receipt: SHORT, doors: everyDoor, publication: NSA_TEXT,
+    collecting: { 'owed:AES-256': 'https://example.invalid/issues/1' },
+  })
+  assert.equal(filed.uncollected, 0, 'a debt that has been filed is no longer uncollected')
+  assert.ok(!filed.holds, 'and it still blocks, because filing a debt is not paying it')
+  assert.equal(
+    collectedFor({ rule: 'owed', subject: 'AES-256' }, { 'owed:AES-256': 'https://example.invalid/issues/1' }),
+    'https://example.invalid/issues/1', 'the row is looked up by the same key the gate uses',
+  )
+
+  const elsewhereFiled = sealedVerdict({
+    approved, receipt: SHORT, doors: everyDoor, publication: NSA_TEXT,
+    collecting: { 'owed:SOMETHING-ELSE': 'https://example.invalid/issues/2' },
+  })
+  assert.equal(elsewhereFiled.uncollected, 1, 'a reference under another subject belongs to that subject, not to this one')
+  assert.equal(collectedFor({ rule: 'owed', subject: 'AES-256' }, { 'owed:SOMETHING-ELSE': 'x' }), null, 'and this row reads as nowhere')
 
   // THE ADDRESS LAYER, EARNED AND LOST. The anchor is the peers', so the cases hand it in and watch what follows.
   const ANCHOR = JSON.stringify({ verifiedAgainst: { statement: 'a statement', uuid: 'peer-address', source: 'a peer repository' } })
