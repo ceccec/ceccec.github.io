@@ -1,2 +1,21 @@
 #!/bin/sh
-exec node .githooks/cluster-gate.mjs --push
+# QPU pre-push gate (textbook_cl_described), and the post hook git does not have.
+#
+# Git hands this hook one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>. The gate needs
+# that input, so it is held here and piped in, never consumed twice. Only when the gate exits zero — that is, only
+# after the push is allowed — is the run watcher detached, so a refused push starts nothing. The watcher waits for
+# origin's ref to carry the sha before it looks for a run, because the gate passing is not the push succeeding.
+REFS=$(cat)
+
+printf '%s\n' "$REFS" | node .githooks/cluster-gate.mjs --push
+CODE=$?
+
+if [ "$CODE" -eq 0 ]; then
+  SHA=$(printf '%s\n' "$REFS" | awk '$1 == "refs/heads/main" { print $2 }' | head -1)
+  if [ -n "$SHA" ] && command -v gh >/dev/null 2>&1; then
+    nohup node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts \
+      run scripts/tools/run-watch.ts runRunWatch --sha="$SHA" >/dev/null 2>&1 &
+  fi
+fi
+
+exit $CODE

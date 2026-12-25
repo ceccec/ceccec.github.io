@@ -1031,7 +1031,10 @@
     "verify:receipt": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/receipt.ts verifyReceipt",
     "verify:package": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/package.ts assertPackageIsWhatItPromises",
     "verify:qubits": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/qubits.ts assertTwelveTwoQubitsPerUuid",
-    "verify:polygraph": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/polygraph.ts assertProseAndLogicPassThePolygraph"
+    "verify:polygraph": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/polygraph.ts assertProseAndLogicPassThePolygraph",
+    "run:watch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/run-watch.ts runRunWatch",
+    "witness:census": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/witness-census.ts runWitnessCensus",
+    "verify:witness-census": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/witness-census.ts runWitnessCensusCheck"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

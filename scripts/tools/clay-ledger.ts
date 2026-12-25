@@ -132,12 +132,20 @@ export function runClayLedger(root: string = process.cwd()): number {
       address: string
       traced: boolean
       says: string
+      requirement?: { clause: string; name: string; cross: string; category: string }
     }
     out.push('')
     out.push(`  ${q.standard}${q.strict ? ', strict' : ''} — the door's own audit of the names`)
     for (const c of q.clauses) out.push(`  ${pad(`clause ${c.clause}`, 20)}${c.title}`)
     out.push(`  ${pad('proved', 20)}${q.provedCount}`)
-    out.push(`  ${pad('removed', 20)}${q.removedCount} (clause 8.7 — removed from the Lean theorem category)`)
+    // REMOVED FROM A CATEGORY IS NOT REMOVED FROM THE KERNEL, and the difference is the whole meaning of the count.
+    // Clause 8.7 decides what is FILED under a scientific name; a theorem it leaves unfiled stays accepted, stays in
+    // its module, stays citable. Measured on one of them, Advantage.fold_unfold: accepted true, module
+    // Qpu.General.Advantage, axioms [propext], deposited 10.5281/zenodo.22700098. So the count is printed with the
+    // door's own requirement beside it, verbatim, because "removed" read alone says something the door does not say.
+    out.push(`  ${pad('unfiled', 20)}${q.removedCount} name(s) carry no scientific name the textbook states`)
+    if (q.requirement !== undefined) out.push(`  ${pad('clause 8.7 reads', 20)}${q.requirement.category}`)
+    out.push(`  ${pad('', 20)}an unfiled theorem stays accepted by the kernel; the category is a filing, not a sieve`)
     out.push(`  ${pad('holds', 20)}${q.holds} · traced ${q.traced}`)
     out.push(`  ${pad('address', 20)}${q.address}`)
     out.push(`  ${pad('says', 20)}${q.says}`)

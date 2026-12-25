@@ -48,5 +48,6 @@
   "theorems.proof-denies-the-theorem": 0,
   "theorems.proof-needs-an-argument": 19,
   "theorems.proof-unreachable": 6,
-  "theorems.without-algebraic-statement": 521
+  "theorems.without-algebraic-statement": 521,
+  "witnesses.registry-names-with-no-account": 67
 }
