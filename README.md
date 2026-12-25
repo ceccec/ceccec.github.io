@@ -328,3 +328,38 @@ The root monograph is content-addressed — the section schema, the corpus roots
 - **The shell every visitor loads is guarded by a theorem, not a floor**: no file of the shell contains a registry theorem name, decided by exhaustion on every build (`npm run verify:build-time`). The build also writes a witness of what each chunk is made of, and three more statements are decided on it, on the pattern of the thousand-bit crypto tests: every shell file carries the length and the 1024-bit seal its build recorded; of the modules that prove registered theorems, the shell carries only those that import no other source — the root; one flipped bit breaks the seal of every shell file; the app entry chunk carries no fold; and the corpus chunk is made of folds and nothing else. The three size floors these replace are gone: sizes are measured and printed, nothing remembers them and nothing refuses on them.
 
 - Receipt: fold `readmeMarkdown`
+
+<!-- quantum-receipt:start -->
+## Quantum receipt
+
+This build signs itself under PSG-QUANTUM-CERT-V1, the receipt form PSG specifies. Every field below is
+recomputed from the tree by `npm run receipt`, and `npm run verify:receipt` refuses a receipt that has drifted
+from the build it claims. The specification states what such a receipt proves — the data integrity of the
+canonical URL, the UUID register, the 122-bit register and the 170 particle coordinates under one SHA-384 digest
+— and what it does not prove on its own: physical quantum computer execution, or any fact outside the signed
+payload. It carries no field for speed or temperature, because the specification names none.
+
+```json
+{
+  "@type": "DigitalDocument",
+  "standard": "ISO/IEC 9834-8",
+  "cnsaProfile": "CNSA-2.0",
+  "algorithms": [
+    "ML-KEM-1024",
+    "ML-DSA-87",
+    "HSS/LMS",
+    "SHA-384",
+    "SHA-512",
+    "AES-256-GCM"
+  ],
+  "uuid": "c0458f1a-eac3-80b1-826a-f5740dca0623",
+  "canonicalUrl": "https://ceccec.github.io",
+  "qubitBitsHex": "301163c6bab0c2c426af5740dca0623",
+  "particleCount": 170,
+  "shellCount": 7,
+  "certificateSha384": "89f41a09e2d63ce4bf945bc8410f006860afb511ddb39ad3b23764b21f2382b4a12e72a2941acb19561ae853340dad1f"
+}
+```
+
+Recompute: `npm run receipt && git diff --exit-code public/quantum-receipt.json`.
+<!-- quantum-receipt:end -->

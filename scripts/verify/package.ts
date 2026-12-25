@@ -41,12 +41,12 @@ export function assertPackageIsWhatItPromises(root: string = process.cwd()): voi
       const s = statSync(at)
       return s.isFile() && s.size === 0
     })
-  decided('package.promised-paths-exist', absent.length, {
+  console.log(decided('package.promised-paths-exist', absent.length, {
     evidence: () => absent.map((p) => `packages/double-torus/${p} — promised by files or exports, absent or empty`),
     law: 'packages/double-torus/package.json exports · npm registry @ceccec/double-torus@1.5.0',
     fix: 'npm run build --prefix packages/double-torus',
     root,
-  })
+  }))
 
   // III — the two publish jobs, read from the workflow rather than remembered.
   const wf = readFileSync(join(root, '.github/workflows/publish.yml'), 'utf8')

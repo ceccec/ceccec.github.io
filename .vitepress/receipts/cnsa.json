@@ -26,6 +26,10 @@
       "rule": "uses-unapproved"
     },
     {
+      "subject": "sha256 at scripts/verify/statements.ts:310",
+      "rule": "uses-unapproved"
+    },
+    {
       "subject": "SLH-DSA-256",
       "rule": "unpublished"
     },
@@ -131,21 +135,22 @@
       "section": "Algorithms Allowed in Specific Applications"
     }
   ],
-  "uses": 43,
-  "usesUnapproved": 1,
+  "uses": 48,
+  "usesUnapproved": 2,
   "usesByCall": [
     "SHA-256",
     "SHA-384",
     "aes-256-gcm",
     "ml-dsa-87",
     "ml-kem-1024",
+    "sha256",
     "sha384",
     "sha512"
   ],
   "receipt": {
-    "address": "66ed0861-88c5-741a-85ce-f57b6ae5d31c",
-    "sha384": "74754016ec7f1ae04e3213a3f146b35ce7e21319c7b8a3f3dc6a29c721ae86fd8e4938329f72cd2477a35dcd0687ab91",
-    "sha512": "a2ec9c432ff445a46496ead2eba7abb99f5364e534e57f523e19a83838623815c0c936eca951726565790aa6dd8b24b8b77744601a09846b3a9783c43bca83d7",
+    "address": "66ed0761-88c5-63fe-9d5f-0d07394b8167",
+    "sha384": "78084130887d72f499e08bbc3fa54dc0f217c4cc2ee71e07818ae17b1cbe138186718fcdce6618bae412533c8905a9a7",
+    "sha512": "e3f048068fb6d422741be71814fa710ccfa69e02ad7727cb263ccc6902aee67cc834d8e8eaecfb888a16ca70c6b6d4aa43e90c90c4f5a40e1fe62614efa9edb1",
     "theorems": [
       "textbook_sha256_fips_180_4"
     ]

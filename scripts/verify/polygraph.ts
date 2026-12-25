@@ -30,12 +30,12 @@ export function assertProseAndLogicPassThePolygraph(root: string = process.cwd()
     .filter((r) => r.p.reading.flagged.length > 0 && !CITES.test(r.text))
     .map((r) => `${r.what}: ${JSON.stringify(r.p.reading.flagged)} · names no source · fingerprint ${String(r.p.reading.fingerprint).slice(0, 16)}`)
 
-  decided('polygraph.every-flag-is-accounted-for', unaccounted.length, {
+  console.log(decided('polygraph.every-flag-is-accounted-for', unaccounted.length, {
     evidence: () => unaccounted,
     law: 'src/heaven/core/statements/index.ts:573 · src/heaven/core/index.ts:753',
     fix: 'read the flag, then either name its source in ACCOUNTED or change the prose',
     root,
-  })
+  }))
 
   const offPath = read.filter((r) => !r.p.reading.onHarmonicPath)
   for (const r of offPath) console.log(`  polygraph: ${r.what} routed off the harmonic path · fingerprint ${String(r.p.reading.fingerprint).slice(0, 16)}`)

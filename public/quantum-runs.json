@@ -1,9 +1,9 @@
 {
   "ledger": "scripts/verify/receipts/quantum-runs.jsonl",
-  "runs": 4678,
-  "receipts": 4678,
+  "runs": 4708,
+  "receipts": 4708,
   "qubits": {
-    "total": 5714228,
+    "total": 5751083,
     "largest": 17576
   },
   "qubitsPerSecond": {
@@ -19,7 +19,7 @@
       1
     ],
     "first": "2026-12-04T19:20:44.761Z",
-    "last": "2026-12-25T01:17:21.465Z"
+    "last": "2026-12-25T01:48:06.098Z"
   },
   "methods": [
     "stabilizer formulas"

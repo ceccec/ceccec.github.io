@@ -38,23 +38,23 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (parts !== r.free) arithmetic.push(`free ${r.free} is not nominal ${r.nominal} − version ${r.version} − gateway ${r.gateway} = ${parts}`)
   if (r.nominal !== 32 * r.width) arithmetic.push(`nominal ${r.nominal} is not 32 × width ${r.width}`)
   if (r.gateway !== 2) arithmetic.push(`the variant class spends ${r.gateway} bits, not 2`)
-  decided('qubits.register-is-122', arithmetic.length, {
+  console.log(decided('qubits.register-is-122', arithmetic.length, {
     evidence: () => arithmetic,
     law: 'src/0/index.ts:2619',
     fix: 'src/0 uuidRegister — the arithmetic, not the constant',
     root,
-  })
+  }))
 
   const inverse: string[] = []
   if (minimalRegisterWidth(122) !== 4) inverse.push(`minimalRegisterWidth(122) is ${minimalRegisterWidth(122)}, not 4`)
   if (minimalRegisterWidth(1000) !== 33) inverse.push(`minimalRegisterWidth(1000) is ${minimalRegisterWidth(1000)}, not 33 — THE CLAY 1000-BIT CASE`)
   if (minimalRegisterWidth(123) === 4) inverse.push('width 4 is claimed to hold 123 bits, which is one more than it has')
-  decided('qubits.width-inverts-the-register', inverse.length, {
+  console.log(decided('qubits.width-inverts-the-register', inverse.length, {
     evidence: () => inverse,
     law: 'src/0/index.ts:2627',
     fix: 'src/0 minimalRegisterWidth',
     root,
-  })
+  }))
 
   // IV — addresses, not promises. Seeds chosen so the sample cannot be special: the number itself, the formula, the
   // empty string, and the receipt's own uuid folded again.
@@ -64,12 +64,12 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
     .map(({ seed, uuid }) => ({ seed, uuid, read: readUuid(uuid) }))
     .filter(({ read }) => read.version !== 8 || read.variant !== 'rfc9562')
     .map(({ seed, uuid, read }) => `toUuid(${JSON.stringify(seed)}) = ${uuid} reads version ${read.version} variant ${read.variant}`)
-  decided('qubits.every-address-spends-exactly-six', malformed.length, {
+  console.log(decided('qubits.every-address-spends-exactly-six', malformed.length, {
     evidence: () => malformed,
     law: 'src/0/index.ts:2323 · RFC 9562',
     fix: 'src/0 toUuid — the RFC 9562 masks',
     root,
-  })
+  }))
 
   // V — the published register carries 122 bits and not the 124 that 31 hex digits would hold.
   const receipt = JSON.parse(readFileSync(join(root, 'public/quantum-receipt.json'), 'utf8')) as { qubitBitsHex: string }
@@ -78,12 +78,12 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (hex.length !== Math.ceil(122 / 4)) spill.push(`qubitBitsHex is ${hex.length} hex digit(s); 122 bits need ${Math.ceil(122 / 4)}`)
   if (!/^[0-9a-f]+$/.test(hex)) spill.push(`qubitBitsHex is not lowercase hex: ${hex.slice(0, 12)}`)
   else if (parseInt(hex[0]!, 16) >> 2 !== 0) spill.push(`the leading digit ${hex[0]} spills into bit 123 or 124 — the register holds 122`)
-  decided('qubits.receipt-register-does-not-spill', spill.length, {
+  console.log(decided('qubits.receipt-register-does-not-spill', spill.length, {
     evidence: () => spill,
     law: 'src/0/index.ts:2619 · FIPS 180-4',
     fix: 'npm run receipt',
     root,
-  })
+  }))
 
   // VI — NOTHING OUTSIDE 122. Two paths in src/0 reach the capacity independently — uuidRegister counts the digits
   // and subtracts what the version and the variant spend; addressEntropyBits states the nominal width and what is
@@ -102,10 +102,10 @@ export function assertTwelveTwoQubitsPerUuid(root: string = process.cwd()): void
   if (costs.preimage.classical !== r.free) outside.push(`classical preimage 2^${costs.preimage.classical} ≠ 2^${r.free}`)
   if (costs.preimage.quantum !== Math.floor(r.free / 2)) outside.push(`Grover preimage 2^${costs.preimage.quantum} ≠ 2^${Math.floor(r.free / 2)}`)
   if (costs.collision.classical !== entropy.birthdayLog2) outside.push(`classical collision 2^${costs.collision.classical} ≠ the birthday bound 2^${entropy.birthdayLog2}`)
-  decided('qubits.nothing-outside-the-register', outside.length, {
+  console.log(decided('qubits.nothing-outside-the-register', outside.length, {
     evidence: () => outside,
     law: 'src/earth/iching/index.ts:464 · corpus.lean verify_beats_recompute_by_magnitudes · arXiv:quant-ph/9605043 · arXiv:quant-ph/9705002',
     fix: 'src/0 — uuidRegister, addressEntropyBits and addressSearchCostsLog2 are one capacity seen three ways',
     root,
-  })
+  }))
 }
