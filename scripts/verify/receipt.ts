@@ -28,9 +28,12 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { decided } from './status.ts'
+import { quantumRunLedger } from '../../src/quantum/index.ts'
 
 const WITNESS = '.vitepress/data/proof-witnesses.json'
 const RECEIPT = 'public/quantum-receipt.json'
+const RUNS = 'public/quantum-runs.json'
+const LEDGER = 'scripts/verify/receipts/quantum-runs.jsonl'
 const PARTICLES = 170
 const SHELLS = 7
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
@@ -126,6 +129,11 @@ export function receiptBlock(r: QuantumReceipt): string {
 export function writeReceipt(root: string = process.cwd()): void {
   const r = quantumReceipt(root)
   writeFileSync(join(root, RECEIPT), JSON.stringify(r, null, 2) + '\n')
+  // THE RUN LEDGER IS PUBLISHED BESIDE THE RECEIPT. scripts/verify/receipts/quantum-runs.jsonl holds one sealed line
+  // per local run — a receipt UUID, the circuit, the throughput, the NIST stamp it was taken under and the hardware —
+  // and it was gitignored until 3f73b427, so only verify:quantum-clock and verify:stabilizer ever saw it. The counting
+  // is src/quantum/index.ts quantumRunLedger, because weave/pipeline puts the logic in src; this only writes it out.
+  writeFileSync(join(root, RUNS), JSON.stringify(quantumRunLedger(readFileSync(join(root, LEDGER), 'utf8').split('\n')), null, 2) + '\n')
   const readmePath = join(root, 'README.md')
   const readme = readFileSync(readmePath, 'utf8')
   const block = receiptBlock(r)

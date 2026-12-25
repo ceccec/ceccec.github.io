@@ -428,6 +428,7 @@ function agentsJsonRaw(matrix: MindMatrix = buildMatrix()) {
         workflows: '/workflows.json',
         wellKnown: '/.well-known/ai-skills.json',
         quantumFusion: '/quantum-fusion.json',
+        quantumRuns: '/quantum-runs.json',
         quantumTools: '/quantum-tools#toolbox-standard-io',
         autoWire: '/quantum-tools#auto-wire-paste-link',
         honestRevolution: '/quantum-tools#honest-revolution-w3' } },

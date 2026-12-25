@@ -10,10 +10,10 @@
     "SHA-512",
     "AES-256-GCM"
   ],
-  "uuid": "14e05033-016f-859f-aedc-ea3c8a091342",
+  "uuid": "c0458f1a-eac3-80b1-826a-f5740dca0623",
   "canonicalUrl": "https://ceccec.github.io",
-  "qubitBitsHex": "0538140cc05bd67eedcea3c8a091342",
+  "qubitBitsHex": "301163c6bab0c2c426af5740dca0623",
   "particleCount": 170,
   "shellCount": 7,
-  "certificateSha384": "dd94b79b086b5839768555aca46c7ed8f9827dc79350645cb1e8468a687950d0d15ec3dff145adb495875081ad31ebea"
+  "certificateSha384": "89f41a09e2d63ce4bf945bc8410f006860afb511ddb39ad3b23764b21f2382b4a12e72a2941acb19561ae853340dad1f"
 }

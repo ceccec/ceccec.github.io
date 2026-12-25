@@ -4578,6 +4578,45 @@ export function runSimulatorCircuit(circuit: SimulatorCircuit) {
   return { qubits: circuit.qubits, gates: circuit.gates.length, method: 'state vector' as const, amplitudes: state.re.length, norm, top, stateVectorFormula: formula }
 }
 
+/**
+ * THE RUN LEDGER AS A SURFACE. scripts/verify/receipts/quantum-runs.jsonl holds one sealed line per local run: a
+ * receipt UUID, the circuit it ran, its throughput, the NIST clock it was stamped against (time.nist.gov, stratum 1)
+ * and the hardware underneath. The lines were gitignored and read by two gates only, so nothing outside this machine
+ * could see them. This reads the lines and returns what /quantum-runs.json serves; it reads no file itself, so the
+ * caller brings the lines and this stays computable from src.
+ */
+export function quantumRunLedger(lines: readonly string[]) {
+  const rows = lines
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .map((line) => { try { return JSON.parse(line) as Record<string, unknown> } catch { return null } })
+    .filter((row): row is Record<string, unknown> => row !== null)
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0)
+  const obj = (v: unknown) => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {})
+  const perSecond = rows.map((r) => num(obj(r.throughput).qubitsPerSecond)).filter((n) => n > 0).sort((a, b) => a - b)
+  const qubits = rows.map((r) => num(obj(r.run).qubits)).filter((n) => n > 0)
+  const stamps = rows.map((r) => String(obj(obj(obj(r.clock).nist)).utc ?? '')).filter((t) => t.length > 0).sort()
+  const strata = [...new Set(rows.map((r) => num(obj(obj(r.clock).nist).stratum)).filter((n) => n > 0))].sort((a, b) => a - b)
+  const servers = [...new Set(rows.map((r) => String(obj(obj(r.clock).nist).server ?? '')).filter((x) => x.length > 0))].sort()
+  const machines = [...new Set(rows.map((r) => String(obj(r.hardware).cpu ?? '')).filter((x) => x.length > 0))].sort()
+  const methods = [...new Set(rows.map((r) => String(obj(r.run).method ?? '')).filter((x) => x.length > 0))].sort()
+  const receipts = [...new Set(rows.map((r) => String(r.receipt ?? '')).filter((x) => x.length > 0))]
+  const mid = (xs: readonly number[]) => (xs.length === 0 ? 0 : xs[(xs.length - 1) >> 1])
+  return {
+    ledger: 'scripts/verify/receipts/quantum-runs.jsonl',
+    runs: rows.length,
+    receipts: receipts.length,
+    qubits: { total: qubits.reduce((a, b) => a + b, 0), largest: qubits.length === 0 ? 0 : Math.max(...qubits) },
+    qubitsPerSecond: { slowest: perSecond[0] ?? 0, median: mid(perSecond), fastest: perSecond[perSecond.length - 1] ?? 0 },
+    clock: { servers, strata, first: stamps[0] ?? '', last: stamps[stamps.length - 1] ?? '' },
+    methods,
+    machines,
+    sealed: receipts.length === rows.length && rows.length > 0,
+    law: 'src/quantum/index.ts quantumRunLedger · scripts/verify/quantum-clock.ts · scripts/verify/stabilizer.ts',
+    root: 'every line carries its own receipt UUID and the NIST stamp it was taken under',
+  }
+}
+
 /** Local quantum simulator — stabilizer formulas for Clifford circuits at any width, the src/0 state vector otherwise. */
 export function localSimulator(): ProviderAdapter {
   const capabilities: HardwareCapabilities = {

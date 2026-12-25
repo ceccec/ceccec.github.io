@@ -2,15 +2,15 @@
   "emitted": "ceccec/ceccec.github.io",
   "files": {
     "movie.css": "d71cbf06d6e8e39d4aa833770b26c89c91e24a50bc611a3f36562fa1d152671d163ad5ec678d9215f036d3fc6d0607ef",
-    "movie.js": "53190bced3d999fd514e3e22b94c3d4e0825cd9fca4d0492d1dd3967ec9343ba064b293d7e61a47c241a8618f8a40a24"
+    "movie.js": "154fc47631dc9716067a46122a8f8c3016733ec589c06814e89c9f2d9b83e118500f9bc9f8db566b7eec1cad6c7b3027"
   },
   "sri": {
     "movie.css": "sha384-1xy/Btbo451KqDN3CybInJHiSlC8YRo/NlYvodFSZx0WOtXsZ42SFfA20/xtBgfv",
-    "movie.js": "sha384-UxkLztPZmf1RTj4iuUw9TgglzZ/KTQSS0d05Z+yTQ7oGSyk9fmGkfCQahhj4pAok"
+    "movie.js": "sha384-FU/EdjHclxYGekYSKo+MMBZzPsWJwGgU6JyfLZuD4RhQD5vJ+NtWa37sHK1sezAn"
   },
   "bytes": {
     "movie.css": 89301,
-    "movie.js": 3085936
+    "movie.js": 3085536
   },
   "contract": {
     "load": "<script type=\"module\" src=\"…/movie.js\" integrity=\"…sri.movie-js…\" crossorigin=\"anonymous\">",

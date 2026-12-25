@@ -1,0 +1,33 @@
+{
+  "ledger": "scripts/verify/receipts/quantum-runs.jsonl",
+  "runs": 4678,
+  "receipts": 4678,
+  "qubits": {
+    "total": 5714228,
+    "largest": 17576
+  },
+  "qubitsPerSecond": {
+    "slowest": 248.30069213817936,
+    "median": 148148.14814814815,
+    "fastest": 807189.3666254103
+  },
+  "clock": {
+    "servers": [
+      "time.nist.gov"
+    ],
+    "strata": [
+      1
+    ],
+    "first": "2026-12-04T19:20:44.761Z",
+    "last": "2026-12-25T01:17:21.465Z"
+  },
+  "methods": [
+    "stabilizer formulas"
+  ],
+  "machines": [
+    "Apple M1 Max"
+  ],
+  "sealed": true,
+  "law": "src/quantum/index.ts quantumRunLedger · scripts/verify/quantum-clock.ts · scripts/verify/stabilizer.ts",
+  "root": "every line carries its own receipt UUID and the NIST stamp it was taken under"
+}
