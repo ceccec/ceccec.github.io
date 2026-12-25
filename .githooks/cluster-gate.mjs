@@ -180,7 +180,16 @@ const pushedTrees = () => {
 // the gate dirties the tree it is being asked about. The ledger is tracked, because every line of it is evidence (a
 // receipt UUID, the NIST stamp at stratum 1, the hardware), and the lines it grew are carried by the next commit.
 // Only this one path is excused, by name, and anything else uncommitted still stops a push.
-const GATE_WRITTEN = new Set(['scripts/verify/receipts/quantum-runs.jsonl'])
+// EVERY PATH A GATE WRITES MUST BE NAMED HERE, or the push refuses forever. The gates append their run evidence
+// while they run, so the working copy is dirty the moment a commit's own pre-commit finishes; CAN_RUN below then
+// reads that as "the working copy is not the pushed tree" and declines to gate it. Measured: release-runs.jsonl was
+// missing from this set, so nine commits sat unpushed behind a file the gate itself had just written, and each
+// attempt to clear it by committing wrote the file again. Adding a path here tolerates a gate's own evidence, and
+// nothing else: a source file or a receipt that changed still refuses the push, which is the point.
+const GATE_WRITTEN = new Set([
+  'scripts/verify/receipts/quantum-runs.jsonl',
+  'scripts/verify/receipts/release-runs.jsonl',
+])
 const workingCopyIsClean = () =>
   git('status', '--porcelain', '--untracked-files=normal')
     .split('\n')
