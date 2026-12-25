@@ -89,14 +89,16 @@ export function assertPsgDoorIsAttached(root: string): void {
 
   try {
     everyRatchet(() => {
-      decided('psg door attested', a.attested ? 0 : 1, {
+      // THE LINE A RATCHET RETURNS IS THE ONLY PLACE A READER LEARNS WHETHER IT HELD, TIGHTENED OR WAS SEEDED, and
+      // discarding it was my own breach of this tree's law, caught by verify:ratchets on 2026-12-25 and not by me.
+      console.log(`  ${decided('psg door attested', a.attested ? 0 : 1, {
         law: 'No gate run passes without a live window psg.bg issued: scripts/tools/psg-sanity.ts:44',
         evidence: () => a.refusals.filter((r) => r.rule !== 'no-receipt' && r.rule !== 'no-digest').map((r) => `${r.rule}: ${r.subject}`),
-      })
-      decided('psg sealed the books', a.sealed ? 0 : 1, {
+      })}`)
+      console.log(`  ${decided('psg sealed the books', a.sealed ? 0 : 1, {
         law: 'The ledger carries a SHA-384 psg.bg computed over its own rows: scripts/verify/cnsa.ts:290',
         evidence: () => a.refusals.filter((r) => r.rule === 'no-receipt' || r.rule === 'no-digest').map((r) => `${r.rule}: ${r.subject}`),
-      })
+      })}`)
     })
   } catch (e) {
     console.log(`  ${(e as Error).message}`)

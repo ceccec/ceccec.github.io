@@ -32,7 +32,12 @@ export function gateFor(ratchet: string, root: string = process.cwd()): string {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { scripts?: Record<string, string> }
   for (const [name, body] of Object.entries(pkg.scripts ?? {})) {
     if (!name.startsWith('verify:')) continue
-    const file = /scripts\/verify\/[\w-]+\.ts/u.exec(body)?.[0]
+    // THE FOLDER WAS NEVER PART OF THE LAW. "A gate is the script whose own source names the ratchet" says nothing
+    // about where that script lives, but this pattern read only scripts/verify, so verify:witness-census — whose source
+    // is scripts/tools/witness-census.ts and which names witnesses.registry-names-with-no-account, a floor standing at
+    // 67 — answered "(no gate names it)". next_leads then handed that sentence to run_gate as if it were a gate's name,
+    // and verify:mcp-transport refused it as unrunnable: a real gate, reported as a missing one, because of a path.
+    const file = /scripts\/[\w/-]+\.ts/u.exec(body)?.[0]
     if (!file || !existsSync(join(root, file))) continue
     if (readFileSync(join(root, file), 'utf8').includes(`'${ratchet}'`)) return name
   }
