@@ -146,9 +146,30 @@ export function assertMoviePort(root: string = process.cwd()): void {
     fix: 'npm run movie:port',
   }))
 
+  // THE PREVIOUS DIGESTS ARE A CLAIM TOO. They are published so a mounting site can pin two and span a re-emit, so
+  // a malformed or mismatched pair would hand it an integrity attribute the browser rejects outright — the very
+  // outage they exist to prevent. The pair is checked against ITSELF: hex and base64 must be the same 48 bytes.
+  // Not recomputed from HEAD, because after the commit HEAD's manifest IS the current one and its `files` would be
+  // read back as its own predecessor.
+  //
+  // THIS BLOCK WAS FIRST WRITTEN BELOW THE VERDICT THAT COUNTS IT, so its pushes landed in a list already read and
+  // the check could not fire at all — a gate against unchecked claims, itself unchecked, in the same edit. Order is
+  // part of a measurement: a counterexample found after the count is not found.
+  if (existsSync(manifestPath)) {
+    const prev = (JSON.parse(readFileSync(manifestPath, 'utf8')) as { previous?: { files?: Record<string, string>; sri?: Record<string, string> } }).previous
+    for (const name of MOVIE_PORT_FILES) {
+      const hex = prev?.files?.[name]
+      const sriValue = prev?.sri?.[name]
+      if (!hex && !sriValue) continue
+      const b64 = (sriValue ?? '').replace(/^sha384-/u, '')
+      const agree = !!hex && !!b64 && Buffer.from(b64, 'base64').toString('hex') === hex
+      if (!agree) drift.push(`movie-port.json states a previous digest for ${name} whose hex and sha384- base64 are not the same bytes — a site pinning both would be handed an attribute the browser refuses`)
+    }
+  }
+
   console.log(decided('movie-port.drift', drift.length, {
-    law: 'the names a mounting site reads are the bytes this repository emits; a copy is never edited to fit, it is re-emitted',
-    evidence: () => drift.length ? drift : [`${MOVIE_PORT_FILES.length} served name(s) in sync with their sources`],
+    law: 'the names a mounting site reads are the bytes this repository emits; a copy is never edited to fit, it is re-emitted — and the previous digests offered beside them are the same bytes in both alphabets',
+    evidence: () => drift.length ? drift : [`${MOVIE_PORT_FILES.length} served name(s) in sync with their sources, and their previous digests agree with themselves`],
     fix: 'npm run movie:port',
   }))
 

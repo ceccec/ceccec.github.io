@@ -17,6 +17,7 @@
  *
  *   npm run movie:port
  */
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -39,11 +40,53 @@ export function movieSheet(root: string): string {
  * Integrity accepts. A site handed only the hex would put it in integrity= and the browser would refuse the file for
  * its shape, which reads exactly like drift and is not.
  */
+/**
+ * THE PREVIOUS DIGEST IS PUBLISHED SO A PIN CAN MOVE WITHOUT A MOMENT IN BETWEEN.
+ *
+ * Measured 2026-12-25, on psg.bg, in a browser: from 19:58 UTC the Movie did not load at all — movie.js blocked on
+ * its integrity, the global undefined, the canvas blank — because psg pins this file's digest and a browser refuses
+ * any other bytes. The gap ran from the moment Pages served the new file until psg's own deploy of the re-held pin
+ * landed, 25 to 45 minutes. Re-emitting a pinned file is not a deploy, it is an outage on every site that pins it,
+ * and nothing here said so. The same read found a second window: this manifest already stated the new digest while
+ * the edge still served the old bytes from cache (max-age 600), so for ten minutes the port described a file the
+ * host was not serving.
+ *
+ * Subresource Integrity takes a SPACE-SEPARATED LIST and the browser loads the file if it matches ANY entry, so a
+ * mounting site that pins `sha384-<previous> sha384-<current>` loads whichever of the two the edge hands it.
+ *
+ * WHAT THAT DOES AND DOES NOT FIX, stated here because the first draft of this comment claimed the whole thing. It
+ * closes the CACHE window — the ten minutes in which this manifest states the new digest and the edge may still hand
+ * out the old bytes, which is precisely where a one-digest pin breaks while both files are genuinely reachable. It
+ * does NOT close the deploy window: one URL serves one file, so once the old bytes stop being served, a pin naming
+ * only them is as blocked as before, and the mounting site's canvas stays blank until its own deploy lands. Closing
+ * THAT needs both files reachable at once — movie.<digest>.js beside movie.js — which costs a three-megabyte
+ * duplicate in the tree on every emit, forever, to shorten a window that lasts an hour. Not taken, and named so the
+ * next reader does not have to measure it again.
+ *
+ * This publishes the previous digest; it does not loosen anything here. Both digests are of bytes emitted by this
+ * repository from its own sources, the gate still holds the CURRENT one against the files, and whether to pin one or
+ * two is the mounting site's choice written in its own attribute, not something this manifest can grant. Taking the
+ * cheaper road — emitting movie.<digest>.js beside movie.js — would have put a three-megabyte duplicate in the tree
+ * on every emit, which is a cost paid forever to fix a window that lasts an hour.
+ */
+export function previousDigests(root: string): { files: Record<string, string>; sri: Record<string, string> } {
+  // READ FROM THE COMMITTED MANIFEST, never from the working copy: the working copy is what this run is about to
+  // overwrite, so taking `previous` from it would publish the current digest as its own predecessor.
+  try {
+    const head = execFileSync('git', ['show', 'HEAD:public/movie-port.json'], { cwd: root, encoding: 'utf8' })
+    const prior = JSON.parse(head) as { files?: Record<string, string>; sri?: Record<string, string> }
+    return { files: prior.files ?? {}, sri: prior.sri ?? {} }
+  } catch {
+    return { files: {}, sri: {} }
+  }
+}
+
 export function moviePortManifest(root: string): {
   emitted: string
   files: Record<string, string>
   sri: Record<string, string>
   bytes: Record<string, number>
+  previous: { files: Record<string, string>; sri: Record<string, string> }
   contract: Record<string, unknown>
 } {
   const files: Record<string, string> = {}
@@ -61,10 +104,17 @@ export function moviePortManifest(root: string): {
     files,
     sri,
     bytes,
+    previous: previousDigests(root),
     // THE CONTRACT IS READ, NOT TYPED. A mounting site takes these names from here; nothing about them is agreed in
     // a message, because a message is a second place for one truth to live.
     contract: {
       load: '<script type="module" src="…/movie.js" integrity="…sri.movie-js…" crossorigin="anonymous">',
+      // RE-EMITTING A PINNED FILE IS AN OUTAGE ON EVERY SITE THAT PINS IT, measured on psg.bg on 2026-12-25: blocked
+      // on integrity, global undefined, canvas blank, from the moment the host served the new bytes until the
+      // mounting site's own deploy of the re-held pin landed. Subresource Integrity takes a space-separated list and
+      // loads the file if it matches ANY entry, so pinning both digests spans the swap and the edge's cache window.
+      pin: 'integrity="…previous.sri.movie-js… …sri.movie-js…" — pinning BOTH spans the window in which the edge may hand you EITHER set of bytes (this host caches for 600s), which is the window a one-digest pin fails in while the manifest already states the new digest. It does NOT span the window after the old bytes stop being reachable: one URL serves one file, so a pin that names only digests no longer served still blanks the canvas until your own deploy of the new pin lands',
+      previous: 'the digests the preceding emit of this repository stated, read from the committed manifest — bytes this repository authored, published so a pin can accept either during the swap',
       global: 'doubleTorusMovie',
       event: 'double-torus-movie:ready',
       call: 'doubleTorusMovie.mount(canvas, params) → stop()',
