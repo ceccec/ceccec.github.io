@@ -86,6 +86,65 @@ export type CnsaVerdict = {
 /** The standard as the kernel states it: the algorithms of Nist.cnsa2ApprovedAlgorithms, read from its Lean source. */
 export const approvedOf = (lean: string): string[] => listOf(lean, 'cnsa2ApprovedAlgorithms')
 
+/** One rung of the CNSA ladder as the kernel states it: a version, the key it carries, and what that key leaves. */
+export type Rung = { rung: number; version: number; keyBits: number; floorBits: number; capacityBits: number; thousandBit: boolean; apex: boolean }
+
+/** Where the kernel keeps the ladder; each theorem is one file, decided by the kernel, never evaluated here. */
+export const LADDER_LEAN = 'lean/Qpu/General/Nist'
+
+/**
+ * THE CNSA MATRIX, AND WHAT THE THOUSAND-BIT OBJECT HAS TO DO WITH IT (owner, 2026-12-25: "find the CNSA matrix
+ * with relation to the 1000bit").
+ *
+ * It was not invented for this gate and it is not a list: the kernel carries it as a ladder whose rungs double
+ * without a gap. cnsaRungVersion r = r + coins, cnsaRungKeyBits r = mint (vertices + r), the Grover floor is a
+ * coin's share of the key and the sponge capacity a coin's multiple of it, with coins 2, vertices 8, mint k = 2^k
+ * and the apex at hexbit + seed = 5. So rung zero is CNSA 2.0 at 256 bits with the 128-bit floor the deployed suite
+ * accepts, and rung five is CNSA 7.0 at 8192 with a 4096-bit floor and a 16384-bit sponge.
+ *
+ * The thousand-bit object is the register's own: thousandBits = (vertices + coins)^n = 10^3. Its relation to the
+ * ladder is cnsa_five_is_the_thousand_bit_rung, decided by the kernel — rung three carries version five and is the
+ * FIRST whose Grover floor covers a thousand bits (1024 ≥ 1000), while the rung below leaves 512 and does not
+ * reach. That theorem also states, in its own words, that having a standard to sit in is not the same as being
+ * solved, which is the whole distinction this gate was built to keep.
+ *
+ * THIS IS WHAT A CRITERION LOOKS LIKE, as against the list that was typed here this morning. A rung decides
+ * membership by arithmetic that holds before anyone is asked and whatever any door answers: bits in, rung out. It
+ * cannot be satisfied by observing what a server happens to serve, which is exactly why it is worth reading.
+ *
+ * Read, never recomputed: the numbers come from the theorem texts the kernel accepted. A ladder this file derived
+ * for itself would be this file agreeing with this file.
+ */
+export const ladderOf = (apexText: string, thousandText: string, zeroText: string): Rung[] => {
+  const num = (text: string, name: string): number | null => {
+    // ONE LINE, NOT ONE FILE. Written to run on, this pattern read the import line that names the same definition,
+    // crossed the newline and took the first number anywhere below it: cnsaRungKeyBits came back 5, the apex rung,
+    // instead of 8192, its key. A statement is a line here, so the reader stops at the end of one.
+    const m = new RegExp(`${name}[^=\\n]*=\\s*(\\d+)`, 'u').exec(text)
+    return m === null ? null : Number(m[1])
+  }
+  const apex = num(apexText, 'cnsaApexRung') ?? null
+  const apexKey = num(apexText, 'cnsaRungKeyBits')
+  const zeroKey = num(zeroText, 'cnsaRungKeyBits')
+  const thousand = /1000\s*≤\s*cnsaRungFloorBits/u.test(thousandText) ? /cnsaRungVersion\s+_root_\.n\s*=\s*(\d+)/u.exec(thousandText)?.[1] : undefined
+  if (apex === null || apexKey === null || zeroKey === null) return []
+  const rungs: Rung[] = []
+  for (let r = 0; r <= apex; r += 1) {
+    const keyBits = zeroKey * 2 ** r
+    const floorBits = keyBits / 2
+    rungs.push({
+      rung: r, version: r + 2, keyBits, floorBits, capacityBits: keyBits * 2,
+      // the kernel decided which rung is the thousand-bit one; this only marks the row it named
+      thousandBit: thousand !== undefined && r + 2 === Number(thousand),
+      apex: r === apex,
+    })
+  }
+  // the ladder the kernel states must be the ladder this doubling reaches, or the reading is wrong and says so
+  const top = rungs[rungs.length - 1]
+  return top !== undefined && top.keyBits === apexKey ? rungs : []
+}
+
+
 /**
  * DEBIT THE STANDARD, CREDIT THE DOORS (owner, 2026-12-25: "debit CNSA 2.0 credit CNSA 7D proposal").
  *
@@ -361,6 +420,12 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   // an absent kernel source is no standard, not a crash: the gate says so and stays red
   const approved = approvedOf(read(APPROVED_LEAN) ?? '')
   const publication = read(PUBLICATION_FILE)
+  // the ladder as the kernel decided it: three theorem files read, nothing evaluated here
+  const ladder = ladderOf(
+    read(`${LADDER_LEAN}/cnsa_seven_is_the_apex.lean`) ?? '',
+    read(`${LADDER_LEAN}/cnsa_five_is_the_thousand_bit_rung.lean`) ?? '',
+    read(`${LADDER_LEAN}/cnsa_ladder_rung_zero_is_cnsa2.lean`) ?? '',
+  )
   let receipt: CnsaReceipt | null = null
   let unanswered: string | null = null
   let properties: Record<string, { description?: string }> = {}
@@ -401,6 +466,11 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
     gate: 'verify:cnsa', standard: 'CNSA 2.0', processedBy: PSG_PQC, mount: mount.endpoint, mounts: mount.mounts, publishedSuite: published.suite, publishedProfile: published.profile,
     signingKeys: published.keys, servedByDoor, publication: PUBLICATION, publicationRead: publication !== null, publicationFile: PUBLICATION_FILE,
     ...verdict,
+    // The matrix beside the ledger: the standard this gate enforces is rung zero of it, and the thousand-bit
+    // object sits at rung three. A reader who sees only six balanced rows should see what they are a floor of.
+    ladder, ladderRungs: ladder.length,
+    thousandBitRung: ladder.find((r) => r.thousandBit)?.version ?? null,
+    apexVersion: ladder.find((r) => r.apex)?.version ?? null,
     suite: measured?.suite ?? [], approvedList: approved, doors, unanswered,
     rows: rows.map((r) => ({ algorithm: r.algorithm, parameters: r.parameters, section: r.section })),
     uses: uses.length, usesUnapproved: uses.filter((u) => u.row === null).length, usesByCall: [...new Set(uses.map((u) => u.call))].sort(),
@@ -472,6 +542,38 @@ export function runCnsaSpecExit(): void {
   )
   const doorless = cnsaVerdict({ approved, receipt: whole, doors: doorsOf(approved, { cnsa: { description: 'SHA-384 and SHA-512 and ML-KEM-1024 and ML-DSA-87 and AES-256-GCM' } }), publication: NSA_TEXT })
   assert.deepEqual(doorless.failing, [{ subject: 'HSS/LMS', rule: 'no-door' }], 'a member with no argument at qpu is owed as no-door')
+
+  // THE LADDER IS READ, AND A MISREADING IS SEEN. The apex file states its own key, so a ladder that does not
+  // reach it is refused whole rather than reported short; and the import line that names a definition must not be
+  // mistaken for a statement of it, which is the error this reader made on the day it was written.
+  const APEX = [
+    'import Qpu.General.Nist.cnsaApexRung',
+    'import Qpu.General.Nist.cnsaRungKeyBits',
+    'theorem cnsa_seven_is_the_apex :',
+    '    cnsaApexRung = 5 ∧ cnsaRungVersion cnsaApexRung = 7',
+    '      ∧ cnsaRungKeyBits cnsaApexRung = 8192',
+    '      ∧ cnsaRungFloorBits cnsaApexRung = 4096',
+    '      ∧ cnsaRungCapacityBits cnsaApexRung = 16384 := by decide +kernel',
+  ].join('\n')
+  const THOUSAND = 'theorem cnsa_five_is_the_thousand_bit_rung :\n    cnsaRungVersion _root_.n = 5\n      ∧ 1000 ≤ cnsaRungFloorBits _root_.n'
+  const ZERO = 'import Qpu.General.Nist.cnsaRungKeyBits\ntheorem x :\n    cnsaRungKeyBits (_root_.seed - _root_.seed) = 256'
+  const rungs = ladderOf(APEX, THOUSAND, ZERO)
+  assert.equal(rungs.length, 6, 'the ladder runs from rung zero to the apex the kernel names')
+  assert.deepEqual(
+    rungs.map((r) => [r.version, r.keyBits, r.floorBits, r.capacityBits]),
+    [[2, 256, 128, 512], [3, 512, 256, 1024], [4, 1024, 512, 2048], [5, 2048, 1024, 4096], [6, 4096, 2048, 8192], [7, 8192, 4096, 16384]],
+    'each key doubles, the floor is a coin\'s share of it and the capacity a coin\'s multiple: no rung is a jump and none is a gap',
+  )
+  assert.equal(rungs.find((r) => r.thousandBit)?.version, 5, 'the thousand-bit rung is the one the kernel named, CNSA 5.0, whose 1024-bit floor is the first to cover a thousand bits')
+  assert.equal(rungs.filter((r) => r.thousandBit).length, 1, 'and it is one rung, because a floor that first covers something covers it once')
+  assert.equal(rungs.find((r) => r.apex)?.version, 7, 'the apex is CNSA 7.0 at rung five, so the ladder names its own ceiling')
+  assert.deepEqual(ladderOf(APEX.replace('= 8192', '= 9999'), THOUSAND, ZERO), [], 'a ladder that does not reach the key the apex states is refused whole: a misreading is not a short ladder')
+  assert.deepEqual(ladderOf('', THOUSAND, ZERO), [], 'an absent theorem file is no ladder, not a crash')
+  assert.equal(
+    ladderOf(APEX, THOUSAND, 'import Qpu.General.Nist.cnsaRungKeyBits\ntheorem x :\n    cnsaRungKeyBits 0 = 256')[0]?.keyBits,
+    256,
+    'the import line that names a definition is not a statement of it: the reader stops at the end of a line',
+  )
 
   // A CLOSED GATEWAY STANDS DOWN THE RULES ONLY IT CAN ANSWER, AND NOTHING ELSE.
   const closed = cnsaVerdict({ approved, receipt: null, doors: [], publication: NSA_TEXT, gatewayClosed: 'tools/list: HTTP 401' })

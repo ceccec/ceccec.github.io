@@ -92,6 +92,65 @@
       "text": "XMSS"
     }
   },
+  "ladder": [
+    {
+      "rung": 0,
+      "version": 2,
+      "keyBits": 256,
+      "floorBits": 128,
+      "capacityBits": 512,
+      "thousandBit": false,
+      "apex": false
+    },
+    {
+      "rung": 1,
+      "version": 3,
+      "keyBits": 512,
+      "floorBits": 256,
+      "capacityBits": 1024,
+      "thousandBit": false,
+      "apex": false
+    },
+    {
+      "rung": 2,
+      "version": 4,
+      "keyBits": 1024,
+      "floorBits": 512,
+      "capacityBits": 2048,
+      "thousandBit": false,
+      "apex": false
+    },
+    {
+      "rung": 3,
+      "version": 5,
+      "keyBits": 2048,
+      "floorBits": 1024,
+      "capacityBits": 4096,
+      "thousandBit": true,
+      "apex": false
+    },
+    {
+      "rung": 4,
+      "version": 6,
+      "keyBits": 4096,
+      "floorBits": 2048,
+      "capacityBits": 8192,
+      "thousandBit": false,
+      "apex": false
+    },
+    {
+      "rung": 5,
+      "version": 7,
+      "keyBits": 8192,
+      "floorBits": 4096,
+      "capacityBits": 16384,
+      "thousandBit": false,
+      "apex": true
+    }
+  ],
+  "ladderRungs": 6,
+  "thousandBitRung": 5,
+  "apexVersion": 7,
   "suite": [
     "ML-KEM-1024",
     "ML-DSA-87",
