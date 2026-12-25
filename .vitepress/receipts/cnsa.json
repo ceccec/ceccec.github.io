@@ -82,7 +82,7 @@
     {
       "subject": "XMSS",
       "rule": "owed",
-      "collectedAt": "https://github.com/ceccec/psg/issues/174"
+      "collectedAt": "https://github.com/uuidna/qpu/issues/4234"
     },
     {
       "subject": "tools/list: HTTP 401",
@@ -426,7 +426,7 @@
       "section": "Algorithms Allowed in Specific Applications"
     }
   ],
-  "uses": 49,
+  "uses": 50,
   "usesUnapproved": 0,
   "usesOwed": 2,
   "usesByCall": [
