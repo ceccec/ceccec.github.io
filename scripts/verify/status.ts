@@ -269,7 +269,13 @@ export function decided(
     console.log(`  ${name} — FALSE: ${counterexamples} counterexample(s); all ${lines.length} listed:`)
     for (const l of lines) console.log(`    ${l}`)
     const fix = opts.fix ? ` Run \`${opts.fix}\` — the file is generated, not written by hand.` : ''
-    const refusal = `${name}: FALSE — ${counterexamples} counterexample(s). The statement is that there are none.${fix}`
+    // THE COUNTEREXAMPLES TRAVEL WITH THE REFUSAL, ON ONE LINE. They were printed above and nowhere else, so they
+    // reached the gate's stdout and stopped there: scripts/verify/stream.ts message() takes the single line that
+    // begins "Error: ", and a release run could say only that verify:receipt had 1 counterexample, never which.
+    // Six release runs were spent on that silence. One line, because a line is what crosses the process boundary.
+    const shown = lines.slice(0, 6).join(' · ') + (lines.length > 6 ? ` · …${lines.length - 6} more` : '')
+    const refusal = `${name}: FALSE — ${counterexamples} counterexample(s). The statement is that there are none.${fix}` +
+      (lines.length > 0 ? ` COUNTEREXAMPLES: ${shown}` : '')
     if (collecting) { collecting.push(refusal); return `${name}: FALSE (${counterexamples} counterexample(s)); held, reported at the end of this gate` }
     throw new Error(refusal)
   }
