@@ -6,7 +6,7 @@ import * as __ns_up_up_up_quantum_lake_dist_generators from '../../../quantum/di
 import * as __ns_up_gates_computational from '../gates/computational/index.ts'
 import * as __ns_up_up_up_heaven_atoms from '../../../heaven/atoms/index.ts'
 import { DIMENSION_GATES, FOLDED_CENSUS, ROSETTA_AREAS, ROSETTA_FOLD_LABEL, UNFOLDED_CENSUS, enforcementScanRoot } from '../gates/computational/index.ts'
-import { readdirSync, readFileSync, rmSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, rmSync, existsSync, mkdirSync, writeFileSync, renameSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, dirname, resolve, relative } from 'node:path'
 import { abs, max, memoByRoot, merkleFold, roundTo, toUuid } from '../../../0/index.ts'
@@ -561,8 +561,33 @@ export async function runSyncReadmeExit(root: string, _argv: readonly string[] =
     citationCff: (tree: { version: string; date: string; tag: string | null }) => string
   }
   const md = dist.readmeMarkdown()
-  writeFileSync(join(root, 'README.md'), md)
-  const sig = dist.readmeSignatureValid(readFileSync(join(root, 'README.md'), 'utf8'))
+  // THE GENERATOR OWNS THE BODY, THE RECEIPT OWNS THE BLOCK. This wrote md over README.md whole, dropping the 35
+  // lines scripts/verify/receipt.ts keeps between <!-- quantum-receipt:start --> and :end — and `npm run verify`,
+  // which is runPrecommitIchingExit, calls this and then stages the result (line 664). verify:stream runs `verify`
+  // as a gate beside verify:receipt, so during a release cut this took the certificate out of README and staged its
+  // absence. Twelve release runs refused on that, and three readings of the sources missed it: grep over
+  // scripts/verify says receipt.ts is the only writer of README, which is true and was never the question.
+  // Named, in the end, by measurement — scripts/tools/who-writes.ts ran all 47 gates of the window one at a time
+  // over a restored tree and reported `✗ verify  60435→59050 chars, marker present→ABSENT`, the only one that
+  // touched the file. The write is by rename, because verify:receipt reads this file while this gate writes it.
+  const readmePath = join(root, 'README.md')
+  const RECEIPT_START = '<!-- quantum-receipt:start -->'
+  const RECEIPT_END = '<!-- quantum-receipt:end -->'
+  const heldReadme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : ''
+  const blockFrom = heldReadme.indexOf(RECEIPT_START)
+  const blockTo = heldReadme.indexOf(RECEIPT_END)
+  const receiptBlock = blockFrom !== -1 && blockTo > blockFrom ? heldReadme.slice(blockFrom, blockTo + RECEIPT_END.length) : ''
+  const readmeDuringWrite = `${readmePath}.${process.pid}.tmp`
+  writeFileSync(readmeDuringWrite, receiptBlock === '' ? md : `${md.trimEnd()}\n\n${receiptBlock}\n`)
+  renameSync(readmeDuringWrite, readmePath)
+  // AND THE SIGNATURE IS DECIDED OVER THE BODY, NOT OVER THE BLOCK. This read the whole file, which was the same
+  // thing while the write above dropped the receipt block; with the block kept it is not, and the check reported
+  // `computed=6565c817 committed=fc03c278` over a file it had just written itself. scripts/verify/manifest.ts
+  // states the division and strips the block before it compares. Stripping it back out of the file is not the same
+  // string: slicing at the marker and trimming gives md.trimEnd(), and the signature is over md — the first attempt
+  // reported `computed=6565c817 committed=1a561ded` for exactly that reason. So the body just written is decided
+  // directly, which is what the check was always about: the block is verify:receipt's, and this reads only its own.
+  const sig = dist.readmeSignatureValid(md)
   process.stdout.write(
     `${sig.valid ? '✓' : '✗'} readme sync — computed=${sig.computedSig ?? '?'} committed=${sig.committedSig ?? '?'}\n`,
   )

@@ -1,18 +1,15 @@
 {
-  "tree": "8ea7474c2f7a2ed1",
-  "address": "bda3105aab734133",
+  "tree": "f750578ba743b189",
+  "address": "c60a4ccaec4a2785",
   "gates": 98,
-  "clean": 94,
+  "clean": 96,
   "violated": [
-    "verify:citation",
     "verify:cnsa",
-    "verify:deposit-metadata",
-    "verify:theorem-sources"
+    "verify:deposit-metadata"
   ],
   "violatedLive": [
     "verify:cnsa",
-    "verify:deposit-metadata",
-    "verify:theorem-sources"
+    "verify:deposit-metadata"
   ],
   "notRun": [],
   "live": 19

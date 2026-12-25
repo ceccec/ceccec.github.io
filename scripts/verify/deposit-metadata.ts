@@ -143,7 +143,7 @@ export function recordClaimsThisRepository(rec: HarvestedRecord): boolean {
  * only read back the length of a list their own file declared empty, a certificate rather than a proof, and
  * were removed. The refusal never rested on them: it rests on the audit, and it refuses exactly what it did.
  */
-const WITHDRAWN_BY_THE_AUDIT: readonly { readonly pattern: RegExp; readonly basis: string; readonly why: string }[] = [
+export const WITHDRAWN_BY_THE_AUDIT: readonly { readonly pattern: RegExp; readonly basis: string; readonly why: string }[] = [
   {
     pattern: /(complete\s+)?(quantum\s+)?proofs?\s+of\s+(all\s+)?(the\s+)?\d*\s*clay\s+millennium|millennium\s+(problems?|prize).{0,40}(proven|solved|proved)|proofs? of the clay millennium problems/i,
     basis: 'the 2026-08-20 audit (HONESTY.md, CITATION.cff)',

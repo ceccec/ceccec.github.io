@@ -320,7 +320,7 @@ The seal recomputes from src: forging one reported value means re-deriving the w
 
 ## Receipt
 
-**Quantum receipt `bda3105aab734133` over tree `8ea7474c2f7a2ed1`** — 98 gates asked through one door (verify:stream ≡ MCP run_wave verify): 94 clean, 1 tree gate refused (verify:citation), 3 of 19 live surfaces refused (verify:cnsa, verify:deposit-metadata, verify:theorem-sources — records the tag settles at release-cut, not the land), 0 without a verdict. Reproduce: `npm run verify:stream` on the same tree writes the same address.
+**Quantum receipt `c60a4ccaec4a2785` over tree `f750578ba743b189`** — 98 gates asked through one door (verify:stream ≡ MCP run_wave verify): 96 clean, 0 tree gates refused, 2 of 19 live surfaces refused (verify:cnsa, verify:deposit-metadata — records the tag settles at release-cut, not the land), 0 without a verdict. Reproduce: `npm run verify:stream` on the same tree writes the same address.
 
 The root monograph is content-addressed — the section schema, the corpus roots and every reported count fold to one receipt that reproduces from `src` and changes if any reported value does. Below is what produced it: **98 gates** chained by `npm run verify:all`, and **50 ratchets** recording what each one measured. A ratchet may fall and never rise, so the ledger is the build's cost of doing business — and its own list of open work.
 
@@ -352,12 +352,12 @@ payload. It carries no field for speed or temperature, because the specification
     "SHA-512",
     "AES-256-GCM"
   ],
-  "uuid": "24dc80f8-8a81-8816-aba0-c3aff1cafce4",
+  "uuid": "c4adf3a9-8172-8d92-b521-4ea9e6495c58",
   "canonicalUrl": "https://ceccec.github.io",
-  "qubitBitsHex": "0937203e22a0605aba0c3aff1cafce4",
+  "qubitBitsHex": "312b7cea605cb64b5214ea9e6495c58",
   "particleCount": 170,
   "shellCount": 7,
-  "certificateSha384": "4af4c14108cb62a74ea5c90a0d751a43d87c945221fda98dc74fcf235e24db0d2a5f0cf099b3884fef233bc14475011d"
+  "certificateSha384": "31788e0ddfd8e3bf31748385b2d8ee3b949f36fc90f6a1a62a7874e1d554a46203ad25b134398e47781594037863a936"
 }
 ```
 

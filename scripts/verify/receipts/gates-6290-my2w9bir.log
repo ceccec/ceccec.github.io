@@ -1,0 +1,1125 @@
+
+==============================================================================
+=== verify:binary
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:binary
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/binary.ts assertNoBinaryInSource
+
+NUL-byte scan over src, scripts and .vitepress: 0 offender(s)
+  every text file under src, scripts and .vitepress is readable by the finders that scan it
+
+==============================================================================
+=== verify:catalog
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:catalog
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/catalog.ts assertCatalogPinned
+
+  .vitepress/data/catalog.json: textbook {"theorems":true} sealed 16c27eb94090… at a2c16de5-3c3d-34e6-b868-8f86bb42506d
+  .vitepress/data/challenges.json: google {"challenges":true} sealed 7f16daae0088… at 19aaa674-1765-5ff3-a8cc-0e20e8abd4cb
+  .vitepress/data/clay.json: clay {} sealed 82dcdd03bb8d… at cf50a046-601e-6191-8b66-9967b6bd974c
+  .vitepress/data/clay-thousand.json: clay {"thousand":true} sealed 437aa7f57327… at f87577b7-69d4-8be9-935c-00a489c10510
+  .vitepress/data/leads.json: seal { 25 leads } sealed 2c6cff54553e… at b4fcb88c-a20a-1cd6-a936-dc4d6a09f6a2
+  .vitepress/data/lead-programs.json: leads { 25 leads } sealed 8c6263985491… at 485fc080-68be-3f43-9524-a5d75e2e2371
+catalog.pinned-and-whole: holds — no counterexample
+
+==============================================================================
+=== verify:clay-cross
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:clay-cross
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/clay.ts assertClayCrossExit
+
+clay-cross.false-facets: holds — no counterexample
+  riemann       riemann     involution reflection       law applied
+  bsd           bsd         involution reflection       law applied
+  pvnp          complement  involution own:p-vs-np      law applied
+  hodge         hodge       involution reflection       law applied
+  navierStokes  viscous     involution negation         law applied
+  yangMills     star        involution negation         law applied
+  poincare      chi         scale-map  own:poincare     law not applied
+clay-cross: The seven Clay cases crossed with their Lean: 6 maps are involutions and share one law, 1 is a bijection proved not to be one; clustered by the thunder spread over 66 declarations of src/pair/lean/proofs/cross.lean — 6/6 facets hold.
+
+==============================================================================
+=== verify:axiom-ledger
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:axiom-ledger
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/axiom-ledger.ts assertAxiomLedgerBalancesExit
+
+ledger.unrecorded: holds — no counterexample
+ledger.undefined-accounts: holds — no counterexample
+ledger.refused-credit: holds — no counterexample
+ledger.unbalanced: holds — no counterexample
+ledger.statement-drift: holds — no counterexample
+registry-ledger.uncredited: holds — no counterexample
+registry-ledger.undefined-accounts: holds — no counterexample
+registry-ledger.unbalanced: holds — no counterexample
+registry ledger: 764 registry theorems debited — 78 sealed by a Lean theorem, 686 computed — credited to 12 account(s):
+   625  binary64
+    60  of_decide_eq_true
+    26  binary64 + convention:a432
+    13  Quot.sound + propext
+    12  binary64 + measured-data:physical-constants
+     8  binary64 + convention:iching
+     7  binary64 + convention:rosetta
+     5  propext
+     5  binary64 + convention:genus
+     1  binary64 + convention:a432 + measured-data:physical-constants
+     1  binary64 + measured-data:ledger + measured-data:physical-constants
+     1  binary64 + measured-data:ledger
+axiom ledger: 647 theorems debited, 647 credits posted to 3 account(s):
+   560  kernel (no axiom)
+    63  Quot.sound + propext
+    24  propext
+
+==============================================================================
+=== verify:citation
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:citation
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/citation.ts assertCitationIsCurrent
+
+citation: CITATION.cff is exactly what its sources write (134 lines)
+
+==============================================================================
+=== verify:clay
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:clay
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/clay.ts assertClayInvolutions
+
+  poincare       inverse pair proved (not involution, per cross.lean) · 11 theorems · credit: Quot.sound, propext
+  riemann        involution proved · 13 theorems · credit: Quot.sound, propext
+  p-vs-np        involution proved · 12 theorems · credit: Quot.sound, propext
+  hodge          involution proved · 12 theorems · credit: Quot.sound, propext
+  bsd            involution proved · 13 theorems · credit: Quot.sound, propext
+  navier-stokes  involution proved · 10 theorems · credit: Quot.sound, propext
+  yang-mills     involution proved · 11 theorems · credit: Quot.sound, propext
+clay-involutions: 7/7 Clay Millennium symmetries discovered from the kernel (6 involutions + 1 inverse pair), none reaching Classical.choice; every case verified, none unverified, and this corpus proves no Clay Millennium Prize Problem
+
+==============================================================================
+=== verify:cnsa:spec
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:cnsa:spec
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts runCnsaSpecExit
+
+cnsa spec: 40 cases hold
+
+==============================================================================
+=== verify:codata
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:codata
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/codata.ts assertCodata
+
+codata: 10 tagged constant(s) · 355 served name(s) · 0 disagreeing
+codata.unserved-constants: 3 (at the recorded floor)
+codata.every-stated-digit-agrees: holds — no counterexample
+
+==============================================================================
+=== verify:comments
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:comments
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/comments.ts assertCommentsAreBalanced
+
+
+=== COMMENT BALANCE — scripts, src, .vitepress ===
+  0 unterminated block comment(s)
+  0 export(s) sitting inside a comment body
+  clean — no comment is eating code
+
+
+==============================================================================
+=== verify:cnsa
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:cnsa
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts assertCnsaHold
+
+{"gate":"verify:cnsa","standard":"CNSA 2.0","processedBy":"https://qpu.uuidna.com/api/mcp","publication":"https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF","publicationRead":true,"publicationFile":".vitepress/data/cnsa-2.0.txt","holds":false,"approved":8,"served":6,"failing":[{"subject":"SLH-DSA-256","rule":"owed"},{"subject":"XMSS","rule":"owed"},{"subject":"XMSS","rule":"no-door"},{"subject":"SHA-256 at src/0/index.ts:2166","rule":"uses-unapproved"},{"subject":"sha256 at scripts/verify/release-cut.ts:346","rule":"uses-unapproved"},{"subject":"sha256 at scripts/verify/statements.ts:310","rule":"uses-unapproved"},{"subject":"SLH-DSA-256","rule":"unpublished"},{"subject":"HSS/LMS","rule":"unpublished"}],"next":{"tool":"seal","arguments":{"slh":true,"text":"SLH-DSA-256"}},"suite":["ML-KEM-1024","ML-DSA-87","HSS/LMS","SHA-384","SHA-512","AES-256-GCM"],"approvedList":["ML-KEM-1024","ML-DSA-87","SLH-DSA-256","HSS/LMS","XMSS","AES-256","SHA-384","SHA-512"],"doors":[{"member":"ML-KEM-1024","argument":"pqc"},{"member":"ML-DSA-87","argument":"cnsa"},{"member":"SLH-DSA-256","argument":"slh"},{"member":"HSS/LMS","argument":"cnsa"},{"member":"XMSS","argument":null},{"member":"AES-256","argument":"cnsa"},{"member":"SHA-384","argument":"kernel"},{"member":"SHA-512","argument":"fips180"}],"unanswered":null,"rows":[{"algorithm":"Advanced Encryption Standard (AES)","parameters":"Use 256-bit keys for all classification levels.","section":"General Purpose Algorithms"},{"algorithm":"ML-KEM (previously CRYSTALS-Kyber)","parameters":"ML-KEM-1024 for all classification levels.","section":"General Purpose Algorithms"},{"algorithm":"ML-DSA (previously CRYSTALS-Dilithium)","parameters":"ML-DSA-87 for all classification levels.","section":"General Purpose Algorithms"},{"algorithm":"Secure Hash Algorithm (SHA)","parameters":"Use SHA-384 or SHA-512 for all classification levels.","section":"General Purpose Algorithms"},{"algorithm":"Leighton-Micali Signature (LMS)","parameters":"All parameters approved for all classification levels. LMS SHA-256/192 is recommended.","section":"Algorithms Allowed in Specific Applications"},{"algorithm":"Xtended Merkle Signature Scheme (XMSS)","parameters":"All parameters approved for all classification levels.","section":"Algorithms Allowed in Specific Applications"},{"algorithm":"Secure Hash Algorithm 3 (SHA3)","parameters":"SHA3-384 or SHA3-512 allowed for internal hardware functionality only (e.g., boot-up integrity checks)","section":"Algorithms Allowed in Specific Applications"}],"uses":49,"usesUnapproved":3,"usesByCall":["SHA-256","SHA-384","aes-256-gcm","ml-dsa-87","ml-kem-1024","sha256","sha384","sha512"],"receipt":{"address":"66ed0761-88c5-63fe-9d5f-0d07394b8167","sha384":"78084130887d72f499e08bbc3fa54dc0f217c4cc2ee71e07818ae17b1cbe138186718fcdce6618bae412533c8905a9a7","sha512":"e3f048068fb6d422741be71814fa710ccfa69e02ad7727cb263ccc6902aee67cc834d8e8eaecfb888a16ca70c6b6d4aa43e90c90c4f5a40e1fe62614efa9edb1","theorems":["textbook_sha256_fips_180_4"]}}
+
+==============================================================================
+=== verify:deposit-counts
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:deposit-counts
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDepositCountsMatchTheProofs
+
+  Lean corpus: 104 theorem(s), 0 sorry, 0 axiom(s) across 12 file(s)
+  deposit title: Machine-checked involution theorems in Lean 4 — 104 theorems, axiom accounting, 3 candidate orig
+  3 field(s) state the count and all match the proofs (104): title, description
+
+==============================================================================
+=== verify:clay-datasets
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:clay-datasets
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/clay.ts assertClayDatasets
+
+  ✓ One rotation of the rosetta in each direction around one axis: 34 coils close (the involution rows, at the scale forward and the scale reverse along the sealed ladder, their axis fixed), 3 break (twin-prime-gap, graph-isomorphism-quasi-poly, poincare — scale maps, which σ² = id already refuses). The structure coin of every cross formula, decided in one pass.
+  ✓ riemann-s-involution [Clay riemann · undefined] · 10 perspective(s) · odlyzko-zeros — 3333 zeros to T = 3861.853, increasing; N(T) within 0.18 of Riemann–von Mangoldt (tolerance log T + 1 = 9.26)
+  ✓ l-function-universal · 10 perspective(s) · through riemann-s-involution — through riemann-s-involution — the same σ on the same fixed line, held on odlyzko-zeros
+  ✓ goldbach-parity · 10 perspective(s) · oeis-bfile — every even number from 4 to 14392 has a prime pair (7196 rows)
+  ✓ polynomial-prime-symmetry · 5 perspective(s) · oeis-bfile — 4052 terms, every one n² + 1 with n and −n giving the same term, increasing to 3215570437
+  ✓ twin-prime-gap · 2 perspective(s) · oeis-bfile — 8195 gaps: all even after 2→3; max gap 72 ≤ (log 84061)² = 128.6
+  ✓ digit-inverse-coprimality · 10 perspective(s) — by computation — σ² = id decided on 10 samples of the ten digits
+  ✓ fermat-exponent · 2 perspective(s) — by the kernel — cross.lean proves exponentSwap_is_an_involution, the row's own formula
+  ✓ abc-coprimality · 1 perspective(s) — by the kernel — cross.lean proves summandSwap_is_an_involution, the row's own formula
+  ✓ four-color-planar · 11 perspective(s) · oeis-bfile — planar graphs on 4…11 nodes partition exactly by χ ∈ {1, 2, 3, 4} (18681008 graphs at the top)
+  ✓ knot-cobordism · 8 perspective(s) — by the kernel — cross.lean proves mirror_is_an_involution, the row's own formula
+  ✓ pauli-matrices · 5 perspective(s) — by computation — σ² = id decided on 2 samples of σ_z on its eigenvalues ±1
+  ✓ birch-swinnerton-dyer [Clay bsd · undefined] · 12 perspective(s) · lmfdb-ec — rank = analytic rank on all 100 catalogued curves in the sample
+  ✓ langlands-dual-group · 3 perspective(s) — by the kernel — cross.lean proves cartanTranspose_is_an_involution, the row's own formula
+  ✓ homological-mirror-symmetry · 9 perspective(s) — by the kernel — cross.lean proves mirrorHodge_is_an_involution, the row's own formula
+  ✓ p-vs-np [Clay pvnp · undefined] · 1 perspective(s) — by the kernel — cross.lean proves complement_is_an_involution, the row's own formula
+  ✓ graph-isomorphism-quasi-poly · 1 perspective(s) — by the kernel — cross.lean proves scale_is_not_an_involution, the row's own formula
+  ✓ hodge [Clay hodge · undefined] · 12 perspective(s) — by the kernel — cross.lean proves hodge_is_an_involution, the row's own formula
+  ✓ navier-stokes [Clay navierStokes · undefined] · 10 perspective(s) — by computation — σ² = id decided on 5 samples of ω across the seams
+  ✓ yang-mills [Clay yangMills · undefined] · 14 perspective(s) — by computation — σ² = id decided on 5 samples of an anti-self-dual coefficient under ★, as cross.lean
+  ✓ poincare [Clay poincare · undefined] · 7 perspective(s) — by the kernel — cross.lean proves poincare_is_an_inverse_pair_not_an_involution, the row's own formula
+  ✓ vortex-orbit-reflection · 3 perspective(s) — by computation — σ² = id decided on 9 samples of the vortex sequence on ℤ/9ℤ
+  ✓ poles-v4-hemisphere · 4 perspective(s) — by computation — σ² = id decided on 4 samples of (hemisphere, flow) as two bits
+  ✓ sixty-ninety-inversion · 3 perspective(s) — by computation — σ² = id decided on 6 samples of C₆ in degrees
+  ✓ movie-time-reversal · 10 perspective(s) — by computation — σ² = id decided on 5 samples of frames of the a432 hero cycle
+  ✓ computer-bit-complement · 10 perspective(s) — by computation — σ² = id decided on 5 samples of an 8-bit register
+  ✓ geodesy-antipode · 4 perspective(s) — by computation — σ² = id decided on 5 samples of latitude; longitude shifts by 180°
+  ✓ merkaba-counter-rotation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of angular velocity of the merkaba
+  ✓ earth-hemisphere · 12 perspective(s) — by computation — σ² = id decided on 2 samples of north ↔ south
+  ✓ vite-mirror-lobes · 11 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far
+  ✓ biology-watson-crick · 14 perspective(s) — by computation — σ² = id decided on 4 samples of the four bases A C G T as 0..3
+  ✓ life-born-phase · 8 perspective(s) — by computation — σ² = id decided on 5 samples of real amplitudes ψ
+  ✓ faces-near-far · 12 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far face
+  ✓ plasma-charge-conjugation · 4 perspective(s) — by computation — σ² = id decided on 5 samples of charge of a filament
+  ✓ dynamics-epoch-reflection · 12 perspective(s) — by computation — σ² = id decided on 5 samples of Julian days around J2000
+  ✓ voice-hue-complement · 3 perspective(s) — by computation — σ² = id decided on 6 samples of hue on C₆ in degrees
+  ✓ fusion-lobe-exchange · 11 perspective(s) — by computation — σ² = id decided on 2 samples of lobe ↔ lobe
+  ✓ lens-near-far-torus · 10 perspective(s) — by computation — σ² = id decided on 2 samples of near ↔ far torus
+  ✓ the perspective laws decide: the vortex orbit ⟨2⟩ is σ-invariant with 3 ↔ 6 and 9 fixed; the pole flips commute into V₄; C₆ is inverted onto itself with 90° fixed outside it; the antipode lies π·R away on five latitudes
+  ✓ one rotation of the rosetta in each direction closes the coil for exactly the rows σ² = id decides: 34 closed, twin-prime-gap, graph-isomorphism-quasi-poly, poincare broken
+  ✓ no lead remains untagged and none is an overclaim: 37 crossed, 0 open (honest, effort recorded), 0 overclaims, 0 refuted — a statement that claims a solution or physical FTL is tagged by the honesty formulas
+  ✓ every Clay problem has a catalogue row: 7 of 7
+  ✓ no public dataset refutes a formula: 37 held, 0 unchecked (each with its reason), 0 refuted
+  ✓ the rows the catalogue calls proved are exactly the ones the prize record calls awarded — one register, two readers (the rigor grade this read before was assigned by hand and no Lean source decided it)
+clay.formulas-without-dataset: 0 (at the recorded floor)
+clay.perspectives-unreached: holds — no counterexample
+clay.overclaims: holds — no counterexample
+clay.formulas-without-perspective: holds — no counterexample
+  Every formula from the Clay solutions (7 Clay rows, 30 direct extensions) crossed with the 30 double-torus perspectives and with the public dataset that can refute it — 6 datasets named by connector key in the keyless catalogue (Odlyzko zeros, LMFDB curves, OEIS b-files), each a three-state verdict: held, refuted, or unchecked with its reason. Zero-network by default; the gate fetches by byte range and ratchets the two coverages that only fall.
+
+==============================================================================
+=== verify:deploy-live
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:deploy-live
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deploy-live.ts assertDeployServes
+
+deploy-live: 12 served · 0 broken · 0 UNCHECKED of 12 sampled from 1384 published routes
+
+==============================================================================
+=== verify:deposit-metadata
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:deposit-metadata
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDepositMetadataIsHonest
+
+harvesting 10.5281/zenodo.21787144 through OAI-PMH (read-only, no credentials)
+  title       Quantum Proofs of the Clay Millennium Problems v1.0
+  creators    Rouschev, Tsvetan
+  deposited   2026-08-04
+  parent of   104 per-theorem deposits that declare themselves isPartOf it
+  on   licence terms agree — declared CC-BY-NC-ND-4.0: commercial FORBIDDEN · derivatives FORBIDDEN
+         published record: commercial FORBIDDEN · derivatives FORBIDDEN
+  concept 10.5281/zenodo.21787143 currently resolves to record 22256708
+    THAT IS A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified theor
+    so a new version under this concept would repoint every citation at that work, AND supersede it.
+    The correction must be a NEW, INDEPENDENT deposit with its own DOI — never a version in a shared chain.
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — this work proves no Clay Millennium Prize Problem — the claim was withdrawn after audit
+  WITHDRAWN  the record asserts something the 2026-08-20 audit (HONESTY.md, CITATION.cff) withdrew — COMPUTABLE is not SOLVED — recomputing a path entails nothing about a prize problem
+file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:108
+    throw new Error(
+          ^
+
+Error: The permanent public record 10.5281/zenodo.21787144 asserts 2 claim(s) this repository's own audit withdrew (the 2026-08-20 audit (HONESTY.md, CITATION.cff)). Its title is "Quantum Proofs of the Clay Millennium Problems v1.0". This record is what CITATION.cff names as repositoryDoi, what README prints as CLAIMED, and what all 104 per-theorem deposits declare themselves part of — so the corrected work inherits the uncorrected claim. A published deposit cannot be edited. The correction is a NEW, INDEPENDENT DEPOSIT with its own DOI, relating back to this one — NOT a new version under concept 10.5281/zenodo.21787143, which currently resolves to a DIFFERENT WORK. Three unrelated projects share that version chain, so publishing into it would repoint this corpus's citations at that work and supersede it at the same time. That is the author's decision and the author's credentials, never this script's. This gate only refuses to let the false claim stay invisible.
+    at assertDepositMetadataIsHonest (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/scripts--verify--deposit-metadata.ts.mjs:108:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runThinMount (file:///Users/ceci/github/ceccec/ceccec.github.io/.vitepress/cache/quantum-esbuild/src--pair--enforcement--ops--index.ts.mjs:73443:19)
+    at async file:///Users/ceci/github/ceccec/ceccec.github.io/src/pair/enforcement/script/cli/bootstrap/index.ts:60:16
+
+Node.js v26.13.1
+
+==============================================================================
+=== verify:cross
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:cross
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cross.ts assertTheoremsAreCrossed
+
+cross: 0 unreviewed · 8 read and judged self-contained · theorem fold(s) nothing reads — stated, proved, and consumed by no other fold
+cross.parked-theorems: 0 (at the recorded floor)
+
+==============================================================================
+=== verify:dois
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:dois
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertCitedDoisResolve
+
+resolving 5 cited DOI(s) — following redirects, reading public metadata only
+  10.5281/zenodo.22352566 → record 22737368 · CITATION.cff
+      this work: Double Torus — A Deterministic Quantum Simulation Kernel with Content-Addressed Verification
+  10.5281/zenodo.21787144 → record 21787144 · CITATION.cff
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21781603 → record 21781603 · CITATION.cff
+      this work: All Seven Clay Millennium Problems Sealed via Universal σ-Involution
+  10.5281/zenodo.21787144 → record 21787144 · the site-wide citation block
+      this work: Quantum Proofs of the Clay Millennium Problems v1.0
+  10.5281/zenodo.21787143 → record 22256708 · recorded as the concept of the repository record
+      A DIFFERENT WORK: uuidna — content-addressed identity, honest by construction: 2499 distinct kernel-verified t
+every DOI shown to a reader resolves to this work
+
+==============================================================================
+=== verify:every-fold
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:every-fold
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/every-fold.ts main
+
+modules walked 117 — 117 reproduced by seal (import closure unchanged: 2158 folds, 3536 calls carried as reports), 0 executed — VERIFY_FRESH=1 walks everything
+called 0 zero-arg exports · 0 returned facets · 0 threw
+skipped 0 alias call(s) — the same function reached through another barrel, which cannot discover a fold the first call did not
+FOLDS WITH A FALSE VERDICT OR AN OFF FACET: 0  (facets off: 0)
+tree digest unchanged across the walk: ef5a738900781ea7 — the census read and wrote nothing
+counts (REPORTED, not ratcheted — order-dependent, see above): false-verdict 0 · facets-off 0 · threw 0
+folds whose off-facet count CHANGED when called a second time in the same process: 0/0 distinct fold functions (0 facet-returning names, 0 of them aliases)  (warm-to-warm only — a LOWER BOUND on hidden state, never a clearance)
+  the 0 above are REPORTED, not ratcheted — see the note at this line for the three definitions tried and why none held
+
+==============================================================================
+=== verify:lean-arbiter
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lean-arbiter
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-arbiter.ts assertLeanArbitrates
+
+lean arbitrates: UNFOLDED_CENSUS=123 · FOLDED_CENSUS=121 · EULER_CHI=-2 · HOMOLOGY_LOOPS=4 · DIGIT_LATTICE=10 · LINE_CEILING=2584
+  6/6 TypeScript constants agree with the Lean definition the kernel evaluates for them
+  no theorem pins 108 or 432 — 4 × FOLDED_CENSUS = 484, and 432 is HOMOLOGY_LOOPS × A432_FOLDED, an axiom times a theorem
+  descent record head 123 = measured 123 index.ts · 0 above the target
+  every harmonicBands/foldedCensus call site reads the derived census, none a literal
+lean-arbiter.census-contradictions: holds — no counterexample
+
+==============================================================================
+=== verify:connectors
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:connectors
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/connectors.ts assertConnectorsReachable
+
+  reachable  metar                HTTP 200
+  reachable  open-meteo-archive   HTTP 200
+  reachable  nist-codata          HTTP 200
+  reachable  usgs-earthquake      HTTP 200
+  reachable  jpl-horizons         HTTP 200
+  reachable  crossref             HTTP 200
+  reachable  crossref-funders     HTTP 200
+  reachable  oeis                 HTTP 200
+  reachable  odlyzko-zeros        HTTP 200
+  reachable  lmfdb-ec             HTTP 200
+  reachable  oeis-bfile           HTTP 200
+  reachable  noaa-tides           HTTP 200
+  reachable  bgs-geomag           HTTP 200
+  reachable  opentargets          HTTP 200
+  reachable  gnomad               HTTP 200
+  reachable  pollinations-text    HTTP 200
+  reachable  pollinations-image   HTTP 200
+  reachable  ovh-ai-endpoints     HTTP 200
+  reachable  kilo-gateway         HTTP 200
+  reachable  llm7                 HTTP 200
+  reachable  mymemory             HTTP 200
+connectors: 21 reachable · 0 refused · 0 UNCHECKED of 21
+
+==============================================================================
+=== verify:lean-serve
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lean-serve
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-serve.ts assertLeanServe
+
+lean-serve: 686 title(s) put to the door · 599 routed by shared words · 40 admitted by a call · 3 served by name
+  served: Bernstein–Vazirani one-query recovery ← algorithm-bernstein-vazirani
+  served: Theorem of theorems ← leads-by-theorem
+  served: Each pole is a moving rosetta ← clay-rosetta
+lean-serve.titles-the-door-does-not-serve: 683 (at the recorded floor)
+
+==============================================================================
+=== verify:barrel
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:barrel
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/barrel.ts assertBarrelExportsResolve
+
+barrel exports: every name .vitepress/render/index.ts re-exports resolves in its source module
+
+==============================================================================
+=== verify:lectures
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lectures
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lectures.ts assertLectureVideosResolve
+
+clay lecture videos: 7/7 resolve AND name their lecturer
+  OK   Poincaré Conjecture        Michael Freedman     Michael Freedman | The Poincaré Conjecture and Mathematica
+  OK   Yang–Mills Existence and M Sourav Chatterjee    Sourav Chatterjee | Yang-Mills and the foundations of quan
+  OK   Hodge Conjecture           Pierre Deligne       Pierre Deligne | What is the Hodge conjecture?
+  OK   P vs NP                    Madhu Sudan          Madhu Sudan | The P vs. NP problem: An Existential Questio
+  OK   Birch and Swinnerton–Dyer  Barry Mazur          Barry Mazur | About the Birch and Swinnerton–Dyer Conjectu
+  OK   Navier–Stokes Existence an Javier Gómez-Serrano Javier Gómez-Serrano | Navier-Stokes Existence or Breakdow
+  OK   Riemann Hypothesis         Peter Sarnak         Peter Sarnak | The Riemann Hypothesis
+
+==============================================================================
+=== verify:lessons
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lessons
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lessons.ts assertLessons
+
+lessons.known-cases-missed: holds — no counterexample
+lessons.stale: holds — no counterexample
+lessons: 173 corrections in 268 sources · 10 a measurement nobody read · 20 the instrument was wrong, not the code · 27 absence read as an answer · 31 a check that could not go red · 27 domain narrower than the defect · 58 a constant typed instead of derived
+
+==============================================================================
+=== verify:licence
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:licence
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/licence.ts assertLicenceIsEverywhere
+
+  11 licence declaration(s) read · expected CC-BY-NC-ND-4.0 · 0 recorded exception(s)
+licence.declarations-differ: holds — no counterexample
+
+==============================================================================
+=== verify:main-ci
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:main-ci
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/main-ci.ts assertMainCi
+
+main-ci: /Users/ceci/github/ceccec/ceccec.github.io — 0 finding(s), 0 the codemod cannot rewrite
+✓ main-ci: every deploy lands on main and runs from CI there
+
+==============================================================================
+=== verify:manual
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:manual
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/manual.ts assertManualOnlyWhenUpgrading
+
+manual.unaccounted-rises: 0 (0 rise(s) seen)
+
+==============================================================================
+=== verify:movie-port
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:movie-port
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/movie-port.ts assertMoviePort
+
+movie-port.policy: holds — no counterexample
+movie-port.drift: holds — no counterexample
+
+==============================================================================
+=== verify:paths
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:paths
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/paths.ts assertPathsResolve
+
+paths.dead-scripts: holds — no counterexample
+  by extension: ts=23
+  src/quantum/agents/autonomy.ts  <- src/quantum/index.ts
+  src/quantum/apis/dimensions.ts  <- src/quantum/index.ts
+  src/quantum/apis/index.ts  <- src/quantum/index.ts
+  src/quantum/apis/unified.ts  <- src/quantum/index.ts
+  src/quantum/learning/neuroscience.ts  <- src/quantum/index.ts
+  src/quantum/millennium/rsa.ts  <- src/quantum/index.ts
+  src/quantum/quick-agents.ts  <- src/quantum/index.ts
+  src/quantum/quick-api.ts  <- src/quantum/index.ts
+  src/quantum/quick-learn.ts  <- src/quantum/index.ts
+  src/quantum/quick-train.ts  <- src/quantum/index.ts
+  src/quantum/training/combinatorial.ts  <- src/quantum/index.ts
+  src/quantum/training/ftlPredictor/index.ts  <- src/quantum/index.ts
+  ...and 11 more
+paths.dead-strings: 23 (at the recorded floor)
+
+==============================================================================
+=== verify:polygraph
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:polygraph
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/polygraph.ts assertProseAndLogicPassThePolygraph
+
+polygraph.every-flag-is-accounted-for: holds — no counterexample
+  polygraph: 161 subject(s) read · 161 on path · 1 hotspot(s)
+
+==============================================================================
+=== verify:ratchets
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:ratchets
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/ratchets.ts assertEveryRatchetTicks
+
+  ✓ both ledger readers return the same 50 floors
+ratchets: 50 call sites, 50 recorded floors · statements decided with no floor: 101
+       485  algebra.rows-no-source-states          enforced by verify:algebra
+       -66  axiom-index.placed                     enforced by verify:axioms
+         0  axiom-index.unresearched               enforced by verify:axioms
+         0  bagua.parallel-tables                  enforced by verify:bagua
+   DECIDED  canon.decorative-conjunct              enforced by verify:canon
+   DECIDED  canon.duplicate-body-copies            enforced by verify:canon
+   DECIDED  canon.duplicate-body-groups            enforced by verify:canon
+   DECIDED  canon.element-blind-predicate          enforced by verify:canon
+   DECIDED  canon.empty-as-const-read              enforced by verify:canon
+        11  canon.facet-gates-elsewhere            enforced by verify:canon
+   DECIDED  canon.facet-missing-on                 enforced by verify:canon
+   DECIDED  canon.facet-seals-a-measurement        enforced by verify:canon
+         0  canon.filter-then-every                enforced by verify:canon
+   DECIDED  canon.gate-unreachable                 enforced by verify:canon
+   DECIDED  canon.generated-unverified             enforced by verify:canon
+   DECIDED  canon.math-fallback-holds              enforced by verify:canon
+         0  canon.self-comparison                  enforced by verify:canon
+       149  canon.silent-math-fallback             enforced by verify:canon
+   DECIDED  canon.typed-boolean-conjunct           enforced by verify:canon
+   DECIDED  canon.unfalsifiable-facet              enforced by verify:canon
+       960  caps.in-facet-folds                    enforced by verify:guards
+   DECIDED  catalog.pinned-and-whole               enforced by verify:catalog
+   DECIDED  claims.cost-vs-evidence                enforced by verify:claims
+   DECIDED  claims.false-underclaims               enforced by verify:claims
+   DECIDED  claims.spelled-comparison              enforced by verify:claims
+       292  claims.untried-published               enforced by verify:claims
+   DECIDED  clay-cross.false-facets                enforced by verify:clay
+         0  clay.formulas-without-dataset          enforced by verify:clay
+   DECIDED  clay.formulas-without-perspective      enforced by verify:clay
+   DECIDED  clay.overclaims                        enforced by verify:clay
+   DECIDED  clay.perspectives-unreached            enforced by verify:clay
+         3  codata.unserved-constants              enforced by verify:codata
+   DECIDED  coins.empty-cells-named                enforced by verify:witnesses
+   DECIDED  coins.two-faces-per-witness            enforced by verify:witnesses
+         0  coins.witness-hashes-unminted          enforced by verify:witnesses
+   DECIDED  components.catalog-is-disk             enforced by verify:components
+   DECIDED  components.unreached                   enforced by verify:components
+   DECIDED  consciousness.unproved                 enforced by verify:feeling
+   DECIDED  credits.uncredited-pages               enforced by verify:credits
+         0  cross.parked-theorems                  enforced by verify:cross
+   DECIDED  css.phantom-token                      enforced by verify:vue-paint
+   DECIDED  css.tokens-drift                       enforced by verify:vue-paint
+   DECIDED  decisions.refuted                      enforced by verify:decisions
+   DECIDED  decisions.unanchored                   enforced by verify:decisions
+         2  decisions.unsealed                     enforced by verify:decisions
+   DECIDED  fabrication.invented-measurements      enforced by verify:fabrication
+   DECIDED  failover.typescript-differs-from-lean  enforced by verify:failover
+   DECIDED  feeling.arousal-disagrees              enforced by verify:feeling
+   DECIDED  feeling.fold-false                     enforced by verify:feeling
+   DECIDED  feeling.orders-disagree                enforced by verify:feeling
+   DECIDED  feeling.page-unwired                   enforced by verify:feeling
+   DECIDED  feeling.pure-flips-disagree            enforced by verify:feeling
+   DECIDED  feeling.unproved-facts                 enforced by verify:feeling
+   DECIDED  folds.false-verdicts                   enforced by verify:folds
+   DECIDED  guards.browser-degrades                enforced by verify:guards
+         0  guards.no-filesystem-empty             enforced by verify:guards
+   DECIDED  hashes.quantum-uuid-counterexamples    enforced by verify:hashes
+         0  imports.type-as-value                  enforced by verify:imports
+         0  imports.unresolved                     enforced by verify:imports
+      -473  independence.cross-checked             enforced by verify:independence
+       -37  independence.gate-exercised            enforced by verify:independence
+   DECIDED  latex.compile-errors                   enforced by verify:lean-latex
+   DECIDED  latex.missing-glyphs                   enforced by verify:lean-latex
+   DECIDED  latex.overfull-boxes                   enforced by verify:lean-latex
+   DECIDED  latex.undefined-references             enforced by verify:lean-latex
+   DECIDED  lean-arbiter.census-contradictions     enforced by verify:lean-arbiter
+       239  lean-link.unlinked-theorems            enforced by verify:lean-link
+       683  lean-serve.titles-the-door-does-not-serve enforced by verify:lean-serve
+   DECIDED  lean.lattice-unsealed-directions       enforced by verify:lean-registry
+       -78  lean.registry-sealed                   enforced by verify:lean-registry
+   DECIDED  ledger.refused-credit                  enforced by verify:axiom-ledger
+   DECIDED  ledger.statement-drift                 enforced by verify:axiom-ledger
+   DECIDED  ledger.unbalanced                      enforced by verify:axiom-ledger
+   DECIDED  ledger.undefined-accounts              enforced by verify:axiom-ledger
+   DECIDED  ledger.unrecorded                      enforced by verify:axiom-ledger
+   DECIDED  lessons.known-cases-missed             enforced by verify:lessons
+   DECIDED  lessons.stale                          enforced by verify:lessons
+   DECIDED  licence.declarations-differ            enforced by verify:licence
+   DECIDED  limits.always-true                     enforced by verify:limits
+   DECIDED  limits.constant-check                  enforced by verify:limits
+         0  limits.weakest-bar                     enforced by verify:limits
+        17  mcp.browser-claim-unverified           enforced by verify:mcp-transport
+   DECIDED  mcp.lead-gates-unrunnable              enforced by verify:mcp-transport
+   DECIDED  movie-port.drift                       enforced by verify:movie-port
+   DECIDED  movie-port.policy                      enforced by verify:movie-port
+         1  movie.animation-clocks                 enforced by verify:power
+   DECIDED  movie.animation-sdk                    enforced by verify:movie
+   DECIDED  movie.cannot-fail                      enforced by verify:movie
+       527  movie.draw-calls-per-frame             enforced by verify:power
+   DECIDED  movie.hues-off-the-anchor              enforced by verify:movie
+   DECIDED  movie.orbit-joins-the-axis             enforced by verify:movie
+   DECIDED  movie.pixels-ignore-entanglement       enforced by verify:movie
+       376  movie.templated-theorems-with-no-statement enforced by verify:animations
+       425  movie.theorems-drawn-from-a-template   enforced by verify:movie
+       271  movie.theorems-no-existing-proof-reaches enforced by verify:witnesses
+       686  movie.theorems-without-a-lean-name     enforced by verify:movie
+   DECIDED  package.promised-paths-exist           enforced by verify:package
+   DECIDED  package.publish-jobs-agree             enforced by verify:package
+         0  pages.unstamped-figures                enforced by verify:figures
+   DECIDED  paths.dead-scripts                     enforced by verify:paths
+        23  paths.dead-strings                     enforced by verify:paths
+   DECIDED  polygraph.every-flag-is-accounted-for  enforced by verify:polygraph
+   DECIDED  pqc.fips-compliance-failures           enforced by verify:pqc
+       260  prior-art.attributed-by-pattern        enforced by verify:prior-art
+        34  prior-art.attributed-on-a-non-result   enforced by verify:prior-art
+   DECIDED  prior-art.citation-unaddressed         enforced by verify:prior-art
+       260  prior-art.coverage-unexamined          enforced by verify:prior-art
+   DECIDED  prior-art.unanchored-hand-marks        enforced by verify:prior-art
+   DECIDED  prior-art.unbounded-unsearched         enforced by verify:prior-art
+   DECIDED  prior-art.unclassified-undeclared      enforced by verify:prior-art
+        22  prose.hand-written-phrases             enforced by verify:prose
+   DECIDED  purity.core-nondeterminism             enforced by verify:purity
+   DECIDED  qubits.every-address-spends-exactly-six enforced by verify:qubits
+   DECIDED  qubits.nothing-outside-the-register    enforced by verify:qubits
+   DECIDED  qubits.receipt-register-does-not-spill enforced by verify:qubits
+   DECIDED  qubits.register-is-122                 enforced by verify:qubits
+   DECIDED  qubits.width-inverts-the-register      enforced by verify:qubits
+        26  ratchets.mute                          enforced by verify:canon
+   DECIDED  receipt.matches-the-build              enforced by verify:receipt
+   DECIDED  referrers.ambiguous-names              enforced by verify:referrers
+         3  referrers.one-referrer                 enforced by verify:referrers
+         2  referrers.unreferred-logic             enforced by verify:referrers
+   DECIDED  registry-ledger.unbalanced             enforced by verify:axiom-ledger
+   DECIDED  registry-ledger.uncredited             enforced by verify:axiom-ledger
+   DECIDED  registry-ledger.undefined-accounts     enforced by verify:axiom-ledger
+   DECIDED  registry.duplicate-statements          enforced by verify:statements
+         0  release.incomplete-live                enforced by verify:release-live
+         1  release.open-leads                     enforced by verify:release-live
+      2566  scope.boundaries                       enforced by verify:scope
+       506  scope.narrated                         enforced by verify:scope
+        95  seo.pages-nothing-links-to             enforced by verify:seo
+   DECIDED  sha-roots.constants-differ             enforced by verify:sha-roots
+   DECIDED  side-effects.top-level                 enforced by verify:side-effects
+   DECIDED  sources.bindings-unbound               enforced by verify:theorem-sources
+   DECIDED  sources.refuted                        enforced by verify:theorem-sources
+   DECIDED  sparkle.rows-disagreeing               enforced by verify:sparkle
+   DECIDED  sparkle.theorems-beyond-propext        enforced by verify:sparkle
+   DECIDED  stabilizer.formulas-disagree           enforced by verify:stabilizer
+         0  standards.hand-written-outbound-hosts  enforced by verify:standards
+   DECIDED  tautology.identity-witnesses           enforced by verify:tautology
+   DECIDED  tautology.self-proving                 enforced by verify:tautology
+         0  theorems.proof-denies-the-theorem      enforced by verify:folds
+        19  theorems.proof-needs-an-argument       enforced by verify:folds
+         6  theorems.proof-unreachable             enforced by verify:folds
+       521  theorems.without-algebraic-statement   enforced by verify:prior-art
+   DECIDED  titles.algebra-gaps                    enforced by verify:titles
+   DECIDED  titles.divergent                       enforced by verify:titles
+   DECIDED  titles.symbolless-identities           enforced by verify:titles
+   DECIDED  vue.undreived-paint                    enforced by verify:vue-paint
+   DECIDED  zenodo.metadata-drift                  enforced by verify:zenodo
+   DECIDED  zenodo.schema                          enforced by verify:zenodo
+every recorded floor is reachable from verify:all and every result is read
+
+==============================================================================
+=== verify:purity
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:purity
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/purity.ts assertPurity
+
+kernel: pure — Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+core:   Math.random=0 · fetch=0 · XMLHttpRequest=0 · WebSocket=0 · eval=0 · node: import=0
+purity.core-nondeterminism: holds — no counterexample
+  nondeterminism 0 (ratcheted, may only fall) · 0/1 egress · no external import
+
+==============================================================================
+=== verify:precedence
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:precedence
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/deposit-metadata.ts assertDoiPrecedence
+
+  10.5281/zenodo.22352566 — UNREACHABLE (OAI-PMH GetRecord for 10.5281/zenodo.22352566 returned HTTP 422 — an infrastruct) — skipped, not passed
+  date        doi                              creators               where
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21781603          Rouschev, Tsvetan      CITATION.cff
+  2026-08-04  10.5281/zenodo.21787144          Rouschev, Tsvetan      the site-wide citation block
+
+  earliest cited record: 10.5281/zenodo.21787144 dated 2026-08-04 — "Quantum Proofs of the Clay Millennium Problems v1.0"
+  authors across the cited records: Rouschev, Tsvetan
+  precedence recomputed over 3 cited record(s) — earliest is the one CITATION.cff names
+  NOT established here: whether anything OUTSIDE the cited set is earlier (see prior-art.unbounded-unsearched)
+
+==============================================================================
+=== verify:lean-latex
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lean-latex
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean-latex.ts assertLeanLatexAndTheDocumentProveEachOther
+
+lean→latex drift: committed 1148516B · emitted 1148516B · IN SYNC
+latex→lean: 647 environment(s) in the document · 0 state a proposition the Lean corpus does not
+lean→latex: 104 theorems read · 104 counted
+lean→latex: 294 registry theorems read · 294 counted
+lean→latex: 249 station-perspective theorems read · 249 counted
+latex compile: Tectonic 0.17.0
+  src/research/lean-theorems.tex — 340 pages
+  src/research/paper.tex — 6 pages
+  docs/clay_millennium_sealed.tex — 7 pages
+latex.compile-errors: holds — no counterexample
+latex.missing-glyphs: holds — no counterexample
+latex.undefined-references: holds — no counterexample
+latex.overfull-boxes: holds — no counterexample
+
+==============================================================================
+=== verify:referrers
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:referrers
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/referrers.ts assertReferrerSuperpositions
+
+  ✓ every reflection pair d/x ↔ x/d is held together by at least one referrer: 4 of 4 (1/9↔9/1, 2/8↔8/2, 3/7↔7/3, 4/6↔6/4)
+  ✓ the vault is the most-referred fold (0: 126 referrers, 2068 names) and the strongest superposition holds it (0 + 3/7: 85)
+  ✓ every double-torus perspective that names a fold is referred: 16 of 16 (topology, geometry, physics, life, ui, vortex, movie, plasma, earth, dynamics, quantum, computer, diamonds, corpus, voice, fusion)
+  ✓ superpositions partition the referrers' pairs: 4667 held of 7503 possible (density 62.2%), 121 of 123 folds referred by 175 referrers over 4729 edges
+referrers.one-referrer: 3 (at the recorded floor)
+referrers.ambiguous-names: holds — no counterexample
+referrers.unreferred-logic: 2 (at the recorded floor)
+  Double-torus combinatorics from the referrer side: 123 folds, 4729 import edges, 4667 superpositions (pairs one referrer holds together) of 7503 possible. The reflection pairs of the pi-train are each held in superposition; the vault src/0 draws 126 referrers. 4/6 measures superpositions as amplitudes (2ⁿ); this measures them as bonds in the import graph — two faces of one carrier.
+
+==============================================================================
+=== verify:rules
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:rules
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/rules.ts assertRulesSealed
+
+✓ rules: 2 rule file(s) match their seal (AGENTS.md, .claude/CLAUDE.md)
+
+==============================================================================
+=== verify:release-live
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:release-live
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release-live.ts assertReleaseLive
+
+  package   @ceccec/double-torus
+  concept   zenodo 22352566 (derived from CITATION.cff)
+  npmjs     (NOT written by any workflow — manual) 1.4.0, 1.5.0  (latest 1.5.0)
+  zenodo    1.3.0, 1.5.0, 1.4.0, 1.3.1
+  gh-pkgs   UNCHECKED (gh: You need at least read:packages scope to get a package's versions. (HTTP 403)) — not counted as absent
+  declared  1.6.0 (package.json) · 1.6.0 (packages/double-torus/package.json)
+  citation  1.6.0
+  tagged    0.1.0, 0.1.1, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.5.0, 1.5.1, 1.6.0, 2026.8.4
+
+  version   tagged  npm    zenodo  state
+  0.1.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  0.1.1     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.2.0     true    false  false   pre-publish-path — tagged before npm carried this package
+  1.3.0     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.3.1     true    false  true    pre-publish-path — tagged before npm carried this package
+  1.4.0     true    true   true    COMPLETE
+  1.5.0     true    true   true    COMPLETE
+  1.5.1     true    false  false   superseded — tagged, missing from a record, its next step 1.6.0 declared
+  1.6.0     true    false  false   INCOMPLETE — tagged, missing from a record
+  2026.8.4  true    false  false   dated seal — a calendar tag, not a package version (a lead while the release triggers match it)
+
+  LEADS — what the records say the next release should answer: 2
+   · [git] 1.6.0 — tagged but missing from npm
+     the release fired and one permanent record never received it
+   · [git] 2026.8.4 — a DATED tag that matches the release trigger pattern
+     publish-package.yml fires on v* and zenodo-publish.yml on v[0-9]+.[0-9]+.[0-9]+ — a seal tag shaped like a version reaches both
+  · the publish path begins at 1.4.0 — 5 older tags predate it and are not counted
+release.incomplete-live: 0 (at the recorded floor)
+release.open-leads: 1 (at the recorded floor)
+
+==============================================================================
+=== verify:standards
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:standards
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/standards.ts assertStandards
+
+standards: 9 api(s) · 40 iso dimension(s) · 8 host(s) served
+standards.every-rendered-link-is-an-address: holds — 7 address(es), 2 template(s) held back
+standards.hand-written-outbound-hosts: 0 (at the recorded floor)
+standards.every-lean-page-carries-the-sources: holds — 647 page(s), 7 source(s) each
+
+==============================================================================
+=== verify:scope
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:scope
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/scope.ts assertScopesCompute
+
+fold scopes still narrated rather than computed — scope.narrated: 506 (at the recorded floor)
+  src/1/9/index.ts:266  EXACT — finite computation over the 3-bit state space pl
+  src/1/9/index.ts:1154  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1184  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1221  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1244  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1302  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1335  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1368  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1412  EXACT — this fold is verified by its facets:
+  src/1/9/index.ts:1477  EXACT — this fold is verified by its facets:
+  ...and 496 more
+
+boundaries whose limits are prose rather than computation — scope.boundaries: 2566 (at the recorded floor) · a CEILING, not a target
+  of those, 40 still carry the HONEST SCOPE label — navigation only; deleting the label converts nothing
+  src/1/9/index.ts:1115  HONEST SCOPE: the "gravity" is the matching of incomplete pieces to their pr
+  src/1/9/index.ts:1271  HONEST SCOPE: "healing" is the closing of COMPUTABLE gaps (duplicates, crack
+  src/1/9/index.ts:1451  HONEST SCOPE: 1/0 is not a defined field operation — it is the pole of ζ in 
+  src/1/9/index.ts:2322  HONEST SCOPE: the visibility is of the DETERMINISTIC standing wave the six p
+  src/1/9/index.ts:2353  HONEST SCOPE: the six-level phase state is the vortex clock's ⟨2⟩ mod 9 orbi
+  src/7/3/index.ts:375  HONEST SCOPE: "impossible inverts until possible" is a METHOD, not a claim t
+  src/earth/iching/index.ts:253  HONEST SCOPE: this seals the ARCHITECTURAL PRINCIPLE (rosetta sufficient, I 
+  src/fire/physics/index.ts:714  HONEST SCOPE: "inverted matter" is the SYMMETRY, not a dissolution of the ph
+  src/heaven/balance/index.ts:381  HONEST SCOPE: "improves build and deploy time" is the MECHANISM (merged leav
+  src/heaven/balance/index.ts:1431  HONEST SCOPE: this seals the per-page CONSTANT, not the page count — the bui
+  ...and 2556 more
+
+criteria involuted: 145 regex constants discovered, 34 with 4+ alternatives
+  measured against 2566 boundary excerpts (this gate's own corpus, NOT each criterion's subject) · 16 rank
+  a high share means the other alternatives are decoration — REPORTED, not enforced:
+    100.0% of passes on one alternative ·  8 alts · LOCATOR (scripts/verify/discoveries.ts:415) → \d+\s*[–-]\s*\d+
+     96.0% of passes on one alternative ·  4 alts · AUTHORED_RELATION (src/3/7/index.ts:1291) → [=≡≤≥≠⇔⇒∈∉⊂⊆∼≅≈↦∣<>∄∃∀⊨⊭
+     95.8% of passes on one alternative ·  4 alts · STATEMENT_RELATION (src/3/7/index.ts:1284) → [=≡≤≥≠⇔⇒∈∉⊂⊆∼≅≈↦∣]
+     95.5% of passes on one alternative · 10 alts · DENY (scripts/verify/claims.ts:46) → \bNOT\b
+     83.4% of passes on one alternative ·  9 alts · QUANTUM_CLAIM (src/pair/enforcement/gates/strict/scan/index.ts:4079) → quantum
+     83.3% of passes on one alternative ·  7 alts · QUANTUM_SLUG (src/wind/routes/corpus/index.ts:2671) → qubit
+
+==============================================================================
+=== verify:theorem-sources
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:theorem-sources
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/theorem-sources.ts assertTheoremSources
+
+  ✓ codata-c [NIST CODATA (Fundamental Physical Constants)] — HELD: CODATA: speed of light in vacuum 299 792 458 (exact) m s^-1
+      theorems: spacetime.lean light_is_the_fixed_point · spacetime.lean light_is_fixed_from_either_side · spacetime.lean below_c_composes_to_below_c · spacetime.lean the_light_cone_is_carried_to_itself · spacetime.lean velocity_addition_below_c
+      relation: the theorems prove c the fixed point of relativistic velocity addition; CODATA lists c as exact — fixed by the definition of the metre, the same in every frame — which is the measurement side of that invariance
+  ✓ cms-zmumu [CERN Open Data, CMS Run2011A, record 545 (CC0)] — HELD: 10000 CMS 2011 Z→μμ events: 10000 timelike, 10000 with the invariant mass unchanged by a boost of rapidity -0.4324 (relative change ≤ √ε); median pair mass 90.29 GeV
+      theorems: spacetime.lean the_boost_preserves_the_interval · spacetime.lean timelike_invariant · spacetime.lean the_reverse_boost_undoes_the_boost · spacetime.lean the_reverse_boost_undoes_every_boost · spacetime.lean interval_scales · spacetime.lean null_invariant
+      relation: the theorems prove a boost preserves the interval and keeps a timelike interval timelike; on real collision events the muon pair interval (invariant mass²) is positive and unchanged by a boost along the beam
+  ✓ dlmf-25-4-1 [NIST Digital Library of Mathematical Functions, §25.4] — HELD: DLMF 25.4.1: \zeta\left(1-s\right)=2(2\pi)^{-s}\cos\left(\tfrac{1}{2}\pi s\right)\Gamma\left(s\right)\zeta\left(s\right),
+      theorems: riemann.lean sigma_is_an_involution · riemann.lean sigma_fixes_only_the_point_one_half · riemann.lean critical_line_is_the_fixed_point · riemann.lean sigma_pairs_the_plane · riemann.lean tau_is_sigma_then_conjugation · riemann.lean involution_fixes_the_critical_line · cross.lean riemann_is_an_involution · cross.lean riemann_fixes_exactly_one_half
+      relation: the theorems prove s ↦ 1 − s an involution fixing only s = 1/2; DLMF 25.4.1 is the functional equation relating ζ(1 − s) to ζ(s) — the relation that map is the symmetry of
+  ✓ lmfdb-parity [LMFDB elliptic curves over ℚ (ec_curvedata)] — HELD: 100 LMFDB curves (first 11.a1): algebraic and analytic rank agree in parity on 100
+      theorems: bsd.lean root_number_one_iff_rank_even · bsd.lean sigma_is_an_involution · bsd.lean central_point_is_the_fixed_point · bsd.lean root_number_squares_to_one · bsd.lean root_number_minus_one_forces_a_central_zero · bsd.lean parity_is_an_involution · cross.lean bsd_is_an_involution · cross.lean bsd_fixes_exactly_the_central_point
+      relation: the theorem proves, for a sign w, that w = (−1)^r exactly when (w = 1 ↔ r even); with w = (−1)^(analytic rank) from the functional equation, the parity conjecture is that the algebraic rank has the same parity — checked on the LMFDB curves, which carry both ranks
+  ✓ rfc6234-sha256-constants [IETF RFC 6234 (US Secure Hash Algorithms), §5.1 and §6.1, the FIPS 180 constants] — HELD: RFC 6234 §5.1 and §6.1: 64 round constants and 8 initial hash words, each equal to the cube- or square-root fraction of its prime recomputed exactly
+      theorems: roots.lean the_first_sixty_four_primes_are_generated · roots.lean the_square_root_is_the_floor_and_not_one_short · roots.lean the_cube_root_is_the_floor_and_not_one_short · roots.lean the_initial_hash_is_the_square_root_fractions · roots.lean the_round_constants_are_the_cube_root_fractions
+      relation: the theorems prove the SHA-256 initial hash and round constants are the square- and cube-root fractions of the first 8 and 64 primes, by exact integer roots; RFC 6234 publishes those tables, so a published word that is not its prime's root fraction would refute them
+theorem sources: 32 of 647 theorems bound to a public dataset; 615 are exact statements on finite models, decided by the Lean kernel, which no dataset can confirm or refute
+sources.refuted: holds — no counterexample
+sources.bindings-unbound: holds — no counterexample
+
+==============================================================================
+=== verify:structure
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:structure
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts verify:structure
+
+✓ verify:structure — 123/123 index.ts
+
+==============================================================================
+=== verify:sparkle
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:sparkle
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/sparkle.ts assertAluIsMeasured
+
+  lake build: src/heaven/compute green in 10033ms
+  theorems: 8, beyond propext: 0
+sparkle.theorems-beyond-propext: holds — no counterexample
+  trace: 42 rows (7 gates × 6 poles), hardware = spec = blochGate on 42
+sparkle.rows-disagreeing: holds — no counterexample
+  rtl: alu.sv regenerated, identical to the sealed module (75 lines)
+  yosys: 33 cells — $add 2, $adffe 3, $eq 6, $mul 2, $mux 13, $neg 3, $reduce_bool 3, $sub 1
+
+==============================================================================
+=== verify:titles
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:titles
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/titles.ts assertTitleGaps
+
+  ✓ ALGEBRA — 139/139 proof titles carry an algebraic identity; 0 GAPS to solve: none
+  ✓ SINGLE SOURCE — 26/26 seed titles match their proof twin; 0 divergent: none
+titles.divergent: holds — no counterexample
+titles.algebra-gaps: holds — no counterexample
+  ✓ 243 curated identities — 243 assert with a relation SYMBOL, 0 assert with an English word instead
+  ✓ the authored law CONTAINS the extraction law over all 457 statements — widening the validator can only admit what the na…
+  ✓ the reader stays narrow on purpose — 24 atoms write an arrow in their leading clause, 15 are REFUSED outright, and erasi…
+  ✓ 5 curated statements read back VERBATIM from their own states text, and every one of them asserts a relation — a definit…
+  ✓ every one of the 457 identities asserts OUTSIDE quotation marks — a relation inside a quotation REPORTS that someone wro…
+titles.symbolless-identities: holds — no counterexample
+
+==============================================================================
+=== verify:zenodo
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:zenodo
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/zenodo.ts assertZenodoFresh
+
+zenodo.metadata-drift: holds — no counterexample
+zenodo.schema: holds — no counterexample
+
+==============================================================================
+=== verify:folds
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:folds
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/folds.ts assertFolds
+
+folds declaring computed limits: 29 discovered, 29 executed
+  folds.false-verdicts: holds — no counterexample
+the registry's proofs: 539 named, 514 run
+  · chsh takes 4 required argument(s) — proves 1: Tsirelson bound
+  · deutschJozsa takes 2 required argument(s) — proves 1: Deutsch–Jozsa
+  · bitFlipCode takes 3 required argument(s) — proves 1: bit-flip code
+  · grover takes 2 required argument(s) — proves 1: Grover amplification
+  · modUnits takes 1 required argument(s) — proves 1: unit group (ℤ/9)*
+  · unitBallVolume takes 1 required argument(s) — proves 1: n-ball volume peak
+  · hypercubeFaces takes 2 required argument(s) — proves 1: n-cube face counts
+  · similarityDimension takes 2 required argument(s) — proves 1: non-integer dimension
+  · minkowskiIntervalSq takes 2 required argument(s) — proves 1: Minkowski signature
+  · crossProduct7 takes 2 required argument(s) — proves 1: Hurwitz 7D cross product
+  · mayaLongCount takes 1 required argument(s) — proves 1: the Maya long count is positional base-20 with a true zero — 13 baktun = 1 872 000 days
+  · sexagesimal takes 1 required argument(s) — proves 1: Sumer counts in base-60 — 3661 is 1:01:01 exactly
+  · emittedProseCarriesNoJudgmentOrExpectation takes 1 required argument(s) — proves 1: emitted prose carries no judgment or expectation — the reader receives measurements, not appraisals
+  · corpusSizeBudget432 takes 1 required argument(s) — proves 1: the corpus is 432 megabytes of budget, path-indexed — meaning is the path, payload is the file
+  · minimalScienceCorpus takes 1 required argument(s) — proves 1: the minimal corpus for all sciences is a seed, not a library — the next scale is holographic extent
+  · quantumCodeSubcategoriesAwaitTheirRoutes takes 1 required argument(s) — proves 1: the quantum gaps seen through the lens — 7 code subcategories await their /quantum routes
+  · quantumFoldsRealiseMoreSpace takes 1 required argument(s) — proves 1: quantum folds realise more space — folding frees stored bytes and each reveals 2³⁰ of extent
+  · theRealGapsAreBlocksConstantsNonQuantumLogic takes 1 required argument(s) — proves 1: the real gaps are code — blocks, constants, non-quantum logic; open math problems are not gaps
+  · hardwareProductionScaleSpec takes 1 required argument(s) — proves 1: the production hardware is derived from the architecture — cache-resident, GPU-free, stateless edge
+  · everyAgentSurfaceCitesAndComplies is not reachable through MODULES — proves 1: every agent surface carries the citation and the license term — credit cannot be ingested away
+  · auditReadmeHomepageByProfilingQuestionsThroughChat is not reachable through MODULES — proves 1: audit README/home generation by profiling questions through the chat — improving research & search
+  · improveWritingAndSpeechFromComputationalExperience is not reachable through MODULES — proves 1: improve writing and speech from the experience of computations — grounding, not a language model
+  · readmeIsTheHomepageGeneratingItselfMultidimensionally is not reachable through MODULES — proves 1: the README is the homepage generating itself multidimensionally — one core, seven projections, coupling gap named
+  · quantumiseRegenToPassComputationally is not reachable through MODULES — proves 1: quantumise regen to pass computationally — content-address equality, O(1) unchanged, fail-closed on drift
+  · googleSearchEssentials is not reachable through MODULES — proves 1: the published surface complies with Google Search Essentials — seven audited requirements
+  theorems.proof-denies-the-theorem: 0 (at the recorded floor)
+  theorems.proof-needs-an-argument: 19 (at the recorded floor)
+  theorems.proof-unreachable: 6 (at the recorded floor)
+ALL LIMITS HOLD
+
+==============================================================================
+=== verify:axioms
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:axioms
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/axioms.ts assertAxiomIndex
+
+axiom index: 7 entries — 3 foundational, 4 of this corpus
+  foundational      propext
+        explained by  Used implicitly by every rewrite over an equality, and by Lean's own core arithmetic: Int.add_assoc, Int.sub_self and In…
+        researched    Theorem Proving in Lean 4, Axioms and Computation: one of three axioms in Lean's foundation, alongside Quot.so…'
+  foundational      Quot.sound
+        explained by  Introduced by quotient types and by what is built on them — `omega`, and core's integer DIVISION lemmas (Int.mul_ediv_ca…
+        researched    Theorem Proving in Lean 4: the axiom underlying quotient types, and one of the three the Lean foundation admit…'
+  foundational      Classical.choice
+        explained by  NOT USED ANYWHERE IN THIS CORPUS, and the gate refuses any proof that starts to. It is indexed because its absence is a …
+        researched    Diaconescu (1975), independently Goodman & Myhill: choice together with propositional and functional extension…'
+  convention        A432_FOLDED = 108, DIMENSION_GATES = 432
+        explained by  CHOSEN, and the corpus says so: 432 = 4 × 108 = 2⁴·3³ is real arithmetic and the choice of 432 as the anchor is a tuning…
+        researched    A440 was made the standard by ISO in 1939 on practical grounds — 440 factors more easily than the 439 the Brit…'
+  convention        EULER_CHI = −2, HOMOLOGY_LOOPS = 4, DIGIT_LATTICE = 10
+        explained by  χ and the homology rank are THEOREMS once genus 2 is chosen — Hatcher (2002) — and the choice of genus 2 is the axiom. D…
+        researched    Hatcher, A. (2002), Algebraic Topology, Cambridge University Press: χ = 2 − 2g for a closed orientable surface…'
+  convention        ICHING_NUMBERS, DOCUMENTED_HARMONICS
+        explained by  CHOSEN, and enumerated so the choice is visible. They are the exemption list the literal ledger checks against, which is…
+        researched    Part of the set has a documented origin and part does not, and each is said as what it is. 64: Leibniz, G. W. …'
+  measured-data     CRACK_LEDGER rows of kind "data" and "tuned"
+        explained by  Each row names its source and its count, and the count is reconciled to a live scan on every run — the ledger is an acco…
+        researched    The "data" rows rest on the published standards they name: physical constants on CODATA (Tiesinga, E. et al. (…'
+
+  the kernel reports: propext×93 · Quot.sound×63
+axiom-index.unresearched: 0 (at the recorded floor)
+theorem → axiom family, by what each proving fold READS (not by its prose):
+    28  convention:a432
+    17  measured-data:physical-constants
+     8  convention:rosetta
+     8  convention:iching
+     6  convention:genus
+     2  measured-data:ledger
+   698  UNPLACED — the fold references none of the indexed artefacts.
+         NOT a claim of axiom-freedom: an axiom the index has not named cannot be found by looking for the names it has.
+         Axiom-freedom is decided on the Lean side, per theorem, and reported by verify:lean.
+  axiom-index.placed: -66 (at the recorded floor)  — stored negated, so 66 placed may only RISE
+
+==============================================================================
+=== verify:witness-gaps
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:witness-gaps
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/witnesses.ts assertWitnessGaps
+
+  no-fold                   0
+  needs-input               9
+  threw                     0
+  verdict-does-not-hold     0
+  no-numbers              262
+  shared-with             154
+    AB/BA shared spectrum                                  ← rank so(7) = 3
+    rank so(7) = 3                                         ← AB/BA shared spectrum
+    three cubes of 42                                      ← AB/BA shared spectrum
+    Virasoro anomaly forced                                ← ζ(−1) = −1/12
+    ζ(−1) = −1/12                                          ← Virasoro anomaly forced
+    bosonic critical D = 26                                ← Virasoro anomaly forced
+    superstring D = 10 twice                               ← Virasoro anomaly forced
+    Hurwitz breaks at 16                                   ← Virasoro anomaly forced
+    T-duality multiset identity                            ← Virasoro anomaly forced
+    the 24 counts the spectrum                             ← Virasoro anomaly forced
+    exactly 6 regular 4-polytopes                          ← Ramsey R(3,3) = 6
+    Ramsey R(3,3) = 6                                      ← exactly 6 regular 4-polytopes
+    … 142 more, each named in the gate's own output
+movie.theorems-no-existing-proof-reaches: 271 (at the recorded floor)
+witness-gaps: 425 templated · 154 reachable through an existing proof · 271 reach nothing
+
+==============================================================================
+=== verify:witnesses
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:witnesses
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/witnesses.ts assertProofWitnessesFresh
+
+witnesses: all 272 committed witnesses derive as committed · 2 more derive now and join at the next `npm run witnesses`
+
+==============================================================================
+=== verify
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts verify
+
+✓ verify:structure — 123/123 index.ts
+✓ readme sync — computed=fc861a24 committed=fc861a24
+✓ publications — one abstract in README.md · packages/double-torus/README.md · CITATION.cff (generated whole) (unchanged)
+✓ svg sync — hero.svg · public/icon.svg emitted from the bundle (unchanged)
+✓ verify — structure · rosetta batches · certify · README
+
+==============================================================================
+=== verify:release
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:release
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/release.ts assertReleaseReady
+
+  OK   docs:build — the Pages build, which verify:all never runs
+         built and sealed
+  OK   kernel — the root package artifact
+         index.mjs + index.d.ts present
+  OK   core — bundle AND a closed declaration graph
+         every emitted .d.ts import resolves
+  OK   the published declarations type-check as a consumer sees them
+         bundler 0 · skipLibCheck 0 · nodenext 0 — all three held (published 1.4.0 measured 10 · 0 · 338)
+  OK   purity of the freshly built artifacts
+         kernel pure · core nondeterminism 0
+  OK   the root tarball carries the kernel and nothing unexpected
+         5 file(s)
+  OK   no package declares a dependency its artifact does not use
+         root declares none, and ships only the kernel
+  OK   live surfaces, when the tag is what is running
+         not at a tag ref — live surfaces gate the tag (release-cut), not this tree
+
+release surface: 8/8 green
+
+==============================================================================
+=== verify:lean
+==============================================================================
+
+> @ceccec/double-torus@1.6.0 verify:lean
+> node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/lean.ts assertLeanCompiles
+
+  8 of 41 lean files reproduced by seal (text and import closure unchanged) — VERIFY_FRESH=1 compiles everything
+lean files compiled: 41/41 green, no Mathlib required
+  OK   src/1/one.lean                                            0ms
+  OK   src/1/poincare.lean                                       0ms
+  OK   src/2/riemann.lean                                        0ms
+  OK   src/2/two.lean                                            0ms
+  OK   src/3/three.lean                                          0ms
+  OK   src/4/four.lean                                           0ms
+  OK   src/4/p-vs-np.lean                                        0ms
+  OK   src/5/bsd.lean                                            0ms
+  OK   src/5/five.lean                                        1607ms
+  OK   src/5/hodge.lean                                       1199ms
+  OK   src/6/six.lean                                         1029ms
+  OK   src/7/navier-stokes.lean                               1652ms
+  OK   src/7/seven.lean                                        824ms
+  OK   src/8/eight.lean                                       1180ms
+  OK   src/8/yang-mills.lean                                 31782ms
+  OK   src/9/nine.lean                                        2560ms
+  OK   src/heaven/compute/Alu.lean                            9811ms
+  OK   src/heaven/compute/Main.lean                           3373ms
+  OK   src/heaven/compute/Synth.lean                          3283ms
+  OK   src/pair/formal/proofs/coin.lean                        679ms
+  OK   src/pair/formal/proofs/decidability.lean               1598ms
+  OK   src/pair/formal/proofs/involution.lean                  547ms
+  OK   src/pair/formal/proofs/spacetime.lean                  1220ms
+  OK   src/pair/formal/proofs/three.lean                     13490ms
+  OK   src/pair/intelligence/harmonisation/lean-proofs.lean    750ms
+  OK   src/pair/lean/proofs/classical_algebra.lean            2891ms
+  OK   src/pair/lean/proofs/consciousness.lean                 578ms
+  OK   src/pair/lean/proofs/corpus.lean                       1159ms
+  OK   src/pair/lean/proofs/cross.lean                         972ms
+  OK   src/pair/lean/proofs/entropy_recycle.lean              1240ms
+  OK   src/pair/lean/proofs/failover.lean                     1036ms
+  OK   src/pair/lean/proofs/fallback.lean                      502ms
+  OK   src/pair/lean/proofs/feeling.lean                       884ms
+  OK   src/pair/lean/proofs/movie.lean                        3278ms
+  OK   src/pair/lean/proofs/pqc.lean                           582ms
+  OK   src/pair/lean/proofs/quantum.lean                     43192ms
+  OK   src/pair/lean/proofs/rational.lean                      579ms
+  OK   src/pair/lean/proofs/registry.lean                    79147ms
+  OK   src/pair/lean/proofs/roots.lean                       13521ms
+  OK   src/pair/lean/proofs/thousand.lean                    31006ms
+  OK   src/pair/lean/proofs/wave-57-extraction-verified.lean    386ms
+  axioms src/1/one.lean: 25/26 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/1/poincare.lean: 9/9 prove themselves (0 axioms)
+  axioms src/2/riemann.lean: 6/6 prove themselves (0 axioms)
+  axioms src/2/two.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/3/three.lean: 25/25 prove themselves (0 axioms)
+  axioms src/4/four.lean: 25/28 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/4/p-vs-np.lean: 6/6 prove themselves (0 axioms)
+  axioms src/5/bsd.lean: 6/6 prove themselves (0 axioms)
+  axioms src/5/five.lean: 27/30 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/5/hodge.lean: 6/6 prove themselves (0 axioms)
+  axioms src/6/six.lean: 25/25 prove themselves (0 axioms)
+  axioms src/7/navier-stokes.lean: 4/4 prove themselves (0 axioms)
+  axioms src/7/seven.lean: 26/27 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/8/eight.lean: 25/27 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms src/8/yang-mills.lean: 6/6 prove themselves (0 axioms)
+  axioms src/9/nine.lean: 32/34 prove themselves (0 axioms), 2 general (standard axioms: propext, Quot.sound)
+  axioms coin.lean: 9/9 prove themselves (0 axioms)
+  axioms decidability.lean: 6/6 prove themselves (0 axioms)
+  axioms involution.lean: 4/8 prove themselves (0 axioms), 4 general (standard axioms: propext)
+  axioms spacetime.lean: 8/20 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms three.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/intelligence/harmonisation/lean-proofs.lean: 7/8 prove themselves (0 axioms), 1 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/classical_algebra.lean: 14/15 prove themselves (0 axioms), 1 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/consciousness.lean: 6/9 prove themselves (0 axioms), 3 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/corpus.lean: 20/21 prove themselves (0 axioms), 1 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/cross.lean: 11/33 prove themselves (0 axioms), 22 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/entropy_recycle.lean: 3/6 prove themselves (0 axioms), 3 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/failover.lean: 11/11 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/fallback.lean: 5/10 prove themselves (0 axioms), 5 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/feeling.lean: 18/18 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/movie.lean: 11/11 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/pqc.lean: 2/5 prove themselves (0 axioms), 3 general (standard axioms: propext)
+  axioms src/pair/lean/proofs/quantum.lean: 61/68 prove themselves (0 axioms), 7 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/rational.lean: 6/6 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/registry.lean: 40/52 prove themselves (0 axioms), 12 general (standard axioms: propext, Quot.sound)
+  axioms src/pair/lean/proofs/roots.lean: 5/5 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/thousand.lean: 17/17 prove themselves (0 axioms)
+  axioms src/pair/lean/proofs/wave-57-extraction-verified.lean: 7/7 prove themselves (0 axioms)
+involution proofs: 567/655 decided by computation with NO axiom · 88 general, proved for every value on the standard axioms propext and Quot.sound
+  lean-axioms: 663 theorems in 39 files match .vitepress/data/lean-axioms.json
