@@ -352,12 +352,12 @@ payload. It carries no field for speed or temperature, because the specification
     "SHA-512",
     "AES-256-GCM"
   ],
-  "uuid": "c0458f1a-eac3-80b1-826a-f5740dca0623",
+  "uuid": "98184b29-1ee8-829b-9f55-784424a95e09",
   "canonicalUrl": "https://ceccec.github.io",
-  "qubitBitsHex": "301163c6bab0c2c426af5740dca0623",
+  "qubitBitsHex": "260612ca47ba0a6df55784424a95e09",
   "particleCount": 170,
   "shellCount": 7,
-  "certificateSha384": "89f41a09e2d63ce4bf945bc8410f006860afb511ddb39ad3b23764b21f2382b4a12e72a2941acb19561ae853340dad1f"
+  "certificateSha384": "c309f761449615e41d1a8efa548133b5a44375959732354a27fe3864a20940e7b7d45761de2b2145a3413c5df5b57255"
 }
 ```
 

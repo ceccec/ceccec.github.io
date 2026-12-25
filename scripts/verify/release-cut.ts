@@ -371,10 +371,11 @@ export async function runAutonomousReleaseExit(root: string = process.cwd(), _ar
     // them — so what moved is the window, which is the one thing this line puts right.
     spawnSync('npm', ['run', 'receipt'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     // THE TREE AS IT STANDS AT THE INSTANT THAT IS JUDGED, printed so the two environments can be compared byte for
-    // byte instead of reasoned about. On this machine, over the committed tree: README sha256 dea589ce71e4ca27,
-    // witnesses sha256 01d6a1fe342f2654, uuid c0458f1a-eac3-80b1-826a-f5740dca0623, certificate 89f41a09e2d63ce4,
-    // 61940 bytes, the block 34 lines. verify:receipt refuses in CI with "README.md does not carry this build's
-    // certificateSha384" right after this receipt is cut, so one of those numbers differs there and this says which.
+    // byte instead of reasoned about. On this machine, over the tree this commit carries: README sha256 18d3ce7a760af45b,
+    // witnesses sha256 875bd966287d8602, uuid 98184b29-1ee8-829b-9f55-784424a95e09, certificate c309f761449615e4,
+    // 61940 bytes, the block 34 lines. The first reading of this probe, before enforcement:trinity stopped writing
+    // README whole, was README dea589ce71e4ca27 / witnesses 01d6a1fe342f2654 / certificate 89f41a09e2d63ce4 over
+    // 61940 bytes; regenerating the witnesses moved the certificate, which is what it is taken over.
     spawnSync('node', ['-e', PROBE], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     spawnSync('npm', ['run', 'verify:stream'], { cwd: root, encoding: 'utf8', stdio: 'inherit' })
     gitTag(['tag', '-d', t])

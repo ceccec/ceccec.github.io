@@ -76,7 +76,23 @@ export function materializeCross(root: string): { count: number } {
   // page set (theoremPageRows, all provedBy+home), not just THEOREM_ATOM_SEED, so EVERY theorem page carries its
   // exact proving source (closes the 23 pages whose provedBy is registered outside the seed).
   writeFileSync(join(outDir, 'theorem-sources.json'), theoremSourcesJson(root, theoremPageRows().map((r) => ({ provedBy: r.provedBy, home: r.home }))))
-  writeFileSync(join(root, 'README.md'), readmeMarkdown())
+  // THE GENERATOR OWNS THE BODY, THE RECEIPT OWNS THE BLOCK, AND NEITHER MAY DESTROY THE OTHER'S. This line wrote
+  // readmeMarkdown() over README.md whole, which drops the 35 lines scripts/verify/receipt.ts keeps between
+  // <!-- quantum-receipt:start --> and :end. enforcement:trinity is a GATE, and verify:stream runs it beside
+  // verify:receipt: seven release runs refused the cut with "README.md does not carry this build's
+  // certificateSha384" because by the time that gate read the file this write had already taken the digest out of
+  // it. Measured here, not inferred: with the annotated tag present the whole stream exits 0 on this machine, and
+  // it leaves README.md with exactly 35 deletions against HEAD — the block, gone, by this line.
+  // manifest.ts states the division (it strips the block and compares only the body), so the body is rewritten and
+  // the block is carried across untouched.
+  const readmePath = join(root, 'README.md')
+  const RECEIPT_START = '<!-- quantum-receipt:start -->'
+  const RECEIPT_END = '<!-- quantum-receipt:end -->'
+  const heldReadme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : ''
+  const blockFrom = heldReadme.indexOf(RECEIPT_START)
+  const blockTo = heldReadme.indexOf(RECEIPT_END)
+  const receiptBlock = blockFrom !== -1 && blockTo > blockFrom ? heldReadme.slice(blockFrom, blockTo + RECEIPT_END.length) : ''
+  writeFileSync(readmePath, receiptBlock === '' ? readmeMarkdown() : `${readmeMarkdown().trimEnd()}\n\n${receiptBlock}\n`)
   return { count: files.length + 2 }
 }
 
