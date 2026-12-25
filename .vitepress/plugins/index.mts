@@ -201,9 +201,14 @@ export function chunkWitnessPlugin(): Plugin {
       if (!options.dir || !chunks.some((chunk) => /^assets\/app\.[A-Za-z0-9_-]+\.js$/.test(chunk.fileName))) return
       const root = process.cwd()
       const rel = (id: string) => (id.startsWith(root) ? id.slice(root.length + 1) : id).split('?')[0]
-      // A SEAL OF 1024 BITS PER CHUNK — two independent 512-bit digests of the bytes as written, so the reader can
-      // decide that the file on disk is the file this build produced, and that no other file is.
-      const seal = (code: string) => createHash('sha512').update(code).digest('hex') + createHash('sha3-512').update(code).digest('hex')
+      // A SEAL OF 896 BITS PER CHUNK — SHA-512 beside SHA-384, both of NSA's general-purpose row, of the bytes as
+      // written, so the reader can decide that the file on disk is the file this build produced and no other.
+      // IT WAS 1024: SHA-512 beside SHA3-512. scripts/verify/build-time.ts:376 moved to SHA-512 + SHA-384 because
+      // CNSA 2.0 allows SHA3-512 for internal hardware functionality alone — boot-up integrity checks — and a build
+      // account is not that. This writer was left behind, so the recorded seal was 256 hex characters where the gate
+      // computed 224: every shell file read as "on disk is not the file the build sealed", the length never looked
+      // at, and statement I has been FALSE in every release run since. The width drops from 1024 bits to 896.
+      const seal = (code: string) => createHash('sha512').update(code).digest('hex') + createHash('sha384').update(code).digest('hex')
       const witness: Record<string, { modules: string[]; bytes: number; seal: string }> = {}
       for (const chunk of chunks) {
         if (chunk.type !== 'chunk') continue
