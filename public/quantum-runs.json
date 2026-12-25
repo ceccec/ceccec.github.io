@@ -1,14 +1,14 @@
 {
   "ledger": "scripts/verify/receipts/quantum-runs.jsonl",
-  "runs": 5098,
-  "receipts": 5098,
+  "runs": 5128,
+  "receipts": 5128,
   "qubits": {
-    "total": 6230198,
+    "total": 6267053,
     "largest": 17576
   },
   "qubitsPerSecond": {
     "slowest": 248.30069213817936,
-    "median": 148453.60824742267,
+    "median": 148583.67447866584,
     "fastest": 807189.3666254103
   },
   "clock": {
@@ -19,7 +19,7 @@
       1
     ],
     "first": "2026-12-04T19:20:44.761Z",
-    "last": "2026-12-25T07:15:24.213Z"
+    "last": "2026-12-25T07:28:44.666Z"
   },
   "methods": [
     "stabilizer formulas"
