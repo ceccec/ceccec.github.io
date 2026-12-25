@@ -21,7 +21,7 @@ authors:
     affiliation: Independent Research
 
 type: software
-date-released: "2026-12-25"
+date-released: "2026-09-25"
 
 identifiers:
   - type: doi
@@ -57,7 +57,6 @@ identifiers:
 version: 1.6.0
 repository-code: "https://github.com/ceccec/ceccec.github.io"
 url: "https://ceccec.psg.bg"
-repository-artifact: "https://github.com/ceccec/ceccec.github.io/releases/tag/v1.6.0"
 
 license: "CC-BY-NC-ND-4.0"
 license-url: "https://creativecommons.org/licenses/by-nc-nd/4.0/"

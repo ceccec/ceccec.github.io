@@ -107,6 +107,42 @@ export type CnsaVerdict = {
  * one file could never have seen it. So every file under the kernel that mentions the list is read, both the
  * direct form and the sideways one, and each file answers for its own number.
  */
+/**
+ * THE THIRD FORM: A LENGTH PINNED BY POSITION IN A VECTOR (owner, 2026-12-25, pointing at the double torus 10D
+ * tests when asked which patch should die for a count).
+ *
+ * lean/Qpu/General/Movie/reflected.lean lists every register the kernel decides as one vector of lengths, and
+ * every_register_is_the_length_the_kernel_decides pins that whole vector so no register is reflected on a figure
+ * typed from memory. The approved list is the nineteenth entry. Neither reader above can see it: the theorem never
+ * writes the list's name, only a number in a row of numbers, and the name lives in another file entirely.
+ *
+ * So this reader does what a person would: it reads the vector's definition for the ORDER of register names,
+ * finds where the approved list sits, and takes that position out of the pinned row. Mechanical, and the only
+ * form of this claim that a sideways or direct match was ever going to miss — which is how it survived the morning
+ * edit and three rounds of fixing the files that were easier to find.
+ */
+/**
+ * THE NAMED FORM, which is what the positional one became once the owner said to replace the integers with
+ * meaningful names: a pin that writes ("cnsa2ApprovedAlgorithms", 7) needs no counting and no second file to be
+ * read. positionalCountOf stays below for any row still pinned bare, and is tried only when no name is found.
+ */
+export const namedCountOf = (theorem: string | null, register: string): number | null => {
+  const m = theorem?.match(new RegExp(`\\("${register}",\\s*(\\d+)\\)`, 'u'))
+  return m?.[1] === undefined ? null : Number(m[1])
+}
+
+export const positionalCountOf = (definition: string | null, theorem: string | null, register: string): number | null => {
+  if (definition === null || theorem === null) return null
+  const names = [...definition.matchAll(/([A-Za-z0-9_.]+)\.length/gu)].map((m) => m[1] ?? '')
+  const at = names.findIndex((n) => n === register || n.endsWith(`.${register}`))
+  if (at < 0) return null
+  const row = theorem.match(/=\s*\[([\d,\s]+)\]/u)?.[1]
+  if (row === undefined) return null
+  const pinned = row.split(',').map((x) => Number(x.trim()))
+  const n = pinned[at]
+  return n === undefined || Number.isNaN(n) ? null : n
+}
+
 export const kernelCountsOf = (dir: string, read: (p: string) => string | null, list: (d: string) => string[]):
   { file: string; states: number }[] =>
   list(dir).flatMap((file) => {
@@ -703,9 +739,17 @@ export async function assertCnsaHold(root: string = process.cwd()): Promise<void
   const pinnedSeal = ((): { sha384: string; address: string } | null => {
     try { const j = JSON.parse(read(BOOKS_FILE) ?? ''); return typeof j.sha384 === 'string' ? { sha384: j.sha384, address: j.address } : null } catch { return null }
   })()
-  const kernelCounts = kernelCountsOf('lean/Qpu/General/Nist', read, (d) => {
-    try { return readdirSync(join(root, d)).filter((f) => f.endsWith('.lean')) } catch { return [] }
-  })
+  const kernelCounts = [
+    ...kernelCountsOf('lean/Qpu/General/Nist', read, (d) => {
+      try { return readdirSync(join(root, d)).filter((f) => f.endsWith('.lean')) } catch { return [] }
+    }),
+    ...((): { file: string; states: number }[] => {
+      const pinText = read('lean/Qpu/General/Movie/every_register_is_the_length_the_kernel_decides.lean')
+      const n = namedCountOf(pinText, 'cnsa2ApprovedAlgorithms')
+        ?? positionalCountOf(read('lean/Qpu/General/Movie/reflected.lean'), pinText, 'cnsa2ApprovedAlgorithms')
+      return n === null ? [] : [{ file: 'every_register_is_the_length_the_kernel_decides.lean', states: n }]
+    })(),
+  ]
   const kernelDecides = kernelDecidesOf(read('lean/Qpu/General/Nist/cnsa2_is_approved_decide.lean'))
   const ladder = ladderOf(
     read(`${LADDER_LEAN}/cnsa_seven_is_the_apex.lean`) ?? '',
@@ -897,6 +941,22 @@ export function runCnsaSpecExit(): void {
     sealedVerdict({ approved, receipt: whole, doors: everyDoor, publication: NSA_TEXT, kernelCounts: STATED, kernelDecides: approved }).holds,
     'and a kernel that decides exactly the list it states refuses nothing',
   )
+
+  // THE NAMED AND THE POSITIONAL FORM, the second being what the first replaced.
+  const PIN = 'theorem t :\n  reflectedNamed = [ ("topics", 27), ("cnsa2ApprovedAlgorithms", 7), ("cnsa3CoinPatches", 8) ]'
+  assert.equal(namedCountOf(PIN, 'cnsa2ApprovedAlgorithms'), 7, 'a name beside its number needs no counting')
+  assert.equal(namedCountOf(PIN, 'cnsa3CoinPatches'), 8, 'and a neighbour of the same kind is not mistaken for it')
+  assert.equal(namedCountOf(PIN, 'nothingOfThatName'), null, 'a register the pin does not name has no number here')
+  const BARE_DEF = 'def reflected : List Nat :=\n  [Nist.topics.length, Nist.cnsa2ApprovedAlgorithms.length, Nist.cnsa3CoinPatches.length]'
+  assert.equal(
+    positionalCountOf(BARE_DEF, 'theorem t : reflected = [27, 7, 8] := by decide', 'cnsa2ApprovedAlgorithms'), 7,
+    'a bare row is still read, by taking the order from the definition rather than from memory',
+  )
+  assert.equal(
+    positionalCountOf(BARE_DEF, 'theorem t : reflected = [27, 8, 8] := by decide', 'cnsa2ApprovedAlgorithms'), 8,
+    'and it reads the entry that moved, which is how the nineteenth one was found at all',
+  )
+  assert.equal(positionalCountOf(null, 'theorem t : reflected = [1] := by decide', 'x'), null, 'with no definition there is no order, and nothing is guessed')
 
   // THE SIDEWAYS CLAIM, which naming one file by hand could never have found.
   const leanFiles = { 'a.lean': 'theorem a : cnsa2ApprovedAlgorithms.length = 7 := by decide +kernel',

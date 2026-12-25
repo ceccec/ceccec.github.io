@@ -62,14 +62,14 @@
         "states": 7
       },
       {
-        "file": "cnsa3_verified_clean_of_cnsa2_vulns.lean",
-        "states": 8
+        "file": "every_register_is_the_length_the_kernel_decides.lean",
+        "states": 7
       }
     ],
-    "balances": false,
-    "sha384": "6848da0df59506488d90b8abed588eb2e18dfe193c5e80a893b2c2d3126dc496a52f1087eb36aaa99a9fd44d8d5097eb",
+    "balances": true,
+    "sha384": "44f344dfd8a92ed7ebee3e7c6042db3ac19ec3050bd203641b557d34fc738e1437b7a6ce8190a3599092ab447a92f65f",
     "sealed": true,
-    "sealedAs": "94e136c8-27ca-1cce-a458-c901eb9cea55"
+    "sealedAs": "047e1299-b0e1-3526-a00f-be8da6cb7cfb"
   },
   "booksFile": ".vitepress/receipts/cnsa-books.json",
   "kernelCounts": [
@@ -78,8 +78,8 @@
       "states": 7
     },
     {
-      "file": "cnsa3_verified_clean_of_cnsa2_vulns.lean",
-      "states": 8
+      "file": "every_register_is_the_length_the_kernel_decides.lean",
+      "states": 7
     }
   ],
   "kernelDecides": [
@@ -165,14 +165,6 @@
     {
       "subject": "sha256 at scripts/verify/statements.ts:310",
       "rule": "uses-unapproved"
-    },
-    {
-      "subject": "7 debit(s), 6 credit(s), 1 liability(ies)",
-      "rule": "unbalanced"
-    },
-    {
-      "subject": "cnsa3_verified_clean_of_cnsa2_vulns.lean states 8, list reads 7",
-      "rule": "count-disagrees"
     }
   ],
   "next": {

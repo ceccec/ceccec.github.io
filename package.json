@@ -1034,7 +1034,9 @@
     "verify:polygraph": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/polygraph.ts assertProseAndLogicPassThePolygraph",
     "run:watch": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/run-watch.ts runRunWatch",
     "witness:census": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/witness-census.ts runWitnessCensus",
-    "verify:witness-census": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/witness-census.ts runWitnessCensusCheck"
+    "verify:witness-census": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/witness-census.ts runWitnessCensusCheck",
+    "verify:psg-attached": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/psg-attached.ts assertPsgDoorIsAttached",
+    "verify:psg-attached:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/psg-attached.ts runPsgAttachedSpecExit"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",
