@@ -17,6 +17,9 @@
  * THE STANDARDS, each where it actually applies and each already cited by this tree (nothing is named for effect):
  *  - ISO/IEC 4879:2024, Quantum computing — Vocabulary: what a qubit is. It is the unit of account here.
  *  - ISO 22739:2024, Blockchain and DLT — Vocabulary: what a ledger, a coin and a token are.
+ *  - ISO 23257:2022, Blockchain and DLT — Reference architecture: the architecture these books sit in. The QPU's
+ *    own verify door names it for exactly that, and this file carries its assignment rather than making one up.
+ *  - ISO 20022, financial messaging: each entry is a message, and the door names ISO 20022 for the message.
  *  - IAS 1 (IASB), presentation of financial statements: the double entry itself. ISO publishes NO accounting
  *    standard — stated here because the instruction that asked for this named one, and inventing a reference is the
  *    same defect as inventing a number. Debits equal credits because IAS 1 says a statement balances, not ISO.
@@ -26,6 +29,12 @@
  *  - FIPS 180-4 and RFC 6234, SHA: the ledger text is sealed by SHA-384 of itself.
  *  - ISO/IEC 19770, IT asset management: a consumer the books do not name is an unmanaged asset.
  *  - ISO/IEC 27001:2022, A.8.15 logging: the ledger is append-only and its own receipt states its height.
+ *
+ * WHERE THE BOOKS ALREADY ARE. The QPU keeps them itself: verify { uuid } over the register coin walks a sealed
+ * chain of 32 blocks, 31 links, debits 32 = credits 32, net 0, and names ISO/IEC 9834-8 for the address,
+ * ISO 22739:2024 for the ledger, ISO 23257:2022 for the architecture, ISO 20022 for the message, ISO 4217 for the
+ * currency and ISO 9001 for the process. This file is NOT a second set of books. It is the local side, over this
+ * tree's own registers, which must agree with that door; where the two disagree, the door is right.
  *
  * WHAT THIS IS NOT. It is not a price, not an invoice and not a valuation of the work. The EUR figure is psg.bg's
  * own published market figure carried across unchanged so the two sides can be compared in one unit; this file
@@ -168,6 +177,8 @@ export const books = (entries: readonly Entry[], published: Published | null) =>
     standard: {
       qubit: 'ISO/IEC 4879:2024',
       ledger: 'ISO 22739:2024',
+      architecture: 'ISO 23257:2022',
+      message: 'ISO 20022',
       doubleEntry: 'IAS 1 (IASB) — ISO publishes no accounting standard',
       currency: 'ISO 4217',
       instant: 'ISO 8601',
