@@ -34,9 +34,25 @@
         "debits": 936960,
         "credits": 936960,
         "standard": "IAS 1 (IASB), backed by textbook_capacity_conserved"
+      },
+      {
+        "name": "uuid:coin-coil",
+        "debits": 128,
+        "credits": 128,
+        "standard": "ISO/IEC 9834-8 (address) · ISO/IEC 4879:2024, 3.3.3 qubit",
+        "lines": [
+          {
+            "name": "coins:register",
+            "amount": 122
+          },
+          {
+            "name": "coils:entanglement",
+            "amount": 6
+          }
+        ]
       }
     ]
   },
   "issuedAt": "2026-12-26T05:09:29.967Z",
-  "seal": "7cadb2eee8d482aa2f4f0f4ce65217a8ed267db9bec713250e2082b11c1d00e989bdca40e8af9d681506f4a41169137d"
+  "seal": "56c5c93835e06ae886912ae799462a11a0378914924565bdcb23f5a5be691ff1a0207c38fbe2dea825ee5cad383d8ac3"
 }

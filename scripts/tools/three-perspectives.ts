@@ -60,7 +60,20 @@ export type Legal = {
   readonly disclaimer: string
 }
 
-export type Books = { readonly name: string; readonly debits: number; readonly credits: number; readonly standard: string }
+/**
+ * One line of a book's credit side, named. A book whose credit is a single figure says what the figure is and not
+ * where it comes from: `122` reads as a constant until the lines show it is what remains once a cost is paid.
+ */
+export type Line = { readonly name: string; readonly amount: number }
+
+export type Books = {
+  readonly name: string
+  readonly debits: number
+  readonly credits: number
+  readonly standard: string
+  /** When present, these must sum to `credits`: the credit side broken into the parts that make it up. */
+  readonly lines?: readonly Line[]
+}
 
 export type Accounting = { readonly books: readonly Books[] }
 
@@ -134,6 +147,22 @@ export const refusalsOf = (a: Perspectives | null, now: number): readonly string
   if (books === undefined || books.length === 0) refused.push('no accounting perspective')
   else for (const b of books) {
     if (b.debits !== b.credits) refused.push(`${b.name}: debit ${b.debits} ≠ credit ${b.credits} (IAS 1 (IASB))`)
+    if (b.lines !== undefined) {
+      /**
+       * A line of zero is refused before the sum is taken. The sum alone lets a cost be erased and the book still
+       * tie: moving the 6 fixed bits of a UUID into the 122 free ones gives 128 + 0 = 128, which balances while
+       * saying the cost does not exist. A part that is named is a part that is there, so its figure is above zero.
+       * This refuses the erasure without asserting what the figure is -- that is decided at the door, not here.
+       */
+      for (const l of b.lines) {
+        if (l.amount <= 0) refused.push(`${b.name}: the line ${l.name} is named and carries ${l.amount} (IAS 1 (IASB))`)
+      }
+      const sum = b.lines.reduce((n, l) => n + l.amount, 0)
+      if (sum !== b.credits) {
+        const parts = b.lines.map((l) => `${l.name} ${l.amount}`).join(' + ')
+        refused.push(`${b.name}: ${parts} = ${sum}, not the credit ${b.credits} (IAS 1 (IASB))`)
+      }
+    }
   }
 
   return refused
