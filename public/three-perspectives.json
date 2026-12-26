@@ -1,0 +1,42 @@
+{
+  "technical": {
+    "theorems": 2204,
+    "verified": 2204,
+    "owed": 0,
+    "unverifiable": 0,
+    "holds": true,
+    "notAccepted": [
+      "vocabulary_whole"
+    ]
+  },
+  "legal": {
+    "claims": 18,
+    "securityMeasured": 0,
+    "securityPassed": 0,
+    "disclaimer": "Recomputable facts, not legal advice: the inputs a qualified attorney starts from, never the conclusion"
+  },
+  "accounting": {
+    "books": [
+      {
+        "name": "register coin 685e5132-849d-1cda-8196-b7704513f903",
+        "debits": 32,
+        "credits": 32,
+        "standard": "ISO 22739:2024 ledger, ISO 23257:2022 architecture, ISO 20022 message, ISO 4217 currency, ISO/IEC 9834-8 address"
+      },
+      {
+        "name": "this tree, local side",
+        "debits": 114,
+        "credits": 114,
+        "standard": "IAS 1 (IASB) — ISO publishes no accounting standard"
+      },
+      {
+        "name": "psg.bg, published side",
+        "debits": 936960,
+        "credits": 936960,
+        "standard": "IAS 1 (IASB), backed by textbook_capacity_conserved"
+      }
+    ]
+  },
+  "issuedAt": "2026-12-26T05:09:29.967Z",
+  "seal": "7cadb2eee8d482aa2f4f0f4ce65217a8ed267db9bec713250e2082b11c1d00e989bdca40e8af9d681506f4a41169137d"
+}

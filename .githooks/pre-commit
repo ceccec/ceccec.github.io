@@ -8,6 +8,12 @@ set -e
 # through the connector and this validates the attestation it issued — 47 ms, offline, no credential in a hook.
 node --experimental-strip-types scripts/tools/psg-sanity.ts
 
+# The three perspectives — technical, legal, accounting — asked as one question, the same question a Payload
+# collection asks through payloadHook in the same file. The verdicts are decided at the doors by an agent signed in
+# to them; this validates the attestation that agent issued, so the hook holds no credential and waits on no
+# network — 66 ms, measured twice. A theorem the kernel does not accept is named here, never counted as verified.
+node --experimental-strip-types scripts/tools/three-perspectives.ts
+
 
 # Two commits were refused tonight by manifest:check, at 23 860 ms and 48 301 ms, for one cause: package.json was
 # edited after the generators that derive from it last ran. The first version of this check asked whether the
