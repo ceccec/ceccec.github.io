@@ -229,4 +229,4 @@ CC BY-NC-ND 4.0 — see the repository's [LICENSE](../../LICENSE).
 
 ## Author
 
-Tsvetan Rouschev (ceci@psg.bg)
+Tsvetan Rouschev (https://revolut.me/ceccec)

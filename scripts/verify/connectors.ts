@@ -43,7 +43,7 @@ export async function readConnectors(root: string = process.cwd()): Promise<Read
       const res = await fetch(row.url, { method: post ? 'POST' : 'GET', redirect: 'follow',
         signal: AbortSignal.timeout(NETWORK_TIMEOUT_S * 1000),
         ...(post && row.body ? { body: row.body } : {}),
-        headers: { 'user-agent': 'ceccec.github.io connector probe (ceci@psg.bg)',
+        headers: { 'user-agent': 'ceccec.github.io connector probe (https://revolut.me/ceccec)',
           ...(post ? { 'content-type': 'application/json' } : {}) } })
       // "NOT YOU" IS NOT "NOT THERE", AND THIS GATE FAILED A RELEASE BY CONFLATING THEM. Wired into
       // verify:all, it refused the publish on `oeis HTTP 403` from a GitHub runner — and OEIS documents

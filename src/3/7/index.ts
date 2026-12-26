@@ -1325,7 +1325,7 @@ export const CITATION_TERMS = {
   attributionRequired: true,
   freeTier: 'core math — theorems, formulas, the sequence, the algebra duals',
   freeTierTerm: 'attribution required with any reproduction or derivation',
-  restLicense: 'license@psg.bg',
+  restLicense: 'https://revolut.me/ceccec',
 } as const
 
 export function citationBlock(author: string, sourceRepo: string, canonical: string, firstPublication: string) {

@@ -613,13 +613,13 @@ export declare const CITATION_TERMS: {
     readonly attributionRequired: true;
     readonly freeTier: "core math — theorems, formulas, the sequence, the algebra duals";
     readonly freeTierTerm: "attribution required with any reproduction or derivation";
-    readonly restLicense: "license@psg.bg";
+    readonly restLicense: "https://revolut.me/ceccec";
 };
 export declare function citationBlock(author: string, sourceRepo: string, canonical: string, firstPublication: string): {
     attributionRequired: true;
     freeTier: "core math — theorems, formulas, the sequence, the algebra duals";
     freeTierTerm: "attribution required with any reproduction or derivation";
-    restLicense: "license@psg.bg";
+    restLicense: "https://revolut.me/ceccec";
     author: string;
     sourceRepo: string;
     canonical: string;

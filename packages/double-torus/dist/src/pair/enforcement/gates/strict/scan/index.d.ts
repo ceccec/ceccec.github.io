@@ -1217,7 +1217,7 @@ export declare function runCostBoundExit(root?: string, _argv?: readonly string[
  * Pair: legal/canon · CLI npm run quantum:legal-canon. Jurisdictional counsel is the stated residue.
  */
 /** USER LAW contact — rest of corpus licensed through this address (not agent-authored grant text). */
-export declare const LICENSE_CONTACT_PSG: "license@psg.bg";
+export declare const LICENSE_CONTACT_PSG: "https://revolut.me/ceccec";
 export declare function legalCanon(root?: string): {
     computes: boolean;
     legalCanon: boolean;
@@ -1232,7 +1232,7 @@ export declare function legalCanon(root?: string): {
     pages: number;
     tracked: number;
     licensePresent: boolean;
-    licenseContact: "license@psg.bg";
+    licenseContact: "https://revolut.me/ceccec";
     facets: {
         receipt: string;
         facet: string;
@@ -1252,7 +1252,7 @@ export declare function runLegalCanonExit(root?: string, _argv?: readonly string
 /**
  * coreMathFreeForAll — USER LAW: core math (sealed theorem/formula/algebra duals · vault · digit/fold)
  * = FREE FOR ALL (align patent/canon prior-art); the rest (site chrome · apps · brand · non-math layers)
- * licensed through license@psg.bg. Do NOT invent full license text. Counsel residue named.
+ * licensed through https://revolut.me/ceccec. Do NOT invent full license text. Counsel residue named.
  * Pairs: math/free · free/math · license/psg · psg/license · compose legal/canon · patent/canon · fund/ai · readme/gateway.
  * CLI: npm run quantum:math-free · duals free-math · license-psg · psg-license.
  */
@@ -1260,8 +1260,8 @@ export declare function coreMathFreeForAll(root?: string): {
     computes: boolean;
     coreMathFreeForAll: boolean;
     restLicensedThrough: boolean;
-    licenseContact: "license@psg.bg";
-    counselResidue: "jurisdictional grant text + commercial terms — contact license@psg.bg; counsel decides sufficiency";
+    licenseContact: "https://revolut.me/ceccec";
+    counselResidue: "jurisdictional grant text + commercial terms — contact https://revolut.me/ceccec; counsel decides sufficiency";
     patent: {
         computes: boolean;
         patentCanon: boolean;

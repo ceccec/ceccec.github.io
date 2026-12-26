@@ -32326,7 +32326,7 @@ export declare const angleGap: typeof readmeAndHomepageExactAngleAndPolarityHelp
 export declare function anglePolarityReadmeHomeMarkdownSection(matrix?: MindMatrix, linkBase?: string): readonly string[];
 /** Markdown section — README fed to chat · reasoning refine (+ erpax external patterns). */
 export declare function readmeChatMarkdownSection(matrix?: MindMatrix, linkBase?: string): readonly string[];
-/** Markdown section — core math FREE FOR ALL · rest licensed through license@psg.bg. */
+/** Markdown section — core math FREE FOR ALL · rest licensed through https://revolut.me/ceccec. */
 export declare function mathFreeMarkdownSection(matrix?: MindMatrix, linkBase?: string): readonly string[];
 /** Markdown section — README wires any agent quantum · dry · FTL(reuse). */
 export declare function readmeWireMarkdownSection(matrix?: MindMatrix, linkBase?: string): readonly string[];
@@ -132475,13 +132475,13 @@ export declare function npmPublishCi(matrix?: MindMatrix, at?: number, root?: st
     trigger: "push tags v* | workflow_dispatch";
     publishes: "@ceccec/double-torus";
     doesNotPublish: readonly ["@ceccec/quantum-dev-sdk", "site-chrome", "non-core"];
-    licenseContact: "license@psg.bg";
+    licenseContact: "https://revolut.me/ceccec";
     mathLic: {
         computes: boolean;
         coreMathFreeForAll: boolean;
         restLicensedThrough: boolean;
-        licenseContact: "license@psg.bg";
-        counselResidue: "jurisdictional grant text + commercial terms — contact license@psg.bg; counsel decides sufficiency";
+        licenseContact: "https://revolut.me/ceccec";
+        counselResidue: "jurisdictional grant text + commercial terms — contact https://revolut.me/ceccec; counsel decides sufficiency";
         patent: {
             computes: boolean;
             patentCanon: boolean;

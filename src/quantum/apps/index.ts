@@ -1035,8 +1035,8 @@ const QUANTUM_CLI_TOOL_ROWS_STATIC: readonly QuantumCliToolSeed[] = [
   { id: 'readme-gateway', title: 'README is the gateway · wire all · quantum evolution', fold: 'readmeWire', cli: 'npm run quantum:readme-gateway', pair: 'readme/gateway', route: '/quantum-tools#readme-gateway', barrel: 'src/quantum/apps', boundary: 'readmeIsGateway · wiredAllFromReadme · noDoubtStands · quantumEvolutionPath · physicalFtl true|false · false⇒tip/quantumise', browserRunnable: true, browserGap: '' },
   { id: 'gateway-readme', title: 'Gateway readme (alias readme/gateway)', fold: 'readmeWire', cli: 'npm run quantum:gateway-readme', pair: 'gateway/readme', route: '/quantum-tools#readme-gateway', barrel: 'src/quantum/apps', boundary: 'Dual gateway/readme — same fold', browserRunnable: true, browserGap: '' },
   { id: 'ftl-compute', title: 'physicalFtl computes true|false · false tips quantumise', fold: 'doNotProsePhysicalFtlItComputesTrue', cli: 'npm run quantum:ftl-compute', pair: 'ftl/compute', route: '/research#ftl-compute', barrel: 'src/research', boundary: 'physicalFtlComputesBoolean · whenFalseTipsQuantumisation · agentsDoubtProse · immediateWire · compose readme/gateway', browserRunnable: true, browserGap: '' },
-  { id: 'math-free', title: 'Core math FREE FOR ALL · rest via license@psg.bg', fold: 'coreMathFreeForAll', cli: 'npm run quantum:math-free', pair: 'math/free', route: '/quantum-tools#math-free', barrel: 'src/pair/enforcement/gates/strict/scan', boundary: 'coreMathFreeForAll · restLicensedThrough · licenseContact=license@psg.bg · counsel residue · no agent grant prose', browserRunnable: true, browserGap: '' },
-  { id: 'license-psg', title: 'License contact license@psg.bg', fold: 'coreMathFreeForAll', cli: 'npm run quantum:license-psg', pair: 'license/psg', route: '/quantum-tools#math-free', barrel: 'src/pair/enforcement/gates/strict/scan', boundary: 'restLicensedThrough · licenseContact · compose legal/canon · patent/canon', browserRunnable: true, browserGap: '' },
+  { id: 'math-free', title: 'Core math FREE FOR ALL · rest via https://revolut.me/ceccec', fold: 'coreMathFreeForAll', cli: 'npm run quantum:math-free', pair: 'math/free', route: '/quantum-tools#math-free', barrel: 'src/pair/enforcement/gates/strict/scan', boundary: 'coreMathFreeForAll · restLicensedThrough · licenseContact=https://revolut.me/ceccec · counsel residue · no agent grant prose', browserRunnable: true, browserGap: '' },
+  { id: 'license-psg', title: 'License contact https://revolut.me/ceccec', fold: 'coreMathFreeForAll', cli: 'npm run quantum:license-psg', pair: 'license/psg', route: '/quantum-tools#math-free', barrel: 'src/pair/enforcement/gates/strict/scan', boundary: 'restLicensedThrough · licenseContact · compose legal/canon · patent/canon', browserRunnable: true, browserGap: '' },
   { id: 'npm-publish', title: 'npm publish · CI automation (tag v* | dispatch)', fold: 'npmPublishCi', cli: 'npm run quantum:npm-publish', pair: 'npm/publish', route: '/quantum-tools#npm-publish', barrel: 'src/quantum/apps', boundary: 'publishes @ceccec/double-torus kernel only · sdk private · idempotentPublish (skip if version exists) · tagMatchesPackageJson (tag vX.Y.Z) · distTagMeasured (npm view versions → npm publish --tag) · respect math/free', browserRunnable: false, browserGap: 'GitHub Actions publish needs Node/CI + GITHUB_TOKEN packages:write' },
   { id: 'ci-publish', title: 'CI publish dual of npm/publish', fold: 'npmPublishCi', cli: 'npm run quantum:ci-publish', pair: 'ci/publish', route: '/quantum-tools#npm-publish', barrel: 'src/quantum/apps', boundary: 'same as npm-publish — idempotentPublish · tagMatchesPackageJson · distTagMeasured', browserRunnable: false, browserGap: 'GitHub Actions publish needs Node/CI' },
   { id: 'readme-focus', title: 'README focus · physical quantum · FTL(reuse) · wave analyse', fold: 'readmeFocus', cli: 'npm run quantum:readme-focus', pair: 'readme/focus', route: '/quantum-tools#readme-focus', barrel: 'src/quantum/apps', boundary: 'computed · analysedInWaves · decidedInFractalTeams · proseRemoved · duplicationRemoved · physicalQuantumFocus · ftlSpeedFocus · compose angle/readme · readme/wire · ui/prose · gate/light · api/fuse', browserRunnable: true, browserGap: '' },
@@ -16363,7 +16363,7 @@ export function readmeChatMarkdownSection(matrix: MindMatrix = buildMatrix(), li
   ]
 }
 
-/** Markdown section — core math FREE FOR ALL · rest licensed through license@psg.bg. */
+/** Markdown section — core math FREE FOR ALL · rest licensed through https://revolut.me/ceccec. */
 export function mathFreeMarkdownSection(matrix: MindMatrix = buildMatrix(), linkBase = ''): readonly string[] {
   void matrix
   const m = coreMathFreeForAll()
@@ -28699,7 +28699,7 @@ export function npmPublishCi(
         'CI publishes core-math kernel only on v* tag or manual dispatch — not every push. ' +
         'idempotentPublish: existing version → SKIP exit 0. tagMatchesPackageJson: tag vX.Y.Z equals package.json. ' +
         'distTagMeasured: the dist-tag comes from npm view versions, never from npm implicitly picking latest. ' +
-        'Never republish / never force-unpublish. quantum-dev-sdk stays private. Rest via license@psg.bg.',
+        'Never republish / never force-unpublish. quantum-dev-sdk stays private. Rest via https://revolut.me/ceccec.',
     }
   })
 }

@@ -465,7 +465,7 @@ jobs:
           if (sdk.private !== true) { console.error('REFUSE: quantum-dev-sdk must stay private'); process.exit(1); }
           const root = JSON.parse(readFileSync('package.json','utf8'));
           if (root.name !== '@ceccec/double-torus') { console.error('REFUSE: unexpected root package name', root.name); process.exit(1); }
-          console.log('ok — publish surface is core math kernel only; sdk private; contact license@psg.bg for the rest');
+          console.log('ok — publish surface is core math kernel only; sdk private; contact https://revolut.me/ceccec for the rest');
           "
       # THE PUBLISH-TIME GATE RAN ONCE, IN `prepare`. This was `npm run verify:release` here AND in
       # zenodo-publish's prepare — two copies of one gate over one tree, the duplication the owner called out.

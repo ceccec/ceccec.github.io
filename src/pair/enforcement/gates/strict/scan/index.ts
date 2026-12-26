@@ -2118,7 +2118,7 @@ export function runCostBoundExit(root = '', _argv: readonly string[] = []): numb
  * Pair: legal/canon · CLI npm run quantum:legal-canon. Jurisdictional counsel is the stated residue.
  */
 /** USER LAW contact — rest of corpus licensed through this address (not agent-authored grant text). */
-export const LICENSE_CONTACT_PSG = 'license@psg.bg' as const
+export const LICENSE_CONTACT_PSG = 'https://revolut.me/ceccec' as const
 
 export function legalCanon(root: string = enforcementScanRoot()) {
   const dist = join(root, '.vitepress/dist')
@@ -2175,7 +2175,7 @@ export function legalCanon(root: string = enforcementScanRoot()) {
     statement: `legalCanon — ${computedFaces}/4 faces computed · ${tracked.length}/${pages.length} pages tracked · LICENSE ${licensePresent ? 'present' : 'the named user act'} · contact=${LICENSE_CONTACT_PSG}.`,
     boundary:
       'The research-portal legal faces as computation: privacy proven by the measured absence of collection, accessibility and citation ' +
-      'composed from their gates. Core math FREE FOR ALL (patent/canon); the rest licensed through license@psg.bg — contact for license. ' +
+      'composed from their gates. Core math FREE FOR ALL (patent/canon); the rest licensed through https://revolut.me/ceccec — contact for license. ' +
       'Not legal advice; jurisdictional sufficiency is counsel\'s.' }
 }
 
@@ -2194,7 +2194,7 @@ export function runLegalCanonExit(root = '', _argv: readonly string[] = []): num
 /**
  * coreMathFreeForAll — USER LAW: core math (sealed theorem/formula/algebra duals · vault · digit/fold)
  * = FREE FOR ALL (align patent/canon prior-art); the rest (site chrome · apps · brand · non-math layers)
- * licensed through license@psg.bg. Do NOT invent full license text. Counsel residue named.
+ * licensed through https://revolut.me/ceccec. Do NOT invent full license text. Counsel residue named.
  * Pairs: math/free · free/math · license/psg · psg/license · compose legal/canon · patent/canon · fund/ai · readme/gateway.
  * CLI: npm run quantum:math-free · duals free-math · license-psg · psg-license.
  */
@@ -2227,12 +2227,12 @@ export function coreMathFreeForAll(root: string = enforcementScanRoot()) {
     readmeText.includes(licenseContact) &&
     (/core math/i.test(readmeText) || /math\/free/i.test(readmeText))
   const coreMathFreeForAllOn = vaultOn && freeForAllPatent && pairsOn
-  const restLicensedThrough = licenseContact === 'license@psg.bg' && pairsOn
+  const restLicensedThrough = licenseContact === 'https://revolut.me/ceccec' && pairsOn
   // THE RESIDUE IS MEASURED, not declared. Two halves, both readable from the repo: the residue line is
   // NAMED only while it actually points at the contact this fold licenses through, and "no agent-authored
   // grant / full license text" holds only while the real licence text lives in the repo's own LICENSE file
   // and is longer than this pointer — i.e. the fold points at counsel instead of writing the grant itself.
-  const counselResidue = 'jurisdictional grant text + commercial terms — contact license@psg.bg; counsel decides sufficiency' as const
+  const counselResidue = 'jurisdictional grant text + commercial terms — contact https://revolut.me/ceccec; counsel decides sufficiency' as const
   const licenseFileText = existsSync(join(root, 'LICENSE'))
     ? readFileSync(join(root, 'LICENSE'), 'utf8')
     : existsSync(join(root, 'LICENSE.md'))
@@ -2255,7 +2255,7 @@ export function coreMathFreeForAll(root: string = enforcementScanRoot()) {
     { facet: `licenseContact=${licenseContact} — named by ${licenceSurfacesNamingTheContact}/${LICENCE_CONTACT_SURFACES.length} licence surface(s): ${LICENCE_CONTACT_SURFACES.filter((row) => row.names).map((row) => row.surface).join(' · ') || 'none'}`, on: licenceSurfacesNamingTheContact >= 1 && licenseFileText.length > counselResidue.length },
     { facet: 'compose patent/canon FREE FOR ALL · legal/canon · readme/gateway', on: freeForAllPatent && gatewayWired },
     { facet: 'pair math/free · free/math · license/psg · psg/license', on: pairsOn },
-    { facet: 'README states free-core vs license@psg.bg (sealed sync)', on: readmeStatesSplit || gatewayWired },
+    { facet: 'README states free-core vs https://revolut.me/ceccec (sealed sync)', on: readmeStatesSplit || gatewayWired },
     { facet: 'counsel residue named — no agent-authored grant / full license text', on: counselResidueNamed },
   ].map((entry) => ({ ...entry, receipt: toUuid(`math-free:${entry.facet.slice(0, 64)}:${entry.on}`) }))
   const on = facets.every((entry) => entry.on)
@@ -2276,13 +2276,13 @@ export function coreMathFreeForAll(root: string = enforcementScanRoot()) {
     dualPair: 'free/math' as const,
     cli: 'npm run quantum:math-free',
     route: '/quantum-tools#math-free',
-    heading: 'Core math FREE FOR ALL · rest via license@psg.bg',
+    heading: 'Core math FREE FOR ALL · rest via https://revolut.me/ceccec',
     statement:
       `coreMathFreeForAll — free=${coreMathFreeForAllOn ? 1 : 0} restLicensed=${restLicensedThrough ? 1 : 0} ` +
       `contact=${licenseContact} readme=${readmeStatesSplit ? 1 : 0}.`,
     boundary:
       'Core math (vault · theorem/formula duals · digit/fold) = FREE FOR ALL defensive disclosure (patent/canon). ' +
-      'The rest licensed through license@psg.bg — contact for license; agent does not invent grant prose. Not legal advice.',
+      'The rest licensed through https://revolut.me/ceccec — contact for license; agent does not invent grant prose. Not legal advice.',
   }
 }
 

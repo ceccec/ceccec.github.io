@@ -2,15 +2,15 @@
   "emitted": "ceccec/ceccec.github.io",
   "files": {
     "movie.css": "d71cbf06d6e8e39d4aa833770b26c89c91e24a50bc611a3f36562fa1d152671d163ad5ec678d9215f036d3fc6d0607ef",
-    "movie.js": "fc2d852dbf973eef8546085f4f6da514ce14b86ebde949a3279fe5b63ae94aace6d62f2ba02cbdae200ce74cf3039558"
+    "movie.js": "d0e76fa4660ed26cf335107b0070d2acf58e2e20a2a3ab63f474b994b49886cd395c462044c6bd84f55358a512c549f2"
   },
   "sri": {
     "movie.css": "sha384-1xy/Btbo451KqDN3CybInJHiSlC8YRo/NlYvodFSZx0WOtXsZ42SFfA20/xtBgfv",
-    "movie.js": "sha384-/C2FLb+XPu+FRghfT22lFM4UuG696UmjJ5/ltjrpSqzm1i8roCy9riAM50zzA5VY"
+    "movie.js": "sha384-0OdvpGYO0mzzNRB7AHDSrPWOLiCio6tj9HS5lLSYhs05XEYgRMa9hPVTWKUSxUny"
   },
   "bytes": {
     "movie.css": 89301,
-    "movie.js": 3085536
+    "movie.js": 3085569
   },
   "previous": {
     "files": {

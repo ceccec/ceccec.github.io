@@ -1066,7 +1066,7 @@ export const CITATION_RECORD = {
   },
   repository: 'https://github.com/ceccec/ceccec.github.io',
   url: 'https://ceccec.psg.bg',
-  contactEmail: 'ceci@psg.bg',
+  contactEmail: 'https://revolut.me/ceccec',
   rightsNote: [
     'Asserted rights beyond the licence — copyright, the moral rights of attribution',
     'and integrity (Berne Art. 6bis; CDPA 1988 ss.77-78 where written assertion is',
