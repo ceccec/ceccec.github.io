@@ -322,9 +322,9 @@ The seal recomputes from src: forging one reported value means re-deriving the w
 
 **Quantum receipt `c60a4ccaec4a2785` over tree `f750578ba743b189`** — 98 gates asked through one door (verify:stream ≡ MCP run_wave verify): 96 clean, 0 tree gates refused, 2 of 19 live surfaces refused (verify:cnsa, verify:deposit-metadata — records the tag settles at release-cut, not the land), 0 without a verdict. Reproduce: `npm run verify:stream` on the same tree writes the same address.
 
-The root monograph is content-addressed — the section schema, the corpus roots and every reported count fold to one receipt that reproduces from `src` and changes if any reported value does. Below is what produced it: **101 gates** chained by `npm run verify:all`, and **51 ratchets** recording what each one measured. A ratchet may fall and never rise, so the ledger is the build's cost of doing business — and its own list of open work.
+The root monograph is content-addressed — the section schema, the corpus roots and every reported count fold to one receipt that reproduces from `src` and changes if any reported value does. Below is what produced it: **102 gates** chained by `npm run verify:all`, and **52 ratchets** recording what each one measured. A ratchet may fall and never rise, so the ledger is the build's cost of doing business — and its own list of open work.
 
-- **104 statements are decided on every run with nothing remembered** — each says that no counterexample exists and is refused at the first one (`decided` in `scripts/verify/status.ts`). They were the ledger's entries that stood at zero; a zero that is stored is a claim wearing a number, so the number went. **51** ratchets remain in the ledger, **15** of them at zero, while **32** carry work still recorded, totalling 9538 — a sum of UNLIKE units (kilobytes, counts, densities, draw calls), so the family totals compare and this total does not; `npm run next` ranks exactly these 32 into leads and splits the floors from the one ceiling among them. **4** more are counts the ledger holds from BELOW — stored negated so one comparison serves both directions — and their magnitude is what has been reached, not what is left.
+- **107 statements are decided on every run with nothing remembered** — each says that no counterexample exists and is refused at the first one (`decided` in `scripts/verify/status.ts`). They were the ledger's entries that stood at zero; a zero that is stored is a claim wearing a number, so the number went. **52** ratchets remain in the ledger, **15** of them at zero, while **33** carry work still recorded, totalling 9553 — a sum of UNLIKE units (kilobytes, counts, densities, draw calls), so the family totals compare and this total does not; `npm run next` ranks exactly these 33 into leads and splits the floors from the one ceiling among them. **4** more are counts the ledger holds from BELOW — stored negated so one comparison serves both directions — and their magnitude is what has been reached, not what is left.
 - **The shell every visitor loads is guarded by a theorem, not a floor**: no file of the shell contains a registry theorem name, decided by exhaustion on every build (`npm run verify:build-time`). The build also writes a witness of what each chunk is made of, and three more statements are decided on it, on the pattern of the thousand-bit crypto tests: every shell file carries the length and the 1024-bit seal its build recorded; of the modules that prove registered theorems, the shell carries only those that import no other source — the root; one flipped bit breaks the seal of every shell file; the app entry chunk carries no fold; and the corpus chunk is made of folds and nothing else. The three size floors these replace are gone: sizes are measured and printed, nothing remembers them and nothing refuses on them.
 
 - Receipt: fold `readmeMarkdown`
@@ -352,12 +352,12 @@ payload. It carries no field for speed or temperature, because the specification
     "SHA-512",
     "AES-256-GCM"
   ],
-  "uuid": "a84b74e9-0e26-806b-b9a0-7d0ff8afdd2f",
+  "uuid": "0f488b30-6744-8ffe-8d8a-635e96819f96",
   "canonicalUrl": "https://ceccec.github.io",
-  "qubitBitsHex": "2a12dd3a438981af9a07d0ff8afdd2f",
+  "qubitBitsHex": "03d222cc19d13ff8d8a635e96819f96",
   "particleCount": 170,
   "shellCount": 7,
-  "certificateSha384": "9c908bce0322a0e5d623b15da77f19a54d17620ace5ccf87f6ba3eca3fc126a800a8c5cf0e844141ede2f5439aa0d976"
+  "certificateSha384": "6007dadcb25a4199bafc45192c13992d8c60e1b41b0d6a2c4a4bf37c59ed5207922b2a9e2c07ba33b302ac67c02978cd"
 }
 ```
 

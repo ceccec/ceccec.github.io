@@ -1038,7 +1038,9 @@
     "verify:psg-attached": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/psg-attached.ts assertPsgDoorIsAttached",
     "verify:psg-attached:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/psg-attached.ts runPsgAttachedSpecExit",
     "audit:gate-universe": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/gate-universe-audit.ts auditGateUniverse",
-    "probe:memo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/memo-probe.ts sealMemoProbe"
+    "probe:memo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/memo-probe.ts sealMemoProbe",
+    "ledger:qubits": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/qubit-ledger.ts writeQubitLedger",
+    "verify:qubit-ledger": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/qubit-ledger.ts verifyQubitLedger"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",

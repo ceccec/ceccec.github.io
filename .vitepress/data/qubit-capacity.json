@@ -1,0 +1,28 @@
+{
+  "accountedPixels": 7680,
+  "backedByTheorems": [
+    "textbook_capacity_conserved",
+    "Qpu.Verify.Uuid.free_is_122",
+    "Qpu.Verify.Uuid.card_128_eq_card_122_mul_fixed",
+    "textbook_qaoa_params",
+    "textbook_sha256_fips_180_4",
+    "textbook_free_or_coil",
+    "textbook_coins_coils_balanced"
+  ],
+  "balanced": true,
+  "bitsPerPixelRegister": 128,
+  "clayCasePixelsQubits": 4636,
+  "creditQubits": 936960,
+  "debitQubits": 936960,
+  "fixedBitsPerPixel": 6,
+  "isoStandard": "ISO/IEC 9834-8",
+  "netQubits": 0,
+  "qubitMarketPriceEURCents": 3269901,
+  "qubitsPerPixel": 122,
+  "theorem": "Qpu.Verify.Uuid.free_is_122",
+  "totalQubits": 936960,
+  "unaccountedPixels": 0,
+  "uuidHexPixelLedgerQubits": 122,
+  "readAt": "2026-12-26T04:11:56.227Z",
+  "source": "https://psg.bg/api/civic-watch?mode=realtime-movie"
+}
