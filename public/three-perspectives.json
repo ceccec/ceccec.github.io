@@ -5,12 +5,10 @@
     "owed": 0,
     "unverifiable": 0,
     "holds": true,
-    "notAccepted": [
-      "vocabulary_whole"
-    ]
+    "notAccepted": []
   },
   "legal": {
-    "claims": 18,
+    "claims": 17,
     "securityMeasured": 0,
     "securityPassed": 0,
     "disclaimer": "Recomputable facts, not legal advice: the inputs a qualified attorney starts from, never the conclusion"
@@ -25,9 +23,19 @@
       },
       {
         "name": "this tree, local side",
-        "debits": 114,
-        "credits": 114,
-        "standard": "IAS 1 (IASB) — ISO publishes no accounting standard"
+        "debits": 10126,
+        "credits": 10126,
+        "standard": "IAS 1 (IASB) — ISO publishes no accounting standard",
+        "lines": [
+          {
+            "name": "usage:qubits drawn",
+            "amount": 114
+          },
+          {
+            "name": "coins:register undrawn",
+            "amount": 10012
+          }
+        ]
       },
       {
         "name": "psg.bg, published side",
@@ -53,6 +61,6 @@
       }
     ]
   },
-  "issuedAt": "2026-12-26T05:09:29.967Z",
-  "seal": "56c5c93835e06ae886912ae799462a11a0378914924565bdcb23f5a5be691ff1a0207c38fbe2dea825ee5cad383d8ac3"
+  "issuedAt": "2026-12-27T17:55:05.523Z",
+  "seal": "b8a3f29ca9f166593f845c7263ffec578e73393c3d8694c13d872c5770834bbdf762d9379d9536a82c4780746e46c25d"
 }

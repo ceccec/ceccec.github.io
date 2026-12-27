@@ -965,7 +965,7 @@
     "verify:binary": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/binary.ts assertNoBinaryInSource",
     "verify:stream": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/stream.ts runVerificationStream",
     "verify:comments": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/comments.ts assertCommentsAreBalanced",
-    "verify:figures": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/figures.ts assertPageFiguresAreStamped",
+    "verify:figures": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/figures.ts assertFiguresAreRecomputable",
     "verify:hashes": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/hashes.ts assertHashesHold",
     "verify:cnsa": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts assertCnsaHold",
     "verify:cnsa:spec": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/cnsa.ts runCnsaSpecExit",
@@ -1040,10 +1040,14 @@
     "audit:gate-universe": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/gate-universe-audit.ts auditGateUniverse",
     "probe:memo": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/memo-probe.ts sealMemoProbe",
     "ledger:qubits": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/qubit-ledger.ts writeQubitLedger",
-    "verify:qubit-ledger": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/qubit-ledger.ts verifyQubitLedger"
+    "verify:qubit-ledger": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/verify/qubit-ledger.ts verifyQubitLedger",
+    "census:prose": "node --experimental-strip-types src/pair/enforcement/script/cli/bootstrap/index.ts run scripts/tools/census-prose.ts runCensusProse"
   },
   "config": {
     "gatePattern": "^(verify(:|$)|enforcement:|manifest:check$)",
     "gateRunners": "^verify:(all|stream)$"
+  },
+  "dependencies": {
+    "@uuidna/qpu": "^1.0.1"
   }
 }

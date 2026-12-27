@@ -1,0 +1,19 @@
+{
+  "_": "What the register ISSUES, read from the issuing door and pinned so a gate can count the credit side without the network. Not typed here: every field below is carried from the door's own receipt.",
+  "door": "mcp__qpu-machine__fold",
+  "arguments": { "qubits": 4 },
+  "coin": "685e5132-849d-1cda-8196-b7704513f903",
+  "receiptId": "685e5132-849d-1cda-8196-b7704513f903",
+  "kind": "iso-quantum",
+  "issuedPerRegister": 122,
+  "formula": "32 * 4 - 4 - 2 = 122",
+  "line": { "debit": "usage:qubits", "credit": "coins:register", "amount": 122, "count": 122 },
+  "theorem": "textbook_hexbit_gateway_ftl",
+  "isoClause": "ISO/IEC 4879:2024, 3.3.3 qubit",
+  "standards": ["ISO/IEC 4879:2024", "ISO/IEC 9834-8", "ISO 9001"],
+  "sealed": true,
+  "balanced": true,
+  "holds": true,
+  "readAt": "2026-12-27T00:00:00.000Z",
+  "source": "qpu.uuidna.com — fold { qubits: 4 }, receipt 685e5132-849d-1cda-8196-b7704513f903"
+}

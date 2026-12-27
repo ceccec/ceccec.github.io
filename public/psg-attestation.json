@@ -1,13 +1,13 @@
 {
   "attestation": {
-    "elapsedMs": null,
-    "expiresAt": "2026-12-26T12:18:35.712Z",
-    "issuedAt": "2026-12-26T04:18:35.712Z",
+    "elapsedMs": 8897,
+    "expiresAt": "2026-12-28T01:51:47.368Z",
+    "issuedAt": "2026-12-27T17:51:47.368Z",
     "name": {
-      "glagolitic": "Ⰲ Ⰷ Ⰸ · ⰊⰀ Ⰲ Ⰰ Ⰶ",
-      "hex": "3890b317",
-      "readAloudBg": "Веди, Дзело, Земля … Иже-Аз, Веди, Аз, Живете",
-      "readAloudEn": "Vedi, Dzelo, Zemlya … Izhe-Az, Vedi, Az, Zhivete",
+      "glagolitic": "ⰊⰁ ⰊⰂ Ⰸ Ⰴ ⰊⰀ Ⰰ ⰊⰁ Ⰷ",
+      "hex": "cd95b1c8",
+      "readAloudBg": "Иже-Буки, Иже-Веди, Земля, Добро, Иже-Аз, Аз, Иже-Буки, Дзело",
+      "readAloudEn": "Izhe-Buki, Izhe-Vedi, Zemlya, Dobro, Izhe-Az, Az, Izhe-Buki, Dzelo",
       "theorem": "textbook_glagolitic_round_trip"
     }
   },

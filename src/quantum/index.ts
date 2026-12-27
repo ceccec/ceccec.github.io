@@ -7289,8 +7289,8 @@ export interface SystemIntelligence {
 
 /**
  * INTENT, not state. Each row says where a module was meant to live and how long it was
- * meant to be; whether it EXISTS is measured by scanForDrift(). Fourteen of these
- * seventeen paths name no file in this repository -- see manifestRealityFold() below.
+ * meant to be; whether it EXISTS is measured by scanForDrift(). Seventeen of these
+ * seventeen paths name no file in this repository -- see driftDetectionMeasuresRatherThanDeclares() below.
  * The rows are kept rather than pruned: they record what the platform was designed to
  * contain, which is evidence about the design, and a detector with nothing to detect
  * proves nothing.
@@ -7329,7 +7329,7 @@ const MANIFEST: SystemModule[] = [
  * THE DETECTOR MUST NOT KNOW THE ANSWER BEFORE IT LOOKS.
  *
  * Every one of these seventeen rows carried `status: 'synced'`, typed in beside a path.
- * Executing the scan reports 0 synced and a drift ratio of 1.000: fourteen of those paths
+ * Executing the scan reports 0 synced and a drift ratio of 1.000: seventeen of those paths
  * name no file in this repository -- quick-train.ts, quick-api.ts,
  * the apis/ and training/ folders, site/quick-start.md -- so the manifest declared a clean
  * bill of health for a system that was mostly never built. Nothing imported the detector,
@@ -7374,7 +7374,7 @@ export function driftDetectionMeasuresRatherThanDeclares() {
     facets: sealed.facets,
     root: sealed.root,
     statement: `The drift manifest carries intent for ${rows} modules and a verdict for none. Status is measured by scanForDrift() against a real filesystem, or it is absent.`,
-    boundary: earned('EXACT — arithmetic and a census of the manifest literal:', facets, 'this fold does NOT claim the seventeen modules exist; fourteen do not, and the three that do are all outside the ±20% size tolerance. It claims only that their status is no longer typed in. File existence is measured by verify:paths, which runs under Node; in a browser there is no filesystem and scanForDrift() reports every module unmeasurable rather than missing.') }
+    boundary: earned('EXACT — arithmetic and a census of the manifest literal:', facets, 'this fold does NOT claim the seventeen modules exist; none of them does. It claims only that their status is no longer typed in. File existence is measured by verify:paths, which runs under Node; in a browser there is no filesystem and scanForDrift() reports every module unmeasurable rather than missing.') }
 }
 
 // ──── Drift Detection Engine ────

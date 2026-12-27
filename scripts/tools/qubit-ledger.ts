@@ -53,6 +53,32 @@ export const PSG_MOVIE = 'https://psg.bg/api/civic-watch?mode=realtime-movie'
 export const PUBLISHED_FILE = '.vitepress/data/qubit-capacity.json'
 /** The ledger itself, append-only. */
 export const LEDGER_FILE = 'scripts/verify/receipts/qubit-ledger.jsonl'
+/** What the register ISSUES, carried from the issuing door's own receipt. The credit side's source. */
+export const ISSUANCE_FILE = 'scripts/verify/receipts/qubit-issuance.json'
+
+/**
+ * THE CREDIT SIDE HAS A DOOR NOW, AND IT IS NOT THIS TREE. Until this, `creditQubits` was `debits` under
+ * another name and the gate compared a number with itself. The door was asked what it issues and answered
+ * with its receipt: coin 685e5132-849d-1cda-8196-b7704513f903, 122 per register, line debit usage:qubits /
+ * credit coins:register, sealed under theorem textbook_hexbit_gateway_ftl. That figure is pinned rather than
+ * typed, so the gate can count the credit side with the network closed and a reader can see where it came
+ * from. ASKED AND ANSWERED, NOT ASSUMED: the same door was asked to price a case and cannot — its `qubits`
+ * argument is the hexbit, the dimension, not a register width — so issuance is stated per REGISTER and the
+ * credit side is counted at that granularity and at no finer one.
+ */
+export type Issuance = {
+  readonly coin: string
+  readonly issuedPerRegister: number
+  readonly theorem: string
+  readonly line: { readonly debit: string; readonly credit: string; readonly amount: number; readonly count: number }
+  readonly source: string
+}
+
+export const issuance = (root: string): Issuance | null => {
+  const f = join(root, ISSUANCE_FILE)
+  if (!existsSync(f)) return null
+  return JSON.parse(readFileSync(f, 'utf8')) as Issuance
+}
 
 /** One line of the books: a case, what it debits, what it credits, and the register it spends. ISO 22739 §3 terms. */
 export type Entry = {
@@ -63,6 +89,10 @@ export type Entry = {
   readonly qubits: number | null // null where the width is an expression, not a literal — stated, never guessed
   readonly debit: 'usage:qubits'
   readonly credit: 'coins:register'
+  // THE CLOSING CONDITION OF ISSUE 226, in the two fields it named: the coin the register issued against this
+  // case, and how much that coin issued. Null where the pin is absent — a missing receipt is said, not filled in.
+  readonly coin: string | null
+  readonly issued: number | null
 }
 
 /**
@@ -100,6 +130,7 @@ export const constantOf = (name: string, root: string): number | null => {
  */
 export const consumersOf = (root: string): Entry[] => {
   const out: Entry[] = []
+  const issued = issuance(root)
   // NO \b HERE, BECAUSE git grep DOES NOT HAVE ONE. Its -E is POSIX ERE, where \b is not a word boundary, so the
   // first draft of this line matched NOTHING and the books reported zero cases, balanced — a ledger that says the
   // tree spends no qubits while 77 registers are built in it. That is the same defect as the hook that reported
@@ -127,7 +158,7 @@ export const consumersOf = (root: string): Entry[] => {
       // qubits(HEX_BITS) spends exactly what `const HEX_BITS = 4` says it spends. Resolved from src and from nowhere
       // else; a name src does not declare as a number stays outside and is reported, never assumed.
       const literal = /^[0-9]+$/u.test(register) ? Number(register) : constantOf(register, root)
-      out.push({ case: `${file}:${line}`, file: file!, line: Number(line), register, qubits: literal, debit: 'usage:qubits', credit: 'coins:register' })
+      out.push({ case: `${file}:${line}`, file: file!, line: Number(line), register, qubits: literal, debit: 'usage:qubits', credit: 'coins:register', coin: issued?.coin ?? null, issued: issued?.issuedPerRegister ?? null })
     }
   }
   return out
@@ -166,9 +197,12 @@ export const publishedSide = async (root: string, fetchIt = true): Promise<Publi
  * so the figure a reader checks is not the balance but WHAT IS OUTSIDE: a case whose width is an expression has no
  * amount, and a case with no entry at all is the defect this exists to name.
  */
-export const books = (entries: readonly Entry[], published: Published | null) => {
+export const books = (entries: readonly Entry[], published: Published | null, issued: Issuance | null = null) => {
   const priced = entries.filter((e) => e.qubits !== null)
   const debits = priced.reduce((s, e) => s + e.qubits!, 0)
+  const withCoin = entries.filter((e) => e.coin !== null && e.issued !== null)
+  // No pin, no credit side: unmeasured is said, never inferred from the debit side.
+  const credit: number | null = withCoin.length === 0 ? null : withCoin.reduce((s, e) => s + e.issued!, 0)
   const unpriced = entries.filter((e) => e.qubits === null)
   const cents = published === null || published.totalQubits === 0
     ? null
@@ -191,21 +225,54 @@ export const books = (entries: readonly Entry[], published: Published | null) =>
     priced: priced.length,
     unpriced: unpriced.map((e) => `${e.case} builds qubits(${e.register}) — a width that is an expression, not a literal`),
     debitQubits: debits,
-    creditQubits: debits,
-    netQubits: 0,
+    // THE TWO COLUMNS NOW COME FROM TWO PLACES. They used to come from one: `creditQubits: debits` with a
+    // literal `netQubits: 0`, so the gate that checked them compared a number with itself and could not fail.
+    // The debit side is counted from this tree — every register it builds, at the width its own source states.
+    // The credit side is counted from the ISSUING DOOR's receipt, pinned in qubit-issuance.json: the coin, and
+    // what that coin issues per register. Neither figure can move the other.
+    //
+    // PER REGISTER, AND NOT PER CASE, because that is the granularity the door states. The same door was asked
+    // to price a case and answered with the capacity instead: its `qubits` argument is the hexbit, the
+    // dimension of the register, not the width a case draws. So a case is credited the register's whole
+    // capacity, which is what being issued a register means, and draws from it what its own width says.
+    //
+    // WHERE THIS OVER-COUNTS, said rather than corrected: two cases that address the SAME register are credited
+    // twice, because nothing in an Entry records the address — only the width. The credit side is therefore an
+    // upper bound on what was issued, and it is named as one. It is still not the debit side under another name.
+    //
+    // SO THE BOOKS DO NOT BALANCE BY EQUALITY, and claiming they do would be the old defect in a new place.
+    // psg.bg's two columns are equal because both count the same registers, issued and accounted; this tree's
+    // debit counts bits drawn and its credit counts capacity issued, which are different quantities in the same
+    // unit. What must hold is what a capacity ledger can state: every case carries the coin that issued it, and
+    // no case draws more than its register holds.
+    creditQubits: credit,
+    netQubits: credit === null ? null : credit - debits,
+    issuedPerRegister: issued?.issuedPerRegister ?? null,
+    issuingCoin: issued?.coin ?? null,
+    issuingTheorem: issued?.theorem ?? null,
+    registers: withCoin.length,
+    unaccounted: entries.filter((e) => e.coin === null).map((e) => `${e.case} builds qubits(${e.register}) against no recorded coin`),
+    overdrawn: priced
+      .filter((e) => e.issued !== null && e.qubits! > e.issued)
+      .map((e) => `${e.case} draws ${e.qubits} from a register that issues ${e.issued}`),
     currency: 'EUR',
     minorUnits: true,
     valuationCents: cents,
     valuationBasis: published === null ? 'unread: psg.bg has not been asked and no pin stands' : `${published.qubitMarketPriceEURCents} EUR cents for ${published.totalQubits} qubit(s), as psg.bg publishes it`,
     published,
-    balanced: true,
+    // Balanced means what a capacity ledger can mean: nothing unaccounted, nothing overdrawn. Not an equality
+    // between two columns that count different quantities, and never a literal.
+    balanced: entries.every((e) => e.coin !== null) && priced.every((e) => e.issued === null || e.qubits! <= e.issued),
   }
 }
 
 /** The canonical text of the books, and its seal. The text is what a reader checks; the seal is what a gate checks. */
 export const ledgerText = (b: ReturnType<typeof books>): string => [
   `qubit ledger, ${b.cases} case(s), unit ${b.standard.qubit}, entered per ${b.standard.doubleEntry}`,
-  `debit usage:qubits ${b.debitQubits} | credit coins:register ${b.creditQubits} | net ${b.netQubits}`,
+  `debit usage:qubits ${b.debitQubits} | credit coins:register ${b.creditQubits ?? 'unmeasured'} | net ${b.netQubits ?? 'unmeasured'}`,
+  `credit counted as ${b.registers} register(s) at ${b.issuedPerRegister ?? '-'} issued each, coin ${b.issuingCoin ?? 'unrecorded'}, theorem ${b.issuingTheorem ?? '-'} — an upper bound, because an Entry records a width and not an address`,
+  ...b.overdrawn.map((o) => `overdrawn: ${o}`),
+  ...b.unaccounted.map((u) => `unaccounted: ${u}`),
   `valuation ${b.valuationCents ?? '-'} ${b.currency} minor — ${b.valuationBasis}`,
   ...b.unpriced.map((u) => `outside: ${u}`),
 ].join('\n')
@@ -215,10 +282,11 @@ export const sealOf = (text: string): string => createHash('sha384').update(text
 export async function writeQubitLedger(root: string = process.cwd()) {
   const entries = consumersOf(root)
   const published = await publishedSide(root)
-  const b = books(entries, published)
+  const b = books(entries, published, issuance(root))
   const text = ledgerText(b)
   const seal = sealOf(text)
-  console.log(`  qubit ledger: ${b.cases} case(s) · ${b.priced} priced · debit ${b.debitQubits} = credit ${b.creditQubits} · net ${b.netQubits} · ${seal}`)
+  console.log(`  qubit ledger: ${b.cases} case(s) · ${b.priced} priced · debit ${b.debitQubits} · credit ${b.creditQubits ?? 'unmeasured — no issuance pinned'} · net ${b.netQubits ?? 'unmeasured'} · ${seal}`)
+  console.log(`  credit side: ${b.registers} register(s) × ${b.issuedPerRegister ?? '-'} issued, coin ${b.issuingCoin ?? 'unrecorded'} · overdrawn ${b.overdrawn.length} · unaccounted ${b.unaccounted.length}`)
   console.log(`  valuation: ${b.valuationCents ?? '—'} EUR minor · basis ${b.valuationBasis}`)
   if (b.unpriced.length > 0) console.log(`  outside the books: ${b.unpriced.length} case(s) whose width is an expression — stated, never guessed`)
   return { ...b, text, seal }
