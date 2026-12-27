@@ -1,14 +1,14 @@
 {
   "ledger": "scripts/verify/receipts/quantum-runs.jsonl",
-  "runs": 6752,
-  "receipts": 6752,
+  "runs": 7022,
+  "receipts": 7022,
   "qubits": {
-    "total": 8257255,
+    "total": 8588950,
     "largest": 17576
   },
   "qubitsPerSecond": {
     "slowest": 186.98870509685958,
-    "median": 150234.74178403756,
+    "median": 149767.85981728323,
     "fastest": 6855184.233076264
   },
   "clock": {
@@ -19,7 +19,7 @@
       1
     ],
     "first": "2026-12-04T19:20:44.761Z",
-    "last": "2026-12-26T04:05:32.409Z"
+    "last": "2026-12-26T06:17:39.634Z"
   },
   "methods": [
     "content-addressed memo hit — zero gates run, the address answered",

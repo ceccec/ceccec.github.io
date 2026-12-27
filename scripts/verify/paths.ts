@@ -120,6 +120,58 @@ export function findDeadScriptPaths(root: string = process.cwd()): DeadScript[] 
   return out.sort((a, b) => a.path.localeCompare(b.path) || a.name.localeCompare(b.name))
 }
 
+/**
+ * A COMMENT THAT SAYS "SEE X() BELOW" MUST NAME SOMETHING THAT IS BELOW.
+ *
+ * The quantum index pointed at manifestRealityFold() for seventeen rows' worth of evidence. There is
+ * no such function; the fold is driftDetectionMeasuresRatherThanDeclares(). A rename rewrote the
+ * declaration and every call, which is what a rename does, and left the one place that names it in
+ * prose — where no compiler, and until now no gate, looks. The reader follows the pointer, finds
+ * nothing, and has no way to tell whether the evidence moved or never existed.
+ *
+ * ONLY SELF-REFERENCES, because only they are decidable here. An identifier written with empty
+ * parentheses and followed by a direction word says the thing is in THIS file, so this file either
+ * defines it or the sentence is wrong. The two forms are not spelled out in this comment: the first
+ * version spelled them and the gate then reported its own explanation as two counterexamples, which
+ * is the third time today a check in this tree has become its own subject. An identifier named with
+ * no direction may live in any module, or be a browser or Node builtin, and chasing it would be the
+ * vacuous repository-wide scan this gate already refuses for paths.
+ */
+export type DeadSelfReference = { readonly file: string; readonly line: number; readonly name: string; readonly text: string }
+
+const DIRECTED = /\b([A-Za-z_$][A-Za-z0-9_$]*)\(\)\s+(?:below|above)\b/g
+
+export function definesLocally(body: string, name: string): boolean {
+  const n = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?:^|\\s)(?:export\\s+)?(?:async\\s+)?function\\s+${n}\\b`, 'm').test(body)
+    || new RegExp(`\\b(?:const|let|var)\\s+${n}\\b`).test(body)
+    || new RegExp(`^\\s*(?:async\\s+)?${n}\\s*\\(`, 'm').test(body)
+}
+
+export function findDeadSelfReferences(root: string = process.cwd()): DeadSelfReference[] {
+  const out: DeadSelfReference[] = []
+  const walk = (rel: string) => {
+    let entries
+    try { entries = readdirSync(join(root, rel), { withFileTypes: true }) } catch { return }
+    for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      const p = rel ? `${rel}/${e.name}` : e.name
+      if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name !== 'receipts' && e.name !== 'dist') walk(p); continue }
+      if (!/\.(ts|mts|vue)$/.test(e.name)) continue
+      const body = readFileSync(join(root, p), 'utf8')
+      body.split('\n').forEach((ln, i) => {
+        if (!/^\s*(\*|\/\/|\/\*)/.test(ln)) return // prose only: a comment line, not code
+        for (const m of ln.matchAll(DIRECTED)) {
+          const name = m[1]!
+          if (definesLocally(body, name)) continue
+          out.push({ file: p, line: i + 1, name, text: ln.trim().slice(0, 110) })
+        }
+      })
+    }
+  }
+  walk('src'); walk('scripts'); walk('.vitepress')
+  return out
+}
+
 export function assertPathsResolve(): void {
   everyRatchet(() => {
     // SCRIPTS FIRST: the strings ratchet below throws on regression, and a throw must not hide
@@ -128,6 +180,10 @@ export function assertPathsResolve(): void {
     for (const d of deadScripts.slice(0, 12)) console.log(`  ${d.name}  -> ${d.path}`)
     if (deadScripts.length > 12) console.log(`  ...and ${deadScripts.length - 12} more`)
     console.log(decided('paths.dead-scripts', deadScripts.length, { evidence: () => deadScripts.map((d) => `${d.name} -> ${d.path}`) }))
+
+    const deadRefs = findDeadSelfReferences()
+    for (const r of deadRefs) console.log(`  ${r.file}:${r.line}  ${r.name}() — named as being in this file, defined nowhere in it`)
+    console.log(decided('paths.dead-self-references', deadRefs.length, { evidence: () => deadRefs.map((r) => `${r.file}:${r.line}  ${r.name}()  ${r.text}`) }))
 
     const dead = findDeadPaths()
     const byExt = new Map<string, number>()

@@ -21,13 +21,13 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { books, consumersOf, ledgerText, publishedSide, sealOf, PUBLISHED_FILE, PSG_MOVIE } from '../tools/qubit-ledger.ts'
+import { books, issuance, consumersOf, ledgerText, publishedSide, sealOf, PUBLISHED_FILE, PSG_MOVIE } from '../tools/qubit-ledger.ts'
 import { decided, ratchet } from './status.ts'
 
 export async function verifyQubitLedger(root: string = process.cwd()) {
   const entries = consumersOf(root)
   const published = await publishedSide(root)
-  const b = books(entries, published)
+  const b = books(entries, published, issuance(root))
   const text = ledgerText(b)
   const seal = sealOf(text)
 
@@ -46,9 +46,31 @@ export async function verifyQubitLedger(root: string = process.cwd()) {
     evidence: () => (b.cases === 0 ? ['src builds registers and the books entered none — the finder is broken, not the tree'] : []),
     law: 'a ledger with no entry is a broken finder, not a tree that spends nothing',
   })}`)
-  console.log(`  ${decided('qubits.books-out-of-balance', b.debitQubits === b.creditQubits ? 0 : 1, {
-    evidence: () => (b.debitQubits === b.creditQubits ? [] : [`debit ${b.debitQubits} against credit ${b.creditQubits}`]),
-    law: 'IAS 1 (IASB): the two sides of a statement are equal',
+  // THIS ROW HAS BEEN WRONG TWICE AND THE SECOND WRONG WAS QUIETER THAN THE FIRST.
+  //
+  // First it read `b.debitQubits === b.creditQubits` while the generator filled both columns from one variable:
+  // equal by construction, a finding that could not happen. Then the credit side was reported unmeasured, which
+  // was true and made the row fire — correctly, on the absence.
+  //
+  // The absence is now filled from the issuing door's own receipt, so the equality is available again and it is
+  // STILL the wrong law, for a reason the first version hid: the two columns no longer count the same quantity.
+  // The debit counts bits this tree draws; the credit counts capacity the register issues. They share a unit and
+  // nothing else. psg.bg's columns are equal because both count the same registers, issued and accounted; a tree
+  // that draws 114 from registers affording 10126 is not out of balance, it is underdrawn, and a gate that called
+  // that a defect would be demanding a number be forced to match. So `qubits.books-out-of-balance` is RETIRED by
+  // name here rather than quietly redefined, and the two statements a capacity ledger can actually make take its
+  // place: every case carries the coin that issued it, and no case draws more than its register holds.
+  console.log(`  ${decided('qubits.unaccounted-case', b.unaccounted.length, {
+    evidence: () => b.unaccounted,
+    law: 'ISO 22739:2024 — every entry names the coin it is issued against, or it is not an entry',
+  })}`)
+  console.log(`  ${decided('qubits.case-overdrawn', b.overdrawn.length, {
+    evidence: () => b.overdrawn,
+    law: `a register issues ${b.issuedPerRegister ?? '—'} and no case may draw more (coin ${b.issuingCoin ?? 'unrecorded'}, theorem ${b.issuingTheorem ?? '—'})`,
+  })}`)
+  console.log(`  ${decided('qubits.issuance-unpinned', b.issuedPerRegister === null ? 1 : 0, {
+    evidence: () => (b.issuedPerRegister === null ? ['no issuance receipt is pinned, so the credit side has no source and is not counted'] : []),
+    law: 'the credit side comes off the issuing door or it is not written',
   })}`)
   console.log(`  ${decided('qubits.capacity-unread', published === null ? 1 : 0, {
     evidence: () => (published === null ? [`neither ${PSG_MOVIE} nor the pin at ${PUBLISHED_FILE} states the capacity`] : []),
@@ -61,7 +83,7 @@ export async function verifyQubitLedger(root: string = process.cwd()) {
     law: 'a register whose width is decided at run time is named, never guessed — and no new one is added unseen',
   })}`)
 
-  console.log(`  entered: debit usage:qubits ${b.debitQubits} = credit coins:register ${b.creditQubits} · ${b.priced}/${b.cases} priced · ${b.valuationCents ?? '—'} EUR minor (${b.standard.currency})`)
+  console.log(`  entered: debit usage:qubits ${b.debitQubits} drawn against credit coins:register ${b.creditQubits ?? 'unmeasured'} issued · net ${b.netQubits ?? 'unmeasured'} · ${b.registers} register(s) × ${b.issuedPerRegister ?? '—'} · ${b.priced}/${b.cases} priced · ${b.valuationCents ?? '—'} EUR minor (${b.standard.currency})`)
   console.log(`  published side, through the gatekeeper: ${published === null ? 'unread' : `${published.totalQubits} qubit(s), debit ${published.debitQubits} = credit ${published.creditQubits}, net ${published.netQubits}, backed by ${published.backedByTheorems.join(', ')}`}`)
   return { seal, text, cases: b.cases, priced: b.priced, outside: b.unpriced.length, debitQubits: b.debitQubits, published }
 }
