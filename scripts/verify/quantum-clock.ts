@@ -14,7 +14,8 @@
  *   HARDWARE AND SENSORS — CPU model, cores, architecture, OS, memory (no hostname, no serial: receipts may be shared); load and
  *     free memory; temperature from the OS thermal zones where they are readable without privileges, else NOT MEASURED with
  *     the reason.
- * Each receipt is content-addressed (toUuid of its own fields) and appended to scripts/verify/receipts/quantum-runs.jsonl.
+ * Each receipt is content-addressed (toUuid of its own fields). It is APPENDED to the journal only when the caller asks for
+ * it — see the note on `journal` below, which is why a gate never grows the file it is being judged against.
  */
 import { createSocket } from 'node:dgram'
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
@@ -102,7 +103,7 @@ export function hardwareAndSensors() {
 }
 
 /** One run's receipt: what ran, its throughput on the monotonic clock and the one clock, the real clock, hardware, sensors. */
-export function quantumReceipt(run: { qubits: number; gates: number; qubitGates: number; method: string; outcome: string }, elapsedNs: bigint, clock: Awaited<ReturnType<typeof realClock>>, root = process.cwd()) {
+export function quantumReceipt(run: { qubits: number; gates: number; qubitGates: number; method: string; outcome: string }, elapsedNs: bigint, clock: Awaited<ReturnType<typeof realClock>>, root = process.cwd(), journal = false) {
   const seconds = Number(elapsedNs) / 1e9
   const body = {
     run,
@@ -112,8 +113,27 @@ export function quantumReceipt(run: { qubits: number; gates: number; qubitGates:
     ...hardwareAndSensors(),
   }
   const receipt = { receipt: toUuid(`quantum-run:${JSON.stringify(body)}`), ...body }
-  const dir = join(root, 'scripts', 'verify', 'receipts')
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
-  appendFileSync(join(dir, 'quantum-runs.jsonl'), `${JSON.stringify(receipt)}\n`)
+
+  /**
+   * A JOURNAL THAT FEEDS ITSELF IS NOT A RECORD, IT IS A LOOP.
+   *
+   * The body above carries elapsedNs, the real clock and the sensors, so every run addresses to a new UUID BY
+   * CONSTRUCTION: 7082 lines, 7082 distinct addresses, nothing ever deduplicates. That is right for a record of
+   * measurements and fatal for anything that writes one unasked. quantum-runs.jsonl was gitignored until 3f73b427;
+   * once it was tracked, verify:stabilizer — a GATE, run by the commit hook and again by the push hook — appended
+   * thirty lines every time it was asked whether the tree was sound. The tree was then dirty, so it was committed,
+   * which ran the hook, which appended thirty more. Keying the write on the tree would not have helped: the journal
+   * is part of the tree, so recording a run changes the state the run was recorded for.
+   *
+   * So the write is opt-in and the default is silence. A gate decides and leaves nothing behind (this tree already
+   * says so in verify:side-effects); the deliberate probe that exists to produce evidence — probe:memo — asks for
+   * the line. The receipt is returned either way, so a caller that only needs the figure is not made to pay in
+   * tracked bytes for it.
+   */
+  if (journal) {
+    const dir = join(root, 'scripts', 'verify', 'receipts')
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
+    appendFileSync(join(dir, 'quantum-runs.jsonl'), `${JSON.stringify(receipt)}\n`)
+  }
   return receipt
 }

@@ -70,11 +70,11 @@ export async function sealMemoProbe(root = process.cwd()) {
 
   const cold = quantumReceipt(
     { qubits: nQubits, gates, qubitGates: gates, method: `state vector, cold — ${gates} gates run, memo empty`, outcome: `2^${nQubits}` },
-    coldNs, clock, root,
+    coldNs, clock, root, true,
   )
   const warm = quantumReceipt(
     { qubits: nQubits, gates: 0, qubitGates: 0, method: 'content-addressed memo hit — zero gates run, the address answered', outcome: warmValue },
-    warmNs, clock, root,
+    warmNs, clock, root, true,
   )
 
   const ratio = Number(coldNs) / Number(warmNs)
